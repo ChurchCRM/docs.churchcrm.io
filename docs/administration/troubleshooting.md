@@ -31,6 +31,17 @@ Windows remains an [unsupported installation](/installation/windows). If you are
 
 If an extension still fails, check Apache's error log for a missing or incompatible extension DLL and confirm that `extension_dir` points to the extension folder for that PHP installation. Enabling gettext satisfies the PHP extension check; it does not establish that Windows provides the operating-system locales needed for translations.
 
+## Setup wizard: files missing or changed
+
+Setup compares the files on your server with the files in the release you are installing. In the **Server** section of the setup wizard, open **Details** and expand **ChurchCRM files match the release**. The check lists two kinds of problem:
+
+- **These files were not uploaded** — the file is part of the release but is not on the server. The usual cause is an incomplete upload: a transfer that stopped early, or a hosting file manager that skipped files.
+- **These files do not match the release** — the file is on the server, but its contents differ from the release. It was edited, damaged during upload, or left over from a different version.
+
+To fix either list, download the release archive for the exact version you are installing and upload the named files again, then reload setup and check the list again. Uploading the whole release again also works, and is simpler when the list is long. The same panel also lists files that are not part of the release at all; your web host can remove those.
+
+The check is advisory. It does not stop setup: the wizard still offers the database form, and you can continue with files missing or changed. Pages can fail to load until the files match, and setup says so: **Some ChurchCRM files are missing or changed. Upload ChurchCRM again if a page does not load.**
+
 ## 🔍 Step 1: Check Your Logs (Fastest Solution!)
 
 **Most problems can be self-diagnosed by examining logs!** Start here:
