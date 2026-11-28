@@ -273,3 +273,13 @@ A **smart version check** prevents old application code from running against a n
 Volunteer Opportunities (V1) was removed in ChurchCRM 7.8.6: its screens, its API, the two V1 People Reports and its data tables are gone. The 7.8.6 upgrade converted any opportunities that were still there to Ministries, and the people linked to them to qualifications, so no volunteer data is lost.
 
 You do not have to convert by hand before you upgrade — the upgrade does it for you. Converting first lets you choose which ministry each opportunity joins: **Admin → People Settings → Convert Volunteer Opportunities**. See [Moving to Volunteer Management (v2)](../user-guide/volunteers.md#moving-to-volunteer-management-v2).
+
+---
+
+## The family email field was removed in 7.9.0
+
+ChurchCRM 7.9.0 removes the family email field for good. A family has no email of its own: every email address belongs to a person, and members sign in with their own address. See [Email belongs to people](./member-sign-in.md#email-belongs-to-people).
+
+The upgrade runs the email move one last time. A family email recorded since the move in 7.8.3 goes to the oldest head of household who has no email of their own, or else the oldest such spouse. Nothing moves when a family member already has that address as their own email. When nobody in the family can take it, the family's timeline gets a note from **System Upgrade**, and the family appears under **Family emails not moved** on **Admin → Member Portal → Members**.
+
+Family records in the API no longer include an `Email` field, and a Member Portal family update that still sends an `email` value has it ignored. Public registration still accepts an email address: it is saved on the person who registered.
