@@ -73,7 +73,7 @@ Thank you for helping improve ChurchCRM! This guide will help you report bugs ef
 - Current page name
 - Browser information (user agent, screen size, window size, page size, browser locale and time zone)
 - System and user locales, church country, and system time zone
-- Administrators only: server environment (platform, web server, PHP and SQL versions, installation ID, prerequisite status)
+- Administrators only: server environment (platform, web server, PHP and SQL versions, installation ID, install source, prerequisite status)
 
 This information is essential for diagnosis and significantly speeds up issue resolution.
 
@@ -111,6 +111,12 @@ If you need to report via GitHub or can't access the in-app tool, gather this in
 - Browser: [e.g., Chrome, Firefox, Safari]
 - Browser Version: [e.g., 120.0]
 ```
+
+### Install Source
+
+The **install source** records how ChurchCRM was installed: `docker` for the official Docker image, or the marker another installer wrote (Softaculous writes its own). ChurchCRM records it once, at install time. An installer's own marker is never overwritten, and nothing changes the value afterwards.
+
+Find it on the **Debug** page, under **Environment → App**, as **Install Source** beside **Installation ID**. It reads **Unknown** when no installer recorded one. The value is part of the diagnostics an administrator's in-app report sends; reports from standard users do not include it.
 
 ### Your Logs
 

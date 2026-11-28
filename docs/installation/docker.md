@@ -180,6 +180,11 @@ The schema installs on the first request after the wizard, creating 59 tables.
 Log in as `admin` / `changeme`; you are forced to change the password
 immediately.
 
+That first request also records the install source: the production Compose
+file passes `CHURCHCRM_INSTALL_SOURCE=docker`, and ChurchCRM stamps it once
+as this install's source. It appears as **Install Source** on the Debug page
+and in administrator diagnostics. See [Install Source](../administration/bug-reporting-and-diagnostics.md#install-source).
+
 ### Finish Church Information before anything else
 
 Until the church name is set, **every** admin page redirects to Admin → Church
