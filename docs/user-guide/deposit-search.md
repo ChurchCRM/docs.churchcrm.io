@@ -22,7 +22,15 @@ If you have an old bookmark pointing to `FindDepositSlip.php`, it will redirect 
 
 ## Searching and filtering
 
-At the top of the page, a collapsible **Search Deposits** form lets you narrow the list by any combination of criteria:
+A compact filter bar at the top of the page holds the **Fiscal Year** chooser, a **Filters** button, and a summary of the filters currently in effect.
+
+### Choose a fiscal year
+
+Use the **Fiscal Year** dropdown in the filter bar to limit the list to a single fiscal year, or choose **All Time** to see every deposit. The current fiscal year is marked **(Current)**. Selecting a year reloads the page immediately, and clears any **From Date** / **To Date** values, because the fiscal year sets the date range for you.
+
+### Expand the filters
+
+Click **Filters** to expand the filter panel. The panel starts collapsed so the results table stays in view. It lets you narrow the list by any combination of criteria:
 
 | Filter | Description |
 |--------|-------------|
@@ -35,15 +43,19 @@ At the top of the page, a collapsible **Search Deposits** form lets you narrow t
 | **Status** | All · Open · Closed |
 | **Teller** | Filter by the person who entered the deposit |
 
-Click **Search** to apply filters. Click **Clear** (or navigate back to `/finance/deposit/search` with no query string) to reset all filters.
+Click **Search** to apply the filters. Click **Clear** (or navigate back to `/finance/deposit/search` with no query string) to reset all filters.
 
-The active filters are reflected in the page URL, so a filtered view can be bookmarked or shared.
+### Review the active filters
+
+After a search, the filter panel collapses again and the filter bar shows a one-line summary of everything in effect, for example `From Date: 2026-01-01 · Status: Open`. When nothing extra is set, it reads **No additional filters applied.** Click **Filters** to reopen the panel and adjust the values.
+
+The active filters are also reflected in the page URL, so a filtered view can be bookmarked or shared.
 
 ---
 
 ## Results table
 
-Matching deposits appear in a sortable, searchable DataTable with the following columns:
+Matching deposits appear in a sortable DataTable with the following columns:
 
 | Column | Description |
 |--------|-------------|
@@ -54,21 +66,20 @@ Matching deposits appear in a sortable, searchable DataTable with the following 
 | **Comment** | Optional free-text description |
 | **Total** | Sum of all payments on the slip (shows fund-only total when a fund filter is active) |
 | **Status** | Open (green) or Closed (grey) badge |
-| **Teller** | Name of the person who entered the deposit |
+| **Teller** | Name of the person who entered the deposit (shown only when at least one listed deposit has a teller) |
 | **Actions** | Per-row dropdown: **View** (opens the deposit editor) · **Add Payment** |
 
-Click any column header to sort. Use the DataTable search box to filter across all visible columns.
+Click any column header to sort. There is no search box on the table itself — narrow the list with the **Filters** panel above.
 
 ---
 
 ## Bulk actions
 
-Select one or more rows using the checkboxes. Once at least one row is selected, the toolbar buttons in the card header become active:
+Select rows using the checkboxes — tick individual rows, or use the checkbox in the table header to select every row in the filtered list at once, across all table pages. Selections you make by hand are also kept as you move between table pages, so you can gather deposits from across the whole filtered list. A badge in the card header shows the running count (for example, **2 rows selected**). Once at least one row is selected, the toolbar buttons in the card header become active:
 
 | Button | Behaviour |
 |--------|-----------|
-| **Select All** | Checks every row currently visible in the table |
-| **Delete** | Prompts for confirmation, then permanently deletes the selected deposits |
+| **Delete** | Opens a **Confirm Delete** prompt naming how many deposits will be deleted; confirming permanently deletes the selected deposits |
 | **CSV** | Downloads a single RFC 4180-compliant CSV file containing all payments across the selected deposits |
 | **OFX** | Triggers one OFX (Open Financial Exchange) download per selected deposit |
 | **PDF** | Triggers one PDF deposit report download per selected deposit (deposits with no payments are skipped) |
