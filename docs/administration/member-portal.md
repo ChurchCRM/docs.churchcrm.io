@@ -136,8 +136,6 @@ Deceased, inactive and unreviewed people, and people in deactivated families, ne
 - **A family member proposed in the portal waits on People → Self Registrations.** When an adult of a household uses **Add a family member**, the new person is saved in that family and marked for review; the household sees them on **My Family** with a **Waiting for review** badge until you approve them. See [Self Registrations](../user-guide/self-registrations.md).
 - **The portal footer comes from Admin → Church Information**: the church's name, phone and email, a **Church website** link and the church's social media links. A website or social media address is only shown when it is a web address starting with `http://` or `https://`.
 
-![The Member Portal entry in the user menu](/img/administration/member-portal-user-menu.png)
-
 ---
 
 ## For administrators upgrading
