@@ -87,3 +87,21 @@ Staff can add an authenticator code to their username and password. See [Two-Fac
 ### Requiring 2FA
 
 Administrators set the requirement and enrollment grace period under **Admin → System Users → Settings → Quick Settings**. A requirement can also be set for a single user — for example, finance or admin staff — from that person's row menu on **Admin → System Users**. See [Require 2FA for staff](./secret-keys.md#require-2fa-for-staff) for deadlines and [Help someone who lost access](./secret-keys.md#help-someone-who-lost-access) to reset one person's authenticator.
+
+## Content Security Policy
+
+ChurchCRM sends a Content Security Policy (CSP) header with every page. The policy tells the browser which scripts, styles, images and other resources a page may load, so content injected into a page cannot run. Enforcement is on by default, including after an upgrade.
+
+The switch is **Admin → Feature Toggles → Access Control & Security → Content Security Policy**:
+
+- **On (the default):** the browser enforces the policy and blocks anything outside it.
+- **Off:** ChurchCRM sends the same policy as report-only. The browser loads everything as before, but still reports what the policy would have blocked. Use report-only mode to test a customization or an embed before relying on it under enforcement, and turn enforcement back on when the test is done.
+
+### When a customization stops working
+
+A customization, embed or plugin snippet that loads a script or a resource from outside the policy is blocked under enforcement. The page can look broken while the server shows no error. To check whether CSP is the cause:
+
+- Open the browser console on the affected page. A blocked resource is reported as a Content Security Policy violation that names the directive (for example `script-src`) and the address that was blocked.
+- Read the CSP log on the server. The browser sends each violation to ChurchCRM, which records it in `src/logs/`, in the file whose name ends `-csp.log` for that day. The entry names the page and the blocked resource.
+
+If the blocked address is one your church added on purpose, test in report-only mode while you decide how to proceed. Do not leave enforcement off to keep a customization working.

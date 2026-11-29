@@ -102,6 +102,10 @@ If permissions look correct, check logs (Step 1 above). Other causes:
 
 See [File System Permissions](/administration/file-system-permissions) for full details.
 
+### A customization or embed stopped working
+
+ChurchCRM enforces a Content Security Policy, which blocks page resources the policy does not allow. A customization or embed that loads an outside script can stop working with no server error. The browser console reports the block as a Content Security Policy violation, and each violation is recorded in `src/logs/` in the file whose name ends `-csp.log`. See [Content Security Policy](./security.md#content-security-policy) for how to check, and for the report-only mode that lets you test before enforcement applies.
+
 ---
 
 ## Step 2: Still Having Issues?
