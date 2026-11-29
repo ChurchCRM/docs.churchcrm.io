@@ -32,6 +32,10 @@ You can optionally add extra roles (e.g., "Assistant Teacher", "Substitute") usi
 
 With [Volunteer Management (v2)](./ministries/index.md) on, a ministry that provides teachers for Sunday School can link one of its teams to a class. From then on the class's teachers are managed in the ministry: everyone qualified for a position of that team is a **Teacher** of the class. The class page says *"Teachers of this class are managed in Ministries → … → …"* (with an **Open the ministry** link for those who may manage it), and teacher changes are refused here. Students are added and removed on the class page as before. See [Linking a team to a Sunday School class](./ministries/ministries-teams-positions.md#linking-a-team-to-a-sunday-school-class).
 
+## Choosing the roster columns
+
+The **Students** card on a class page has a **Columns** dropdown in its header. Tick or clear **Grade**, **Age**, **Mobile**, **Email**, **Father** and **Mother** to show or hide those columns; **Name** and the row actions always stay. A change takes effect straight away and is saved to your account, so the same columns show on every class page, and on another computer when you sign in. The card's **CSV** and **Print** buttons include only the columns you kept, so a printed roster matches what you chose on screen.
+
 ## Filling a class by grade
 
 If you record [school grades](/user-guide/school-grades), next year's class starts from a range of grades:
