@@ -9,6 +9,8 @@ A fresh ChurchCRM opens the setup wizard: one page, **Install ChurchCRM**, with 
 
 The page checks your server as it opens: the software ChurchCRM needs, permission to save settings and photos, and that the ChurchCRM files match the release. It shows the web address ChurchCRM will open at; change it only if people will use a different address than the page you are on.
 
+The page also has a **Language** field. It starts with the best supported match for your browser's language preferences, and you can change it before you click **Install**. The language you choose is the one the first sign-in page uses, and it becomes the church's default language.
+
 Under **Connect your database**, create a MySQL or MariaDB database in your hosting control panel first (in cPanel: **MySQL Databases**), then copy its details into the form. ChurchCRM runs on MySQL 8.0+ and MariaDB 10.6+; MySQL 8.4+ and MariaDB 10.11+ are the supported versions.
 
 When you click **Install**, ChurchCRM tests the database connection before it saves anything. If something is wrong — a detail that does not connect, a file it cannot write, a field that is missing — the page says in plain language what is wrong and what to do about it, one sentence for each thing to fix. Nothing is installed until the test passes, so you can correct the details and click **Install** again.
