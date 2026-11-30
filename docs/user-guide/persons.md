@@ -63,6 +63,8 @@ The Person Listing shows active people by default, with options to view inactive
 
 You cannot deactivate the person record associated with your own signed-in account.
 
+A person's status and their family's status stay in step. If this person is their family's last active member, deactivating them (or marking them deceased, or moving them to an Inactive classification) sets the family inactive automatically, and a message tells you it happened. Setting a member of an inactive family active again reactivates the family as well — only the family, not its other people. See [Families](/user-guide/families#how-do-i-deactivate-or-reactivate-a-family).
+
 ## Pending self-registrations
 
 A person who signed up on the public registration form, and has not been approved yet, shows a **Pending review** badge on the person list and the Person View. The same badge appears on the family. Those people are omitted from the printed directory until someone with **Edit Records** approves them on [Self Registrations](/user-guide/self-registrations).
