@@ -64,7 +64,6 @@ For a complete list of tested versions and configurations, see the [GitHub Actio
 - **cURL**
 - **locale gettext** — recommended, not required (see below)
 - **PHP ZipArchive**
-- **Mysqli Functions**
 
 **URL Rewriting (mod_rewrite / nginx / LiteSpeed)** is not on **ChurchCRM System Check**. Setup still checks it with the other prerequisites.
 
