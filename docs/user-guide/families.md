@@ -188,7 +188,11 @@ A family with donations on record can't be deleted until its donations are moved
 
 1. Open the family.
 2. Open **Actions** and choose **Set Inactive** (or **Set Active** for an inactive family). It is there for users with **Edit Records**.
-3. Confirm in the dialog. Cancelling or pressing Escape changes nothing.
+3. Confirm in the dialog. The dialog says what else will change, because a family's status and its people's status stay in step. Cancelling or pressing Escape changes nothing.
+
+Setting a family inactive also deactivates its active people. Setting it active again reactivates its living, deactivated people (the other people are not changed in any other way).
+
+A family is also set inactive automatically when its last active person stops being active: marked deceased, deactivated, or moved to an Inactive classification. The family timeline records this as *"Family set inactive automatically: no active members remain."* Reactivating one member of an inactive family reactivates the family too.
 
 An inactive family shows *"This Family is Inactive"* at the top of its page. Its members can't sign in to the [Member Portal](/user-guide/member-portal) until the family is active again.
 
