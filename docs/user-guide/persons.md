@@ -282,6 +282,24 @@ Administrators find **People Settings** under **People → Admin → People Sett
 
 Rows that involve someone with a staff account or a portal permission given to them need an administrator.
 
+## How do I merge a duplicate person?
+
+When the same person has two records — a self-registered duplicate is the common case — an administrator can merge them into the record to keep instead of deleting one and losing its history.
+
+1. Open the person you want to keep.
+2. Open **Actions** and choose **Merge a Duplicate** (administrators only).
+3. On **People → Merge Duplicate People**, the kept record is already filled in. Search for the duplicate, then choose **Compare**. Choose **Swap** if you want to keep the other record instead.
+4. Two cards show the record you keep and the one that will be removed (family, role, email, login).
+5. **Values that differ** lists each field where both records hold a different value. The kept value is selected; pick the duplicate's value where it is the right one. This covers person fields, custom fields, property values, the role in a group both people belong to, and the family role.
+6. **What moves to** the kept record lists the counts by kind: notes, attendance, group memberships, volunteer assignments, fundraiser activity, email history, the photo, and the login. It also lists the values the kept record takes because its own field is empty.
+7. Choose **Merge Records**, then confirm. You land on the kept person's page, and its timeline shows a merge note recording who merged what.
+
+Everything attached to the duplicate moves to the kept record, and the duplicate is then removed. Giving is not moved: pledges and payments belong to the family, not the person.
+
+:::warning A merge can be blocked
+ChurchCRM refuses some merges and says why. The common blocks: the duplicate is the only member of a family that has pledges or payments (merge the families first); you are signed in as the duplicate; the duplicate's login is the owner or the last administrator; only the duplicate has a login and that login cannot sign in today; or sign-in is disabled for the duplicate and merging would disable the kept record's login — enable sign-in on the duplicate first. If anything the confirmation showed changes before you confirm, the merge also refuses and asks you to review the merge again; nothing changes.
+:::
+
 ## How do I delete a person?
 
 Leaving inactive records in the database is often preferable for historical record-keeping, but if deletion is necessary:
