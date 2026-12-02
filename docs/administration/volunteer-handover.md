@@ -17,7 +17,7 @@ Your church sets up ChurchCRM once on hosting it controls. Your church keeps its
 
 ## 2. Check that two people can manage ChurchCRM
 
-- [ ] In ChurchCRM, open **Admin → System Users**. To give a trusted person access, click **Add User** and select them, or open the menu in their **Actions** column and choose **Edit User**. Under **Access level**, choose **Administrator**, then click **Save**. If ChurchCRM can’t send the new user a welcome email, use **Change Password** in their **Actions** menu to set a password and hand it over privately.
+- [ ] In ChurchCRM, open **Admin → System Users**. To give a trusted person access, click **Add User** and select them, or open the menu in their **Actions** column and choose **Edit User**. Under **Access level**, choose **Administrator**, then click **Save**. If ChurchCRM can’t send the new user a welcome email, use **Change Password** in their **Actions** menu to set a password and hand it over privately. Have that person sign in right away, click their name at the top of the screen, choose **Change Password**, and pick one only they know.
 - [ ] Have two trusted people who will stay on sign in separately and open **Admin → System Users**. Have them use their own sign-in codes if prompted. Confirm both can get in before removing anyone’s access.
 - [ ] Open the departing volunteer’s **Actions** menu and choose **Delete User** to remove their staff login. Their person record stays. Leave **Also disable sign-in, so they can't use the Member Portal** checked if they should lose member access too. Clear it if they still need to sign in as a church member.
 - [ ] Remove the outgoing volunteer’s access to hosting and the web address account when their work ends. Change any shared passwords they knew.
