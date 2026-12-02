@@ -109,6 +109,7 @@ const sidebars: SidebarsConfig = {
       label: '💰 Finance',
       items: [
         'user-guide/finances',
+        'user-guide/online-giving',
         'user-guide/deposit-search',
         'user-guide/pledge-dashboard',
         'user-guide/fund-contributors',
