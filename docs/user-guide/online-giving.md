@@ -28,7 +28,7 @@ For another giving service, look for its gift or transaction report and download
 
 1. Compare **Total Deposit** on the ChurchCRM deposit with the total of the same successful gifts in your giving service. Use the amount donors gave before service fees. For example, if a donor gave $100 and the service sent $97 to the bank after a $3 fee, compare the ChurchCRM payment with $100.
 2. If the totals differ, check that you’re comparing the same gifts. One bank payout may group gifts from different days. Then compare the donation list with the payments on your ChurchCRM deposit. Look for a missing gift, a gift entered twice, an incorrect amount, or a refund shown by the service.
-3. From the deposit, open **Deposit Reports**. To check one family or fund, open **Advanced Settings**, use **Filter by Family** or **Filter by Fund**, then choose **Preview Totals**. Return to the deposit to correct any entries. Once you’ve checked that the gifts cleared and the amounts agree, turn on **Closed** and choose **Save**.
+3. From the deposit, open **Deposit Reports**. To check one family or fund, open **Advanced Settings**, use **Filter by Family** or **Filter by Fund**, then choose **Preview Totals**. Return to the deposit to correct any entries. Leave a **Credit Card** or **Bank Draft** deposit open: turning on **Closed** and saving permanently deletes the gifts you entered by hand on it.
 
 ![Deposit Reports with the Preview Totals button and the Advanced Settings section below it](https://cdn.churchcrm.io/screenshots/en/desktop/finance-deposit-reports.png)
 
