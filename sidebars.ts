@@ -203,6 +203,7 @@ const sidebars: SidebarsConfig = {
       type: 'category',
       label: '🔧 System Management',
       items: [
+        'administration/volunteer-handover',
         'administration/users',
         'administration/security',
         'administration/secret-keys',

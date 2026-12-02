@@ -23,6 +23,7 @@ The Administration section covers everything needed to manage a ChurchCRM instal
 
 ## Users, Permissions & Security
 
+- [Volunteer handover checklist](./volunteer-handover.md) — Keep access, safety copies and updates in the church’s hands when volunteers change
 - [User Management](/administration/users) — Add, edit, and configure staff accounts and permissions
 - [Security](/administration/security) — HTTPS, staff and member sign-in, permissions, and sign-in limits
 - [Two-Factor Authentication](./secret-keys.md) — Set up authenticators, recover access, and require 2FA for staff

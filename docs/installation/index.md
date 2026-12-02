@@ -35,6 +35,7 @@ Choose the path that matches your hosting setup:
 Once the application is running:
 
 - **[First Run Configuration](/getting-started/first-run)** — Configure your church details and initial settings
+- **[Volunteer handover checklist](../administration/volunteer-handover.md)** — Record who can sign in, where safety copies live, and who installs updates
 - **[Upgrade Guide](/administration/upgrade)** — Keep ChurchCRM up to date
 - **[FAQs](/administration/faqs)** — Frequently asked questions
 
