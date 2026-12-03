@@ -22,7 +22,8 @@ Member sign-in is **off** on a new installation and after the upgrade that bring
 4. **Check the emails.** On the **Members** tab, open **Email needs attention**: people the rules let in who have no personal email, share one with someone else, or have one that isn't confirmed yet. Fix what you can now. See [The sign-in email](#the-sign-in-email).
 5. **Check the site address** if you want passkeys. See [Passkeys and the site address](#passkeys-and-the-site-address).
 6. **Switch on Let members sign in with their email** and press **Turn on**. The question shows how many people may sign in. Every setting on this tab saves as soon as you change it; there is no Save button.
-7. **Tell your members.** They open the usual ChurchCRM address, type their email and use the code. [Signing in to the Member Portal](../user-guide/member-sign-in.md) is written for them.
+7. **Choose where the site address opens.** **Home page opens**, at the bottom of the same card, sends signed-out visitors to the **Sign-in choices** (the default), straight to **Congregation login**, or to **Staff login**. Pick **Congregation login** when nearly everyone who visits is a member. See [Staff sign-in at /admin/](#staff-sign-in-at-admin).
+8. **Tell your members.** They open the usual ChurchCRM address, type their email and use the code. [Signing in to the Member Portal](../user-guide/member-sign-in.md) is written for them.
 
 Turning member sign-in off asks first, then signs out every member who is signed in. Staff can still open their own portal from the user menu.
 
@@ -189,7 +190,7 @@ Staff sign in at `/admin/` with their login name, password and two-factor code, 
 
 ![The staff sign-in page at /admin/](https://cdn.churchcrm.io/screenshots/en/desktop/staff-sign-in.png)
 
-**The sign-in chooser** at `/session/` is the page a signed-out visitor meets. It shows your church's name under a **Sign in** heading, with one button for each way in your install offers:
+**The sign-in chooser** at `/session/` is the page a signed-out visitor meets, unless **Home page opens** sends them somewhere else. It shows your church's name under a **Sign in** heading, with one button for each way in your install offers:
 
 | Button | Goes to | Shows when |
 |---|---|---|
@@ -205,7 +206,8 @@ Staff sign in at `/admin/` with their login name, password and two-factor code, 
 |---|---|
 | Signed in as staff | The staff dashboard |
 | Signed in to the portal as a member | The Member Portal |
-| Signed out, member sign-in or self-registration on | The sign-in chooser at `/session/` |
+| Signed out, member sign-in on | Where **Home page opens** points: the sign-in chooser at `/session/`, the member sign-in at `/portal/login`, or the staff sign-in |
+| Signed out, member sign-in off, self-registration on | The sign-in chooser at `/session/` |
 | Signed out, both off | The staff sign-in at `/admin/` — the only door left, so there is no chooser to show |
 
 Self-registration is the **Self-Registration** setting on **People → Admin → People Settings → New Members & Greeting**.
