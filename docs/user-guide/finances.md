@@ -48,12 +48,12 @@ A plugin could add expense tracking without modifying ChurchCRM itself, so it wo
 ### Creating a Deposit Slip
 
 1. Go to **Finance** → **View All Deposits**, then click **New Deposit** (top-right of the results card).
-2. Fill in the deposit **Comment**, **Type** (Bank, Credit Card, or Bank Draft), and **Date** in the modal, then click **Add New Deposit**.
+2. Fill in the deposit **Type** (Bank, Credit Card, or Bank Draft) and **Date** in the modal. The **Comment** comes last and is optional — add a note only if there is one. Then click **Add New Deposit**.
 3. The page redirects to the **Deposit Slip Editor** (breadcrumb: Finance → Deposits → Edit Deposit).
 4. Click **Add Payment** to add each donation — the new payment form opens pre-linked to this deposit. Fill in Method, Fund, Amount, and a Family record, then save. Repeat for every payment in the batch. The **Method** starts on the one that matches the slip's type — **Check** on a Bank slip, **Credit Card** on a card slip, **Bank Draft** on a draft — because the defaults come from the deposit slip you opened, not from the last slip you worked on.
 5. The payments table lists **Family**, **Check Number**, **Fund**, **Amount**, and **Method**.
 6. Click **Generate Report** to download a PDF bank deposit form.
-7. When the deposit is ready to be finalised, toggle **Closed** and click **Save**. On a **Credit Card** or **Bank Draft** deposit, closing deletes any failed transactions permanently — the editor warns you about this beside the **Closed** switch, before you save.
+7. When the deposit is ready to be finalised, toggle **Closed** and click **Save**. Closing a deposit keeps every payment on it, including on **Credit Card** and **Bank Draft** deposits — nothing is deleted when a deposit closes.
 
 See [Key Concepts](#key-concepts) below for pledge, payment, and deposit terms.
 
