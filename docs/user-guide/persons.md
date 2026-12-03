@@ -296,6 +296,16 @@ When the same person has two records — a self-registered duplicate is the comm
 
 Everything attached to the duplicate moves to the kept record, and the duplicate is then removed. Giving is not moved: pledges and payments belong to the family, not the person.
 
+### Starting from Duplicate Emails
+
+You can also start a merge from **People Reports → Duplicate Emails**, which lists the email addresses more than one person record shares. When two people share an address, choose **Merge Records** on that address. When three or more share one, tick the two records to merge first.
+
+A shared address is often a household sharing one inbox rather than a duplicate person — use **Fix shared emails** on that page for those instead of merging.
+
+:::caution Shared addresses and member sign-in
+When member sign-in is on, a shared email address blocks portal sign-in for the people who share it, because sign-in cannot tell which person is signing in. The Duplicate Emails page warns you about this while member sign-in is on.
+:::
+
 :::warning A merge can be blocked
 ChurchCRM refuses some merges and says why. The common blocks: the duplicate is the only member of a family that has pledges or payments (merge the families first); you are signed in as the duplicate; the duplicate's login is the owner or the last administrator; only the duplicate has a login and that login cannot sign in today; or sign-in is disabled for the duplicate and merging would disable the kept record's login — enable sign-in on the duplicate first. If anything the confirmation showed changes before you confirm, the merge also refuses and asks you to review the merge again; nothing changes.
 :::
