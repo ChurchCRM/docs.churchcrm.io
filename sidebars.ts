@@ -21,6 +21,7 @@ const sidebars: SidebarsConfig = {
       collapsed: false,
       items: [
         'installation/index',
+        'installation/moving-to-churchcrm',
         'installation/system-requirements',
         'installation/database-setup-troubleshooting',
         'installation/softaculous',
