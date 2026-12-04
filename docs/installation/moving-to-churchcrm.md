@@ -8,7 +8,7 @@ Your church sets up ChurchCRM once on hosting it controls, the service that keep
 
 ## What you can bring
 
-- **People and families.** Bring names, contact details and other information from a spreadsheet. Use a shared family number to keep people in the same household together.
+- **People and families.** Bring names, contact details and other information from a spreadsheet. Use a shared family number, called **FamilyID** in ChurchCRM, to keep people in the same household together.
 - **Groups.** Save your lists of groups and who belongs to each. Use them to rebuild your groups in ChurchCRM after the people are in place.
 - **Giving history.** Save the list of gifts and the totals for each year and fund, such as General Fund or Missions. Keep those records for reference and enter the gifts you need on ChurchCRM statements.
 
@@ -16,7 +16,7 @@ Set up ChurchCRM and fill in your church's details before bringing in records. I
 
 ## Get your files from the old system
 
-Choose the system your church uses. You can follow the same people import steps for each spreadsheet. ChurchInfo can also move records together from a full copy.
+Choose the system your church uses. When you download a spreadsheet, you may see **CSV** as an option. A CSV is a simple spreadsheet file that ends in `.csv` and opens in your spreadsheet app. ChurchCRM uses this format to bring in people and families. ChurchInfo can also move records together from a full copy.
 
 ### Planning Center
 
@@ -46,7 +46,7 @@ Choose the system your church uses. You can follow the same people import steps 
 
 For ChurchInfo 1.2.14, 1.3.0, 1.3.1 or 1.3.2, use a backup, a safety copy of the records ChurchInfo stores. This route brings people, families, groups and giving records over together. Try the restore on a fresh ChurchCRM installation. Restoring replaces the records already there.
 
-1. Ask your ChurchInfo administrator or hosting company for a full copy of the ChurchInfo records as a `.sql` file. If you manage the hosting account, open the tool that manages ChurchInfo's records, often called phpMyAdmin. Select the ChurchInfo records on the left, open **Export**, and save them in **SQL** format. Keep a safe copy of that file and any photos or documents stored separately by ChurchInfo. [ChurchInfo export instructions](https://churchdb.org/wordpress/2017/03/01/upgrading/)
+1. Ask your ChurchInfo administrator or hosting company for a full copy of the ChurchInfo records as a `.sql` file that ChurchCRM can restore. If you manage the hosting account, open the tool that manages ChurchInfo's records, often called phpMyAdmin. Select the ChurchInfo records on the left, open **Export**, and save them in **SQL** format. Keep a safe copy of that file and any photos or documents stored separately by ChurchInfo. [ChurchInfo export instructions](https://churchdb.org/wordpress/2017/03/01/upgrading/)
 2. After installing ChurchCRM and completing first-time setup, sign in as an administrator. Open **Admin → Get Started → Restore a Backup**. Under **Select Backup File**, choose the file and click **Restore Database**. Keep the page open until ChurchCRM finishes.
 3. Sign in with your ChurchInfo staff credentials after the restore. Follow any prompt to choose a new password.
 4. Before moving on, open **People → Family Listing** and spot-check households, open **Groups → Dashboard** and check a few rosters, and compare gifts for the same families and dates in **Finance → Financial Reports → Giving Statements**. Keep your old copy until you have checked the restored records.
@@ -61,7 +61,7 @@ For a different ChurchInfo version, use the spreadsheet route below for your peo
 
 ## Bring in people and families
 
-1. Sign in as a ChurchCRM administrator. Open **Admin → Get Started → Import from a Spreadsheet**. Choose **Download CSV Template** for a spreadsheet with the column names ChurchCRM expects. A CSV is a plain spreadsheet file that ends in `.csv`. You can open and save it in a spreadsheet app.
+1. Sign in as a ChurchCRM administrator. Open **Admin → Get Started → Import from a Spreadsheet**. Choose **Download CSV Template** for a spreadsheet with the column names ChurchCRM expects.
 2. Keep the first row of column names and remove the example people. Copy your people into the matching columns, one row per person. Fill in both **FirstName** and **LastName** for each person.
 3. In **FamilyID**, use the same number for everyone in the same household, such as `101` for one family and `102` for the next. Use the household number from your old system or assign your own. Give a one-person household its own number if you want a family record for giving. Leave the number blank for a person who should have no family record. Put the row with the correct family name, address and home phone first for each household. ChurchCRM uses that row for the shared details.
 4. Save the people sheet as **CSV** using your spreadsheet app's **Save As** or **Download** option. On **Import from a Spreadsheet**, select the file and choose **Upload CSV**.
@@ -73,7 +73,7 @@ For a different ChurchInfo version, use the spreadsheet route below for your peo
 1. Open **Groups → Dashboard**. In **Add New Group**, enter the **Group Name**, choose a **Group Type** if needed, and click **Add Group**. ChurchCRM opens the group settings. Return to **Groups → Dashboard** and select the new group's name. Under **Members**, use **Add Member** to find each person on the old roster. Compare names and the member count for one or two groups.
    ![Add New Group on the Groups dashboard, above the list of existing groups](https://cdn.churchcrm.io/screenshots/en/desktop/dashboard-groups.png)
 
-2. Decide with the treasurer which past gifts to enter and which years to keep in the church's files. For gifts you enter, open **Finance → View All Deposits → New Deposit**. A deposit slip groups gifts so you can check them together. Enter a recognizable **Deposit Comment**, choose the **Deposit Type** and **Deposit Date**, then click **Add New Deposit**.
+2. Decide with the treasurer which past gifts to enter and which years to keep in the church's files. For gifts you enter, open **Finance → View All Deposits → New Deposit**. A deposit slip groups gifts so you can check them together. Enter a recognizable **Deposit Comment**, choose the **Deposit Type** and **Deposit Date**, then click **Add New Deposit**. Choose **Bank** for cash or checks.
 3. Choose **Add Payment**. Select the donor's **Family**, the gift **Date** and **Payment Method**, and check **Fiscal Year**, the church's bookkeeping year. Under **Fund Allocation**, select the **Fund** and enter the amount. For a gift split between funds, use **Add Fund** to record each share. Choose **Save** or **Save and Add Another**.
 4. Compare **Total Deposit** to the same gifts in your original report. Use the full amount the donor gave before any service fees. Leave **Credit Card** and **Bank Draft** deposits open. Turning on **Closed** and saving deletes the gifts entered by hand on those deposits.
 
