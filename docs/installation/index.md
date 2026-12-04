@@ -34,6 +34,7 @@ Choose the path that matches your hosting setup:
 
 Once the application is running:
 
+- **[Moving to ChurchCRM](./moving-to-churchcrm.md)** — Bring people, groups and giving records from another system or spreadsheet
 - **[First Run Configuration](/getting-started/first-run)** — Configure your church details and initial settings
 - **[Upgrade Guide](/administration/upgrade)** — Keep ChurchCRM up to date
 - **[FAQs](/administration/faqs)** — Frequently asked questions
