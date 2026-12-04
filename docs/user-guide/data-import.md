@@ -8,14 +8,16 @@ sidebar_position: 21
 ChurchCRM can import member data from CSV (comma-separated value) files, making it easy to migrate from another system or bulk-load a membership list.
 
 :::tip Where to start
-There is no **Admin → Import** menu. Open **Admin → Get Started** and choose **Import from a Spreadsheet**. That page is `/admin/import/csv`. **Admin → Export** is where CSV export, the ChMeetings file, and database backup start.
+There is no **Admin → Import** menu. Open **Admin → Set Up Your Data** and choose **Import Data**, then **Import People**. That page is `/admin/import/people`. The same Import Data page offers **Import Finance Records** for giving history and pledges (see [Finances](./finances.md#import-giving-and-pledges-from-a-spreadsheet)) and the restore steps for moving a whole database. **Admin → Export** is where CSV export, the ChMeetings file, and database backup start.
+
+Bookmarks to the old `/admin/import/csv` address no longer work — the importer moved without a redirect, so update any saved links.
 :::
 
 ---
 
 ## Quick Start
 
-1. Go to **Admin → Get Started → Import from a Spreadsheet** (`/admin/import/csv`).
+1. Go to **Admin → Set Up Your Data → Import Data → Import People** (`/admin/import/people`).
 2. Click **Download CSV Template** to get a pre-formatted file with every supported column header and five sample rows.
 3. Fill in your data — each row is one person. People in the same family share a `FamilyID`.
 4. **Drag the file onto the upload area** (or click to browse) and click **Upload CSV**.
