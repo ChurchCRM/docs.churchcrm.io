@@ -50,6 +50,10 @@ Click any group to open the **Group View** page, which has been rebuilt as a mod
 3. Open the cart and choose **Empty Cart to Group**.
 4. The page title is **Add Cart to Group**. Select the group and, if you want, a role, then click **Add to Group**.
 
+### Adding many people at once
+
+To place a whole list in groups from a spreadsheet, use the CSV import instead: a `Group` column on the [people import](/user-guide/data-import#importing-group-memberships) adds each person to the named groups as they are imported, and **Import Group Rosters** on the **Import Data** page adds people who are already in ChurchCRM to groups, one membership per row.
+
 ---
 
 ## Empty Cart to Group
