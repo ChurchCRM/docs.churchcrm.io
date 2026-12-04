@@ -38,6 +38,26 @@ A plugin could add expense tracking without modifying ChurchCRM itself, so it wo
 
 ---
 
+## Import giving and pledges from a spreadsheet
+
+Once your people and families are in ChurchCRM (see [Data Import](./data-import.md)), you can bring in their giving history and pledges from a spreadsheet export of your previous system instead of typing them in one by one.
+
+1. Open **Admin → Set Up Your Data → Import Data** and choose **Import Finance Records** (`/admin/import/finance`).
+2. Choose **Giving History**, **Pledges**, or both. If one file holds both kinds of rows, it needs a column that says which type each row is.
+3. Upload the file (up to 4 MB), choose the date order your file uses, and match its columns to the ChurchCRM fields. For a SimpleChurchCRM Giving Detail export, map **Date**, **Amount**, and **Category** or **Campaign**.
+4. Check the family matches. Rows are matched by the family's ChurchCRM envelope number or its exact family name. For a row that did not match, enter an existing family ID, or tick **Skip unresolved records** to leave those rows out.
+5. Match each fund in the file to a ChurchCRM fund, or choose **Create Fund** and name a new one.
+6. Check the preview totals by fund and calendar year. Rows that look like duplicates of giving already in ChurchCRM are left out; to include one anyway, select it and choose **Update Preview**.
+7. Commit the import. Imported payments arrive undeposited, ready to be added to a deposit like any other payment.
+
+The import saves a summary of what came in, what was skipped, and the totals. Reopen it any time under **Recent Import Summaries** on the Import Finance Records page.
+
+:::tip Just trying it out?
+The Import Data page offers sample giving history and pledges files with made-up data, so you can practise the whole import before using your real export.
+:::
+
+---
+
 ## Step-by-step: Managing Donations
 
 ### Recording a Donation (Cash/Check)
@@ -337,6 +357,7 @@ Go to **Finance** → **Admin** → **Statement Settings**. The page sets the st
 
 ## Related pages
 
+- [Data Import](./data-import.md) — import people and families from a spreadsheet
 - [Deposits](./deposit-search.md) — search, filter, and bulk-export deposit slips
 - [Pledge Dashboard](./pledge-dashboard.md) — pledge and payment tracking by fund and fiscal year
 - [Envelope Manager](./envelope-manager.md) — family envelope numbers
