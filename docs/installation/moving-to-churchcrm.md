@@ -12,13 +12,52 @@ Your church sets up ChurchCRM once on hosting it controls, the service that keep
 - **Groups.** Save your lists of groups and who belongs to each. Use them to rebuild your groups in ChurchCRM after the people are in place.
 - **Giving history.** Save the list of gifts and the totals for each year and fund, such as General Fund or Missions. Keep those records for reference and enter the gifts you need on ChurchCRM statements.
 
-If you are moving from another system, download the files while you still have access. Keep the originals somewhere only the people handling the move can open them. Work from copies so you can always go back to the original numbers.
+Set up ChurchCRM and fill in your church's details before bringing in records. If you are moving from another system, download the files while you still have access. Keep the originals somewhere only the people handling the move can open them. Work from copies so you can always go back to the original numbers.
 
-## From a spreadsheet or another church system
+## Get your files from the old system
+
+Choose the system your church uses. You can follow the same people import steps for each spreadsheet. ChurchInfo can also move records together from a full copy.
+
+### Planning Center
+
+1. In **People → Actions → Import & Export CSV**, choose **Start Export**, then **Generate and send CSV**. Download the file from the email within 48 hours. [Planning Center people exports](https://help.planningcenter.com/en/138570-export-data.html)
+2. In **Giving**, open **Reports → By donation**, choose the dates, and use the download arrow. In **Groups**, open each group you want to keep and use the CSV export button on **Members**. [Giving reports](https://help.planningcenter.com/en/138359-giving-reports.html) · [Group member lists](https://help.planningcenter.com/en/138473-manage-and-email-group-members.html)
+3. Use any household number in your People file for **FamilyID**, then [bring in people and families](#bring-in-people-and-families). Use the separate roster and gift files to [rebuild groups and record gifts](#rebuild-groups-and-record-gifts). Check one household with several people, one group's member count, and one fund's giving total for the same dates.
+
+### Breeze
+
+1. Open **Account Settings → Manage Account → View More → Export**. Choose **People**, then **Export**. Repeat for **Tags**, which Breeze uses to organize people, and **Contributions**, your gift list. If the giving file takes too long, go to **Giving** and export one year at a time. [Breeze account exports](https://support.breezechms.com/hc/en-us/articles/360001175873-Exporting-Your-Data)
+2. Open the Excel people file and check who shares a household. If you need a clearer family list, use Breeze's [People export](https://support.breezechms.com/hc/en-us/articles/360001160713-Export-People) with **Group by Family**. Assign shared family numbers and save the people sheet as CSV when you [bring in people and families](#bring-in-people-and-families).
+3. Use the tags and contributions files when you [rebuild groups and record gifts](#rebuild-groups-and-record-gifts). Check that one family stayed together, that a group has the people from its Breeze tag, and that the gifts you entered add up to the same amounts in **Contributions**.
+
+### Realm
+
+1. Open **Reporting → Custom Query**, a report you build by choosing who to include. Choose the people to bring over and click **Show Results**. Use **Edit Columns** to show the names, household details and contact information you need. Click the printer icon, choose **List (csv)** and **Individual List**, and run the report. Include spouses and children in the results if they are part of the move. [Realm people reports](https://www.acstechnologies.com/church-growth/how-to-mail-merge-with-realm/)
+2. Open **Reporting → Predefined Reports → Giving**. Under **Detailed Giving**, choose **Edit and Run**, set the dates, then click **Run** and **Download**. Keep the PDF, a printable document, for your records and as a reference for entering gifts. For group membership, open the menu next to each group's name and export its roster. [Detailed Giving report](https://help.acst.com/en/giving/realm-giving/how-to/statements/print-a-detailed-giving-report) · [Realm group roster permissions](https://help.acst.com/en/realm/guides/administration/manage-user-accounts/responsibilities/realm-permissions-list)
+3. Use a household number if your people file has one, or assign your own before you [bring in people and families](#bring-in-people-and-families). Use the other reports to [rebuild groups and record gifts](#rebuild-groups-and-record-gifts). Check that two households with the same last name stayed separate and that one roster and one period of gifts agree with the Realm reports.
+
+### Church Community Builder (Pushpay ChMS)
+
+1. Open **Reports & Metrics → System Reports → People → Export Individuals**. Save the people report. You can also export a people list as CSV from **People Search**. [Pushpay ChMS exports](https://support.pushpay.com/s/article/How-to-Export-Data-from-Pushpay)
+2. Open **Reports & Metrics → System Reports → Financial**. Run **Transaction Detail** for the dates you need and choose Excel or CSV. Under **Groups → Reports**, run **Export All Groups** and collect the member lists for the groups you will rebuild. If the church also uses **Pushpay Giving**, open **Finance → Transactions**, set the dates and click the export button. Compare the two giving reports before entering gifts so you count each gift once. [Pushpay Giving exports](https://support.pushpay.com/s/article/Export-Transactions)
+3. Use any household number in your people file when you [bring in people and families](#bring-in-people-and-families). Use the groups and transaction files to [rebuild groups and record gifts](#rebuild-groups-and-record-gifts). Check a household with several people, a group leader and member list, and a giving total from the same date range.
+
+### ChurchInfo
+
+For ChurchInfo 1.2.14, 1.3.0, 1.3.1 or 1.3.2, use a backup, a safety copy of the records ChurchInfo stores. This route brings people, families, groups and giving records over together. Try the restore on a fresh ChurchCRM installation. Restoring replaces the records already there.
+
+1. Ask your ChurchInfo administrator or hosting company for a full copy of the ChurchInfo records as a `.sql` file. If you manage the hosting account, open the tool that manages ChurchInfo's records, often called phpMyAdmin. Select the ChurchInfo records on the left, open **Export**, and save them in **SQL** format. Keep a safe copy of that file and any photos or documents stored separately by ChurchInfo. [ChurchInfo export instructions](https://churchdb.org/wordpress/2017/03/01/upgrading/)
+2. After installing ChurchCRM and completing first-time setup, sign in as an administrator. Open **Admin → Get Started → Restore a Backup**. Under **Select Backup File**, choose the file and click **Restore Database**. Keep the page open until ChurchCRM finishes.
+3. Sign in with your ChurchInfo staff credentials after the restore. Follow any prompt to choose a new password.
+4. Before moving on, open **People → Family Listing** and spot-check households, open **Groups → Dashboard** and check a few rosters, and compare gifts for the same families and dates in **Finance → Financial Reports → Giving Statements**. Keep your old copy until you have checked the restored records.
+
+For a different ChurchInfo version, use the spreadsheet route below for your people list.
+
+### A spreadsheet or another church system
 
 1. Ask for a people list with one row per person. Include first and last names, contact details, and a number that identifies each household if the old system has one.
 2. Ask separately for group rosters, the lists of people in each group, and a giving report with one row per gift. Keep the giver, gift date, fund, amount and payment method. Save the old giving statements too if you will need to refer to them.
-3. Open the people list in your spreadsheet app. Follow the steps below to bring in people and families. Check a shared household, a person who lives alone, and the giving totals for a period you know well.
+3. Open the people list in your spreadsheet app. Follow [Bring in people and families](#bring-in-people-and-families), then [rebuild groups and record gifts](#rebuild-groups-and-record-gifts). Check a shared household, a person who lives alone, and the giving totals for a period you know well.
 
 ## Bring in people and families
 
@@ -27,20 +66,25 @@ If you are moving from another system, download the files while you still have a
 3. In **FamilyID**, use the same number for everyone in the same household, such as `101` for one family and `102` for the next. Use the household number from your old system or assign your own. Give a one-person household its own number if you want a family record for giving. Leave the number blank for a person who should have no family record. Put the row with the correct family name, address and home phone first for each household. ChurchCRM uses that row for the shared details.
 4. Save the people sheet as **CSV** using your spreadsheet app's **Save As** or **Download** option. On **Import from a Spreadsheet**, select the file and choose **Upload CSV**.
 5. Under **Step 2 — Map Columns**, look at **Sample Data** and **Map to Field** to check where each column will go. **Auto-mapped** means ChurchCRM picked a field based on the column name. Check those choices too. For an **Unmapped** column, choose its matching field or leave it on **Ignore**.
-6. Choose **Import Data**. Under **Import Complete**, compare **People** and **Families** with the number of people and distinct household numbers in your sheet. **Skipped** counts rows that did not come in. Check for missing first or last names. If you need to import missing people after the first run, import only those rows. Importing the same rows again creates more records, and using the same household number in a second file creates a separate family. Add a missing person to an already imported family from that family's record.
+6. Choose **Import Data**. Under **Import Complete**, compare **People** and **Families** with the number of people and distinct household numbers in your sheet. **Skipped** counts rows that did not come in. Check for missing first or last names. If you need to import missing people after the first run, import only those rows. Importing the same rows again creates more records, and using the same household number in a second file creates a separate family. For a missing person who belongs to a family you already imported, open that family and choose **Add Member**.
 
 ## Rebuild groups and record gifts
 
-1. Open **Groups → Dashboard**. In **Add New Group**, enter the **Group Name**, choose a **Group Type** if needed, and click **Add Group**. Open the group and use **Add Member** in **Members** to find each person on the old roster. Compare names and the member count for one or two groups.
+1. Open **Groups → Dashboard**. In **Add New Group**, enter the **Group Name**, choose a **Group Type** if needed, and click **Add Group**. ChurchCRM opens the group settings. Return to **Groups → Dashboard** and select the new group's name. Under **Members**, use **Add Member** to find each person on the old roster. Compare names and the member count for one or two groups.
+   ![Add New Group on the Groups dashboard, above the list of existing groups](https://cdn.churchcrm.io/screenshots/en/desktop/dashboard-groups.png)
+
 2. Decide with the treasurer which past gifts to enter and which years to keep in the church's files. For gifts you enter, open **Finance → View All Deposits → New Deposit**. A deposit slip groups gifts so you can check them together. Enter a recognizable **Deposit Comment**, choose the **Deposit Type** and **Deposit Date**, then click **Add New Deposit**.
 3. Choose **Add Payment**. Select the donor's **Family**, the gift **Date** and **Payment Method**, and check **Fiscal Year**, the church's bookkeeping year. Under **Fund Allocation**, select the **Fund** and enter the amount. For a gift split between funds, use **Add Fund** to record each share. Choose **Save** or **Save and Add Another**.
 4. Compare **Total Deposit** to the same gifts in your original report. Use the full amount the donor gave before any service fees. Leave **Credit Card** and **Bank Draft** deposits open. Turning on **Closed** and saving deletes the gifts entered by hand on those deposits.
 
 ## Check the move
 
-1. Choose **View People** after importing and search for a few people. Open their records and check names, addresses, phone numbers and email addresses. Open a family with several people and confirm that all its members are together. Check two households with the same last name to make sure they stayed separate.
-2. Open **Finance → Financial Reports → Giving Statements**. Set the start and end dates to a period you entered and choose **Payment Date** under **Apply Report Dates To**. Choose **Preview** and compare the payment count and total with the old report for the same gifts. If a total differs, compare individual payments for missing gifts, duplicates, dates, amounts or the wrong family or fund.
+1. Choose **View People** after importing, or open **People → Person Listing**. Search for a few people. Open their records and check names, addresses, phone numbers and email addresses. In **People → Family Listing**, open a family with several people and confirm that all its members are together. Check two households with the same last name to make sure they stayed separate.
+2. Open **Finance → Financial Reports → Giving Statements**. Set **Report Start Date** and **Report End Date** to a period you entered and choose **Payment Date** under **Apply Report Dates To**. Choose **Preview** and compare the payment count and total with the old report for the same gifts. If a total differs, compare individual payments for missing gifts, duplicates, dates, amounts or the wrong family or fund.
 
 ## In your first week
 
 Agree on the day your office will begin keeping its records in ChurchCRM. Tell the people who enter new families or gifts where to start so you can avoid entering the same records twice. Keep the original files and old statements where authorized staff can find them.
+
+- Have your treasurer walk through [Pairing ChurchCRM with your online giving service](../user-guide/online-giving.md) to decide who records gifts and checks the totals.
+- Use [Keeping ChurchCRM safe when volunteers change](../administration/volunteer-handover.md) to set up two administrator sign-ins, make a safety copy, and record who can get to the church's hosting account.
