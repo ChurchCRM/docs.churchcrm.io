@@ -46,6 +46,13 @@ Every other column is optional and can be omitted entirely or left blank.
 |--------|-------------|
 | `FamilyID` | A token you assign to group people into a family. All rows sharing the same `FamilyID` are placed in one Family record. The first row with a given `FamilyID` creates the family and sets its name, address, phone and wedding date from that row's values. Families have no email: each row's `Email` goes on that person only. Rows with an empty `FamilyID` are created as individuals with no family. |
 
+### Groups
+
+| Column | Description |
+|--------|-------------|
+| `Group` | Name of a group the person belongs to. Separate several group names with semicolons, e.g. `Choir; Ushers`. Names match existing groups case-insensitively; a name that does not exist yet is created during the import — see [Importing group memberships](#importing-group-memberships). |
+| `Group Role` | The person's role in the groups named in that row, e.g. `Leader` or `Member`. A blank or unrecognised role uses the group's default role. |
+
 ### Personal Information
 
 | Column | Description |
@@ -175,6 +182,36 @@ The `(Person Custom)` / `(Family Property)` suffix is added by the template to k
 
 ---
 
+## Importing group memberships
+
+Group rosters can come across in the same migration, in two ways.
+
+### Add groups while importing people
+
+If your spreadsheet has a `Group` column, the people import creates the memberships as it creates the people:
+
+1. Upload and map the file as usual — `Group` and `Group Role` are recognised columns.
+2. Choose **Preview Import**. The preview lists the group names that will be created and the row numbers it could not resolve, so you can fix the file before anything is written. A group name ChurchCRM cannot use (for example, one that is too long) is reported as unresolved instead of failing the whole import.
+3. Pick the **Group Type** for the new groups (for example *Bible Study* or *Sunday School Class*). Groups that already exist keep their type.
+4. Run the import. Alongside the people and family counts, the summary reports memberships added, groups created, memberships skipped and unresolved rows.
+
+Running the same file again is safe: someone who is already in a group is counted as a skipped membership, and their existing role is left as it is.
+
+### Import a roster for people who are already in ChurchCRM
+
+Use the standalone roster import when your people are already loaded and you only need to place them in groups — a new season's class lists, for example.
+
+1. Open **Admin → Set Up Your Data → Import Data** and choose **Import Group Rosters** (`/admin/import/rosters`). There is also a button for it on the **Import People** page.
+2. Upload a CSV with **one membership per row**: the same person appears once for each group they belong to.
+3. Map the columns: **Group** (the group name), **Person** (who belongs to it) and, if you have one, **Group Role**. Choose the **Group Type** for any groups the file creates.
+4. Choose **Match People**. Each row is matched first by **External Person ID**, then by exact first and last name.
+5. Rows that match nobody are listed for you: pick the right person for each one, or leave it blank to skip that row.
+6. Review the preview — one line per group, showing whether the group will be created, how many memberships will be added and how many are duplicates — then run the import.
+
+The summary reports memberships added and skipped, groups created, and the rows that stayed unmatched. Re-running a roster file adds nothing twice: existing memberships are skipped and keep their roles.
+
+---
+
 ## Timeline Notes
 
 Every imported person and family receives a *Created* timeline note with the text **"Imported from CSV"** so you can easily identify records that came from an import.
@@ -233,6 +270,7 @@ Check that the CSV file has a header row as its first row and that it uses a `.c
 
 ## Related Pages
 
+- [Groups and roles](/user-guide/groups)
 - [Custom Fields](/user-guide/custom-fields)
 - [Properties](/user-guide/properties)
 - [Classifications](/user-guide/classifications)
