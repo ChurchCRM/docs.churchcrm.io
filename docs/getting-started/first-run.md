@@ -83,10 +83,11 @@ Uploading a logo is optional. You can do it at any time from **Admin → Church 
 
 ## The Setup Dashboard
 
-For the first 30 days after installation, an administrator who signs in lands on the **Setup Dashboard** (**/admin/setup**). Staff who are not administrators land on their usual dashboard. The page offers three choices:
+For the first 30 days after installation, an administrator who signs in lands on the **Setup Dashboard** (**/admin/setup**). Staff who are not administrators land on their usual dashboard. The page offers these choices:
 
 - **Explore with Demo Data**: click **Load demo data** to see ChurchCRM working before you commit. ChurchCRM fills in sample families, people, groups, events, volunteer ministries and giving, then opens the People dashboard. See [Importing Demo Data](/administration/demo-data).
-- **Set Up Your Church**: **Start setup** opens [Church Information](#church-information-page). When you save it the first time, you come back to the Setup Dashboard, which now lists the **Next Steps**: adding your data (import a spreadsheet, restore, or enter by hand), email, HTTPS, the admin contact, your team, plugins, and localization. Each step shows a check mark when it is done, or a **Set up** link.
+- **Set Up Your Church**: **Start setup** opens [Church Information](#church-information-page). Enter your church information, add your people, and invite your team.
+- **Add Your Data**: **Import Data** opens the import page (`/admin/import`): import people or finance records from a spreadsheet, practise with sample files, or follow the steps for moving a whole database from ChurchInfo or another ChurchCRM server.
 - **Restore a Backup**: moving from another ChurchCRM server? **Restore** replaces everything on this install with the backup.
 
 The first time you save working email settings during the setup period, ChurchCRM turns on [member sign-in](/administration/member-sign-in), so members can sign in to the Member Portal.
