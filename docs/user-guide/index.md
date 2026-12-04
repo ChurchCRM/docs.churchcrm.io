@@ -12,7 +12,7 @@ This section covers day-to-day usage of ChurchCRM for end users. For system admi
 
 ## Quick Start Guide
 
-New to ChurchCRM? Here's how to get started:
+To practice before entering real records, [try ChurchCRM with demo data](../administration/demo-data.md). When you are ready to set up your church, follow these steps.
 
 1. **Add your first family** → [Families](/user-guide/families)
 2. **Add family members** → [Persons](/user-guide/persons)

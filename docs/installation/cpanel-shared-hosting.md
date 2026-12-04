@@ -44,4 +44,4 @@ If setup stops, use [Logging & Diagnostics](/administration/logging-and-diagnost
 
 ## Try it before you enter real people
 
-On a new install, load the sample congregation from **Admin → Get Started → Explore with Demo Data**. See [Demo Data](/administration/demo-data). Do this before you type in your members, and skip it if the database already has real people. The sample replaces the church name and contact details, so afterward open **Admin → Church Information** and put your own details back.
+To practice with a fictional congregation before adding real records, follow [Try ChurchCRM with Demo Data](../administration/demo-data.md). The guide walks you through loading the sample and starting fresh for your church.
