@@ -57,6 +57,12 @@ networking, or any added capabilities.
 
 ## Install
 
+[Deploy ChurchCRM on Weeny Cloud](https://weeny.cloud/deploy/churchcrm) starts
+the Apache image and MariaDB on your Weeny server and creates a private HTTPS
+route. Finish the same setup wizard in the browser. Find the generated database
+password and wizard settings in the [deployment guide](https://weeny.cloud/recipes/churchcrm).
+
+
 Create a directory with these two files.
 
 The Compose example below matches the <a href={`https://github.com/ChurchCRM/CRM/blob/${crmRelease.version}/docker/production/compose.yaml`}>production Compose file for ChurchCRM {crmRelease.version}</a>.
