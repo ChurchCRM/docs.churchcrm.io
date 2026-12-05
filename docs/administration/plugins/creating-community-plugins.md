@@ -979,10 +979,55 @@ Check logs at: `src/logs/YYYY-MM-DD-app.log`
 
 ### Distribution
 
-Community plugins can be distributed via:
+Community plugins are installed only from the approved registry, and
+getting into that registry is a pull request. You do not ask users to
+extract a zip by hand.
 
-1. **GitHub Repository** - Users clone/download to `src/plugins/community/`
-2. **ZIP File** - Users extract to `src/plugins/community/`
+1. Host the release zip at a permanent HTTPS address you control — a
+   release asset on your plugin's GitHub repository is ideal. A zip
+   attached to a GitHub issue cannot serve as the download address.
+2. Compute the zip's SHA-256 (`shasum -a 256 your-plugin.zip`).
+3. Open a pull request against the **`External`** branch of
+   ChurchCRM/CRM, adding one entry for your plugin to
+   `approved-plugins.json` at the repository root:
+
+```json
+{
+    "id": "google-calendar",
+    "name": "Google Calendar Sync",
+    "version": "1.0.0",
+    "downloadUrl": "https://github.com/you/your-plugin/releases/download/v1.0.0/google-calendar-1.0.0.zip",
+    "sha256": "<the 64-character digest from step 2>",
+    "risk": "medium",
+    "riskSummary": "One sentence for admins: what data leaves the server, where it goes, and what credentials the plugin stores.",
+    "permissions": ["network.outbound"],
+    "minimumCRMVersion": "7.8.8",
+    "author": "your-github-name",
+    "homepage": "https://github.com/you/your-plugin"
+}
+```
+
+Use your real id, version, and URLs; the `version` must match the
+`plugin.json` inside the zip. If the plugin stores credentials for an
+external service, add `"secrets.store"` to the permissions list. The
+`riskSummary` is what admins read on the install screen before they
+click Install, so write that sentence for them.
+
+In the pull request body, also include:
+
+- The output of the self-scan: `php scripts/plugin/plugin-scan.php`
+  run against your plugin folder in a ChurchCRM checkout. Fix any
+  errors it reports; warnings just need a one-sentence justification.
+- A short capability inventory: which ChurchCRM data the plugin reads
+  and writes, how often it runs, and every outbound host it talks to.
+- A link to the plugin's source repository, a short note on what
+  member data, if any, is sent to any external service, and how any
+  API credentials are stored — see
+  [Submitting a plugin to the registry](/administration/plugins#submitting-a-plugin-to-the-registry).
+
+Once that pull request is open, the maintainers can install the exact
+zip your entry pins, run the security review against it, and test the
+plugin end to end.
 
 ### Plugin Directory Structure for Distribution
 
@@ -1002,13 +1047,10 @@ my-awesome-plugin-v1.0.0.zip
 
 ### Installation Instructions for Users
 
-```
-1. Download my-awesome-plugin-v1.0.0.zip
-2. Extract to src/plugins/community/
-3. Go to Admin → Plugin Management
-4. Find "My Awesome Plugin" and click Enable
-5. Configure settings as needed
-```
+Once your plugin is in the approved registry, users install it from
+**Admin → Plugins**: they find your plugin in the approved list, click
+Install, review the risk summary, then click Enable and configure its
+settings as needed. There is no manual download or extraction step.
 
 ---
 
