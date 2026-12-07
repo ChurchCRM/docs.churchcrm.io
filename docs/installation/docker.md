@@ -13,6 +13,8 @@ on a VPS or managed container host. ChurchCRM supports the latest stable
 Apache build. Your church or hosting provider maintains the host operating
 system, reverse proxy, and TLS certificates.
 
+> **Using a managed container host?** [Deploy ChurchCRM on Weeny Cloud](https://weeny.cloud/deploy/churchcrm) to start the Apache image and MariaDB on your server. Open the private HTTPS URL to run the setup wizard. See the [deployment guide](https://weeny.cloud/recipes/churchcrm) for the generated database password and wizard settings.
+
 > **Setting up a development environment instead?** This page covers running the published images in production. Contributors should see the [Docker Development Environment](../developers/docker.md).
 
 Every command on this page was run against `churchcrm/crm:latest-php8-apache`
@@ -56,12 +58,6 @@ The image runs as `www-data` (uid 33). It does not need `--privileged`, host
 networking, or any added capabilities.
 
 ## Install
-
-[Deploy ChurchCRM on Weeny Cloud](https://weeny.cloud/deploy/churchcrm) starts
-the Apache image and MariaDB on your Weeny server and creates a private HTTPS
-route. Finish the same setup wizard in the browser. Find the generated database
-password and wizard settings in the [deployment guide](https://weeny.cloud/recipes/churchcrm).
-
 
 Create a directory with these two files.
 
