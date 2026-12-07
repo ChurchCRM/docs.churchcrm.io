@@ -30,6 +30,7 @@ const sidebars: SidebarsConfig = {
         'installation/rocky-linux',
         'installation/azure',
         'installation/vps-cloud',
+        'installation/repocloud',
         'installation/docker',
         'installation/windows',
         'installation/ssl-https',
