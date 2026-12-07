@@ -24,6 +24,7 @@ This page covers the popular cloud options and maps you to the right install gui
 | **[AWS EC2](https://aws.amazon.com/ec2/)** | Full AWS power, more setup required, free tier available for 12 months (t2.micro). Follow the [Azure guide](/installation/azure) pattern and adapt for EC2. |
 | **[Google Cloud (GCE)](https://cloud.google.com/compute)** | Google's VMs — free tier available (e2-micro in us-east1 is permanently free). |
 | **[Microsoft Azure](https://azure.microsoft.com)** | See the dedicated [Azure installation guide](/installation/azure). |
+| **[Weeny Cloud](https://weeny.cloud/deploy/churchcrm)** | Docker template for ChurchCRM and MariaDB on a server you administer. Open the private HTTPS address and complete the setup wizard. |
 
 :::tip What size do I need?
 For a congregation under 500 people: **1 vCPU, 1–2 GB RAM, 20 GB disk** is fine. Under 2,000 people: 2 vCPU, 2–4 GB RAM. The database and file storage grow slowly — most churches stay under 5 GB for years.

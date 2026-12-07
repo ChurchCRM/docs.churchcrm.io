@@ -95,10 +95,12 @@ technical details, see the ChurchCRM repository's skill files:
 > `src/plugins/core/`. Community plugin authors do not use it.
 
 Once your plugin is tagged and hosted at an immutable HTTPS URL with a
-reproducible SHA-256, open a pull request against
-`src/plugins/approved-plugins.json` in the CRM repo. A ChurchCRM
-maintainer will run the security-scan checklist against your zip and
-either approve, request changes, or reject.
+reproducible SHA-256, open a pull request against the **`External`**
+branch of ChurchCRM/CRM, adding one entry for your plugin to
+`approved-plugins.json` at the repository root. A ChurchCRM
+maintainer will install the exact zip your entry pins, run the
+security-scan checklist against it, test it end to end, and either
+approve, request changes, or reject.
 
 ---
 
@@ -128,3 +130,48 @@ With that information in hand, a maintainer runs the security-scan
 checklist (see [Plugin Security & Compliance](/administration/plugins/plugin-security-and-compliance)
 for what is checked) and advises on the remaining registry
 requirements.
+
+### The registry entry
+
+Host the release zip at a permanent HTTPS address you control — a
+release asset on your plugin's GitHub repository is ideal. A zip
+attached to a GitHub issue cannot serve as the download address. The
+zip holds exactly one top-level folder named with your plugin id, with
+`plugin.json` inside it.
+
+Compute the zip's SHA-256 (`shasum -a 256 your-plugin.zip`), then add
+one entry like this to `approved-plugins.json`:
+
+```json
+{
+    "id": "google-calendar",
+    "name": "Google Calendar Sync",
+    "version": "1.0.0",
+    "downloadUrl": "https://github.com/you/your-plugin/releases/download/v1.0.0/google-calendar-1.0.0.zip",
+    "sha256": "<the 64-character digest>",
+    "risk": "medium",
+    "riskSummary": "One sentence for admins: what data leaves the server, where it goes, and what credentials the plugin stores.",
+    "permissions": ["network.outbound"],
+    "minimumCRMVersion": "7.8.8",
+    "author": "your-github-name",
+    "homepage": "https://github.com/you/your-plugin"
+}
+```
+
+Use your real id, version, and URLs; the `version` must match the
+`plugin.json` inside the zip. If the plugin stores credentials for an
+external service, add `"secrets.store"` to the permissions list. The
+`riskSummary` is what admins read on the install screen before they
+click Install, so write that sentence for them.
+
+In the pull request body, also include:
+
+- The output of the self-scan: `php scripts/plugin/plugin-scan.php`
+  run against your plugin folder in a ChurchCRM checkout. Fix any
+  errors it reports; warnings just need a one-sentence justification.
+- A short capability inventory: which ChurchCRM data the plugin reads
+  and writes, how often it runs, and every outbound host it talks to.
+
+Once that pull request is open, the maintainers can install the exact
+zip your entry pins, run the security review against it, and test the
+plugin end to end.
