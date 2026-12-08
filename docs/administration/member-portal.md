@@ -75,12 +75,13 @@ Lists of the people member sign-in applies to, each paged and searchable, with a
 
 ### Permissions
 
-Every portal permission, core and plugin, with what it **Applies to**, who it is **Given to**, its **Status**, and how many **People** hold it. The **What members can use** panel at the top holds two switches:
+Every portal permission, core and plugin, with what it **Applies to**, who it is **Given to**, its **Status**, and how many **People** hold it. The **What members can use** panel at the top holds three switches:
 
 | Setting | What it does | Default |
 |---------|--------------|---------|
 | **Let members edit birthdays** | Members can see and change their own birthday on **Profile**. Off, the field is neither shown nor accepted. | Off |
 | **Show volunteering** | Members get **Volunteering** and team leaders **My Teams**. Only has an effect when your church uses Volunteer Management v2. | On |
+| **Show giving** | Members get a **Pledges** tab on **My Giving**, where they record, change and end their own pledges, alongside the gifts list and statements on the **Giving** tab. Only has an effect while the Finance module is on. | Off |
 
 See [Portal permissions](./portal-permissions.md).
 
