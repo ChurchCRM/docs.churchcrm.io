@@ -243,12 +243,20 @@ The **Deposit Tracking** chart sits on the **Finance Dashboard** itself. It has 
 
 The page groups these links:
 
-- **Giving Reports** — **Year-End Giving**, **Giving Statements** (see below) and **Zero Givers**
+- **Giving Reports** — **Year-End Giving**, **Giving Statements** (see below), **Giving by Person** (see below) and **Zero Givers**
 - **Pledge Reports** — **Pledge Summary** (opens `/finance/pledge/dashboard`), **Pledge Family Summary**, **Pledge Comparison**, **Pledge Reminders**, and **Missing Pledges** (see below)
 - **Deposit Reports** — one link, which opens the deposit reports page (`/finance/reports/deposits`)
 - **Membership Reports** — **Voting Members** (see [Voting Members](#voting-members)), which opens only for users with the Finance permission
 
 The **Finance** menu lists **Financial Reports** itself, and **Year-End Giving** on its own, so you can reach either one without going through the dashboard.
+
+### Giving by Person
+
+**Giving by Person** (`/finance/reports/giving-by-person`) shows giving per person instead of per family. Choose a **Fiscal Year** and one **Fund**, or every fund. Each person who pledged or gave is a row with what they pledged, what they have given and what remains, largest gifts first. **Download CSV** gives the same rows for a spreadsheet, with plain amounts.
+
+Gifts credited to a family as a whole are not on this report — they stay in the family pledge reports. A giver who has died is marked **Deceased** on the page and in a **Deceased** column in the CSV, and their gifts stay counted.
+
+The same per-person view appears on the pledge pages: the **Pledge Dashboard**, the family pledge summary and a fund's contributors each show a line per member under the family's line, with that person's pledged and given amounts. A person's own pledges for this fiscal year, with what has been given toward each, are on their **Giving History** tab, and a pledge or payment's detail page shows who it is credited to and its change history — who changed it, when, and which fields changed from what to what.
 
 ### Missing Pledges
 
