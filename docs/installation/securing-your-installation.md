@@ -45,3 +45,7 @@ The production Docker stack already starts from the locked-down end: it listens 
 ## Which should a small church pick?
 
 For a staff team of 5 to 15 with no member portal use, a gate (Option 2) is not overkill; it is an afternoon of setup that takes the sign-in page off the open internet entirely. If members use the portal, run public HTTPS with two-factor required for staff, and consider gating just the staff sign-in. What matters most is the shared basics above: HTTPS, current releases, two-factor for staff, and backups.
+
+:::note These are recommendations, not a guarantee
+The setups on this page are patterns churches use, offered as guidance. Securing the server and the network around ChurchCRM stays with whoever runs the installation, and the ChurchCRM project is not responsible for the security of any individual installation. If your church has compliance requirements or you are unsure about your setup, have a local IT professional review it.
+:::
