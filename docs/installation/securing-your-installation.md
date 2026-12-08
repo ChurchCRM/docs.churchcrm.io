@@ -10,9 +10,20 @@ ChurchCRM holds your members' contact details and giving records, so how you put
 Whichever you choose, the basics are the same:
 
 - **Always run over HTTPS.** ChurchCRM should never be used over plain HTTP. See [SSL / HTTPS](/installation/ssl-https).
-- **Keep ChurchCRM up to date.** Security fixes ship in new releases, and only the latest release is supported.
+- **Keep ChurchCRM and the software under it up to date.** This is the single biggest item on this page; see below.
 - **Turn on two-factor authentication for staff**, and require it for anyone with finance or admin access. See [Account security](/administration/security).
 - **Keep backups** of the database and the photo folders, stored somewhere other than the server itself.
+
+## Keep everything up to date
+
+ChurchCRM's security work never stands still: vulnerabilities are reported, fixed, and published as advisories on a regular basis. Those fixes ship in new releases, and **only the latest release receives them**. Older releases get no patches and no backports, so an installation left on an old release stays exposed to problems that are already fixed, and already public.
+
+The same applies to the software ChurchCRM runs on:
+
+- **PHP and the database:** run current, supported versions (today that means PHP 8.4 or newer, MySQL 8.4 or newer, or MariaDB 10.11 or newer; see [System requirements](/installation/system-requirements)). ChurchCRM warns when the database falls behind, because an out-of-date database is a security risk of its own.
+- **The server itself:** keep the operating system and, for Docker installs, the image current as well.
+
+Make updating a routine rather than a project: check for new ChurchCRM releases regularly, and apply them promptly. An installation that sits untouched for a year is the one that gets hurt.
 
 ## Option 1: Public, with ChurchCRM's own sign-in
 
