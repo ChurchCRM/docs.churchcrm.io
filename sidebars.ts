@@ -34,6 +34,7 @@ const sidebars: SidebarsConfig = {
         'installation/docker',
         'installation/windows',
         'installation/ssl-https',
+        'installation/securing-your-installation',
       ],
     },
     {
