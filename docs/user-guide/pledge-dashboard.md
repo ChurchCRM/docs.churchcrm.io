@@ -88,6 +88,8 @@ Status is the percent of the pledge that has been paid:
 
 A row with payments and no pledge amount is treated as complete.
 
+Under a family's row, one line per member of the family shows that person's own pledged and given amounts for the same fund and fiscal year, so a household where each spouse pledged separately can be followed up person by person. The family's totals do not change.
+
 For a recurring pledge, **Remaining** compares the full commitment with payments recorded for the same family, fund and fiscal year. A $100 monthly pledge from January through December totals $1,200; after $200 giving, $1,000 remains. This includes future installments. Neither the remaining balance nor the status colours calculate overdue installments or whether the family is keeping up with its schedule.
 
 Use the same fiscal year, family and fund when checking the **Pledge Family Summary** report or preparing **Pledge Reminders**. See the [entry and follow-up workflow](./finances.md#how-do-i-enter-a-pledge).
