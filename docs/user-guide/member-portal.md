@@ -101,9 +101,25 @@ An adult of the household can also press **Add a family member**. It opens a sho
 
 ## My Giving
 
-**My Giving** gives the adults of a household their year-end contribution statement. Choose the **Year** (a year with no gifts says **No contributions**) and press **Download statement** to get a PDF of the family's gifts for that year.
+**My Giving** opens on the **Giving** tab for this year. Pick a **Year** to see the gifts recorded for that year, newest first, with a subtotal per fund and the total. Refunds show as negative rows. An adult of the household sees the household's gifts, with who gave each one; everyone else sees only the gifts credited to them.
 
-Other family members see *"Contribution statements are issued to the adults of a household. Please contact the church office if you need one."*
+Statements for the year sit on the same tab:
+
+- Adults of the household can always download the household statement — the year-end PDF of the family's gifts for that year.
+- When the **Pledges** tab is on (see below), anyone with gifts of their own in that year can also download their own statement, labelled **My gifts** or **Download statement**. Where the church's statement settings give them no statement of their own, the download is a giving summary marked *not a tax statement*.
+- A year with no gifts says **No contributions**.
+
+While **Show giving** is off there are no tabs: the page is the year picker and the household statement, and other family members see *"Contribution statements are issued to the adults of a household. Please contact the church office if you need one."*
+
+### Pledges
+
+When your church has turned on **Show giving** (and uses the Finance module), **My Giving** has a second tab, **Pledges**, where you record your own pledges:
+
+1. Choose **Add a pledge**. Pick one or more funds and an **Amount per gift**, how often you give, the start date and an optional end date, then save.
+2. Each pledge is a card showing what you have pledged, what has been given toward it and what remains, fund by fund.
+3. **Edit** changes the pledge, **End** stops it early, and **Delete** removes it — delete only works until something has been given toward it. In the last month of the fiscal year, **Pledge again** offers the same pledge for next year.
+
+You see only your own pledges. A head of household can also pledge for the whole household. A pledge the office recorded in a way the page cannot count per gift is read-only there and says *"Contact the church office to make a pledge."* Pledges you record here appear on the church office's Pledge Dashboard like any other pledge.
 
 ---
 
