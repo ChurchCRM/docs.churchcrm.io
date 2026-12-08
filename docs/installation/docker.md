@@ -11,7 +11,7 @@ The official [ChurchCRM Apache image](https://hub.docker.com/r/churchcrm/crm)
 and the production Compose stack are the standard way to install ChurchCRM
 on a VPS or managed container host. ChurchCRM supports the latest stable
 Apache build. Your church or hosting provider maintains the host operating
-system, reverse proxy, and TLS certificates.
+system, reverse proxy, and TLS certificates. For who can reach the site at all, and the patterns churches use for that, see [Securing Your Installation](/installation/securing-your-installation).
 
 > **Setting up a development environment instead?** This page covers running the published images in production. Contributors should see the [Docker Development Environment](../developers/docker.md).
 
