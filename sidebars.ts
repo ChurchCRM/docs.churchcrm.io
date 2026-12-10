@@ -21,6 +21,7 @@ const sidebars: SidebarsConfig = {
       collapsed: false,
       items: [
         'installation/index',
+        'installation/moving-to-churchcrm',
         'installation/system-requirements',
         'installation/database-setup-troubleshooting',
         'installation/softaculous',
@@ -75,6 +76,7 @@ const sidebars: SidebarsConfig = {
       items: [
         'user-guide/groups',
         'user-guide/events',
+        'user-guide/places',
         'user-guide/sunday-school',
         'user-guide/volunteers',
         {
