@@ -325,7 +325,16 @@ On a [family profile](./families.md), open **Finance** on the toolbar. Under **G
 
 On the **Giving Statements** page, choose **Canadian Official Receipt** to make official donation receipts instead of the usual statement letter. The receipt prints the charity details from the **Charity on receipts** section of **Statement Settings**: the charity's legal name, its registered address, its registration number, and the place receipts are issued. If any of those are still blank, finance pages show a reminder to fill them in — finance keeps working until then.
 
-ChurchCRM does not keep a receipt register or keep copies of issued receipts. Keep the original PDF and your own receipt log with your Canadian records, do not reuse a receipt number for a different receipt, and do not receipt the same gifts twice. There is no cancellation or replacement workflow in ChurchCRM: use your existing CRA-compliant process for corrections and lost-receipt replacements. The signature image is a picture of a signature, not a secure digital signature.
+ChurchCRM keeps a register of the official receipts it issues, and keeps the original PDF of each one exactly as issued. Before the first receipts for a year can be issued, two things must be in place:
+
+- Set the **Receipt archive folder** under **Reports → Admin → Report Settings**, in **Private Storage**. It must be a folder outside the ChurchCRM folder and outside the web server's document root, and ChurchCRM must be able to write to it. Originals are stored there and are only ever downloaded through ChurchCRM; they are never re-created.
+- The year must be reconciled. Open the receipt register and either use **Import Receipt** for each receipt issued before the register existed, or confirm there are none. An imported receipt can bring its original PDF with it; without one, the register says no original is kept.
+
+On the **Giving Statements** page, **Preview Draft PDF** shows the receipts with a **DRAFT** heading, no receipt number and no signature, so they can be checked first. **Issue Receipts** then gives each family its receipt number and stores its original. A number is never reused: if issuing fails part-way, that number stays in the register as cancelled. The same gifts cannot be receipted twice while an active receipt covers them.
+
+Corrections stay in the register. Open a receipt and choose **Cancel**, with a reason, to mark it **CANCELLED / ANNULÉ**, or **Replace**, with a reason, to cancel it and issue a new receipt, with a new number, that says it replaces the old one. Both originals are kept, and the register shows the chain. **Export** on the register downloads a zip with the register, its event log and the originals, for backup; **Restore** writes back originals that are missing, after checking each one matches its register entry.
+
+The signature image is a picture of a signature, not a secure digital signature.
 
 ## Charity details for receipts
 
