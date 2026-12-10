@@ -3,25 +3,32 @@ title: Data Import
 sidebar_position: 21
 ---
 
-# Import from a Spreadsheet
+# Data Import
 
-ChurchCRM can import member data from CSV (comma-separated value) files, making it easy to migrate from another system or bulk-load a membership list.
+ChurchCRM imports people, families, giving history and pledges from CSV (comma-separated value) files, with a guided wizard for each kind of import. If you are moving from another church system, start with [Moving to ChurchCRM](/installation/moving-to-churchcrm), which walks the whole move; this page is the reference for the import screens themselves.
 
-:::tip Where to start
-There is no **Admin → Import** menu. Open **Admin → Get Started** and choose **Import from a Spreadsheet**. That page is `/admin/import/csv`. **Admin → Export** is where CSV export, the ChMeetings file, and database backup start.
-:::
+Open **Admin → Import Data**. The menu has three entries:
+
+- **Import People** — the people and families wizard below.
+- **Import Finance Records** — giving history and pledges.
+- **Import Batches** — every import you have run, with a **Check Import** page for each one.
+
+Only administrators can import.
 
 ---
 
-## Quick Start
+## Import people and families
 
-1. Go to **Admin → Get Started → Import from a Spreadsheet** (`/admin/import/csv`).
-2. Click **Download CSV Template** to get a pre-formatted file with every supported column header and five sample rows.
-3. Fill in your data — each row is one person. People in the same family share a `FamilyID`.
-4. **Drag the file onto the upload area** (or click to browse) and click **Upload CSV**.
-5. Review the column-mapping table. Green **Auto-mapped** badges mean ChurchCRM matched the column automatically. Yellow **Unmapped** badges need a manual selection or can be left as *Ignore*.
-6. Click **Import Data**.
-7. A summary card shows the counts of **People**, **Families**, and **Skipped** rows.
+1. Open **Admin → Import Data → Import People**.
+2. **Where Is Your Data Now?** Choose the system your file came from: Planning Center, Breeze, ChurchTrac, Church Community Builder (CCB), or a spreadsheet of your own. ChurchCRM tailors the next steps to that system, and remembers how you matched its columns last time.
+3. **Get Your Files Ready** shows the export steps for the system you chose, in the order to do them. Follow them to produce your CSV file. If your file is in Excel format, save it as CSV first.
+4. Prepare the file: one row per person, with the column names in the first row. See [Required Columns](#required-columns) and the [Column Reference](#column-reference) below.
+5. Upload the file.
+6. **Check the Column Matches.** ChurchCRM suggests a field for each column, using the matches saved from your last import of the same system where there are any. Check the suggestions against the sample values, fix any that are wrong, and leave columns you do not need unmapped.
+7. **Likely Duplicates.** If someone in the file looks like a person already in ChurchCRM, the wizard asks before creating a second record. For each likely duplicate, choose **Use existing record** (the row updates that person) or **Keep Both** (the row becomes a new person). **Accept All Recommendations** takes the suggested choice for everyone on the list. A row whose External Person ID exactly matches an existing record updates that record without asking.
+8. **Import Complete** shows how many people and families were added. Choose **Check Import** to verify the result (see [Import Batches and Check Import](#import-batches-and-check-import)).
+
+Importing the same rows again creates more records, and using the same household number in a second file creates a separate family. To add a missing person to a family you already imported, open that family and choose **Add Member**.
 
 ---
 
@@ -31,10 +38,10 @@ Only two columns are required in every row:
 
 | Column | Notes |
 |--------|-------|
-| `FirstName` | Cannot be blank — rows without a first name are skipped |
-| `LastName` | Cannot be blank — rows without a last name are skipped |
+| `FirstName` | Cannot be blank — rows without a first name do not import |
+| `LastName` | Cannot be blank — rows without a last name do not import |
 
-Every other column is optional and can be omitted entirely or left blank.
+Every other column is optional and can be omitted entirely or left blank. Rows that do not import are listed, with the reason, on the batch's **Check Import** page.
 
 ---
 
@@ -87,11 +94,11 @@ Every other column is optional and can be omitted entirely or left blank.
 | `Email` | Personal email address. It is also how the person signs in to the Member Portal |
 | `WorkEmail` | Work / business email address |
 
-Every row adds a new person, so an import never changes the email of someone already in ChurchCRM. Give each person their own address: when two people who may sign in to the Member Portal share one, neither can use it to sign in (see **Duplicates** in [Email](./email.md#the-email-page)).
+A row the wizard matches to an existing person in the **Likely Duplicates** step updates that person; every other row adds a new person. Give each person their own email address: when two people who may sign in to the Member Portal share one, neither can use it to sign in (see **Duplicates** in [Email](./email.md#the-email-page)).
 
 ### Second address columns
 
-A family can have an optional second address with a mailing-address flag (see [Families](./families.md#second-address-and-mailing-address)). The seven columns above are read from the first row of each `FamilyID`, like the primary address, and are ignored for rows without a `FamilyID`. Headers such as `Second Address 1`, `Mailing Address 1` or `mailing_zip` are auto-mapped to the matching field, so a file produced by the [CSV export](./export.md#second-address-columns) with **Second Address** ticked imports without manual mapping. Leave the columns blank (or out of the file) for families with a single address; `MailingAddress` is only applied when a second address was given.
+A family can have an optional second address with a mailing-address flag (see [Families](./families.md#second-address-and-mailing-address)). The seven columns above are read from the first row of each `FamilyID`, like the primary address, and are ignored for rows without a `FamilyID`. Headers such as `Second Address 1`, `Mailing Address 1` or `mailing_zip` are matched to the matching field, so a file produced by the [CSV export](./export.md#second-address-columns) with **Second Address** ticked imports without manual mapping. Leave the columns blank (or out of the file) for families with a single address; `MailingAddress` is only applied when a second address was given.
 
 ---
 
@@ -125,9 +132,9 @@ The `Gender` column accepts the following values (case-insensitive):
 
 ---
 
-## Auto-Mapping
+## Column Matches
 
-When you upload a CSV, ChurchCRM compares each column header against a list of known aliases. Matching is case-insensitive. Common aliases include:
+When you upload a CSV, ChurchCRM compares each column header against a list of known aliases and suggests a field for each column. Matching is case-insensitive. Common aliases include:
 
 | ChurchCRM field | Recognised aliases (sample) |
 |-----------------|-----------------------------|
@@ -140,15 +147,15 @@ When you upload a CSV, ChurchCRM compares each column header against a list of k
 | `Grade` | `grade level`, `school grade` |
 | `FamilyID` | `family_id`, `fid` |
 
-If a column header does not match any alias, it appears with an **Unmapped** badge. Select the target field from the dropdown, or leave it as *Ignore* to skip the column.
+The matches you confirm are saved for the source system you chose, so the next file from that system starts with your matches already filled in. A column with no suggestion can be matched by hand from the dropdown, or left unmapped to skip it.
 
 ---
 
 ## Custom Fields and Properties
 
-Custom Person fields, Custom Family fields, Person Properties, and Family Properties all appear as their own sections in the mapping dropdown (e.g. *Person Custom*, *Family Property*).
+Custom Person fields, Custom Family fields, Person Properties, and Family Properties all appear as their own sections in the column-match dropdown (e.g. *Person Custom*, *Family Property*).
 
-**Auto-mapping for custom fields:** if your CSV column header matches the display name of a custom field or property exactly (case-insensitive), it is auto-mapped automatically — no manual selection needed.
+**Matching for custom fields:** if your CSV column header matches the display name of a custom field or property exactly (case-insensitive), it is matched automatically — no manual selection needed.
 
 The downloaded CSV template already includes a column for every custom field and property you have configured. If you create the CSV manually, use the exact display name as the column header:
 
@@ -157,7 +164,7 @@ FirstName,LastName,Highest Degree Received (Person Custom),Notes (Family Propert
 John,Smith,Bachelor's,Member since 2010
 ```
 
-The `(Person Custom)` / `(Family Property)` suffix is added by the template to keep columns unique when two fields share the same name across different categories. The importer strips the suffix during auto-mapping.
+The `(Person Custom)` / `(Family Property)` suffix is added by the template to keep columns unique when two fields share the same name across different categories. The importer strips the suffix during matching.
 
 ### Custom field value formats
 
@@ -200,11 +207,41 @@ FamilyID,FirstName,LastName,Gender,BirthDate,Classification,FamilyRole,Email
 
 ---
 
+## Import giving history and pledges
+
+1. Open **Admin → Import Data → Import Finance Records**.
+2. Choose **Giving History** or **Pledges**. **Get Your Files Ready** offers the export steps for Planning Center, Breeze, ChurchTrac and CCB, as in the people import.
+3. Upload the CSV file from your old system.
+4. Tell ChurchCRM the **date order** your file uses (Month/Day/Year or Day/Month/Year), then match each column: **Date**, **Family** (the giver), **Amount**, **Fund**, **Method**, **Check Number** and **Comment**. Date and Amount are required; the rest can be left unmatched.
+5. **Match the givers.** ChurchCRM links each giver name to a family. Where the match is not certain, pick the family yourself. A giver with no confident match is listed as unmatched, with the reason, and left out of the import — the wizard never guesses. You can download the unmatched rows to fix and import separately.
+6. **Map the funds.** Match each fund name in the file to a fund in ChurchCRM, or choose **Create Fund** to add it. Every fund in the file must be mapped before the import can run.
+7. **Preview.** Check the row counts and the totals by fund against your old system's report for the same dates. Nothing is saved yet; a file whose totals look wrong can be abandoned here.
+8. **Commit.** Giving history lands as payments on one closed deposit for the file; pledges land as pledge records. The import joins **Recent Import Summaries** on the finance import page, and **Check Import** shows what was added next to what is in ChurchCRM now.
+
+---
+
+## Import Batches and Check Import
+
+Every import — people, finance, and group roster imports — is recorded as a batch. Open **Admin → Import Data → Import Batches** to see each batch's source, who ran it, when, and how many records came in.
+
+**Check Import** (on the batches list, and on each import's summary) compares two columns:
+
+- **Import Added** — what the batch says it brought in.
+- **In ChurchCRM Now** — what is actually in ChurchCRM for that batch.
+
+The page also lists the rows that did not import, with the reason for each, and lets you spot-check that people landed in the families you expected by opening their family from the check page. Run it before you rely on an import, especially after a move from another system.
+
+### Removing an import
+
+Removing a batch removes the records it created, so a bad import can be undone and run again. A removal is refused, with a message naming what depends on the batch, while later records depend on it — remove the newer batches first. Removing a finance batch deletes its payments and keeps an audit note recording what was removed.
+
+---
+
 ## Troubleshooting
 
-### Row was skipped
+### Row did not import
 
-A row is silently skipped when either `FirstName` or `LastName` is blank. The summary card's **Skipped** count shows how many rows were skipped. Check your CSV for blank name cells or header-only rows.
+A row does not import when either `FirstName` or `LastName` is blank. Open the batch's **Check Import** page: it lists every row that did not import and why. Check your CSV for blank name cells or header-only rows, fix the file, and import just those rows.
 
 ### Classification / FamilyRole not applied
 
@@ -221,11 +258,11 @@ If your CSV has two columns with the same header name, the importer returns an e
 
 ### No data visible after import
 
-Check that the CSV file has a header row as its first row and that it uses a `.csv` extension. Files saved as `.xls` or `.xlsx` must be exported to CSV first.
+Check that the CSV file has a header row as its first row and that it uses a `.csv` extension. Files saved as `.xls` or `.xlsx` must be exported to CSV first. Then open the batch in **Import Batches** and run **Check Import** to see what actually landed.
 
 ### Custom field values not saved
 
-- Verify the column header in your CSV matches the custom field's display name exactly (case-insensitive), or manually map the column in the mapping step.
+- Verify the column header in your CSV matches the custom field's display name exactly (case-insensitive), or match the column by hand in the column-match step.
 - Ensure the value format matches the field type (e.g. dates need a full year for custom date fields; boolean fields accept `yes`/`no`/`true`/`false`/`1`/`0`).
 - Custom fields that do not exist in ChurchCRM's configuration are ignored; no new fields are created on the fly.
 
@@ -233,6 +270,7 @@ Check that the CSV file has a header row as its first row and that it uses a `.c
 
 ## Related Pages
 
+- [Moving to ChurchCRM](/installation/moving-to-churchcrm)
 - [Custom Fields](/user-guide/custom-fields)
 - [Properties](/user-guide/properties)
 - [Classifications](/user-guide/classifications)
