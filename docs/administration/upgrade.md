@@ -120,9 +120,9 @@ If your application files are **older** than the database schema (i.e., you acci
 
 ## Upgrading from version 5.x (or older)
 
-The current release cannot upgrade a 5.x database directly. Go through the **latest 6.x release** first, then move to the latest release. Do not skip the 6.x stop.
+The latest release upgrades a ChurchCRM 2.x, 3.x, 4.x or 5.x database **directly, in one upgrade**. There is no stop at 6.x on the way: the upgrade runs the older migrations first, then the current ones, until the database is current.
 
-This works on shared hosting (cPanel or similar). The in-app wizard is not available on 5.x, so the first hop uses a manual file upload. After upgrading to 6.x, use the in-app wizard or a manual upload for the second hop.
+The in-app wizard is not available on 5.x and older, so this upgrade uses a manual file upload. It works on shared hosting (cPanel or similar).
 
 ### Step 1: Back up with the in-app backup
 
@@ -135,42 +135,32 @@ This works on shared hosting (cPanel or similar). The in-app wizard is not avail
 
 | Release | PHP | Database |
 |---------|-----|----------|
-| Any 6.x release | **8.2 or higher** (checked on every page load) | MySQL @@mysql@@+ or MariaDB @@mariadb@@+ |
-| 7.0.0 and later, including the latest release | **8.4 or higher** (checked on every page load) | MySQL @@mysql@@+ or MariaDB @@mariadb@@+ |
+| The latest release | **8.4 or higher** (checked on every page load) | MySQL @@mysql@@+ or MariaDB @@mariadb@@+ |
 
-- The app checks the PHP version itself and shows a warning if it is too old. It also checks the database version: an upgrade on a database older than MySQL 8.0 or MariaDB 10.6 stops, so confirm your version in cPanel (**MySQL Databases**, or phpMyAdmin's home page) before you start.
+- The app checks the PHP version itself and shows a warning if it is too old. It also checks the database version: an upgrade on a database older than MySQL 8.0 or MariaDB 10.6 stops at a **Database below the minimum** page, before anything changes, so confirm your version in cPanel (**MySQL Databases**, or phpMyAdmin's home page) before you start.
 - If your database is older than MySQL 8.0 or MariaDB 10.6, ask your host to upgrade it before Step 3 — the upgrade will not run on it. Between that minimum and the supported versions in the table, the upgrade runs, but the database is out of support: admins see a warning banner on every page until it is upgraded, so ask your host to upgrade as soon as you can. Restoring a backup into an older database can fail.
-- In cPanel, open **MultiPHP Manager** and switch the site to the PHP version the next step needs.
+- In cPanel, open **MultiPHP Manager** and switch the site to PHP 8.4.
 - Also see the [System Requirements](/installation/system-requirements) for the required PHP extensions.
 
 :::caution Your host cannot offer PHP 8.4?
-Stop at the latest 6.x release and stay on it. It is the newest release that runs on PHP 8.2 and 8.3. Do not click **Upgrade** on the Admin Dashboard there, because it installs the latest release, which needs PHP 8.4. Ask your host about PHP 8.4, or move to a host that offers it, before doing Step 4.
+Stay on your current release and ask your host about PHP 8.4, or move to a host that offers it, before you upgrade. The latest release needs PHP 8.4 and will not run on older versions.
 :::
 
-### Step 3: Upgrade to the latest 6.x release
+### Step 3: Upgrade straight to the latest release
 
-1. On the [GitHub releases page](https://github.com/ChurchCRM/CRM/releases), find the newest release whose version starts with 6 and download its zip.
+1. Download the latest release from [churchcrm.io/download](https://churchcrm.io/download) or the [GitHub releases page](https://github.com/ChurchCRM/CRM/releases).
 2. Upload and extract it over your existing files. Overwrite everything, then restore your `Include/Config.php`.
-3. Open ChurchCRM in your browser. The database migrates on the first page load.
-4. Log in and check People, Families, Groups, and Finances.
-5. Take another backup from the Admin Dashboard (**System Info → Backup**) and download it. This is your restore point for the next step.
-
-### Step 4: Upgrade to the latest release
-
-1. Set PHP to **8.4 or higher** (see Step 2).
-2. On the **Admin Dashboard**, click **Upgrade** under **System Info**, or follow [Option 2 — Manual Upgrade](#option-2--manual-upgrade) if your host blocks outbound HTTPS. The wizard still has a **Create Backup** step. If it lists leftover files, **Review & Delete** opens **Orphaned Files Management**.
-3. Open the site. The remaining migrations run on the next page load.
-4. Check the version number at the bottom of any page and run the **File Integrity Check** on the upgrade page.
+3. Open ChurchCRM in your browser and keep loading pages. The database migrations run one per page load — the 2.x to 5.x migrations first, then the current ones — until the sign-in screen returns.
+4. Log in and check People, Families, Groups, and Finances. Check the version number at the bottom of any page and run the **File Integrity Check** on the upgrade page.
+5. Take another backup from the Admin Dashboard (**System Info → Backup**) and download it.
 
 ### If something goes wrong
 
-Put back the files you copied for that step, then open **Restore Database** from the Admin Dashboard (**Advanced Operations → Restore**) and click **Restore Database**. If the site no longer opens, restore the database dump from phpMyAdmin. See [Rollback](/administration/rollback).
+Put back the files you copied for the backup, then open **Restore Database** from the Admin Dashboard (**Advanced Operations → Restore**) and click **Restore Database**. If the site no longer opens, restore the database dump from phpMyAdmin. See [Rollback](/administration/rollback).
 
 :::tip Try it on a copy first
-Make a second database and a subfolder, restore your backup into it, and run both steps there before touching the live site.
+Make a second database and a subfolder, restore your backup into it, and run the upgrade there before touching the live site.
 :::
-
----
 
 ## Upgrading from ChurchInfo
 
@@ -179,7 +169,7 @@ ChurchInfo 1.2.14, 1.3.0, 1.3.1 and 1.3.2 are supported by the in-app upgrader. 
 | Starting point | Supported by the in-app upgrader? |
 |----------------|-----------------------------------|
 | ChurchInfo 1.2.14 – 1.3.2 | Yes, straight to the latest release |
-| ChurchCRM 2.x – 5.x | No. Follow [Upgrading from version 5.x](#upgrading-from-version-5x-or-older) |
+| ChurchCRM 2.x – 5.x | Yes — one upgrade, see [Upgrading from version 5.x](#upgrading-from-version-5x-or-older) |
 | ChurchCRM 6.0.0 and above | Yes |
 
 The upgrader does nothing (and logs a warning) if it does not recognise your starting version, so your data is not at risk.
@@ -211,6 +201,7 @@ Spot-check a few family records, confirm giving history, and configure email set
 |---------|-------------|-----|
 | White screen / 500 error after upgrade | PHP version too old, or missing extension | Check the [System Requirements](/installation/system-requirements); review PHP error log |
 | "Database Needs Upgrade" page won't go away | Config.php pointing to the wrong database | Verify `Include/Config.php` credentials |
+| **Database below the minimum** page during an upgrade | Database older than MySQL 8.0 or MariaDB 10.6 | The upgrade stops before changing anything. Upgrade the database first, then run the upgrade again |
 | Old UI still showing after upgrade | Browser cached CSS/JS | Hard-refresh: Ctrl+Shift+R / Cmd+Shift+R |
 | Permission errors on file write | Web server user lost write access after file copy | Run `chown -R www-data:www-data churchcrm` (Ubuntu) or `chown -R apache:apache churchcrm` (Rocky Linux) |
 | In-app wizard says "no new version" | GitHub API rate-limited or server has no outbound HTTPS | Use manual upgrade; check server firewall |
