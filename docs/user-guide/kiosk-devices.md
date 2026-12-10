@@ -157,6 +157,8 @@ If the dropdown is empty, create a **future** event with a **group** and refresh
 - **Left column** — "Waiting to Check In" (yellow); members listed alphabetically by last name, then first name. Tap to check in.
 - **Right column** — "Checked In" (green); also sorted alphabetically. Tap **Parent Alert**, or use the floating button whose tooltip is **Checkout all students**.
 
+The kiosk works from its assigned class roster: it can check in, check out and send alerts only for the people on that roster, plus anyone already recorded in the event's attendance. A child who is not on the roster cannot be checked in from the kiosk — add them to the group first, or use **Register Walk-In Guest** while check-in is open.
+
 ### Student cards
 
 Each person has:
@@ -271,6 +273,8 @@ The **Parent Alert** button (bell) sends a message to parents that the teacher h
 
 When a teacher taps Parent Alert, all configured channels are used at once.
 
+A kiosk can send at most **10 pickup notifications in any 60 seconds**. Individual **Parent Alert** sends and **Send alert to all families** count against the same limit. Past the limit, sends are refused until the window resets; wait a few seconds and try again.
+
 ---
 
 ## Managing kiosks
@@ -345,6 +349,7 @@ chrome --kiosk https://your-churchcrm-url/kiosk/
 - Open the kiosk URL **on the device** during that window.
 - Clear **cookies** for the site on the device and try again.
 - Confirm the device can reach `https://your-churchcrm-url`.
+- If 20 devices are already waiting for acceptance, registration is closed. Accept or delete some pending devices in **Kiosk Manager**, then try again.
 
 ### "401 Unauthorized" on the device
 
