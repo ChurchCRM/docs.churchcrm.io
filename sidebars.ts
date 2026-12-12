@@ -67,6 +67,7 @@ const sidebars: SidebarsConfig = {
         'user-guide/custom-fields',
         'user-guide/custom-fields-types',
         'user-guide/properties',
+        'user-guide/properties-vs-custom-fields',
         'user-guide/notes',
         'user-guide/search',
       ],
