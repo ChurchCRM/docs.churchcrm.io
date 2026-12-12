@@ -83,7 +83,7 @@ Uploading a logo is optional. You can do it at any time from **Admin → Church 
 
 For the first 30 days after installation, an administrator who signs in lands on the **Setup Dashboard** (**/admin/setup**). Staff who are not administrators land on their usual dashboard. The page offers three choices:
 
-- **Explore with Demo Data**: click **Load demo data** to see ChurchCRM working before you commit. ChurchCRM fills in sample families, people, groups, events, volunteer ministries and giving, then opens the People dashboard. See [Importing Demo Data](/administration/demo-data).
+- **Explore with Demo Data**: click **Load demo data** to see ChurchCRM working before you commit. ChurchCRM fills in sample families, people, groups, events, volunteer ministries and giving, then opens the People dashboard. See [Try ChurchCRM with Demo Data](../administration/demo-data.md).
 - **Set Up Your Church**: **Start setup** opens [Church Information](#church-information-page). When you save it the first time, you come back to the Setup Dashboard, which now lists the **Next Steps**: adding your data (import a spreadsheet, restore, or enter by hand), email, HTTPS, the admin contact, your team, plugins, and localization. Each step shows a check mark when it is done, or a **Set up** link.
 - **Restore a Backup**: moving from another ChurchCRM server? **Restore** replaces everything on this install with the backup.
 

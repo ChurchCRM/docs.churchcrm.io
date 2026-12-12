@@ -9,6 +9,8 @@ A Property is a label that can be applied to a [Person](/user-guide/persons), a 
 
 Additionally, Properties can have values which contain information related to that Property. For example, a Property for a Person record might be "Hospitalized." A person with this Property is currently in the hospital, and the value of this Property could contain the name of the hospital and the room number.
 
+See [Properties vs. Custom Fields](./properties-vs-custom-fields.md) to choose how to track a detail.
+
 There is no **Properties** menu.
 
 ## Who can do what

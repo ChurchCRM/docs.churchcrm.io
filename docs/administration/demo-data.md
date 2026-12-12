@@ -1,32 +1,32 @@
 ---
-title: Importing Demo Data
+title: Try ChurchCRM with Demo Data
 sidebar_position: 9
 ---
 
-# Importing Demo Data
+Demo data is a fictional congregation called **Main St. Cathedral** that comes with ChurchCRM. You can open family records, see how groups and volunteer teams are organized, and try reports with sample gifts before you enter your church's information.
 
-Demo data is a set of fictional families, people, groups, and notes you can load so you can click through ChurchCRM before you enter your congregation. Use it on a new installation, or on a copy you are willing to throw away. Do not load it on the database that already holds your real membership.
+Use a fresh installation or a separate practice copy you can erase. The demo adds sample records, replaces church details such as the name and address, and turns on usage statistics through PostHog. Keep real names, contact details, and gifts out of the practice copy.
 
-The names, addresses, phone numbers, and emails in the sample are made up. The import also writes sample church settings, including the church name **Main St. Cathedral** (Kansas City, MO), the church address, phone, and email, the default city and state, and the names used as signers on statements. If you already saved your own church information, open **Admin → Church Information** afterward and put your details back, or [start fresh](#start-fresh).
+## Load the sample congregation
 
-## When the import is safe
+1. Sign in as an administrator. If ChurchCRM asks you to change the temporary password, choose a new one to reach the **Setup Dashboard**.
+2. Under **Explore with Demo Data**, choose **Load demo data**. If you are already past setup, open **Admin → Get Started** and choose the same card.
+3. In the **Import Demo Data** window, click **Import Demo Data**. If you see **Your database already contains data**, choose **Cancel** and use a separate practice copy. Importing anyway can mix records and create duplicates.
+4. Wait while **Importing demo data...** is on screen. From the **Setup Dashboard**, ChurchCRM opens the People dashboard. From **Get Started**, it returns to **Get Started**, and the card shows **Demo data loaded**.
 
-ChurchCRM treats an installation as fresh when there is exactly one person (the admin created at setup) and no families.
+Open **Notifications** in the top bar to check for **You're exploring ChurchCRM with demo data.** If you return to the **Setup Dashboard**, choose **Keep exploring** to go back to the People dashboard.
 
-- On a fresh installation, **Import Demo Data** adds the sample and does not ask you to override anything.
-- If there is already more than one person, or any family, the dialog warns **Your database already contains data**. The confirm button changes to **Import demo data anyway**. That adds the sample next to what you already have and can create duplicates. Do not use it on a live church database.
-
-## Load the sample
-
-1. Sign in as an administrator. On a new installation you land on the **Setup Dashboard**. Otherwise open **Admin → Get Started**.
-2. On **Explore with Demo Data**, click **Load demo data**.
-3. The **Import Demo Data** dialog lists what the sample includes: families, people and groups; events and calendars; Sunday School classes; volunteer ministries; and donation funds, pledges and giving records. Click **Import Demo Data**, or **Cancel** to change nothing.
-4. Wait on the screen that says **Importing demo data...** and **Please do not refresh or navigate away**.
-5. From the Setup Dashboard, ChurchCRM then opens the People dashboard with the sample in place. From **Get Started**, a notice says **Demo data imported successfully**.
+The **Import Demo Data** dialog lists what the sample includes: families, people and groups; events and calendars; Sunday School classes; volunteer ministries; and donation funds, pledges and giving records.
 
 The import turns on every module the sample uses: Finance, Fundraiser, Events, Sunday School, and the Member Portal's calendar, volunteering pages and member directory. It turns on member sign-in and **Login as Person**, so you can open any sample member's portal from the person's **Actions** menu without email. It turns off sending email, because a new installation has no mail server yet.
 
 Demo mode also turns on anonymous usage statistics (PostHog) and Google Analytics, so the ChurchCRM team can see how people explore the product. The import dialog says so. Start Fresh turns both off with every other setting.
+
+## Practice with fictional records
+
+- **Find a family.** In **Search people, families, groups…** at the top, type `Garcia`. Open a family from the results and look at how the household and its members are linked. Try changing a phone number on the practice copy and opening the family again to check it. Search for `Angels class` to see how a Sunday School group lists teachers and students.
+- **Import a practice spreadsheet.** Open **Admin → Get Started → Import from a Spreadsheet** and choose **Download CSV Template**. A CSV is a spreadsheet saved as a plain-text file. Choose the downloaded file with its fictional rows, then click **Upload CSV**. Check that the name columns match the right fields, click **Import Data**, and read the **People**, **Families**, and **Skipped** counts. Use **View People** to find the new records. Each import adds new people, so importing the same rows again creates duplicates. See [Import from a Spreadsheet](../user-guide/data-import.md).
+- **Preview a giving statement.** Open **Finance → Financial Reports** and choose **Giving Statements** under **Giving Reports**. Set **Report Start Date** and **Report End Date** to cover the previous calendar year, when the demo includes a full year of sample gifts. Leave the family and fund filters open for the first try. Click **Preview** to see the family count, payment count, and total. Choose **Download PDF** to see the letters. Keep the sample statements for practice only. If the preview is empty with that date range and no filters, the sample gifts may not have loaded. [Start fresh](#start-fresh) before loading the demo again. See [Giving Statements](../user-guide/finances.md#giving-statements).
 
 ## Demo mode
 
@@ -34,29 +34,24 @@ While the sample is loaded, the notification center in the top bar shows a notic
 
 ## If the import fails
 
-The dialog shows **Import failed** and the confirm button becomes **Force Import**. The note under that button says a force import may create duplicate data. Do not use **Force Import** on a database you need to keep. Take a backup, then either try again on a fresh installation or reset the database first.
-
-Details are written to the application log. On the Admin Dashboard, under **Advanced Operations**, open **System Logs** and click **View Logs**. See [Logging and Diagnostics](/administration/logging-and-diagnostics).
+If you see **Import failed**, leave **Force Import** alone. The first attempt may already have added some records. Start over with a clean practice copy. An administrator can find the details under **Admin → Admin Dashboard → Advanced Operations → System Logs → View Logs**. See [Logging and Diagnostics](./logging-and-diagnostics.md).
 
 ## Start fresh
 
-When you have seen enough, click **Start Fresh** in the notification center or on the Setup Dashboard. Administrators see the button during the [setup period](/getting-started/first-run#the-setup-dashboard).
+When you are ready to use ChurchCRM for your church, **Start Fresh** clears the records and returns the settings to their defaults. The ChurchCRM installation and its connection to the database stay in place. The database is where ChurchCRM stores your records and settings.
 
-Start fresh is a full [database reset](#reset-the-database): it erases the sample **and every setting**, and returns ChurchCRM to a new installation. Do not use it once you have entered real data.
+- **Set up again:** Enter your church name, contact details, language and time zone, email settings, and staff accounts. Any custom fields you added for practice are cleared too.
+- **Begin with your own records:** People, families, groups, events, and giving start fresh. Add or import your congregation only after the reset.
 
-1. Click **Start Fresh** and confirm.
-2. ChurchCRM shows the default administrator account (`admin` / `changeme`). Click **OK** to go to the sign-in page.
-3. Sign in, choose a new password, and enter your church information, the same as the [first run](/getting-started/first-run).
-4. You land on the Setup Dashboard again, ready to set up your church.
+1. Open **Notifications** in the top bar and choose **Start Fresh** under the demo notice. You can also use **Start Fresh** on the **Setup Dashboard** while the setup period is open.
+2. Click **Start Fresh** again to confirm. The **Ready for your church** message shows the default administrator username and temporary password. Click **OK** to go to sign-in.
+3. Sign in with the credentials shown and choose a new password. On the **Setup Dashboard**, choose **Start setup** under **Set Up Your Church** and save your [Church Information](../getting-started/first-run.md#church-information-page).
+4. Under **Next Steps**, follow **Add Your Data** to enter or import your church's records. See [Your First Week with ChurchCRM](../getting-started/first-week.md).
 
 ## Reset the database
 
-After the setup period, remove the sample with **Reset Database**. It erases the sample and everything else in the database, including system settings and custom fields. It is not a way to delete only the fictional records.
+If **Start Fresh** is unavailable, an administrator can use **Reset Database** on the practice copy. It clears all records and settings, including any real records entered during practice. If you saved a backup before loading the demo and want those settings and records back, [restore that backup](./backup-restore.md) instead.
 
-1. Take a backup if anything in the database must be kept. See [Backup & Restore](/administration/backup-restore).
-2. Open **Admin → Admin Dashboard**.
-3. Under **Advanced Operations**, find **Reset Database** and click **Reset**.
-4. On the reset page, read the **Destructive Operation** warning. Step 1 can download a backup (**Generate & Download Backup**). Step 2 lists what will be deleted: people and families, groups, financial data, events and attendance, uploaded photos and documents, and system settings and custom fields.
-5. Type `RESET` and click **Reset Database**.
-
-To return to a copy from before the import, restore that backup instead of resetting. See [Backup & Restore](/administration/backup-restore).
+1. Open **Admin → Admin Dashboard**. Under **Advanced Operations**, find **Reset Database** and click **Reset**.
+2. If you need a copy of the current data, choose **Generate & Download Backup**. Keep the backup outside the practice installation.
+3. Type `RESET`, click **Reset Database**, then click **Reset Database** again in **Final Confirmation**. The **Reset Complete** message shows the default administrator credentials. Use them to sign in and set up your church as in [Start fresh](#start-fresh).

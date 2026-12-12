@@ -21,6 +21,7 @@ const sidebars: SidebarsConfig = {
       collapsed: false,
       items: [
         'installation/index',
+        'installation/moving-to-churchcrm',
         'installation/system-requirements',
         'installation/database-setup-troubleshooting',
         'installation/softaculous',
@@ -33,6 +34,7 @@ const sidebars: SidebarsConfig = {
         'installation/docker',
         'installation/windows',
         'installation/ssl-https',
+        'installation/securing-your-installation',
       ],
     },
     {
@@ -65,6 +67,7 @@ const sidebars: SidebarsConfig = {
         'user-guide/custom-fields',
         'user-guide/custom-fields-types',
         'user-guide/properties',
+        'user-guide/properties-vs-custom-fields',
         'user-guide/notes',
         'user-guide/search',
       ],
@@ -109,6 +112,7 @@ const sidebars: SidebarsConfig = {
       label: '💰 Finance',
       items: [
         'user-guide/finances',
+        'user-guide/online-giving',
         'user-guide/deposit-search',
         'user-guide/pledge-dashboard',
         'user-guide/fund-contributors',
@@ -204,6 +208,7 @@ const sidebars: SidebarsConfig = {
       label: '🔧 System Management',
       items: [
         'administration/users',
+        'administration/volunteer-handover',
         'administration/security',
         'administration/secret-keys',
         'administration/email-setup',

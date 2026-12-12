@@ -9,6 +9,8 @@ sidebar_position: 3
 >
 > If you do not have an SSL certificate for your domain, Let's Encrypt provides free SSL certificates that may meet your needs.
 
+This page covers the accounts themselves. For the other half of the question, deciding who can reach the site at all when it sits on the internet, see [Securing your installation](../installation/securing-your-installation.md).
+
 ## User Accounts
 
 Any person record in ChurchCRM can be promoted to a staff user account, which signs in at `/admin/`. Nobody signs in as staff until an administrator gives them a user account.
