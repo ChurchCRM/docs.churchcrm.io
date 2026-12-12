@@ -28,6 +28,7 @@ Choose the path that matches your hosting setup:
 | **[Self-Hosted on Rocky Linux](/installation/rocky-linux)** | Rocky Linux @@rocky@@, AlmaLinux @@rocky@@, or RHEL @@rocky@@ VPS or dedicated server |
 | **[Azure](/installation/azure)** | Microsoft Azure cloud |
 | **[VPS & Cloud Providers](/installation/vps-cloud)** | DigitalOcean, Linode, Hetzner, Vultr, AWS Lightsail, GCE and others |
+| **[RepoCloud](/installation/repocloud)** | A managed VPS where an AI agent installs ChurchCRM for you |
 | **[Windows and XAMPP](/installation/windows)** | Not supported. You may try it. We do not help when it fails |
 
 ## After Installation
