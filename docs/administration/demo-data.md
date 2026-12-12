@@ -16,13 +16,21 @@ Use a fresh installation or a separate practice copy you can erase. The demo add
 
 Open **Notifications** in the top bar to check for **You're exploring ChurchCRM with demo data.** If you return to the **Setup Dashboard**, choose **Keep exploring** to go back to the People dashboard.
 
+The **Import Demo Data** dialog lists what the sample includes: families, people and groups; events and calendars; Sunday School classes; volunteer ministries; and donation funds, pledges and giving records.
+
+The import turns on every module the sample uses: Finance, Fundraiser, Events, Sunday School, and the Member Portal's calendar, volunteering pages and member directory. It turns on member sign-in and **Login as Person**, so you can open any sample member's portal from the person's **Actions** menu without email. It turns off sending email, because a new installation has no mail server yet.
+
+Demo mode also turns on anonymous usage statistics (PostHog) and Google Analytics, so the ChurchCRM team can see how people explore the product. The import dialog says so. Start Fresh turns both off with every other setting.
+
 ## Practice with fictional records
 
 - **Find a family.** In **Search people, families, groups…** at the top, type `Garcia`. Open a family from the results and look at how the household and its members are linked. Try changing a phone number on the practice copy and opening the family again to check it. Search for `Angels class` to see how a Sunday School group lists teachers and students.
 - **Import a practice spreadsheet.** Open **Admin → Get Started → Import from a Spreadsheet** and choose **Download CSV Template**. A CSV is a spreadsheet saved as a plain-text file. Choose the downloaded file with its fictional rows, then click **Upload CSV**. Check that the name columns match the right fields, click **Import Data**, and read the **People**, **Families**, and **Skipped** counts. Use **View People** to find the new records. Each import adds new people, so importing the same rows again creates duplicates. See [Import from a Spreadsheet](../user-guide/data-import.md).
 - **Preview a giving statement.** Open **Finance → Financial Reports** and choose **Giving Statements** under **Giving Reports**. Set **Report Start Date** and **Report End Date** to cover the previous calendar year, when the demo includes a full year of sample gifts. Leave the family and fund filters open for the first try. Click **Preview** to see the family count, payment count, and total. Choose **Download PDF** to see the letters. Keep the sample statements for practice only. If the preview is empty with that date range and no filters, the sample gifts may not have loaded. [Start fresh](#start-fresh) before loading the demo again. See [Giving Statements](../user-guide/finances.md#giving-statements).
 
-The demo turns off outgoing email and enables sample Member Portal sign-ins.
+## Demo mode
+
+While the sample is loaded, the notification center in the top bar shows a notice: **You're exploring ChurchCRM with demo data.** It stays until you start fresh, so nobody mistakes the sample for your church. The Setup Dashboard shows **You're exploring demo data** with **Keep exploring** and **Start Fresh**.
 
 ## If the import fails
 
