@@ -85,8 +85,26 @@ Select rows using the checkboxes — tick individual rows, or use the checkbox i
 | **PDF** | Triggers one PDF deposit report download per selected deposit (deposits with no payments are skipped) |
 
 :::warning
-**Delete is permanent.** Deleted deposits and their associated payment records cannot be recovered. Use the **Closed** status to archive deposits you no longer need to edit but want to keep for records.
+**Delete is permanent.** Deleted deposits and their associated payment records cannot be recovered. You can still see which payments a deleted deposit removed on the **Deleted Deposits** page (see below). Use the **Closed** status to archive deposits you no longer need to edit but want to keep for records.
 :::
+
+---
+
+## Deleted Deposits
+
+Click **Deleted Deposits** in the header of the **Deposits** page (or go to `/finance/deposit/deleted`) to see the payments that were removed when a deposit was deleted. Finance permissions are required.
+
+Every deleted deposit that held payments is listed, newest first. Type a deposit number and click **Search** to narrow the list to that one deposit, or use **Show all** to clear the filter.
+
+Each deposit is shown as a card with:
+
+- The deposit number and its total
+- **Deleted** followed by the date and the name of the person who deleted it
+- One row per payment: who gave it, the date, the method and check number, and the amount for each fund
+
+This page is a record only: the payments listed cannot be restored from here.
+
+Only deletions recorded in the finance audit log appear. Deposits deleted before that recording began do not appear, and neither does a deposit whose payments were all removed one by one before the deposit itself was deleted (nothing was removed with it).
 
 ---
 
