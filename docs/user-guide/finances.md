@@ -17,7 +17,7 @@ See [Pairing ChurchCRM with your online giving service](./online-giving.md) to r
 
 ## Fiscal years
 
-Finance views use the church's fiscal year, which may not match the calendar year. Set it under **Admin → System Settings → Financial Settings**. The setting is **iFYMonth**: the month that starts your organization's fiscal year.
+Finance views use the church's fiscal year, which may not match the calendar year. Set it under **Admin → System Settings → Financial Settings**. The setting is **iFYMonth**: the month that starts your organization's fiscal year. Giving statements are the one exception: their dates follow the **Statement year** setting instead — see [Giving Statements](#giving-statements).
 
 The same year shows up in a few places:
 
@@ -299,7 +299,7 @@ Giving statements are the year-end letters that thank each family and list what 
 
 ### Make the statements
 
-1. Set **Report Start Date** and **Report End Date**. The page opens on your previous fiscal year. See [Fiscal years](#fiscal-years) for how your church's fiscal year is set.
+1. Set **Report Start Date** and **Report End Date**. The page opens on your previous statement year: by default the previous calendar year (January to December), because donors file taxes on the calendar year. If **Statement year** is set to **Church fiscal year**, the dates follow your fiscal year instead — see [Where are the giving statement settings?](#where-are-the-giving-statement-settings) for the setting, and [Fiscal years](#fiscal-years) for how your church's fiscal year is set.
 2. Choose **Apply Report Dates To**: **Payment Date** counts gifts by the day they were given, **Deposit Date** counts them by the day they were deposited.
 3. Narrow the list if you need to. Each picker has **Add All** and **Clear All** buttons:
    - **Classification**, **Filter by Family** and **Filter by Fund** limit who and what is included.
@@ -361,7 +361,7 @@ See [Pledge Dashboard](/user-guide/pledge-dashboard) for the tables and status c
 
 ## Where are the giving statement settings?
 
-Go to **Finance** → **Admin** → **Statement Settings**. The page sets the statement wording (including the **Signer** name), the charity details printed on statements and receipts — the tax ID, legal name, registered address and registration number — and how the PDF is handled. See [Charity details for receipts](#charity-details-for-receipts). The wording fields save as you change them — there is no separate save step for the wording. **Report Settings**, for the letterhead, the letter greeting and signature text, and the signature image, stays under **Reports** → **Admin**.
+Go to **Finance** → **Admin** → **Statement Settings**. The page sets the statement wording (including the **Signer** name), the charity details printed on statements and receipts — the tax ID, legal name, registered address and registration number — and how the PDF is handled. Its **Statement Wording** section also holds **Statement year**: **Calendar year (January to December)** is the default, so a statement for 2025 covers 2025-01-01 to 2025-12-31; choose **Church fiscal year** to cover your fiscal year instead (2024/25 means the fiscal year ending in 2025). The rest of Finance still follows **iFYMonth**. See [Charity details for receipts](#charity-details-for-receipts). The wording fields save as you change them — there is no separate save step for the wording. **Report Settings**, for the letterhead, the letter greeting and signature text, and the signature image, stays under **Reports** → **Admin**.
 
 ---
 
