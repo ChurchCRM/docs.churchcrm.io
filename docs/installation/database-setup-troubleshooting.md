@@ -96,7 +96,7 @@ Database users are also scoped to where they may connect from (a user is really 
 
 > ChurchCRM could not connect to the database with these settings.
 
-This is the fallback message when the failure does not match one of the specific causes above — for example the database server accepting the connection and then dropping it, or a restriction on the hosting account. Work through the four settings once more against [the table for your hosting](#the-four-settings-every-install-needs), then check your [ChurchCRM log](/administration/logging-and-diagnostics): the log records the server's exact error, which names the real cause. The [error code table](#test-the-connection-yourself) below translates the common server errors.
+This is the fallback message when the failure does not match one of the specific causes above — for example the database server accepting the connection and then dropping it, or a restriction on the hosting account. Work through the settings in this order: the server address and port first, then the user name and password, then the database name, against [the table for your hosting](#the-four-settings-every-install-needs). A database the account cannot use is a different problem from a database that does not exist: the first means the user is not assigned to the database or its privileges were taken away, the second means the name is wrong or the database was never created. Then check your [ChurchCRM log](/administration/logging-and-diagnostics): the log records the server's exact error, which names the real cause. The [error code table](#test-the-connection-yourself) below translates the common server errors.
 
 ## The configuration file could not be saved
 
@@ -137,6 +137,16 @@ After signing in, administrators may see a red banner: "Database out of support 
 - Some shared hosts still run MySQL 8.0 on every plan, so the banner cannot be fixed from inside ChurchCRM on those hosts — it clears when the database reaches a supported version (a host upgrade, a plan change, or moving hosts).
 - You can dismiss the banner: it collapses to a red warning icon in the top navigation that only administrators see, and clicking the icon shows the warning again. Dismissing is per administrator — it does not hide the warning from other administrators, and it reappears in full if the database version changes.
 - To check your database version: the banner names it; phpMyAdmin shows it on its home page; or run `SELECT VERSION();` in any SQL tool.
+
+## The database is too old to install
+
+The setup wizard stops when the database server is older than **MySQL 8.0** or **MariaDB 10.6**, before anything is installed. There is no way to continue on an older server: ask your web host to verify the server version and upgrade the database server, or move to a host that offers a current one.
+
+**MySQL 8.4** and **MariaDB 10.11** or later are the recommended versions. A server between the two floors (MySQL 8.0 to 8.3, MariaDB 10.6 to 10.10) can install, with a warning that the database is out of support; see [Database out of support](#database-out-of-support).
+
+## A first install needs an empty database
+
+The wizard checks that the database you choose is empty before installing into it. If the database already holds tables, choose a new, empty database for the first install. If the tables are an existing ChurchCRM install whose `Include/Config.php` was lost, do not install over it: the wizard can reconnect to that database instead, without deleting its data — see [Configuration Error](#configuration-error).
 
 ## Permissions the database user needs
 
