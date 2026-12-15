@@ -352,6 +352,20 @@ See the [Groups](/user-guide/groups) help topic.
 
 See the [Properties](/user-guide/properties) help topic.
 
+## How do I stop ChurchCRM emailing someone?
+
+Give the person the **Do Not Email** property: open their record, choose **Add Property**, select **Do Not Email**, and click **Assign**. From then on they are left out of the **Email All** recipient list and the other church email that follows the same exclusions, including birthday greetings. Open the **Email All** list afterwards and check their name is no longer there.
+
+The property is set up for every church: it is the email exclusion property on new installations, and on upgrades where no exclusion property was chosen. A church that already excludes people with a different property keeps that choice, which is set under **Admin → Email Settings**.
+
+## External Person ID
+
+A person can carry the number they had in the system you used before, as their **External Person ID**: your church's member number for that person. Enter it, change it or clear it in the person editor; it shows on the person's record. It can be up to 50 characters, it is optional, and leading zeros are kept, so `00123` stays `00123`.
+
+Imports match on it. When you bring in a people file, match your old system's number column (whatever its heading) to **External Person ID**: rows with a new ID create new records, and a later corrected file with the same ID updates the same person instead of adding them again (see [Data Import](./data-import.md)).
+
+If an ID you type is too long, the editor refuses it and says so; shorten it and save again. In a people import, an error names the row and column whose cell supplied an overlong ID: correct that cell and upload the file again. A file refused for an overlong ID creates no records at all.
+
 ## How do I add a note to a person?
 
 See the [Notes](/user-guide/notes) help topic.
