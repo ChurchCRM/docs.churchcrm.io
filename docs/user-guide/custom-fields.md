@@ -11,7 +11,7 @@ Custom Fields allow you to expand the functionality of ChurchCRM beyond the base
 
 ### For people and families
 
-Open **People → Admin → Person Custom Fields** or **Family Custom Fields**. Choose a field type, name, display side and security options. The name labels the field on the record; the side determines its column on Person View.
+The person and family custom-field editors live with the people settings: open **Admin → People → Person Custom Fields** or **Admin → People → Family Custom Fields**. Choose a field type, name, display side and who can see the field. The name labels the field on the record; the side determines its column on Person View. In the family editor you can also assign a field to a group, or edit the choices in a field's dropdown list.
 
 ### For groups
 
@@ -75,8 +75,6 @@ Now when viewing or editing any person's record:
 
 ## How do I edit a Custom Field?
 
-> **Note:** When changes are made to the categories in either form, you must click _"Save Changes"_ before anything else or all changes will be lost.
-
-- **For people and families** you can change the name, special option, and Person-View side. If the type needs to be changed, it can only be done by creating a new field and deleting the undesired field. If you wish to change the order in which the fields are displayed, use the up and down arrows to the left to move its location. To delete a field, click the _"X"_ on the left side.
+- **For people and families**, open the editor under **Admin → People** and change the name, special option, who can see the field, and Person-View side, then save. Use the field's row menu to move it up or down, or to delete it: reordering and deleting take effect immediately. If the type needs to be changed, it can only be done by creating a new field and deleting the undesired field.
 
 - **For groups**, you can change the name, description, and person view. Enabling the person view allows this property to be shown when viewing an individual in Person View. If the type needs to be changed, it can only be done by creating a new field and deleting the undesired field. If you wish to change the order in which the fields are displayed, use the up and down arrows to the left to move its location. To delete a field, click the _"X"_ on the left side.
