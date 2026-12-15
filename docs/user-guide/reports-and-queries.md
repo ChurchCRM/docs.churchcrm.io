@@ -18,6 +18,10 @@ ChurchCRM provides built-in reports and database queries to help you extract and
 
 Finance letters and giving reports are under [Financial Reports](/user-guide/finances#financial-reports); year-end letters are made on the [Giving Statements](/user-guide/finances#giving-statements) page.
 
+## Saved report presets
+
+Report forms remember more than your last run: you can save the options you chose as a **preset**, under a name of your own, and load it next time instead of setting everything again. Loading a preset fills the form; nothing runs until you choose to run it. You can replace a preset with the options now on the form, or delete a preset you no longer use. Presets are yours: other staff do not see them.
+
 ---
 
 ## Church Directory Report
@@ -90,6 +94,21 @@ Open **Reports → People Reports**. Every staff account can open this page. **M
 
 The results header has **Add All to Cart** and **Download CSV**. **Print Labels** is there when the login has **Manage Properties and Classifications**, and it is disabled when the report has no rows. **Delete** on a result row needs **Delete Records**.
 
+### Attendance Report
+
+The **Attendance Report** shows how often each person came, for a kind of event over a stretch of weeks. Open **Reports → People Reports → Attendance Report**, choose an **event type**, a **date range** and a **group**, and run it.
+
+- Each person is a row with the sessions held, the sessions they attended, and their percentage. A badge marks anyone whose percentage is below the threshold you set, so the people who may need a friendly check-in stand out.
+- Percentages are rounded down, in the table and in the CSV: at a 50% threshold, someone who came to 100 of 201 sessions shows 49% with a badge, while someone at exactly 50% has no badge.
+- A week-by-week chart shows how many different people came each week.
+- **Download CSV** gives the same rows for a spreadsheet.
+
+The report counts events that have started, including events linked to the group you chose, and counts active people. It follows the same access rule as Events: you only see attendance for events you may open.
+
+### Missing People
+
+Beside an active person whose household is inactive, **Missing People** shows **This Family is Inactive**. The person still counts for the report's **Add All to Cart** and mailing-label actions. If you want to leave them out, add the people you do want to the cart one by one instead.
+
 ### People by Grade
 
 **People by Grade** lists everyone from one [school grade](/user-guide/school-grades) through another, sorted by grade and then by name. Choose **From Grade**, and **Through Grade** for a range. Leave **Through Grade** empty for a single grade. The **Classification** filter works as on the other reports. Deceased people are not listed.
@@ -142,6 +161,21 @@ Every report has the **Classification** filter. The table lists only the additio
 | **Birthdays & Anniversaries** | Birthdays and wedding anniversaries for the month in one list, with a **Type** column | **Month** |
 
 Wedding Anniversaries and Birthdays & Anniversaries list **one anniversary row per spouse**. **Print Labels** prints one label per couple. See [Print Labels on People Reports](#print-labels-on-people-reports). Families with no wedding date are not included.
+
+---
+
+## Keeping people records tidy
+
+Two pages help you find records whose details disagree with each other. Find both from **People → Dashboard → People Reports → People Cleanup**, which gathers the cleanup links in one place. Which links you see follows your permissions: **Edit Records** for Status Mismatches, and the email permission for Duplicate Emails and People Without Emails.
+
+### Status Mismatches
+
+Open **People → Dashboard → Status Mismatches** (staff with **Edit Records**). The page counts and lists two kinds of disagreement:
+
+- Active families whose members have all died or been deactivated.
+- Active people who belong to a deactivated family.
+
+The report changes nothing itself. Open the family or person record from the list and correct the status there, the way you usually would.
 
 ---
 
