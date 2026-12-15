@@ -19,13 +19,15 @@ Every Person should belong to a family.
 
 ## Step-by-step: Adding a Family
 
-1. Go to **People** → **Add New Family**.
-2. Enter the **Family Name**.
-3. Enter the shared **Address**, **City**, **State**, **ZIP**, **Country**. If the family's mail goes somewhere else (a PO Box, for example), expand **Second Address (optional)** and see [Second Address and Mailing Address](#second-address-and-mailing-address).
-4. Enter **Home Phone**. There is no family email: after saving, add each person's own email on their person record.
-5. The form starts with four family-member rows. **Add Another Family Member** appends another row. There is no limit of 10. Enter a first name for each person you are adding; enter a last name only when it differs from the family name.
-6. Set **Classification** for each person (Member, Guest, etc.), and a **Grade** for each child if you track [school grades](/user-guide/school-grades).
-7. Click **Save**.
+Adding a family is a guided flow: it walks you through the household and its members in order and creates the people's records as you go, instead of a family first and its members one by one afterwards.
+
+1. Go to **People** → **Add New Family**, or use the floating **Add Family** button.
+2. Enter the household: the **Family Name**, the shared **Address**, **City**, **State**, **ZIP**, **Country**, and **Home Phone**. If the family's mail goes somewhere else (a PO Box, for example), expand **Second Address (optional)** and see [Second Address and Mailing Address](#second-address-and-mailing-address). There is no family email: each person's own email goes on their person record.
+3. Add the members. Enter a first name for each person; enter a last name only when it differs from the family name. Set **Classification** for each person (Member, Guest, etc.), and a **Grade** for each child if you track [school grades](/user-guide/school-grades).
+4. Add anything else you already know: groups, properties and notes. You only see the ones your permissions let you change.
+5. Review the household and its members, then create the family. The new family record opens, so you can check it straight away.
+
+To change anything the flow did not ask about, open the family and use the full editor from its page.
 
 > **Tip:** Family members share address and phone. Enter them once on the family record — individual persons inherit them unless you override on the person record. Email is each person's own and is never inherited.
 
@@ -37,6 +39,20 @@ Every Person should belong to a family.
 2. Complete the form. It starts with four member rows. **Add Another Family Member** appends another row. There is no limit of 10.
 3. Complete the individual lines for each person, but only enter the last name if it differs from the last name of the Family record. All people entered in this manner will create a new Person record which will be assigned to the designated Family record.
 4. Press _Save_ when the form is complete.
+
+## External Family ID
+
+A family can carry the number it had in the system you used before, as its **External Family ID**. Open the family in the full editor to enter it or clear it; it also shows on the family page. It can be up to 50 characters, and leading zeros are kept, so `00123` stays `00123`. Imports match on it: a row whose External Family ID belongs to an active family updates that family, and a row with a new ID can start a new family (see [Data Import](./data-import.md)).
+
+## How do I merge two families that are the same household?
+
+When the same household was recorded twice, an administrator can combine the two records into the one you keep: open **Admin → People → Merge Duplicate Families**.
+
+1. Choose the duplicate family and the family to keep.
+2. Where the two records disagree, choose which value survives.
+3. Read the confirmation before you commit. A merge cannot be undone.
+
+The members, giving and envelope numbers, notes and family custom fields of the duplicate move to the family you keep, and the kept family's timeline gains a note recording the merge. If instead two records are for the same person, use [Merge Duplicate People](./persons.md#how-do-i-merge-a-duplicate-person) on the person records.
 
 ## How do I view a family?
 
