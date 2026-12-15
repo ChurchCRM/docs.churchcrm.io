@@ -130,6 +130,23 @@ To create an event:
 2. Select an event type.
 3. Make your entries and choose *Save Changes*.
 
+### Giving an event a place, room and link
+
+An event can say where it happens and where to join it online:
+
+1. Open the event in the event editor or the calendar modal.
+2. Below the dates, choose a **Location** from the places list. The list shows active places only, with **No location** first. Only places already on the [Places](./places.md) list appear, so add a new venue there first.
+3. Type a **Room** if the event uses one part of the place, such as Fellowship Hall.
+4. Add a **Link** if there is one, for example a meeting or livestream address. A link must start with `http://` or `https://`; ChurchCRM refuses a link that does not.
+
+The Repeat Events editor has the same **Location** and **Room** fields under **Optional Settings**, so a series can carry them too.
+
+Where the location shows:
+
+- On the calendar, **Day** and **List** views show the place and room under the event title. **Month** and **Week** views show them in the hover tooltip.
+- Signed-in screens, the Member Portal and volunteer emails show the place name and room, with the address unless the place hides it.
+- Public calendar feeds show the place name, room and address, or "Contact the leader for more info" when the place hides its address. Public feeds never carry the event link.
+
 ## Repeating an Event on the Nth Weekday of the Month
 
 The Repeat Events editor can create a series on the same weekday of each month, such as the 2nd Tuesday or the 1st Sunday.
