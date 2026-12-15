@@ -25,8 +25,16 @@ Only administrators can import.
 4. Prepare the file: one row per person, with the column names in the first row. See [Required Columns](#required-columns) and the [Column Reference](#column-reference) below.
 5. Upload the file.
 6. **Check the Column Matches.** ChurchCRM suggests a field for each column, using the matches saved from your last import of the same system where there are any. Check the suggestions against the sample values, fix any that are wrong, and leave columns you do not need unmapped.
-7. **Likely Duplicates.** If someone in the file looks like a person already in ChurchCRM, the wizard asks before creating a second record. For each likely duplicate, choose **Use existing record** (the row updates that person) or **Keep Both** (the row becomes a new person). **Accept All Recommendations** takes the suggested choice for everyone on the list. A row whose External Person ID exactly matches an existing record updates that record without asking.
-8. **Import Complete** shows how many people and families were added. Choose **Check Import** to verify the result (see [Import Batches and Check Import](#import-batches-and-check-import)).
+7. **Likely Duplicates.** If someone in the file looks like a person already in ChurchCRM, the wizard asks before creating a second record. For each likely duplicate, choose **Use existing record** (the row updates that person) or **Keep Both** (the row becomes a new person). **Accept All Recommendations** takes the suggested choice for everyone on the list. A row whose External Person ID exactly matches an existing record updates that record without asking; when you choose **Keep Both**, the existing person keeps the ID. Names are shown exactly as they appear in your file, apostrophes and all: Sean O'Brien appears as Sean O'Brien in the match review and the duplicate list, so you can confirm the match is the right person.
+8. **Import Complete** shows how many people and families were added, updated and skipped, and lists the duplicate choices you made. Choose **Check Import** to verify the result (see [Import Batches and Check Import](#import-batches-and-check-import)).
+
+### File encoding
+
+People and group roster uploads accept a CSV file saved as UTF-8, including a file that starts with a UTF-8 BOM. If a file arrives in another encoding, ChurchCRM converts it when it can and otherwise refuses it with a plain explanation rather than importing garbled names. To fix a refused file in Excel, open it, choose **File → Save As → CSV UTF-8 (Comma delimited)**, and upload the new file.
+
+### Bringing in a corrected file
+
+To correct people you already imported, upload the corrected file with the **External Person ID** column matched. A row whose ID matches one existing person updates that person in place and keeps their household; it does not create a second record. If two records share one ID, fix the records so only one carries it, then upload the file again. The import summary shows how many people were added, updated and skipped.
 
 Importing the same rows again creates more records, and using the same household number in a second file creates a separate family. To add a missing person to a family you already imported, open that family and choose **Add Member**.
 
@@ -220,6 +228,18 @@ FamilyID,FirstName,LastName,Gender,BirthDate,Classification,FamilyRole,Email
 
 ---
 
+## Import groups and rosters
+
+Groups and their memberships come in from files too, in two ways.
+
+**Groups in the people file.** In the people import, match a column to **Group** and, if your file has one, a column to **Group Role**. A cell can name more than one group, separated by semicolons. Before the import runs you choose the group type for new groups and see a preview of the groups and memberships the file will create. When a group row could match more than one person, the review shows the row number, the name as submitted, and the person or earlier row it matches; a group row that stays ambiguous is skipped, while the person still imports. A row with a unique External Person ID can be resolved against that ID: correct the file and upload it again. Rows with a blank **Group** and no ID import as ordinary people. A role your file names that the group does not have is left out, and a membership with no role uses the group's default role.
+
+**Group rosters.** Open **Admin → Import Data → Import Group Rosters** to bring in one row per membership: the person, the group, and their role. People are matched by External Person ID first, then by first and last name. A row whose person cannot be found is listed as unmatched; correct it or skip it and continue. The group type you choose applies to groups the file creates. Running the same file again skips memberships that are already there.
+
+**Teachers of linked classes.** When a group is a class linked to a ministry team, a roster row naming someone as **Teacher** is skipped: teachers of those classes are looked after on the team, not by the roster import. The preview and the import summary list each skipped Teacher row and name the ministry and team it belongs to, so you can add those teachers there. Student memberships in the same file still import, and in the people import a skipped Teacher membership never skips the person's own record.
+
+---
+
 ## Import Batches and Check Import
 
 Every import — people, finance, and group roster imports — is recorded as a batch. Open **Admin → Import Data → Import Batches** to see each batch's source, who ran it, when, and how many records came in.
@@ -233,7 +253,7 @@ The page also lists the rows that did not import, with the reason for each, and 
 
 ### Removing an import
 
-Removing a batch removes the records it created, so a bad import can be undone and run again. A removal is refused, with a message naming what depends on the batch, while later records depend on it — remove the newer batches first. Removing a finance batch deletes its payments and keeps an audit note recording what was removed.
+Removing a batch removes the records it created, so a bad import can be undone and run again. Records the import updated rather than created are not removed; the changes it made to them stay in place. A removal is refused, with a message naming what depends on the batch, while later records depend on it — remove the newer batches first; a giving or roster batch may need to come out before a people batch it depends on. Removing a finance batch deletes its payments and keeps an audit note recording what was removed.
 
 ---
 
@@ -255,6 +275,8 @@ If the value in your CSV does not match any entry exactly, it is silently ignore
 ### Duplicate column names
 
 If your CSV has two columns with the same header name, the importer returns an error asking you to rename the duplicate before uploading again.
+
+If two different columns are matched to the same ChurchCRM field, the import stops with an error that names the row and the column whose cell supplied the value on that row. Correct that cell and upload the file again. A short row can still take its value from an earlier matched column. If a matched External Person ID or External Family ID is longer than the limit allows, the whole file is refused and no records are created.
 
 ### No data visible after import
 
