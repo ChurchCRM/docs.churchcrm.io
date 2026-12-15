@@ -123,6 +123,10 @@ You see only your own pledges. A head of household can also pledge for the whole
 
 ---
 
+## The first-sign-in tour
+
+The first time each person signs in, a short tour offers to show them the menu. **Show me** starts it; **Next** walks through the stops, and **Skip** or **Finish** ends it. Staff see the same tour in the staff area. To see it again later, reopen it from **My Account** (staff) or your portal **Profile**.
+
 ## Directory
 
 **Directory** appears only when your church turns on the member directory and lets you see it. It lists the people and families the church chooses, with only the details the church chooses to share, such as address, phones, email, photo, birthday or anniversary.
