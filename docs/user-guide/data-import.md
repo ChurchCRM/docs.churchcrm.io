@@ -5,7 +5,7 @@ sidebar_position: 21
 
 # Data Import
 
-ChurchCRM imports people, families, giving history and pledges from CSV (comma-separated value) files, with a guided wizard for each kind of import. If you are moving from another church system, start with [Moving to ChurchCRM](/installation/moving-to-churchcrm), which walks the whole move; this page is the reference for the import screens themselves.
+ChurchCRM imports people, families, giving history and pledges from CSV files, with a guided wizard for each kind of import. The columns can be separated by commas, semicolons or tabs: ChurchCRM works out which one your file uses from its first row, so a file Excel saved with semicolons in a language that uses a decimal comma imports as it is, with no need to save it again. If you are moving from another church system, start with [Moving to ChurchCRM](/installation/moving-to-churchcrm), which walks the whole move; this page is the reference for the import screens themselves.
 
 Open **Admin → Import Data**. The menu has three entries:
 
@@ -27,6 +27,10 @@ Only administrators can import.
 6. **Check the Column Matches.** ChurchCRM suggests a field for each column, using the matches saved from your last import of the same system where there are any. Check the suggestions against the sample values, fix any that are wrong, and leave columns you do not need unmapped.
 7. **Likely Duplicates.** If someone in the file looks like a person already in ChurchCRM, the wizard asks before creating a second record. For each likely duplicate, choose **Use existing record** (the row updates that person) or **Keep Both** (the row becomes a new person). **Accept All Recommendations** takes the suggested choice for everyone on the list. A row whose External Person ID exactly matches an existing record updates that record without asking; when you choose **Keep Both**, the existing person keeps the ID. Names are shown exactly as they appear in your file, apostrophes and all: Sean O'Brien appears as Sean O'Brien in the match review and the duplicate list, so you can confirm the match is the right person.
 8. **Import Complete** shows how many people and families were added, updated and skipped, and lists the duplicate choices you made. Choose **Check Import** to verify the result (see [Import Batches and Check Import](#import-batches-and-check-import)).
+
+### Column separators
+
+Commas, semicolons and tabs are all accepted, in the people, group roster and finance imports. ChurchCRM detects the separator from the file's first row. If that row still reads as a single column, the finance import refuses the file and says so: separate the columns with commas, semicolons or tabs, then upload the file again.
 
 ### File encoding
 
