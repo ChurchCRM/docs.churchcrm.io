@@ -17,7 +17,7 @@ Under **Connect your database**, create a MySQL or MariaDB database in your host
 
 When you click **Install**, ChurchCRM tests the database connection before it saves anything. If something is wrong — a detail that does not connect, a file it cannot write, a field that is missing — the page says in plain language what is wrong and what to do about it, one sentence for each thing to fix. Nothing is installed until the test passes, so you can correct the details and click **Install** again.
 
-If your host's database is older than the supported versions (MySQL 8.4 / MariaDB 10.11) but at least MySQL 8.0 / MariaDB 10.6, the wizard shows **Database out of support** instead: tick **I understand this database is out of support** and the install continues. Admins then see that warning as a banner on every page until the database is upgraded. A database older than MySQL 8.0 / MariaDB 10.6 cannot install.
+If your host's database is older than the supported versions (MySQL 8.4 / MariaDB 10.11) but at least MySQL 8.0 / MariaDB 10.6, the wizard shows **Database out of support**: the database no longer receives security fixes, and the install continues without asking you to acknowledge it. Afterward, admins see the warning in the notification center with a red badge; an admin can dismiss it for their own account, and it clears for everyone when the database is upgraded. A database older than MySQL 8.0 / MariaDB 10.6 cannot install.
 
 **Install** stays unavailable while the server checks are still running. If a check fails, the wizard stops, names the checks that failed, and only goes ahead when you confirm you want to continue anyway; fixing the problem and reloading the page is usually the better choice. For a language problem, open **Server → Details → Server Language Support**: if the language you chose is missing, ask your web host to install support for it, or choose another language. If ChurchCRM cannot check language support at all, ask the host to look in the server error log.
 
@@ -67,7 +67,7 @@ The **Social Media** card has one field each for **X**, **YouTube**, **Facebook*
 
 Each address must start with `https://`, for example `https://facebook.com/yourchurch`. A plain `http://` link or a handle such as `@yourchurch` is not saved. ChurchCRM names the network in the message, for example "X must be a full https:// web address", and nothing on the page is saved until you fix it. What you typed stays on the form.
 
-These links are only on this page, not on **Admin → System Settings**. In **Display Preview**, the icons change when you click **Save Church Information**, not as you type.
+These links are only on this page, not on **Admin → Settings**. In **Display Preview**, the icons change when you click **Save Church Information**, not as you type.
 
 ### Church Logo
 
@@ -95,7 +95,7 @@ Uploading a logo is optional. You can do it at any time from **Admin → Church 
 
 For the first 30 days after installation, an administrator who signs in lands on the **Setup Dashboard** (**/admin/setup**). Staff who are not administrators land on their usual dashboard. The page offers three choices:
 
-- **Explore with Demo Data**: click **Load demo data** to see ChurchCRM working before you commit. ChurchCRM fills in sample families, people, groups, events, volunteer ministries and giving, then opens the People dashboard. See [Importing Demo Data](/administration/demo-data).
+- **Explore with Demo Data**: click **Load demo data** to see ChurchCRM working before you commit. ChurchCRM fills in sample families, people, groups, events, volunteer ministries and giving, then opens the People dashboard. See [Try ChurchCRM with Demo Data](../administration/demo-data.md).
 - **Set Up Your Church**: **Start setup** opens [Church Information](#church-information-page). When you save it the first time, you come back to the Setup Dashboard, which now lists the **Next Steps**: adding your data (import a spreadsheet, restore, or enter by hand), email, HTTPS, the admin contact, your team, plugins, and localization. Each step shows a check mark when it is done, or a **Set up** link.
 - **Restore a Backup**: moving from another ChurchCRM server? **Restore** replaces everything on this install with the backup.
 

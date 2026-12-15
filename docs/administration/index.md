@@ -12,7 +12,7 @@ The Administration section covers everything needed to manage a ChurchCRM instal
 ## Configuration & Settings
 
 - [**Settings Quick Reference**](/administration/settings-quick-reference) — Find any setting by task or UI location
-- [**System Settings & Configuration**](/administration/system-settings) — Complete guide to all configurable settings
+- [**Settings & Configuration**](/administration/system-settings) — Complete guide to all configurable settings
 - [Localization & Formats](/administration/localization) — Language, timezone, date/time, number formats
 - [Email Setup](/administration/email-setup) — Configure SMTP and email features
 - [Maps & Geocoding](/administration/maps-and-geocoding) — OpenStreetMap / Nominatim (no API key required)
@@ -31,7 +31,7 @@ The Administration section covers everything needed to manage a ChurchCRM instal
 ## Maintenance & Support
 
 - [Backup & Restore](/administration/backup-restore) — Configure automatic and manual database backups
-- [Importing Demo Data](/administration/demo-data) — Load fictional families and groups on a fresh installation
+- [Try ChurchCRM with Demo Data](./demo-data.md) — Practice with a fictional congregation and start fresh for your church
 - [Upgrade Guide](/administration/upgrade) — Upgrade ChurchCRM to the latest version
 - [Rollback](/administration/rollback) — Restore a previous version or database backup
 - [File System Permissions](/administration/file-system-permissions) — Set correct permissions for your web server

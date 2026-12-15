@@ -34,6 +34,7 @@ const sidebars: SidebarsConfig = {
         'installation/docker',
         'installation/windows',
         'installation/ssl-https',
+        'installation/securing-your-installation',
       ],
     },
     {
@@ -66,6 +67,7 @@ const sidebars: SidebarsConfig = {
         'user-guide/custom-fields',
         'user-guide/custom-fields-types',
         'user-guide/properties',
+        'user-guide/properties-vs-custom-fields',
         'user-guide/notes',
         'user-guide/search',
       ],
@@ -208,6 +210,7 @@ const sidebars: SidebarsConfig = {
       items: [
         'administration/volunteer-handover',
         'administration/users',
+        'administration/volunteer-handover',
         'administration/security',
         'administration/secret-keys',
         'administration/email-setup',

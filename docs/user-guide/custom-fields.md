@@ -7,6 +7,8 @@ sidebar_position: 5
 
 Custom Fields allow you to expand the functionality of ChurchCRM beyond the base information that can be stored as a default. Custom fields allow you to personalize the database to meet your specific needs. Custom fields can be added to [persons](/user-guide/persons), [families](/user-guide/families), and [groups](/user-guide/groups). For persons, you could, for example, have a custom field that shows an individual's mentor. For groups, you could have a start and stop date for a group of ushers.
 
+See [Properties vs. Custom Fields](./properties-vs-custom-fields.md) to choose how to track a detail.
+
 ## How do I assign Custom Fields?
 
 ### For people and families
@@ -42,8 +44,8 @@ Many churches want to track nicknames, preferred names, or "goes by" names for t
 3. Click **Add New Field**
 
 Now when viewing or editing any person's record:
-- The nickname will appear in the **Custom Fields** section on their profile
-- You can search notes and reports for the nickname value
+- The nickname appears under **Overview → Additional Information** on their profile
+- You can search for the nickname in **People → Person Listing** and include the field in **Directory Reports**
 - Staff can quickly see preferred names when greeting members
 
 > **💡 Tip:** Encourage data entry volunteers to add nicknames during check-in or new member registration to keep this field populated.

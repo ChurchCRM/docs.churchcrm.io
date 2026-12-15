@@ -224,6 +224,8 @@ To show or hide a calendar, click **Calendars**.
 - **My Calendars** are calendars your church created. If you can add events, **New Calendar** is at the bottom of that list. Name it, pick a foreground and background color, and click **Save**.
 - **System Calendars** include **Birthdays**, **Anniversaries**, and **Unpinned Events**. **Fundraisers** is included when the fundraiser menu is turned on. A holiday calendar appears here only when that plugin is installed.
 
+**Birthdays** shows a birthday only while the person is active, is not deceased, and does not belong to an inactive family. An active person with no family is still included. **Anniversaries** leaves out inactive families. If you reactivate a person or a family, their birthdays and anniversaries come back.
+
 Click a day, or drag across a range, to open the new-event form. You can do this when your account can add events. Click an event you are allowed to change to open the same editor. Drag or resize an event on the grid to move it; confirm the change when asked.
 
 Clicking a birthday, anniversary, or other item that is not an editable event shows a short notice with the title. It does not open the editor.

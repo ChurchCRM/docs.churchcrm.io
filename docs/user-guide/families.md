@@ -40,6 +40,8 @@ To change anything the flow did not ask about, open the family and use the full 
 3. Complete the individual lines for each person, but only enter the last name if it differs from the last name of the Family record. All people entered in this manner will create a new Person record which will be assigned to the designated Family record.
 4. Press _Save_ when the form is complete.
 
+To make a family for a person who is already in ChurchCRM and has no family, see [How do I convert a person to a family?](/user-guide/persons#how-do-i-convert-a-person-to-a-family)
+
 ## External Family ID
 
 A family can carry the number it had in the system you used before, as its **External Family ID**. Open the family in the full editor to enter it or clear it; it also shows on the family page. It can be up to 50 characters, and leading zeros are kept, so `00123` stays `00123`. Imports match on it: a row whose External Family ID belongs to an active family updates that family, and a row with a new ID can start a new family (see [Data Import](./data-import.md)).
@@ -53,6 +55,16 @@ When the same household was recorded twice, an administrator can combine the two
 3. Read the confirmation before you commit. A merge cannot be undone.
 
 The members, giving and envelope numbers, notes and family custom fields of the duplicate move to the family you keep, and the kept family's timeline gains a note recording the merge. If instead two records are for the same person, use [Merge Duplicate People](./persons.md#how-do-i-merge-a-duplicate-person) on the person records.
+
+## Related Families
+
+Two family records can be linked as related families: for example, a married son's household and his parents' household. The link shows the connection between the two families without moving anyone and without merging the records.
+
+The **Related Families** card on the family page shows the families linked to this one. A user with Edit Records can click **Add Related Family**, search for the other family, and choose the type that describes it: **Parent Family**, **Child Family**, **Sibling Family**, **Extended Family**, **Previous Household**, **New Household**, or **Other**.
+
+The link appears on both family pages, and the other family shows the matching reverse type: a family linked as a Parent Family sees this one as its Child Family, and a Previous Household pairs with a New Household. Removing the link on either family's page removes it from both.
+
+For developers: related families are managed through the API with `GET` and `POST` on `/api/family/{id}/relationships` and `DELETE` on `/api/family/{id}/relationships/{relationshipId}`.
 
 ## How do I view a family?
 
