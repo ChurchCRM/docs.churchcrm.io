@@ -17,6 +17,8 @@ To give the permission to a staff member or volunteer:
 2. Under **Roles**, find **Manage places**.
 3. Set it to **Assigned** and choose **Save role**.
 
+Check the result on the person's user details page. To take the role away, set **Manage places** back to **Unassigned** in the same place. **Manage places** is its own role: it does not come with Manage Events, and Manage Events does not include it.
+
 ## The places list
 
 Choose **Places** in the sidebar. The list is ordered with the most-used places first. Each row shows:
