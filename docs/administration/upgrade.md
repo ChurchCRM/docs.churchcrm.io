@@ -43,9 +43,11 @@ Click **Create Backup** on the wizard's backup step. Download and keep the file 
 
 The wizard downloads the latest release from GitHub and applies it to your installation. Database migrations run automatically after the new files are in place.
 
+Starting an upgrade from 7.9.0 or later, the release file is written to disk as it downloads instead of being held in memory. An upgrade started from an earlier version still holds the whole file in memory: on a host with a low memory limit it can stop with an error, so raise the PHP `memory_limit` to at least 256 MB first (see [System Requirements](/installation/system-requirements)) or use the manual upgrade below. A new download also clears unapplied release archives older than 24 hours out of the server's temporary folder, leaving alone any file an active download or apply is using; if an older wizard has lost its archive that way, start the download again before applying.
+
 ### Step 4: Done
 
-A **Database Upgrade** page asks you to keep it open while the database is updated. When it finishes, ChurchCRM signs you out and opens the staff sign-in page at `/admin/` (after a one-step update it takes you straight back to the dashboard instead). Sign back in — you are on the new version.
+A **Database Upgrade** page asks you to keep it open while the database is updated. While the database rebuilds, anyone else who opens the site sees a calm **getting ready** page instead of an error, and their browser carries on by itself when ChurchCRM is ready. When it finishes, ChurchCRM signs you out and opens the staff sign-in page at `/admin/` (after a one-step update it takes you straight back to the dashboard instead). Sign back in — you are on the new version.
 
 ### File Integrity Check
 
@@ -214,6 +216,8 @@ The **Database Upgrade** page applies one upgrade file per page load and reloads
 Upgrading to 7.8.6 also converts the tables that hold family and person records so they can store emoji and other four-byte characters in names, addresses and notes. That conversion is one of the upgrade files, and on a large database it can add minutes to the upgrade. Keep the **Database Upgrade** page open and allow extra time for that step; the upgrade carries on with the next file when it finishes.
 
 If the page is closed or the connection drops between two files, open ChurchCRM again. Finished files are skipped and the upgrade carries on with the next one.
+
+An upgrade also tidies old records as it goes: events saved long ago with a zero date (such as `0000-00-00`) have the invalid date fields cleared automatically, before the versioned changes run. The event stays in the database. After upgrading, People, Person Listing and the Congregation Map open as before.
 
 ### "Database Upgrade Failed" — what the error means
 
