@@ -28,13 +28,13 @@ Your church sets up ChurchCRM once on hosting it controls. Your church keeps its
 
 A backup is a safety copy of your church’s information.
 
-- [ ] In ChurchCRM, open **Admin → Admin Dashboard**. Under **Database** (where ChurchCRM keeps its records), click **Backup Database**. Choose **Full Backup** to include uploaded photos, then click **Generate & Download Backup**. When the copy is ready, click the button showing its filename to download it.
+- [ ] In ChurchCRM, open **Admin → Admin Dashboard**. In the **System Info** card, click **Backup** (next to the **Database:** line). The **Backup Database** page opens. Choose **Full Backup** to include uploaded photos, then click **Generate & Download Backup**. When the copy is ready, click the button showing its filename to download it.
 - [ ] Move the downloaded file from your browser’s download folder to a secure place the church controls. ChurchCRM makes the file in a temporary folder. The copy you keep lives wherever you save it. Have the incoming volunteer find the file and check that it has today’s date and a file size greater than zero.
 - [ ] Ask your hosting company or the person who runs the server to turn on automatic copies of ChurchCRM’s records and site files. Ask how often they run, how long copies are kept, and how the church can get one back. Check the date of the last successful copy in the hosting account or ask support to confirm it. Record when you checked and who to call if you need it back.
 
 ## 4. Decide who will install updates
 
-- [ ] Name one administrator to watch for new versions and a second person to cover when they’re away. When ChurchCRM finds a new version, the download icon at the top of the screen offers **New Release** to administrators. To check manually, open **Admin → Admin Dashboard**, click **Upgrade** under **System Health**, and click **Refresh**.
+- [ ] Name one administrator to watch for new versions and a second person to cover when they’re away. When ChurchCRM finds a new version, the download icon at the top of the screen offers **New Release** to administrators. To check manually, open **Admin → Admin Dashboard**, click **Upgrade** in the **System Info** card, and click **Refresh**.
 - [ ] Choose a quiet time to update. If your church updates from inside ChurchCRM, have the administrator open **System Upgrade**, follow the on-screen checks, then use **Create Backup** and **Download Backup & Continue** before clicking **Download & Apply**. If your hosting contact installs updates for you, ask them to confirm they have a fresh safety copy before they start. Afterward, sign in and check that a familiar family record opens. [Upgrade guide](./upgrade.md)
 
 ## 5. Keep a one-page handover record
@@ -47,4 +47,4 @@ Copy these lines into the church’s files and fill them out together. Write dow
 - [ ] Where the ChurchCRM safety copy is saved, when it was last checked and by whom, and the date of the last successful automatic copy from your host.
 - [ ] Who installs updates and who covers for them, plus any open handover items and who will finish them.
 
-If you’re still setting up ChurchCRM, start with the [installation guide](../installation/index.md). If the outgoing volunteer also handles gifts, have the incoming treasurer review how the church [records gifts and prepares giving statements](../user-guide/finances.md).
+If you’re still setting up ChurchCRM, start with [Moving to ChurchCRM](../installation/moving-to-churchcrm.md). If the outgoing volunteer also handles gifts, have the incoming treasurer read [Pairing ChurchCRM with your online giving service](../user-guide/online-giving.md), which covers recording gifts from the church’s giving service and checking the totals.
