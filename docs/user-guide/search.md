@@ -19,6 +19,8 @@ The search field is in the page header. The placeholder is **Search people, fami
 | **Payments** | Check numbers and amount ranges | Finance permission required |
 | **Deposits** | Deposit id and comments | Finance permission required |
 
+A payment result opens where the payment lives: a payment that sits on a deposit opens that deposit, and a payment with no deposit opens its **Payment Details**. Payment results appear when **Search Payments** is turned on in the Quick Search settings below.
+
 ### Searching by Amount Range
 
 To find payments within a specific range, format your search as `min-max`:

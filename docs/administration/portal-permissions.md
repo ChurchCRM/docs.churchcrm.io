@@ -33,7 +33,8 @@ Some permissions are off for everyone while their part of the portal is:
 - **Volunteer**, **Manage a team** and **Decide substitute requests**, while **Show volunteering** is off on the **Permissions** tab, or Volunteer Management is not set to V2;
 - **See the church calendar**, while no calendar is switched on on the **Calendars** tab;
 - **See the member directory**, while **Show the member directory** is off on the **Directory** tab;
-- a plugin's permissions, while the plugin is turned off.
+- a plugin's permissions, while the plugin is turned off;
+- **Record my pledges** and **Pledge for the household**, while **Show giving** is off on the **Permissions** tab, or the Finance module is off.
 
 ---
 
@@ -52,6 +53,8 @@ Some permissions are off for everyone while their part of the portal is:
 | **Volunteer** | everywhere | everyone | their volunteer schedule, signing up for open places, asking for a substitute |
 | **Manage a team** | a team | team leader | run a volunteer team: positions, volunteers, schedules, staffing and headcounts |
 | **Decide substitute requests** | a team | team leader | approve or decline substitute requests for a team |
+| **Record my pledges** | a family | everyone | record, change, end and delete their own pledges on the **Pledges** tab of **My Giving**, and see the gifts toward them |
+| **Pledge for the household** | a family | head of household | record a pledge for the whole household, and see the household's gifts on the **Giving** tab |
 
 A plugin can add its own permissions; they appear in the same list with the plugin's name beside them.
 

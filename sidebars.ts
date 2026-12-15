@@ -78,6 +78,7 @@ const sidebars: SidebarsConfig = {
       items: [
         'user-guide/groups',
         'user-guide/events',
+        'user-guide/places',
         'user-guide/sunday-school',
         'user-guide/volunteers',
         {
@@ -207,6 +208,7 @@ const sidebars: SidebarsConfig = {
       type: 'category',
       label: '🔧 System Management',
       items: [
+        'administration/volunteer-handover',
         'administration/users',
         'administration/volunteer-handover',
         'administration/security',

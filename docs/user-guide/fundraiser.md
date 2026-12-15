@@ -53,6 +53,10 @@ The Fundraiser menu has two items: **Dashboard** and **Create New Fundraiser**.
 
 Fundraisers marked **Closed**, or whose End Date has passed, move to a collapsible **Archive** card at the bottom of the page. The archive card is hidden when a Status filter is applied, since the active/archive split doesn't apply to a filtered view.
 
+### Deleting a fundraiser
+
+From the fundraiser's menu on the list, choose **Delete**. If donated items are still attached to the fundraiser, ChurchCRM refuses and an alert says the fundraiser cannot be deleted while donated items remain on it. Review those items first: remove them, or give them to another fundraiser, and then delete the fundraiser.
+
 ---
 
 ## How is a fundraiser created?
@@ -143,6 +147,8 @@ On the fundraiser editor, press **Batch Winner Entry**. Select Item and Winner, 
 ## How are multiple-purchase items recorded?
 
 On the fundraiser view, click **View Buyers** and open the buyer. Enter quantities for each _Sell to Everyone_ item on their page.
+
+A multiple-purchase item counts toward the fundraiser's **Raised** total and its goal progress at quantity times the unit price, and the fundraiser overview shows the quantity, the unit price and its **Sold** status. A multiple purchase counts for as long as its buyer holds a number in that fundraiser.
 
 ---
 

@@ -63,6 +63,8 @@ The Person Listing shows active people by default, with options to view inactive
 
 You cannot deactivate the person record associated with your own signed-in account.
 
+A person's status and their family's status stay in step. If this person is their family's last active member, deactivating them (or marking them deceased, or moving them to an Inactive classification) sets the family inactive automatically, and a message tells you it happened. Setting a member of an inactive family active again reactivates the family as well — only the family, not its other people. See [Families](/user-guide/families#how-do-i-deactivate-or-reactivate-a-family).
+
 ## Pending self-registrations
 
 A person who signed up on the public registration form, and has not been approved yet, shows a **Pending review** badge on the person list and the Person View. The same badge appears on the family. Those people are omitted from the printed directory until someone with **Edit Records** approves them on [Self Registrations](/user-guide/self-registrations).
@@ -297,6 +299,34 @@ Administrators find **People Settings** under **People → Admin → People Sett
 
 Rows that involve someone with a staff account or a portal permission given to them need an administrator.
 
+## How do I merge a duplicate person?
+
+When the same person has two records — a self-registered duplicate is the common case — an administrator can merge them into the record to keep instead of deleting one and losing its history.
+
+1. Open the person you want to keep.
+2. Open **Actions** and choose **Merge a Duplicate** (administrators only).
+3. On **People → Merge Duplicate People**, the kept record is already filled in. Search for the duplicate, then choose **Compare**. Choose **Swap** if you want to keep the other record instead.
+4. Two cards show the record you keep and the one that will be removed (family, role, email, login).
+5. **Values that differ** lists each field where both records hold a different value. The kept value is selected; pick the duplicate's value where it is the right one. This covers person fields, custom fields, property values, the role in a group both people belong to, and the family role.
+6. **What moves to** the kept record lists the counts by kind: notes, attendance, group memberships, volunteer assignments, fundraiser activity, email history, the photo, and the login. It also lists the values the kept record takes because its own field is empty.
+7. Choose **Merge Records**, then confirm. You land on the kept person's page, and its timeline shows a merge note recording who merged what.
+
+Everything attached to the duplicate moves to the kept record, and the duplicate is then removed. Giving is not moved: pledges and payments belong to the family, not the person.
+
+### Starting from Duplicate Emails
+
+You can also start a merge from **People Reports → Duplicate Emails**, which lists the email addresses more than one person record shares. When two people share an address, choose **Merge Records** on that address. When three or more share one, tick the two records to merge first.
+
+A shared address is often a household sharing one inbox rather than a duplicate person — use **Fix shared emails** on that page for those instead of merging.
+
+:::caution Shared addresses and member sign-in
+When member sign-in is on, a shared email address blocks portal sign-in for the people who share it, because sign-in cannot tell which person is signing in. The Duplicate Emails page warns you about this while member sign-in is on.
+:::
+
+:::warning A merge can be blocked
+ChurchCRM refuses some merges and says why. The common blocks: the duplicate is the only member of a family that has pledges or payments (merge the families first); you are signed in as the duplicate; the duplicate's login is the owner or the last administrator; only the duplicate has a login and that login cannot sign in today; or sign-in is disabled for the duplicate and merging would disable the kept record's login — enable sign-in on the duplicate first. If anything the confirmation showed changes before you confirm, the merge also refuses and asks you to review the merge again; nothing changes.
+:::
+
 ## How do I delete a person?
 
 Leaving inactive records in the database is often preferable for historical record-keeping, but if deletion is necessary:
@@ -336,6 +366,20 @@ See the [Groups](/user-guide/groups) help topic.
 ## How do I assign a property to a person?
 
 See the [Properties](/user-guide/properties) help topic.
+
+## How do I stop ChurchCRM emailing someone?
+
+Give the person the **Do Not Email** property: open their record, choose **Add Property**, select **Do Not Email**, and click **Assign**. From then on they are left out of the **Email All** recipient list and the other church email that follows the same exclusions, including birthday greetings. Open the **Email All** list afterwards and check their name is no longer there.
+
+The property is set up for every church: it is the email exclusion property on new installations, and on upgrades where no exclusion property was chosen. A church that already excludes people with a different property keeps that choice, which is set under **Admin → Email Settings**.
+
+## External Person ID
+
+A person can carry the number they had in the system you used before, as their **External Person ID**: your church's member number for that person. Enter it, change it or clear it in the person editor; it shows on the person's record. It can be up to 50 characters, it is optional, and leading zeros are kept, so `00123` stays `00123`.
+
+Imports match on it. When you bring in a people file, match your old system's number column (whatever its heading) to **External Person ID**: rows with a new ID create new records, and a later corrected file with the same ID updates the same person instead of adding them again (see [Data Import](./data-import.md)).
+
+If an ID you type is too long, the editor refuses it and says so; shorten it and save again. In a people import, an error names the row and column whose cell supplied an overlong ID: correct that cell and upload the file again. A file refused for an overlong ID creates no records at all.
 
 ## How do I add a note to a person?
 

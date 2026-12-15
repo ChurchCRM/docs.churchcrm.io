@@ -9,11 +9,23 @@ A fresh ChurchCRM opens the setup wizard: one page, **Install ChurchCRM**, with 
 
 The page checks your server as it opens: the software ChurchCRM needs, permission to save settings and photos, and that the ChurchCRM files match the release. It shows the web address ChurchCRM will open at; change it only if people will use a different address than the page you are on.
 
+The page also has a **Language** field. It starts with the best supported match for your browser's language preferences, and you can change it before you click **Install**. Changing it reloads the wizard in the language you chose and keeps the database and website values you already entered. The language you choose is the one the first sign-in page uses, and it becomes the church's default language.
+
+The messages from the server checks and the release check follow the language the wizard is showing. If your host cannot use that language for setup, they appear in English instead. A few technical check names, such as `PHP memory_limit`, stay as written.
+
 Under **Connect your database**, create a MySQL or MariaDB database in your hosting control panel first (in cPanel: **MySQL Databases**), then copy its details into the form. ChurchCRM runs on MySQL 8.0+ and MariaDB 10.6+; MySQL 8.4+ and MariaDB 10.11+ are the supported versions.
 
 When you click **Install**, ChurchCRM tests the database connection before it saves anything. If something is wrong — a detail that does not connect, a file it cannot write, a field that is missing — the page says in plain language what is wrong and what to do about it, one sentence for each thing to fix. Nothing is installed until the test passes, so you can correct the details and click **Install** again.
 
 If your host's database is older than the supported versions (MySQL 8.4 / MariaDB 10.11) but at least MySQL 8.0 / MariaDB 10.6, the wizard shows **Database out of support**: the database no longer receives security fixes, and the install continues without asking you to acknowledge it. Afterward, admins see the warning in the notification center with a red badge; an admin can dismiss it for their own account, and it clears for everyone when the database is upgraded. A database older than MySQL 8.0 / MariaDB 10.6 cannot install.
+
+**Install** stays unavailable while the server checks are still running. If a check fails, the wizard stops, names the checks that failed, and only goes ahead when you confirm you want to continue anyway; fixing the problem and reloading the page is usually the better choice. For a language problem, open **Server → Details → Server Language Support**: if the language you chose is missing, ask your web host to install support for it, or choose another language. If ChurchCRM cannot check language support at all, ask the host to look in the server error log.
+
+### If the wizard stops you
+
+- **Setup is already complete.** You may still have an old setup tab open from before the install finished. A repeat submission leaves the install exactly as it was. Close the old tab and use **Go to sign in** with the account you already have.
+- **The wizard asks for a refresh.** The form belongs to the browser session that opened it, so an old or copied page cannot submit an install. Reload the wizard, enter the database details again, and submit from the same browser.
+- **The wizard opens in English even though you chose another language.** The language files may be missing or unreadable on the server. The wizard carries on in English and can still show the server, permissions and release checks. If **Install** then reports missing or changed files, put back the official release files, make sure the web server can read them, and try setup again.
 
 ## First-Run Setup Flow
 
@@ -21,7 +33,7 @@ After the setup wizard completes and you log in for the first time, ChurchCRM as
 
 ### Step 1: Change Your Password
 
-The default admin account uses the temporary password `changeme`. On first login you are immediately redirected to the **Change Password** page. Choose a strong password — you cannot skip this step.
+The default admin account uses the temporary password `changeme`. On first login you are immediately redirected to the **Change Password** page. Choose a strong password — you cannot skip this step. Mistyping the current password on this required first change does not count toward the sign-in lockout, so the only account on a new install cannot lock itself out here. On the regular password form later, a mistyped current password does count toward the lockout, and the form tells you how many minutes to wait when too many attempts block a change for a while.
 
 ### Step 2: Choose How to Start
 
