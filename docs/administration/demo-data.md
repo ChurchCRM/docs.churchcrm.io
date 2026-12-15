@@ -32,6 +32,17 @@ Demo mode also turns on anonymous usage statistics (PostHog) and Google Analytic
 
 While the sample is loaded, every staff page shows a yellow banner: **You're exploring ChurchCRM with demo data.** It stays until you start fresh, so nobody mistakes the sample for your church. The Setup Dashboard shows **You're exploring demo data** with **Keep exploring** and **Start Fresh**.
 
+## Exploring the sample
+
+The sample is a working church, not a handful of test records: more than 300 families and 700 people, with their groups, events, serving teams and giving in place. Places to start:
+
+- **The congregation.** Open the **People** dashboard, the **Family Listing**, and the **People Directory** report to browse the households, and the congregation map to see them across Kansas City. Sample people and families carry the numbers they would have had in an old system: open a person's record to see their **External Person ID**, or a family's record for its **External Family ID**. The Welcome Team leader is one example: a roster member with an external ID and no email address.
+- **The Member Portal.** The import turns on **Login as Person**: from any sample member's **Actions** menu you can open their portal as them, with no email needed. Try a member with giving to see **My Giving** and their statements, a member on a serving team to see their assignments, and the sample **Directory**.
+- **Giving.** The sample holds two complete fiscal years of giving plus the current year, across the operating, missions, building and benevolence funds, with donation envelopes in use. Open the **Finance Dashboard**, the **Pledge Dashboard** fund summary, any weekly deposit, and a household's year-end giving statement.
+- **Attendance and calendars.** Open **People Reports → Attendance**, set the range to the last 12 weeks and choose **Church Service** for weekly attendance and individual percentages; choose **Sunday School** and a class group for a class roster. On the **Calendar**, browse the **Church Events**, **Sunday School** and **Youth Ministry** calendars for recurring services and group meetings alongside one-off events.
+- **Serving teams.** On the **Volunteer Dashboard**, find staffed shifts and open positions, open a team roster to see its qualified volunteers, and open a completed shift to see who served.
+- **The fundraiser.** Open **Fundraiser → Christmas Bazaar** to see sold and open auction lots and the registered buyers, and open a buyer's statement to see their purchases, including multiple-purchase items.
+
 ## If the import fails
 
 The dialog shows **Import failed** and the confirm button becomes **Force Import**. The note under that button says a force import may create duplicate data. Do not use **Force Import** on a database you need to keep. Take a backup, then either try again on a fresh installation or reset the database first.
