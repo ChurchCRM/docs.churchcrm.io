@@ -69,6 +69,12 @@ Each Sunday School class has a dedicated dashboard showing:
 
 The printed class list includes each student's [custom fields](/user-guide/custom-fields) — for example an allergy or T-shirt size your church records as a person custom field — so the sheet a teacher keeps carries the details the office recorded, not just names.
 
+The class list and the photo book print birthdays in your church's language: the month names are written out in that language, and the dates follow your church's birthday date patterns. In a French church, a class list shows a stored birthday as, for example, *12 mai 1980* when the year is shown, and *12 mai* when no birth year is recorded; the photo book always uses the no-year form. The all-classes photo book also opens for a family with no home phone number: the phone line is simply left off that family's page.
+
+## Birthdays on the class page
+
+The class page has a **Birthdays** card: the twelve months with a count for each, and the names and dates for the month you pick. A cake marker sits beside each student and teacher whose birthday falls in the next 7 days, so the class can plan a card or a song. Teachers appear in a compact two-column list on the same card.
+
 ## Contacting the class
 
 There is no **View Members** action and no **Compose Message** button.
