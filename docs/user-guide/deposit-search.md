@@ -149,6 +149,8 @@ CSV columns (one row per payment, not per deposit):
 
 **CSV**, **OFX**, and **PDF** are bulk buttons on this search page. Select one or more deposits, then click the button. They are not on the deposit editor.
 
+Exporting a deposit with no payments in it reports an error instead of producing an empty file. If your browser blocks the bank-slip PDF's preview tab, the same PDF downloads as a file instead, so the slip is never lost.
+
 On the editor, **Generate Report** downloads the PDF deposit form for the deposit you have open.
 
 ---
