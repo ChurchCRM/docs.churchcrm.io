@@ -6,7 +6,7 @@ sidebar_position: 1
 
 # Installation
 
-Use [One-Click Install (Softaculous)](/installation/softaculous) on shared hosting with Softaculous. On a VPS or managed container host, use the [official Docker image and production Compose stack](/installation/docker). If your shared host has cPanel without Softaculous, use the [cPanel guide](/installation/cpanel-shared-hosting).
+Use [One-Click Install (Softaculous)](/installation/softaculous) on shared hosting with Softaculous. If you would rather not run a server at all, [PikaPods](/installation/pikapods) sets ChurchCRM up for you as managed hosting. On a VPS or managed container host, use the [official Docker image and production Compose stack](/installation/docker). If your shared host has cPanel without Softaculous, use the [cPanel guide](/installation/cpanel-shared-hosting).
 
 ## System Requirements
 
@@ -21,6 +21,7 @@ Choose the path that matches your hosting setup:
 | Method | Best for |
 |--------|---------|
 | **[One-Click Install (Softaculous)](/installation/softaculous)** | Shared hosting with cPanel, Plesk, or DirectAdmin — easiest option |
+| **[PikaPods](/installation/pikapods)** | Managed one-click hosting: no server to run, updates and backups handled for you |
 | **[Docker](/installation/docker)** | VPS or managed container hosting with Docker Compose |
 | **[cPanel Shared Hosting](/installation/cpanel-shared-hosting)** | cPanel hosts without Softaculous — manual file upload |
 | **[Self-Hosted on Your Own Server](/installation/self-hosted)** | Overview for VPS, cloud, or on-premise servers — start here, then pick your OS |
