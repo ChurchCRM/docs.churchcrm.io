@@ -17,7 +17,7 @@ If your church has no one to look after a server, PikaPods is a simple way to ge
 
 - **Setup:** ChurchCRM is installed for you. There are no files to upload and no database to create.
 - **Updates:** PikaPods tests each new ChurchCRM release before it reaches your copy, then updates you.
-- **Backups:** a nightly backup is saved to storage you control.
+- **Backups:** you connect your own storage once and turn on daily backups, and a backup is then saved there every night, in storage you control.
 - **Your web address:** you can use your own domain name, with a free security certificate (HTTPS) included.
 
 ## Start ChurchCRM on PikaPods
