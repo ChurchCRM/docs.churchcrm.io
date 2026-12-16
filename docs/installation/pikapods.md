@@ -25,7 +25,7 @@ If your church has no one to look after a server, PikaPods is a simple way to ge
 1. Open the [ChurchCRM page on PikaPods](https://www.pikapods.com/apps/churchcrm).
 2. Choose **Run ChurchCRM** and create your PikaPods account.
 3. Pick the region closest to your church (United States or Europe) and start your pod.
-4. When it is ready, open your ChurchCRM address and sign in as **Admin**, using the admin password shown in your pod's settings on PikaPods. There is no setup wizard to run: the database is already connected and your Admin account is already created.
+4. When it is ready, go to your ChurchCRM address with `/admin/` added at the end and sign in as **Admin**, using the admin password shown in your pod's settings on PikaPods. There is no setup wizard to run: the database is already connected and your Admin account is already created.
 
 ## After installation
 
