@@ -25,6 +25,7 @@ const sidebars: SidebarsConfig = {
         'installation/system-requirements',
         'installation/database-setup-troubleshooting',
         'installation/softaculous',
+        'installation/pikapods',
         'installation/cpanel-shared-hosting',
         'installation/self-hosted',
         'installation/ubuntu',
