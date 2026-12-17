@@ -55,7 +55,7 @@ Fundraisers marked **Closed**, or whose End Date has passed, move to a collapsib
 
 ### Deleting a fundraiser
 
-From the fundraiser's menu on the list, choose **Delete**. If donated items are still attached to the fundraiser, ChurchCRM refuses and an alert says the fundraiser cannot be deleted while donated items remain on it. Review those items first: remove them, or give them to another fundraiser, and then delete the fundraiser.
+From the fundraiser's menu on the list, choose **Delete**. If donated items are still attached to the fundraiser, ChurchCRM refuses and an alert says the fundraiser cannot be deleted while donated items remain on it. Buyer numbers block deletion in the same way: while buyer numbers remain on the fundraiser, it cannot be deleted. Review those items first: remove them, or give them to another fundraiser, and remove the buyer numbers, and then delete the fundraiser.
 
 ---
 

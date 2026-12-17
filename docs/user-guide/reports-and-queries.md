@@ -155,14 +155,14 @@ Every report has the **Classification** filter. The table lists only the additio
 | Report | Returns | Extra filters |
 |--------|---------|---------------|
 | **Person by Property** | People assigned the chosen property | **Property** |
-| **Birthdays** | People whose birthday falls in the month | **Month** |
+| **Birthdays** | People whose birthday falls in the month; deceased people are left out | **Month** |
 | **Membership Anniversaries** | People whose membership date falls in the month. It is not limited to Members; pick the classifications you want | **Month** |
 | **Volunteers** | Volunteers for one opportunity | **Volunteer Opportunity** |
 | **Volunteers for Two Opportunities** | People who volunteer for both chosen opportunities | **First** and **Second Volunteer Opportunity** |
-| **Recent Friends** | Friends who signed up in the last N months | **Months** (1–24) |
+| **Recent Friends** | Friends who signed up in the last N months; deceased people are left out | **Months** (1–24) |
 | **Missing People** | People who did not attend the chosen events. For one finished event whose groups are linked, the event page has its own [Did Not Attend](./events.md#people-who-did-not-attend) list of those group members | **Events** (multi-select) |
 | **Wedding Anniversaries** | People whose family wedding date falls in the month | **Month** |
-| **Birthdays & Anniversaries** | Birthdays and wedding anniversaries for the month in one list, with a **Type** column | **Month** |
+| **Birthdays & Anniversaries** | Birthdays and wedding anniversaries for the month in one list, with a **Type** column; deceased people are left out of the birthday rows | **Month** |
 
 Wedding Anniversaries and Birthdays & Anniversaries list **one anniversary row per spouse**. **Print Labels** prints one label per couple. See [Print Labels on People Reports](#print-labels-on-people-reports). Families with no wedding date are not included.
 
