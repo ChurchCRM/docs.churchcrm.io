@@ -28,9 +28,18 @@ Demo mode also turns on anonymous usage statistics (PostHog) and Google Analytic
 - **Import a practice spreadsheet.** Open **Admin → Get Started → Import from a Spreadsheet** and choose **Download CSV Template**. A CSV is a spreadsheet saved as a plain-text file. Choose the downloaded file with its fictional rows, then click **Upload CSV**. Check that the name columns match the right fields, click **Import Data**, and read the **People**, **Families**, and **Skipped** counts. Use **View People** to find the new records. Each import adds new people, so importing the same rows again creates duplicates. See [Import from a Spreadsheet](../user-guide/data-import.md).
 - **Preview a giving statement.** Open **Finance → Financial Reports** and choose **Giving Statements** under **Giving Reports**. Set **Report Start Date** and **Report End Date** to cover the previous calendar year, when the demo includes a full year of sample gifts. Leave the family and fund filters open for the first try. Click **Preview** to see the family count, payment count, and total. Choose **Download PDF** to see the letters. Keep the sample statements for practice only. If the preview is empty with that date range and no filters, the sample gifts may not have loaded. [Start fresh](#start-fresh) before loading the demo again. See [Giving Statements](../user-guide/finances.md#giving-statements).
 
-## Demo mode
+The demo turns off outgoing email and enables sample Member Portal sign-ins.
 
-While the sample is loaded, the notification center in the top bar shows a notice: **You're exploring ChurchCRM with demo data.** It stays until you start fresh, so nobody mistakes the sample for your church. The Setup Dashboard shows **You're exploring demo data** with **Keep exploring** and **Start Fresh**.
+## Exploring the sample
+
+The sample is a working church, not a handful of test records: more than 300 families and 700 people, with their groups, events, serving teams and giving in place. Places to start:
+
+- **The congregation.** Open the **People** dashboard, the **Family Listing**, and the **People Directory** report to browse the households, and the congregation map to see them across Kansas City. Sample people and families carry the numbers they would have had in an old system: open a person's record to see their **External Person ID**, or a family's record for its **External Family ID**. The Welcome Team leader is one example: a roster member with an external ID and no email address.
+- **The Member Portal.** The import turns on **Login as Person**: from any sample member's **Actions** menu you can open their portal as them, with no email needed. Try a member with giving to see **My Giving** and their statements, a member on a serving team to see their assignments, and the sample **Directory**.
+- **Giving.** The sample holds two complete fiscal years of giving plus the current year, across the operating, missions, building and benevolence funds, with donation envelopes in use. Open the **Finance Dashboard**, the **Pledge Dashboard** fund summary, any weekly deposit, and a household's year-end giving statement.
+- **Attendance and calendars.** Open **People Reports → Attendance**, set the range to the last 12 weeks and choose **Church Service** for weekly attendance and individual percentages; choose **Sunday School** and a class group for a class roster. On the **Calendar**, browse the **Church Events**, **Sunday School** and **Youth Ministry** calendars for recurring services and group meetings alongside one-off events.
+- **Serving teams.** On the **Volunteer Dashboard**, find staffed shifts and open positions, open a team roster to see its qualified volunteers, and open a completed shift to see who served.
+- **The fundraiser.** Open **Fundraiser → Christmas Bazaar** to see sold and open auction lots and the registered buyers, and open a buyer's statement to see their purchases, including multiple-purchase items.
 
 ## If the import fails
 
