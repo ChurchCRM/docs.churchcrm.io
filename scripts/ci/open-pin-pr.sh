@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
-# Open the pull request that moves crm-release.json to LATEST.
-# Writes number to GITHUB_OUTPUT when that file is set.
+# Stage the branch that moves crm-release.json to LATEST and print the pull
+# request Hazel must open for it. This script never opens a pull request.
+# Writes number to GITHUB_OUTPUT when that file is set and a pull request
+# for the branch is already open.
 set -euo pipefail
 
 : "${GH_TOKEN:?GH_TOKEN is required}"
@@ -29,22 +31,5 @@ else
   git push origin "HEAD:refs/heads/${branch}"
 fi
 
-cat > /tmp/pin-pr.md <<EOF
-## Summary
-
-- Move \`crm-release.json\` to **${LATEST}**.
-- CI and the live site download OpenAPI specs from tag \`${LATEST}\`, not from \`master\`.
-- After this merges, \`v${LATEST}\` and \`release/${LATEST}\` point at the published docs commit.
-
-Merge this before product-doc pull requests milestoned Current.
-EOF
-
-url=$(gh pr create --base main --head "$branch" \
-  --title "Publish docs for ChurchCRM ${LATEST}" \
-  --milestone "${MILESTONE:-Current}" \
-  --body-file /tmp/pin-pr.md)
-number=${url##*/}
-echo "Opened pin pull request #$number"
-if [ -n "${GITHUB_OUTPUT:-}" ]; then
-  echo "number=$number" >> "$GITHUB_OUTPUT"
-fi
+echo "::notice::Hazel: open the API pin pull request — head: ${branch}, base: main, title: \"Publish docs for ChurchCRM ${LATEST}\", milestone: ${MILESTONE:-Current}. Body: Move crm-release.json to ${LATEST}; CI and the live site download OpenAPI specs from tag ${LATEST}, not from master; after it merges, v${LATEST} and release/${LATEST} point at the published docs commit; merge this before product-doc pull requests milestoned Current."
+echo "Staged pin branch ${branch} for ChurchCRM ${LATEST}."
