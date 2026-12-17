@@ -16,6 +16,12 @@ Use a fresh installation or a separate practice copy you can erase. The demo add
 
 Open **Notifications** in the top bar to check for **You're exploring ChurchCRM with demo data.** If you return to the **Setup Dashboard**, choose **Keep exploring** to go back to the People dashboard.
 
+The **Import Demo Data** dialog lists what the sample includes: families, people and groups; events and calendars; Sunday School classes; volunteer ministries; and donation funds, pledges and giving records.
+
+The import turns on every module the sample uses: Finance, Fundraiser, Events, Sunday School, and the Member Portal's calendar, volunteering pages and member directory. It turns on member sign-in and **Login as Person**, so you can open any sample member's portal from the person's **Actions** menu without email. It turns off sending email, because a new installation has no mail server yet.
+
+Demo mode also turns on anonymous usage statistics (PostHog) and Google Analytics, so the ChurchCRM team can see how people explore the product. The import dialog says so. Start Fresh turns both off with every other setting.
+
 ## Practice with fictional records
 
 - **Find a family.** In **Search people, families, groups…** at the top, type `Garcia`. Open a family from the results and look at how the household and its members are linked. Try changing a phone number on the practice copy and opening the family again to check it. Search for `Angels class` to see how a Sunday School group lists teachers and students.
