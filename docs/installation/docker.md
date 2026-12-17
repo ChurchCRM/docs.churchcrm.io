@@ -273,6 +273,13 @@ archive. Know what it is before relying on it:
 
 - It is **not encrypted**. It contains your complete member database and every
   photo. The UI itself tells you to encrypt it with GPG or 7-Zip.
+- On installs that run the image with `CHURCHCRM_PERSISTENT_DATA=1` (the
+  Compose stack on this page does not), a Full Backup reaches further: it
+  includes every upload under `Images/` that sits behind the persistent-disk
+  links — person and family photos, the church logo, letterhead and tax
+  signature images. Restoring it writes those files back onto the persistent
+  disk, clears only image files, and leaves the links and their `.htaccess`
+  guards in place.
 - It is written to the container's `/tmp`, which does not survive container
   replacement. Download it immediately.
 - It does **not** include `Include/Config.php`.

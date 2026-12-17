@@ -89,6 +89,7 @@ ChurchCRM creates the account with a random password and does not show that pass
 - Users must change their password at first login when the account was created with the random password.
 - Users must change their password after **Reset Password via Email**.
 - Users are **not** forced to change their password when an administrator uses **Change Password**.
+- **Every password change ends the account's other sessions.** When a user changes their own password, the session they are using stays signed in. When an administrator resets the password, or the user resets it through the emailed link, every session ends, and the user signs in again on each device.
 
 When a user changes their own password, the form shows a strength meter as they type and advises on weak passwords; a password that meets the minimum length is still accepted — the meter is guidance, not a second rule.
 

@@ -28,6 +28,8 @@ All endpoints under `/public/*` are accessible without an API key. This is inten
 
 Use `POST /public/user/login` with your ChurchCRM credentials to receive an `apiKey`. Use this key in the `x-api-key` header for all [Private API](/api/private) calls.
 
+If the account must change its password, or its deadline to set up two-factor authentication has passed, this returns `403` and no `apiKey`, even with the correct credentials — and the account's existing API key is refused with `403` too. Both work again once the user signs in on the web and completes the step they were asked for.
+
 ## Self-registration
 
 Registration endpoints are only active when **Self-registration is enabled** in the **People Settings** panel. To enable it:
