@@ -32,6 +32,10 @@ You can optionally add extra roles (e.g., "Assistant Teacher", "Substitute") usi
 
 With [Volunteer Management (v2)](./ministries/index.md) on, a ministry that provides teachers for Sunday School can link one of its teams to a class. From then on the class's teachers are managed in the ministry: everyone qualified for a position of that team is a **Teacher** of the class. The class page says *"Teachers of this class are managed in Ministries → … → …"* (with an **Open the ministry** link for those who may manage it), and teacher changes are refused here. Students are added and removed on the class page as before. See [Linking a team to a Sunday School class](./ministries/ministries-teams-positions.md#linking-a-team-to-a-sunday-school-class).
 
+## Choosing the roster columns
+
+The **Students** card on a class page has a **Columns** dropdown in its header. Tick or clear **Grade**, **Age**, **Mobile**, **Email**, **Father** and **Mother** to show or hide those columns; **Name** and the row actions always stay. A change takes effect straight away and is saved to your account, so the same columns show on every class page, and on another computer when you sign in. The card's **CSV** and **Print** buttons include only the columns you kept, so a printed roster matches what you chose on screen.
+
 ## Filling a class by grade
 
 If you record [school grades](/user-guide/school-grades), next year's class starts from a range of grades:
@@ -64,6 +68,12 @@ Each Sunday School class has a dedicated dashboard showing:
 ## Printing the class list
 
 The printed class list includes each student's [custom fields](/user-guide/custom-fields) — for example an allergy or T-shirt size your church records as a person custom field — so the sheet a teacher keeps carries the details the office recorded, not just names.
+
+The class list and the photo book print birthdays in your church's language: the month names are written out in that language, and the dates follow your church's birthday date patterns. In a French church, a class list shows a stored birthday as, for example, *12 mai 1980* when the year is shown, and *12 mai* when no birth year is recorded; the photo book always uses the no-year form. The all-classes photo book also opens for a family with no home phone number: the phone line is simply left off that family's page.
+
+## Birthdays on the class page
+
+The class page has a **Birthdays** card: the twelve months with a count for each, and the names and dates for the month you pick. A cake marker sits beside each student and teacher whose birthday falls in the next 7 days, so the class can plan a card or a song. Teachers appear in a compact two-column list on the same card.
 
 ## Contacting the class
 

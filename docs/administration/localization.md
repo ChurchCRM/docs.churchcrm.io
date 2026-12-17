@@ -23,6 +23,14 @@ When an unauthenticated user visits ChurchCRM (e.g., the login page), the applic
 
 Each person can set their own language under the user menu, **Change Settings → Localization**. That choice overrides the church-wide language.
 
+### The language saved at sign-in
+
+When an account with no saved language signs in (staff or Member Portal), ChurchCRM saves the browser's highest-ranked language that it supports as that account's language. From then on the saved language wins: signing in from a browser set to another language does not change it. An account set to **Church default** follows the church's language as it changes instead. A browser that offers only languages ChurchCRM does not support leaves the account on the church's language, until a supported language arrives or the person chooses one.
+
+### The language of printed reports
+
+Printed reports follow the church, not the person holding the mouse. PDF reports, such as giving statements and receipts, are written in the church's language and use the date and number formats set on this page, while the screens around them use each person's own language. So a treasurer whose account is in French, preparing statements for an English-language church, downloads English statements: set the language and formats your congregation expects here, once, and every PDF comes out that way.
+
 ---
 
 ## Date & Time Formats

@@ -85,6 +85,11 @@ TOTP code or a recovery code:
      -d '{"userName":"admin","password":"secret","otp":"123456"}'
 ```
 
+If the account must change its password, or its deadline to set up two-factor
+authentication has passed, the exchange returns `403` and no `apiKey`, even with the
+correct password. Have the user sign in on the web and finish the step they were asked
+for first; the exchange works again afterwards.
+
 ---
 
 ## Token Scopes
@@ -97,6 +102,14 @@ Individual endpoints are gated by role (Finance, Admin, EditRecords, DeleteRecor
 ManageGroups, AddEvents). Calling one your account lacks returns `403`, so a
 client should treat a `403` as "this feature is unavailable to this user" rather than an
 error. Retrying will not help — tokens are static.
+
+A different `403` means the account itself is being held at a step it must finish
+first. While a user still has to change their password (for example after a reset), or
+their deadline to set up two-factor authentication has passed, their existing API key
+is refused with `403` on every call — and [getting a token
+programmatically](#getting-a-token-programmatically) returns `403` with no key, even
+with the correct username and password. Both work again as soon as the user signs in
+on the web and completes the step they were asked for.
 
 ---
 

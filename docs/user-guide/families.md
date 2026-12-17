@@ -19,13 +19,15 @@ Every Person should belong to a family.
 
 ## Step-by-step: Adding a Family
 
-1. Go to **People** → **Add New Family**.
-2. Enter the **Family Name**.
-3. Enter the shared **Address**, **City**, **State**, **ZIP**, **Country**. If the family's mail goes somewhere else (a PO Box, for example), expand **Second Address (optional)** and see [Second Address and Mailing Address](#second-address-and-mailing-address).
-4. Enter **Home Phone**. There is no family email: after saving, add each person's own email on their person record.
-5. The form starts with four family-member rows. **Add Another Family Member** appends another row. There is no limit of 10. Enter a first name for each person you are adding; enter a last name only when it differs from the family name.
-6. Set **Classification** for each person (Member, Guest, etc.), and a **Grade** for each child if you track [school grades](/user-guide/school-grades).
-7. Click **Save**.
+Adding a family is a guided flow: it walks you through the household and its members in order and creates the people's records as you go, instead of a family first and its members one by one afterwards.
+
+1. Go to **People** → **Add New Family**, or use the floating **Add Family** button.
+2. Enter the household: the **Family Name**, the shared **Address**, **City**, **State**, **ZIP**, **Country**, and **Home Phone**. If the family's mail goes somewhere else (a PO Box, for example), expand **Second Address (optional)** and see [Second Address and Mailing Address](#second-address-and-mailing-address). There is no family email: each person's own email goes on their person record.
+3. Add the members. Enter a first name for each person; enter a last name only when it differs from the family name. Set **Classification** for each person (Member, Guest, etc.), and a **Grade** for each child if you track [school grades](/user-guide/school-grades).
+4. Add anything else you already know: groups, properties and notes. You only see the ones your permissions let you change.
+5. Review the household and its members, then create the family. The new family record opens, so you can check it straight away.
+
+To change anything the flow did not ask about, open the family and use the full editor from its page.
 
 > **Tip:** Family members share address and phone. Enter them once on the family record — individual persons inherit them unless you override on the person record. Email is each person's own and is never inherited.
 
@@ -39,6 +41,30 @@ Every Person should belong to a family.
 4. Press _Save_ when the form is complete.
 
 To make a family for a person who is already in ChurchCRM and has no family, see [How do I convert a person to a family?](/user-guide/persons#how-do-i-convert-a-person-to-a-family)
+
+## External Family ID
+
+A family can carry the number it had in the system you used before, as its **External Family ID**. Open the family in the full editor to enter it or clear it; it also shows on the family page. It can be up to 50 characters, and leading zeros are kept, so `00123` stays `00123`. Imports match on it: a row whose External Family ID belongs to an active family updates that family, and a row with a new ID can start a new family (see [Data Import](./data-import.md)).
+
+## How do I merge two families that are the same household?
+
+When the same household was recorded twice, an administrator can combine the two records into the one you keep: open **Admin → People → Merge Duplicate Families**.
+
+1. Choose the duplicate family and the family to keep.
+2. Where the two records disagree, choose which value survives.
+3. Read the confirmation before you commit. A merge cannot be undone.
+
+The members, giving and envelope numbers, notes and family custom fields of the duplicate move to the family you keep, and the kept family's timeline gains a note recording the merge. If instead two records are for the same person, use [Merge Duplicate People](./persons.md#how-do-i-merge-a-duplicate-person) on the person records.
+
+## Related Families
+
+Two family records can be linked as related families: for example, a married son's household and his parents' household. The link shows the connection between the two families without moving anyone and without merging the records.
+
+The **Related Families** card on the family page shows the families linked to this one. A user with Edit Records can click **Add Related Family**, search for the other family, and choose the type that describes it: **Parent Family**, **Child Family**, **Sibling Family**, **Extended Family**, **Previous Household**, **New Household**, or **Other**.
+
+The link appears on both family pages, and the other family shows the matching reverse type: a family linked as a Parent Family sees this one as its Child Family, and a Previous Household pairs with a New Household. Removing the link on either family's page removes it from both.
+
+For developers: related families are managed through the API with `GET` and `POST` on `/api/family/{id}/relationships` and `DELETE` on `/api/family/{id}/relationships/{relationshipId}`.
 
 ## How do I view a family?
 
@@ -153,7 +179,7 @@ Family View uses the same timeline chips as a person: **Notes**, **Events**, and
 
 The finance section on a Family profile defaults to the **current fiscal year**. Use the fiscal-year pills to switch to a historical fiscal year for which that family has financial data, or select **All Time** to view the family's complete pledge and payment history.
 
-The selected fiscal year is applied by the server, so the totals and records shown are scoped to that fiscal year rather than simply hiding rows in the browser. Your church's fiscal-year start month is configured under **Admin → Finance Settings → Deposits & Payments**.
+The selected fiscal year is applied by the server, so the totals and records shown are scoped to that fiscal year rather than simply hiding rows in the browser. Your church's fiscal-year start month is configured under **Admin → System Settings → Finance**.
 
 ---
 
@@ -190,7 +216,11 @@ A family with donations on record can't be deleted until its donations are moved
 
 1. Open the family.
 2. Open **Actions** and choose **Set Inactive** (or **Set Active** for an inactive family). It is there for users with **Edit Records**.
-3. Confirm in the dialog. Cancelling or pressing Escape changes nothing.
+3. Confirm in the dialog. The dialog says what else will change, because a family's status and its people's status stay in step. Cancelling or pressing Escape changes nothing.
+
+Setting a family inactive also deactivates its active people. Setting it active again reactivates its living, deactivated people (the other people are not changed in any other way).
+
+A family is also set inactive automatically when its last active person stops being active: marked deceased, deactivated, or moved to an Inactive classification. The family timeline records this as *"Family set inactive automatically: no active members remain."* Reactivating one member of an inactive family reactivates the family too.
 
 An inactive family shows *"This Family is Inactive"* at the top of its page. Its members can't sign in to the [Member Portal](/user-guide/member-portal) until the family is active again.
 

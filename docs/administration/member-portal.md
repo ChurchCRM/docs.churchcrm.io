@@ -42,6 +42,7 @@ Member sign-in on or off, who may sign in, and how long codes, sessions and devi
 | Setting | What it does | Default |
 |---------|--------------|---------|
 | **Let members sign in with their email** | Members sign in at `/portal/login` with an emailed code or link. It can only be turned on while ChurchCRM can send email; until then the switch is grayed out and the tab says why, with a **Set up email** link. Turning it on or off asks first. | Off |
+| **Home page opens** | Where your plain ChurchCRM address takes a signed-out visitor: **Sign-in choices** (the chooser at `/session/`), **Congregation login** (`/portal/login`) or **Staff login**. Grayed out while member sign-in is off, and the address then shows the chooser. See [The web root](./member-sign-in.md#staff-sign-in-at-admin). | Sign-in choices |
 | **Family Roles** | Which family roles may sign in, plus **No family role**. | Head of Household, Spouse |
 | **Classifications** | Which classifications may sign in, each with its number of active people, plus **Unassigned**. *"This is where you decide about guests."* | None |
 | **Minimum age** | Youngest age that may sign in. 0 means no age rule. Without a birth date, only a head of household or spouse qualifies. | 13 |
@@ -74,12 +75,13 @@ Lists of the people member sign-in applies to, each paged and searchable, with a
 
 ### Permissions
 
-Every portal permission, core and plugin, with what it **Applies to**, who it is **Given to**, its **Status**, and how many **People** hold it. The **What members can use** panel at the top holds two switches:
+Every portal permission, core and plugin, with what it **Applies to**, who it is **Given to**, its **Status**, and how many **People** hold it. The **What members can use** panel at the top holds three switches:
 
 | Setting | What it does | Default |
 |---------|--------------|---------|
 | **Let members edit birthdays** | Members can see and change their own birthday on **Profile**. Off, the field is neither shown nor accepted. | Off |
 | **Show volunteering** | Members get **Volunteering** and team leaders **My Teams**. Only has an effect when your church uses Volunteer Management v2. | On |
+| **Show giving** | Members get a **Pledges** tab on **My Giving**, where they record, change and end their own pledges, alongside the gifts list and statements on the **Giving** tab. Only has an effect while the Finance module is on. | Off |
 
 See [Portal permissions](./portal-permissions.md).
 

@@ -57,4 +57,23 @@ https://your-server.com/api
 
 Replace `your-server.com` with your ChurchCRM hostname.
 
+## Calendar events on a user calendar
+
+List the events pinned to one user calendar:
+
+```http
+GET /api/calendars/{id}/events
+```
+
+Two optional query bounds narrow the list:
+
+- `start` keeps events that end on or after the start of that date.
+- `end` is exclusive: it keeps events that start before that date. For a single day, pass the following date as `end`.
+
+```http
+GET /api/calendars/{id}/events?start=2026-12-01&end=2027-01-01
+```
+
+The results are the events that overlap the range you asked for. Leave both bounds off to list every event on the calendar. A range with no matching events returns an empty list (`[]`).
+
 

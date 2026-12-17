@@ -15,7 +15,7 @@ ChurchCRM provides a complete Docker-based development environment that includes
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/) (includes Docker Compose)
 - [Git](https://git-scm.com/)
 - [Node.js 24+](https://nodejs.org/)
-- **PHP 8.4+** with extensions: `bcmath`, `curl`, `fileinfo`, `filter`, `gd`, `gettext`, `iconv`, `mbstring`, `mysqli`, `PDO`, `pdo_mysql`, `session`, `sodium`, `zip`, `zlib`
+- **PHP 8.4+** with extensions: `bcmath`, `curl`, `fileinfo`, `filter`, `gd`, `gettext`, `iconv`, `mbstring`, `PDO`, `pdo_mysql`, `session`, `sodium`, `zip`, `zlib`
   - Ubuntu/Debian example: `sudo apt-get install php php-bcmath php-curl php-gd php-gettext php-mbstring php-mysql php-sodium php-zip`
   - Note: package names may vary slightly by distribution/repository.
 - [Composer](https://getcomposer.org/) (PHP dependency manager)

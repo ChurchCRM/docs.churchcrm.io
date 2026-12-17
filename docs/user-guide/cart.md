@@ -45,7 +45,7 @@ To add all people assigned to a Group:
 
 There is no **Groups → Cart to Group** menu item.
 
-On the Cart page, **To Group** asks you to pick a group and a role, then posts `cart/emptyToGroup`. That moves everyone in the cart into the group and empties the cart.
+On the Cart page, **To Group** asks you to pick a group and a role, then posts `cart/emptyToGroup`. That moves everyone in the cart into the group and empties the cart. If the group or role list fails to load, the dialog closes and the error is shown, with nobody moved: fix the problem and open **To Group** again, with the cart exactly as it was.
 
 To make a new group from the cart, open `/groups/cart/add` and click **Create Group + ADD Cart**.
 

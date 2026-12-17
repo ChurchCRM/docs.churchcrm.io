@@ -7,11 +7,8 @@ import crmRelease from '../../crm-release.json';
 
 # Docker
 
-The official [ChurchCRM Apache image](https://hub.docker.com/r/churchcrm/crm)
-and the production Compose stack are the standard way to install ChurchCRM
-on a VPS or managed container host. ChurchCRM supports the latest stable
-Apache build. Your church or hosting provider maintains the host operating
-system, reverse proxy, and TLS certificates. For who can reach the site at all, and the patterns churches use for that, see [Securing Your Installation](/installation/securing-your-installation).
+ChurchCRM publishes official Docker images on Docker Hub as
+[`churchcrm/crm`](https://hub.docker.com/r/churchcrm/crm).
 
 > **Setting up a development environment instead?** This page covers running the published images in production. Contributors should see the [Docker Development Environment](../developers/docker.md).
 
@@ -23,7 +20,7 @@ says so.
 
 | Tag | What it is |
 | --- | --- |
-| `latest-php8-apache` | The current release. Apache, serving HTTP on port 8080. **Use this.** |
+| `latest-php8-apache` | The current release. Apache + PHP 8.5, serves HTTP on port 8080. **Use this.** |
 | `latest` | The same image as `latest-php8-apache`. |
 | `latest-php8-fpm` | PHP-FPM, FastCGI on port 9000. **Not supported** — see [PHP-FPM](#php-fpm) below. |
 
@@ -183,6 +180,31 @@ The schema installs on the first request after the wizard, creating 59 tables.
 Log in as `admin` / `changeme`; you are forced to change the password
 immediately.
 
+That first request also records the install source: the production Compose
+file passes `CHURCHCRM_INSTALL_SOURCE=docker`, and ChurchCRM stamps it once
+as this install's source. It appears as **Install Source** on the Debug page
+and in administrator diagnostics. See [Install Source](../administration/bug-reporting-and-diagnostics.md#install-source).
+
+### Configure from environment variables
+
+Hosting platforms and single-container installs can skip the setup wizard's
+database step. When `CHURCHCRM_DB_HOST` is set, the container writes
+`Include/Config.php` from the environment on every start, so the environment
+stays the source of truth and the wizard opens past the database step.
+
+| Variable | What it does |
+| --- | --- |
+| `CHURCHCRM_DB_HOST` | Turns on environment configuration. Required. |
+| `CHURCHCRM_DB_PORT` | Database port. Optional; the database default is used when unset. |
+| `CHURCHCRM_DB_NAME` | Database name. Required when `CHURCHCRM_DB_HOST` is set. |
+| `CHURCHCRM_DB_USER` | Database user. Required when `CHURCHCRM_DB_HOST` is set. |
+| `CHURCHCRM_DB_PASSWORD` | Database password. Required when `CHURCHCRM_DB_HOST` is set. |
+| `CHURCHCRM_URL` | The address members use to reach ChurchCRM, with a trailing slash. Required when `CHURCHCRM_DB_HOST` is set. |
+| `CHURCHCRM_ADMIN_PASSWORD` | Sets the password of the seeded **Admin** account at install, and that account is not asked to change it at first sign-in. Leave it unset to keep the `changeme` behaviour described above. |
+
+If `CHURCHCRM_DB_HOST` is set but one of the required variables is missing,
+the container stops and names the missing variable.
+
 ### Finish Church Information before anything else
 
 Until the church name is set, **every** admin page redirects to Admin → Church
@@ -237,6 +259,11 @@ this setup deliberately does not mount — a volume there would freeze the
 shipped letterhead and login photo. The logo is therefore lost when the
 container is replaced. Keep your original file somewhere safe and re-upload it
 after an upgrade.
+
+Installs that run the image with `CHURCHCRM_PERSISTENT_DATA=1` (single-container
+and hosting-platform installs) keep the uploaded logo and community plugins on
+the persistent disk at `/var/lib/churchcrm`, so both survive container
+replacement. The Compose stack on this page does not use that mode.
 :::
 
 ### ChurchCRM's own backup
@@ -246,6 +273,13 @@ archive. Know what it is before relying on it:
 
 - It is **not encrypted**. It contains your complete member database and every
   photo. The UI itself tells you to encrypt it with GPG or 7-Zip.
+- On installs that run the image with `CHURCHCRM_PERSISTENT_DATA=1` (the
+  Compose stack on this page does not), a Full Backup reaches further: it
+  includes every upload under `Images/` that sits behind the persistent-disk
+  links — person and family photos, the church logo, letterhead and tax
+  signature images. Restoring it writes those files back onto the persistent
+  disk, clears only image files, and leaves the links and their `.htaccess`
+  guards in place.
 - It is written to the container's `/tmp`, which does not survive container
   replacement. Download it immediately.
 - It does **not** include `Include/Config.php`.
@@ -347,9 +381,11 @@ mounted read-only and `chmod 600`.
 **Apache listens on 8080, not 80.** The `EXPOSE 80` in the image is inherited
 from the PHP base image and nothing serves it.
 
-**There is no environment-variable configuration.** Setting `MYSQL_*` or
-`MARIADB_*` on the `web` service does nothing. Configuration comes from the
-wizard and lives in `Include/Config.php`.
+**`MYSQL_*` and `MARIADB_*` variables do nothing.** Setting them on the `web`
+service changes nothing. ChurchCRM reads its own `CHURCHCRM_*` variables — see
+[Configure from environment variables](#configure-from-environment-variables).
+Without them, configuration comes from the wizard and lives in
+`Include/Config.php`.
 
 **`read_only: true` silently breaks the setup wizard.** The wizard answers
 HTTP 200 and writes nothing, leaving you looping back to `/setup` with no error

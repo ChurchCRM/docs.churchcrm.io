@@ -61,7 +61,7 @@ These protect the staff sign-in at `/admin/`. The settings are on **Admin → Sy
 - **Every refusal looks the same.** A locked, throttled or blocked account sees *Invalid login or password*, just like a wrong password, so the page never shows which usernames exist. The **Failed Logins** and **Status** columns on **System Users**, and the auth log, show what happened.
 
 :::note Behind a proxy or a shared connection
-The IP limits count the address the web server reports for each visitor. Behind a reverse proxy, or when a whole office shares one connection, many people can share one address and reach the limit together. `CHURCHCRM_TRUSTED_PROXIES` doesn't change this; it only decides whether a proxied connection counts as HTTPS. If your web server can't pass on each visitor's own address, set the per-IP limits to 0.
+The IP limits count the address ChurchCRM sees for each visitor. When a connection comes through a reverse proxy that is listed in `CHURCHCRM_TRUSTED_PROXIES` and adds each visitor's own address in the `X-Forwarded-For` header, the sign-in limits (staff password sign-in, member email-code sign-in and passkeys) count each visitor's own address, so the per-IP limits work per visitor. The shared count only happens when the direct connection is not a trusted proxy, or the header is missing or malformed: then everyone behind that one address, such as a whole office on one connection, shares one count and can reach the limit together. If your setup can't pass on each visitor's own address, set the per-IP limits to 0.
 :::
 
 Member sign-in has its own limits per email address, per person and per IP address (**Sign-in emails per IP address per hour** on **Admin → Member Portal → Sign-in**). See [Member sign-in](./member-sign-in.md#how-email-sign-in-behaves).
@@ -89,3 +89,21 @@ Staff can add an authenticator code to their username and password. See [Two-Fac
 ### Requiring 2FA
 
 Administrators set the requirement and enrollment grace period under **Admin → System Users → Settings → Quick Settings**. A requirement can also be set for a single user — for example, finance or admin staff — from that person's row menu on **Admin → System Users**. See [Require 2FA for staff](./secret-keys.md#require-2fa-for-staff) for deadlines and [Help someone who lost access](./secret-keys.md#help-someone-who-lost-access) to reset one person's authenticator.
+
+## Content Security Policy
+
+ChurchCRM sends a Content Security Policy (CSP) header with every page. The policy tells the browser which scripts, styles, images and other resources a page may load, so content injected into a page cannot run. Enforcement is on by default, including after an upgrade.
+
+The switch is **Admin → Feature Toggles → Access Control & Security → Content Security Policy**:
+
+- **On (the default):** the browser enforces the policy and blocks anything outside it.
+- **Off:** ChurchCRM sends the same policy as report-only. The browser loads everything as before, but still reports what the policy would have blocked. Use report-only mode to test a customization or an embed before relying on it under enforcement, and turn enforcement back on when the test is done.
+
+### When a customization stops working
+
+A customization, embed or plugin snippet that loads a script or a resource from outside the policy is blocked under enforcement. The page can look broken while the server shows no error. To check whether CSP is the cause:
+
+- Open the browser console on the affected page. A blocked resource is reported as a Content Security Policy violation that names the directive (for example `script-src`) and the address that was blocked.
+- Read the CSP log on the server. The browser sends each violation to ChurchCRM, which records it in `src/logs/`, in the file whose name ends `-csp.log` for that day. The entry names the page and the blocked resource.
+
+If the blocked address is one your church added on purpose, test in report-only mode while you decide how to proceed. Do not leave enforcement off to keep a customization working.

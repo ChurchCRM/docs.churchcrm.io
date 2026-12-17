@@ -46,7 +46,7 @@ sudo a2enmod php8.4 rewrite
 sudo systemctl enable --now apache2 mariadb
 ```
 
-Those PHP packages cover the extensions ChurchCRM checks at setup (mysqli, curl, gd, mbstring, xml, zip, bcmath, intl, and the extensions bundled with PHP itself, including gettext and fileinfo).
+Those PHP packages cover the extensions ChurchCRM checks at setup (curl, gd, mbstring, xml, zip, bcmath, intl, and the extensions bundled with PHP itself, including gettext and fileinfo).
 
 Set the PHP memory limit to at least 256MB. Open the Apache `php.ini`:
 

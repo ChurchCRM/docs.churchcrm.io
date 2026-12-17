@@ -7,6 +7,8 @@ sidebar_position: 15
 
 ChurchCRM includes comprehensive financial tracking for tithes, pledges, and gifts.
 
+See [Pairing ChurchCRM with your online giving service](./online-giving.md) to record online gifts and include them in giving statements.
+
 > **Note:** Only users with Finance permissions can access financial features. See [Users](/administration/users) for permission details.
 
 ![Deposit entry in ChurchCRM](https://cdn.churchcrm.io/screenshots/en/desktop/finance-deposit-entry.png)
@@ -15,7 +17,7 @@ ChurchCRM includes comprehensive financial tracking for tithes, pledges, and gif
 
 ## Fiscal years
 
-Finance views use the church's fiscal year, which may not match the calendar year. Set it under **Admin → Finance Settings → Deposits & Payments**. The setting is **iFYMonth**: the month that starts your organization's fiscal year.
+Finance views use the church's fiscal year, which may not match the calendar year. Set it under **Admin → System Settings → Financial Settings**. The setting is **iFYMonth**: the month that starts your organization's fiscal year. Giving statements are the one exception: their dates follow the **Statement year** setting instead — see [Giving Statements](#giving-statements).
 
 The same year shows up in a few places:
 
@@ -36,6 +38,26 @@ A plugin could add expense tracking without modifying ChurchCRM itself, so it wo
 
 ---
 
+## Import giving and pledges from a spreadsheet
+
+Once your people and families are in ChurchCRM (see [Data Import](./data-import.md)), you can bring in their giving history and pledges from a spreadsheet export of your previous system instead of typing them in one by one.
+
+1. Open **Admin → Set Up Your Data → Import Data** and choose **Import Finance Records** (`/admin/import/finance`).
+2. Choose **Giving History**, **Pledges**, or both. If one file holds both kinds of rows, it needs a column that says which type each row is.
+3. Upload the file (up to 4 MB), choose the date order your file uses, and match its columns to the ChurchCRM fields. For a SimpleChurchCRM Giving Detail export, map **Date**, **Amount**, and **Category** or **Campaign**.
+4. Check the family matches. Each row is matched first by the family's **External Family ID** when your file's column for it is mapped to **Family match value**, then by the family's ChurchCRM envelope number, then by its exact family name. The **Matched By** column says which one matched. When more than one family could match, the row stays in review: keep the suggested family, choose another one, or skip the row. A shared External Family ID always stays in review. A match marked **Inactive** belongs to a family marked inactive; you can still choose it and bring in its past gifts. For a row that did not match, enter an existing family ID, or tick **Skip unresolved records** to leave those rows out.
+5. Match each fund in the file to a ChurchCRM fund, or choose **Create Fund** and name a new one.
+6. Check the preview totals by fund and calendar year. Rows that look like duplicates of giving already in ChurchCRM are left out; to include one anyway, select it and choose **Update Preview**.
+7. Commit the import. Imported payments arrive undeposited, ready to be added to a deposit like any other payment.
+
+The import saves a summary of what came in, what was skipped, and the totals. Reopen it any time under **Recent Import Summaries** on the Import Finance Records page.
+
+:::tip Just trying it out?
+The Import Data page offers sample giving history and pledges files with made-up data, so you can practise the whole import before using your real export.
+:::
+
+---
+
 ## Step-by-step: Managing Donations
 
 ### Recording a Donation (Cash/Check)
@@ -48,12 +70,12 @@ A plugin could add expense tracking without modifying ChurchCRM itself, so it wo
 ### Creating a Deposit Slip
 
 1. Go to **Finance** → **View All Deposits**, then click **New Deposit** (top-right of the results card).
-2. Fill in the deposit **Comment**, **Type** (Bank, Credit Card, or Bank Draft), and **Date** in the modal, then click **Add New Deposit**.
+2. Fill in the deposit **Type** (Bank, Credit Card, or Bank Draft) and **Date** in the modal. The **Comment** comes last and is optional — add a note only if there is one. Then click **Add New Deposit**.
 3. The page redirects to the **Deposit Slip Editor** (breadcrumb: Finance → Deposits → Edit Deposit).
 4. Click **Add Payment** to add each donation — the new payment form opens pre-linked to this deposit. Fill in Method, Fund, Amount, and a Family record, then save. Repeat for every payment in the batch. The **Method** starts on the one that matches the slip's type — **Check** on a Bank slip, **Credit Card** on a card slip, **Bank Draft** on a draft — because the defaults come from the deposit slip you opened, not from the last slip you worked on.
 5. The payments table lists **Family**, **Check Number**, **Fund**, **Amount**, and **Method**.
 6. Click **Generate Report** to download a PDF bank deposit form.
-7. When the deposit is ready to be finalised, toggle **Closed** and click **Save**. On a **Credit Card** or **Bank Draft** deposit, closing deletes any failed transactions permanently — the editor warns you about this beside the **Closed** switch, before you save.
+7. When the deposit is ready to be finalised, toggle **Closed** and click **Save**. Closing a deposit keeps every payment on it, including on **Credit Card** and **Bank Draft** deposits — nothing is deleted when a deposit closes.
 
 See [Key Concepts](#key-concepts) below for pledge, payment, and deposit terms.
 
@@ -73,6 +95,8 @@ See [Key Concepts](#key-concepts) below for pledge, payment, and deposit terms.
 
 A pledge records a family's commitment. Record gifts separately as [payments](#how-do-i-enter-a-payment); saving a pledge does not create a payment or deposit.
 
+Every pledge needs a giver. Use **Given by** to find the person who made the pledge: one search finds both families and people, and picking a person fills in their family behind them. A pledge will not save without a giver; the editor says **Choose who made this pledge** until you pick one. If the editor refuses a fund or an amount, it names what is wrong, so you can correct the entry instead of losing it: choose a fund that is still active, and check that each fund's share fits the pledge total. A payment is different: it can still be recorded with no named giver, for an anonymous gift.
+
 ### Record a recurring commitment
 
 1. On a [family profile](./families.md), open **Finance → Add Pledge**, or open **Finance → Pledge Dashboard** and choose **New Pledge**.
@@ -80,8 +104,6 @@ A pledge records a family's commitment. Record gifts separately as [payments](#h
 3. Set **Amounts represent** to **Each installment**. Enter the **First installment date** and **Last installment on or before**. Both dates must be within the selected fiscal year. Enter a separate pledge for the next fiscal year.
 4. Under **Fund Allocation**, choose the fund and enter the amount of each installment. Use **Add Fund** to split each installment between funds; the amounts you enter apply to every installment.
 5. Review the preview's installment count and **Total commitment** before saving. Correct any date or amount errors until the preview matches the family's promise.
-
-![The New Pledge editor entering a monthly commitment: amount per installment, first and last installment dates, fund allocation, and the Full commitment preview](https://cdn.churchcrm.io/screenshots/en/desktop/finance-recurring-pledge.png)
 6. Click **Save**, then check the saved commitment on **Finance → Pledge Dashboard** with the same fiscal year selected.
 
 Installments repeat from the first date through the last boundary, including dates that fall on that boundary. Monthly dates use the last day of a shorter month when needed. Quarterly installments repeat every three months from the first date. For a church whose fiscal year runs July–June, keep both dates within that July–June period; see [Fiscal years](#fiscal-years).
@@ -159,6 +181,18 @@ When a batch of cash and check donations is received, create a deposit slip in C
 
 > **Tip:** See [Deposits](./deposit-search.md) for searching deposits and for the **CSV** and **OFX** buttons on the search page.
 
+### Correcting a payment on a closed deposit
+
+Closing a deposit locks it. A closed deposit has no **Add Payment** button, a payment cannot be taken off it or moved into it, and if you try to change one of its payments ChurchCRM refuses and tells you the deposit is closed. That lock is what makes the weekly close safe to reconcile against the bank.
+
+If a payment on a closed deposit turns out to be wrong, reopen the deposit, correct the payment, and close it again:
+
+1. Open the deposit, untick **Closed** and click **Save**.
+2. Correct the payment, or delete it and enter it again the right way.
+3. Tick **Closed** and click **Save** to close the deposit again.
+
+Every pledge and payment change is kept in the finance change history, so the correction stays visible to whoever reviews the books later.
+
 ## How do I enter a payment?
 
 Payments use the same editor as pledges.
@@ -174,7 +208,7 @@ After each save the **Family** field is focused, so a deposit can be entered fro
 
 ### Check numbers
 
-On a deposit payment the field is **Check #**. It is required by default: the label has a red asterisk, and a check payment will not save until the box is filled in. Turn that off with **Require check number on check payments** on the **Deposits & Payments** page of **Admin → Finance Settings**. When it is off, **Check #** has no asterisk and may be left blank or set to `0` — both mean "no check number", and neither is checked for duplicates, so the same blank or `0` can be saved as often as needed.
+On a deposit payment the field is **Check #**. It is required by default: the label has a red asterisk, and a check payment will not save until the box is filled in. Turn that off with **Require check number on check payments** in the **Financial Settings** panel on the **Finance Dashboard** (the same setting is also listed under **Admin → System Settings → Financial Settings**). When it is off, **Check #** has no asterisk and may be left blank or set to `0` — both mean "no check number", and neither is checked for duplicates, so the same blank or `0` can be saved as often as needed.
 
 A real check number is still checked for duplicates: a number this family has already used is rejected: "Check number '…' for selected family already exists." With the control on, a check payment that has no number is rejected: "Must specify non-zero check number". A cash payment still cannot have a check number.
 
@@ -182,9 +216,10 @@ A real check number is still checked for duplicates: a number this family has al
 
 The layout for most QuickBooks deposit tickets should be nearly identical; however, differences in printers and deposit ticket providers may require you to adjust the position of various elements of the report.
 
-1. Go to **Admin → Finance Settings**.
-2. Open **QuickBooks Deposit Ticket Settings**.
-3. Adjust the 18 position values (in millimetres) for your deposit ticket and printer, then click **Save**.
+1. Go to **Admin → System Settings**.
+2. Open **Report Settings**.
+3. Edit **QuickBooks Deposit Ticket Settings** (`sQBDTSettings`).
+4. Adjust the values for your deposit ticket and printer.
 
 ## Finding and managing deposits
 
@@ -222,14 +257,20 @@ The **Deposit Tracking** chart sits on the **Finance Dashboard** itself. It has 
 
 The page groups these links:
 
-- **Giving Reports** — **Year-End Giving**, **Giving Statements** (see below) and **Zero Givers**
+- **Giving Reports** — **Year-End Giving**, **Giving Statements** (see below), **Giving by Person** (see below) and **Zero Givers**
 - **Pledge Reports** — **Pledge Summary** (opens `/finance/pledge/dashboard`), **Pledge Family Summary**, **Pledge Comparison**, **Pledge Reminders**, and **Missing Pledges** (see below)
 - **Deposit Reports** — one link, which opens the deposit reports page (`/finance/reports/deposits`)
 - **Membership Reports** — **Voting Members** (see [Voting Members](#voting-members)), which opens only for users with the Finance permission
 
-![The Deposit Reports page: review payments for a period, or prepare one deposit for the bank and print its bank slip](https://cdn.churchcrm.io/screenshots/en/desktop/finance-deposit-reports.png)
-
 The **Finance** menu lists **Financial Reports** itself, and **Year-End Giving** on its own, so you can reach either one without going through the dashboard.
+
+### Giving by Person
+
+**Giving by Person** (`/finance/reports/giving-by-person`) shows giving per person instead of per family. Choose a **Fiscal Year** and one **Fund**, or every fund. Each person who pledged or gave is a row with what they pledged, what they have given and what remains, largest gifts first. **Download CSV** gives the same rows for a spreadsheet, with plain amounts.
+
+Gifts credited to a family as a whole are not on this report — they stay in the family pledge reports. A giver who has died is marked **Deceased** on the page and in a **Deceased** column in the CSV, and their gifts stay counted.
+
+The same per-person view appears on the pledge pages: the **Pledge Dashboard**, the family pledge summary and a fund's contributors each show a line per member under the family's line, with that person's pledged and given amounts. A person's own pledges for this fiscal year, with what has been given toward each, are on their **Giving History** tab, and a pledge or payment's detail page shows who it is credited to and its change history — who changed it, when, and which fields changed from what to what.
 
 ### Missing Pledges
 
@@ -270,9 +311,17 @@ If nobody matches, or a value is not valid, the form returns with your filters s
 
 Giving statements are the year-end letters that thank each family and list what they gave, for their tax records. Open **Finance → Financial Reports** and choose **Giving Statements** under **Giving Reports**, or use the **Year-End Giving** card on the **Finance Dashboard** and choose **Prepare Giving Statements**, which opens the same year-end page.
 
+Your church chooses who the statements go to under **Finance → Admin → Statement Settings**, with **Statements go to**:
+
+- **Household**: one statement per family, as before.
+- **Individual**: one statement per person, for households where spouses or adult children give separately and each needs their own letter.
+- **Both**: people with gifts of their own get their own letter, and the household letter lists the rest, with a **Given by** column saying who gave each gift.
+
+Whichever you choose, emailed statements, Canadian official receipts and the household statement in the Member Portal always stay per household.
+
 ### Make the statements
 
-1. Set **Report Start Date** and **Report End Date**. The page opens on your previous fiscal year. See [Fiscal years](#fiscal-years) for how your church's fiscal year is set.
+1. Set **Report Start Date** and **Report End Date**. The page opens on your previous statement year: by default the previous calendar year (January to December), because donors file taxes on the calendar year. If **Statement year** is set to **Church fiscal year**, the dates follow your fiscal year instead — see [Where are the giving statement settings?](#where-are-the-giving-statement-settings) for the setting, and [Fiscal years](#fiscal-years) for how your church's fiscal year is set.
 2. Choose **Apply Report Dates To**: **Payment Date** counts gifts by the day they were given, **Deposit Date** counts them by the day they were deposited.
 3. Narrow the list if you need to. Each picker has **Add All** and **Clear All** buttons:
    - **Classification**, **Filter by Family** and **Filter by Fund** limit who and what is included.
@@ -284,10 +333,13 @@ Giving statements are the year-end letters that thank each family and list what 
 
 The PDF is named `GivingStatements-<year>.pdf`, or `GivingStatement-<year>-<family>.pdf` when the statement is for one family. The letters are written in the language you use ChurchCRM in.
 
+A giver who has died and has no family still gets a statement in the batch, addressed to them by name, so the finance office can identify it and pass it to their estate. Its mailing address is left blank.
+
 ### What the letter says and looks like
 
-- The opening line, closing line, questions line and signer come from **Finance → Admin → Statement Settings**. That page also holds the **Charity on receipts** details (below) and **PDF Handling**. These settings are not on the Finance Settings hub.
-- The top of the page uses your church letterhead image when one is uploaded under **Letterhead** on **Reports → Admin → Report Settings**. Without one, it shows your church name and address. See [How do I set up my logo or letterhead?](/administration/faqs#how-do-i-set-up-my-logo-or-letterhead) for the image size.
+- The opening line, closing line, questions line and signer come from **Finance → Admin → Statement Settings**. That page also holds the **Charity on receipts** details (below) and **PDF Handling**. These settings are not on System Settings.
+- The top of the page uses your church letterhead image when one is uploaded under **Letterhead** on **Reports → Admin → Report Settings**. Without one, it shows your church name and address. See [How do I set up my logo or letterhead?](/administration/faqs#how-do-i-set-up-my-logo-or-letterhead) for the image size. A very tall letterhead image prints a little smaller on giving statements, so it stays above the address.
+- The family's name and address print where a standard #10 window envelope shows them. Fold the letter in thirds and the address shows through the window, ready to mail.
 - Each letter is addressed to the family's [mailing address](./reports-and-queries.md#which-address-is-printed).
 
 ### One family
@@ -298,7 +350,18 @@ On a [family profile](./families.md), open **Finance** on the toolbar. Under **G
 
 On the **Giving Statements** page, choose **Canadian Official Receipt** to make official donation receipts instead of the usual statement letter. The receipt prints the charity details from the **Charity on receipts** section of **Statement Settings**: the charity's legal name, its registered address, its registration number, and the place receipts are issued. If any of those are still blank, finance pages show a reminder to fill them in — finance keeps working until then.
 
-ChurchCRM does not keep a receipt register or keep copies of issued receipts. Keep the original PDF and your own receipt log with your Canadian records, do not reuse a receipt number for a different receipt, and do not receipt the same gifts twice. There is no cancellation or replacement workflow in ChurchCRM: use your existing CRA-compliant process for corrections and lost-receipt replacements. The signature image is a picture of a signature, not a secure digital signature.
+ChurchCRM keeps a register of the official receipts it issues, and keeps the original PDF of each one exactly as issued. Before the first receipts for a year can be issued, two things must be in place:
+
+- Set the **Receipt archive folder** under **Reports → Admin → Report Settings**, in **Private Storage**. It must be a folder outside the ChurchCRM folder and outside the web server's document root, and ChurchCRM must be able to write to it. Originals are stored there and are only ever downloaded through ChurchCRM; they are never re-created.
+- The year must be reconciled. Open the receipt register and either use **Import Receipt** for each receipt issued before the register existed, or confirm there are none. An imported receipt can bring its original PDF with it; without one, the register says no original is kept.
+
+On the **Giving Statements** page, **Preview Draft PDF** shows the receipts with a **DRAFT** heading, no receipt number and no signature, so they can be checked first. **Issue Receipts** then gives each family its receipt number and stores its original. A number is never reused: if issuing fails part-way, that number stays in the register as cancelled. The same gifts cannot be receipted twice while an active receipt covers them.
+
+Corrections stay in the register. Open a receipt and choose **Cancel**, with a reason, to mark it **CANCELLED / ANNULÉ**, or **Replace**, with a reason, to cancel it and issue a new receipt, with a new number, that says it replaces the old one. Both originals are kept, and the register shows the chain. **Export** on the register downloads a zip with the register, its event log and the originals, for backup; **Restore** writes back originals that are missing, after checking each one matches its register entry.
+
+The words printed on a receipt use your church's language, not the language on your own screen: the **DRAFT** marker on a receipt still being prepared and the label for a gift with no fund chosen both print in the church's language. An original you download later is the stored copy, exactly as it was issued, in the language it was issued in. The messages on your screen are the other way around: if the register asks you to fix something before issuing, that message appears in the language you are signed in with, while the receipt itself prints in your church's language. A French-speaking treasurer at an English-language church may see a French message and an English receipt; both are expected.
+
+The signature image is a picture of a signature, not a secure digital signature.
 
 ## Charity details for receipts
 
@@ -325,7 +388,7 @@ See [Pledge Dashboard](/user-guide/pledge-dashboard) for the tables and status c
 
 ## Where are the giving statement settings?
 
-Go to **Finance** → **Admin** → **Statement Settings**. The page sets the statement wording (including the **Signer** name), the charity details printed on statements and receipts — the tax ID, legal name, registered address and registration number — and how the PDF is handled. See [Charity details for receipts](#charity-details-for-receipts). The wording fields save as you change them — there is no separate save step for the wording. **Report Settings**, for the letterhead, the letter greeting and signature text, and the signature image, stays under **Reports** → **Admin**.
+Go to **Finance** → **Admin** → **Statement Settings**. The page sets who statements go to (**Statements go to**: household, individual, or both) and which year they cover (**Statement year**), the statement wording (including the **Signer** name), the charity details printed on statements and receipts — the tax ID, legal name, registered address and registration number — and how the PDF is handled. See [Charity details for receipts](#charity-details-for-receipts). The wording fields save as you change them — there is no separate save step for the wording. **Report Settings**, for the letterhead, the letter greeting and signature text, and the signature image, stays under **Reports** → **Admin**.
 
 ---
 
@@ -338,6 +401,7 @@ Go to **Finance** → **Admin** → **Statement Settings**. The page sets the st
 
 ## Related pages
 
+- [Data Import](./data-import.md) — import people and families from a spreadsheet
 - [Deposits](./deposit-search.md) — search, filter, and bulk-export deposit slips
 - [Pledge Dashboard](./pledge-dashboard.md) — pledge and payment tracking by fund and fiscal year
 - [Envelope Manager](./envelope-manager.md) — family envelope numbers
