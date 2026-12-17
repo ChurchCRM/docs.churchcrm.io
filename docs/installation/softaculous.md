@@ -71,6 +71,14 @@ Softaculous can also handle upgrades:
 
 Alternatively, use ChurchCRM's built-in upgrade wizard. On the **Admin Dashboard**, open **System Info** and click **Upgrade** (`/admin/system/upgrade`). It works the same way regardless of how ChurchCRM was originally installed. See [Upgrade Guide](/administration/upgrade).
 
+### If Softaculous still shows an older version
+
+Softaculous keeps its own copy of the ChurchCRM package on your host's server, and it refreshes that copy on its own schedule. When we release a new version of ChurchCRM, there can be a delay before the new version appears in Softaculous on your host.
+
+You do not have to wait for that refresh. Install the version Softaculous offers, sign in, and then upgrade from inside ChurchCRM to the latest release using the built-in upgrade above.
+
+If you would rather wait for Softaculous to catch up, ask your hosting provider to refresh the Softaculous packages on the server. That refresh runs on the server itself, so it is a job for your host rather than something you can trigger from your own Softaculous screen. Once the refresh has run, the new version appears, and you can install or upgrade as usual.
+
 ---
 
 ## Softaculous not available?
