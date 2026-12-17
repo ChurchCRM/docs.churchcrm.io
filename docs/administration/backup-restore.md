@@ -14,8 +14,12 @@ ChurchCRM has a built-in backup and restore tool that dumps your database (and o
 3. In **System Info**, click **Backup**. The page title is **Backup Database**.
 4. Choose a backup type:
    - **Database Only** — database structure and data, compressed as a `.sql.gz` file
-   - **Full Backup** — database plus uploaded photos (`.tar.gz`)
+   - **Full Backup** — database plus your uploaded files (`.tar.gz`)
 5. Click **Generate & Download Backup**. The file downloads to your browser. The archive is temporary and is deleted after the download.
+
+:::note Full Backup on installs with persistent data
+On installs that keep their files on a persistent disk (`CHURCHCRM_PERSISTENT_DATA=1`, such as single-container and hosting-platform installs), a Full Backup holds more than the database and the member photos: it includes every file uploaded under `Images/` that is reached through the persistent-disk links — person and family photos, the church logo, letterhead and tax signature images. Restoring that backup writes those files back onto the persistent disk; the restore clears only image files, and the links and their `.htaccess` guards stay in place.
+:::
 
 :::caution If the backup is larger than your server's upload limit
 ChurchCRM warns you on this page when a backup you just made is bigger than the largest file the server accepts for upload. A backup that size cannot be restored through the browser until the limit is raised — ask whoever looks after your hosting to raise the PHP `upload_max_filesize` setting, or restore the file another way.
