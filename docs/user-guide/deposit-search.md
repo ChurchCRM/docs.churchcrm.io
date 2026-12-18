@@ -80,8 +80,8 @@ Select rows using the checkboxes — tick individual rows, or use the checkbox i
 | Button | Behaviour |
 |--------|-----------|
 | **Delete** | Opens a **Confirm Delete** prompt naming how many deposits will be deleted; confirming permanently deletes the selected deposits |
-| **CSV** | Downloads a single RFC 4180-compliant CSV file containing all payments across the selected deposits |
-| **OFX** | Triggers one OFX (Open Financial Exchange) download per selected deposit |
+| **CSV** | Downloads a single RFC 4180-compliant CSV file containing all payments across the selected deposits. When none of them holds a payment, there is nothing to download and the page says so |
+| **OFX** | Triggers one OFX (Open Financial Exchange) download per selected deposit with payments |
 | **PDF** | Triggers one PDF deposit report download per selected deposit (deposits with no payments are skipped) |
 
 :::warning
@@ -128,7 +128,7 @@ Click **Add New Deposit** to save. The page redirects to the deposit slip editor
 
 ### Bulk CSV export
 
-Select rows and click **CSV** to download a single file containing all payments across the selected deposit slips. The file is RFC 4180-compliant — fields containing commas or quotes are properly enclosed, fixing the naive comma-stripping behaviour of the legacy export.
+Select rows and click **CSV** to download a single file containing all payments across the selected deposit slips. Deposits hold payments only, so the totals, the CSV, the OFX file and the deposit PDF never include pledges. The file is RFC 4180-compliant — fields containing commas or quotes are properly enclosed, fixing the naive comma-stripping behaviour of the legacy export.
 
 CSV columns (one row per payment, not per deposit):
 
