@@ -40,6 +40,8 @@ People and group roster uploads accept a CSV file saved as UTF-8, including a fi
 
 To correct people you already imported, upload the corrected file with the **External Person ID** column matched. A row whose ID matches one existing person updates that person in place and keeps their household; it does not create a second record. If two records share one ID, fix the records so only one carries it, then upload the file again. The import summary shows how many people were added, updated and skipped.
 
+A matched row may leave the name cells blank. For example, to change Jane Smith's email address, reimport a row with her External Person ID, blank `FirstName` and `LastName` cells, and the new `Email`: the update keeps her saved name and changes only the email. You can also match the **Group** column in the same file, so matched people are added to a group by the same upload. A row that creates a new person still needs both names filled in.
+
 Importing the same rows again creates more records, and using the same household number in a second file creates a separate family. To add a missing person to a family you already imported, open that family and choose **Add Member**.
 
 ---
@@ -50,8 +52,8 @@ Only two columns are required in every row:
 
 | Column | Notes |
 |--------|-------|
-| `FirstName` | Cannot be blank — rows without a first name do not import |
-| `LastName` | Cannot be blank — rows without a last name do not import |
+| `FirstName` | Cannot be blank for a new person — a reimport row matched by External Person ID may leave it blank (see [Bringing in a corrected file](#bringing-in-a-corrected-file)) |
+| `LastName` | Cannot be blank for a new person — a reimport row matched by External Person ID may leave it blank (see [Bringing in a corrected file](#bringing-in-a-corrected-file)) |
 
 Every other column is optional and can be omitted entirely or left blank. Rows that do not import are listed, with the reason, on the batch's **Check Import** page.
 
@@ -63,7 +65,7 @@ Every other column is optional and can be omitted entirely or left blank. Rows t
 
 | Column | Description |
 |--------|-------------|
-| `FamilyID` | A token you assign to group people into a family. All rows sharing the same `FamilyID` are placed in one Family record. The first row with a given `FamilyID` creates the family and sets its name, address, phone and wedding date from that row's values. Families have no email: each row's `Email` goes on that person only. Rows with an empty `FamilyID` are created as individuals with no family. |
+| `FamilyID` | A token you assign to group people into a family. All rows sharing the same `FamilyID` are placed in one Family record. The first row with a given `FamilyID` creates the family and sets its name, address, phone and wedding date from that row's values. A person in the family keeps their own address or home phone only when their row's differs from the family's; otherwise they show the family's. Families have no email: each row's `Email` goes on that person only. Rows with an empty `FamilyID` are created as individuals with no family. |
 
 ### Personal Information
 
@@ -259,13 +261,15 @@ The page also lists the rows that did not import, with the reason for each, and 
 
 Removing a batch removes the records it created, so a bad import can be undone and run again. Records the import updated rather than created are not removed; the changes it made to them stay in place. A removal is refused, with a message naming what depends on the batch, while later records depend on it — remove the newer batches first; a giving or roster batch may need to come out before a people batch it depends on. Removing a finance batch deletes its payments and keeps an audit note recording what was removed.
 
+Before you confirm a removal, the batch review page warns you when the removal would also delete data added after the import. Login accounts belonging to imported people are listed by name, and the page counts the stored custom-field values and the person properties assigned after the import; all of that is deleted with the imported records. Family properties assigned after the import are not deleted. If a login account, a custom-field value or a person property was added after you opened the review page, the removal is refused with the message “The records in this import batch changed. Review the updated counts before removing it.” Read the refreshed warning, then submit the removal again.
+
 ---
 
 ## Troubleshooting
 
 ### Row did not import
 
-A row does not import when either `FirstName` or `LastName` is blank. Open the batch's **Check Import** page: it lists every row that did not import and why. Check your CSV for blank name cells or header-only rows, fix the file, and import just those rows.
+A row does not import when either `FirstName` or `LastName` is blank, unless its External Person ID matches an existing person (see [Bringing in a corrected file](#bringing-in-a-corrected-file)). Open the batch's **Check Import** page: it lists every row that did not import and why. Check your CSV for blank name cells or header-only rows, fix the file, and import just those rows.
 
 ### Classification / FamilyRole not applied
 
