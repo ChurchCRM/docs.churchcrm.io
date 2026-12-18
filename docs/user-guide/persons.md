@@ -20,7 +20,7 @@ A Person record represents an individual in your congregation. Person records ca
 5. For a child, choose a **Grade** if you track [school grades](/user-guide/school-grades).
 6. Add phone numbers, or leave them blank to inherit them from the family. A person in a family uses the family's address (see [A person's own address](#a-persons-own-address)). Enter the person's own **Email**: email is never inherited from the family. Use plain ASCII characters before the `@`; an accented spelling such as `josé@example.org` is refused. See [Which email addresses are accepted](../administration/member-sign-in.md#which-email-addresses-are-accepted).
 7. Enter a birth date only when you have the month and the day. A birth year by itself is rejected with **Invalid Birth Date: Missing birth month and day.** Age is calculated from a complete birth date.
-8. Click **Save** or **Save and Add** to add another person.
+8. Click **Save**, or **Save and Add** to add another person. **Save and Add** saves this person and opens a blank form with the same **Family** already chosen, so people from one household keep that family.
 
 > **Tip:** To add several people at once, use the [Family Editor](/user-guide/families). A new family starts with four member rows. **Add Another Family Member** appends another row. There is no limit of 10.
 
@@ -248,7 +248,9 @@ Some family members still have an address of their own, typically one kept from 
 
 There are two ways to add a new person:
 
-Go to **People** → **Add New Person**, complete the form, then click **Save** or **Save and Add**. **Save and Add** saves the record and opens a blank form for the next person.
+Go to **People** → **Add New Person**, complete the form, then click **Save** or **Save and Add**. **Save and Add** saves the record and opens a blank form for the next person, with the family you chose already selected.
+
+Adding a person takes the **Add Records** permission; changing an existing person takes **Edit Records**. **Save and Add** appears only when you may add records. A person's giving envelope number can be changed only by someone with the **Finance** permission. People manage their own details in the [Member Portal](/user-guide/member-portal), not in this editor.
 
 To add a new family and several people at the same time, use the Family Editor instead.
 
