@@ -36,6 +36,26 @@ The new user signs in at `/admin/`. The button in the welcome email opens the sa
 
 Every staff user, whatever their permissions, can read people and families, run reports, and print letters and mailing labels.
 
+## How are a person's permissions worked out?
+
+When a staff member opens a page or starts an action, ChurchCRM checks two things:
+
+1. **Does this person hold the permission for it?** Each right above stands for one or more permissions, and the person must hold the one the action needs.
+2. **Is the feature it belongs to switched on for the whole church?** Some permissions belong to a module that an administrator can turn off under **Admin → Feature Toggles**. While the module is off, its permissions are refused for everyone.
+
+If either answer is no, the action is refused, for administrators too. Turning a module off wins over every permission: switch off the **Events Module** and nobody can open the Events section, add events, or manage calendars, administrators included. Switch it back on and each person's own permissions decide again. Finance works the same way: the finance permissions apply only while the **Finance Module** is on.
+
+When a person is refused, the reason is not hidden. Their **User Details** page and the **Permissions** section of their own **Change Settings** page show what they can do right now, with the reason for each capability that is denied.
+
+### Administrator and Legacy Administrator are not the same
+
+Two accounts can both look like administrators and still be able to do different things:
+
+- **Administrator** covers running ChurchCRM itself: system administration, assigning roles to other users, and managing Places. On its own it does not include the day-to-day rights, such as editing people or managing finances. An administrator who also does office work needs those rights as well.
+- **Legacy Administrator** was given automatically at the upgrade to every account that held the old **Admin** right. It holds every permission, so a migrated administrator keeps exactly the access they had before the upgrade.
+
+So if one administrator can open a page and another cannot, check which of the two each account holds before changing anything.
+
 ## How do I edit Users?
 
 1. Open **Admin → System Users**.
