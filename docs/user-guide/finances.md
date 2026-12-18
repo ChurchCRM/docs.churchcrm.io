@@ -44,10 +44,10 @@ Once your people and families are in ChurchCRM (see [Data Import](./data-import.
 
 1. Open **Admin → Set Up Your Data → Import Data** and choose **Import Finance Records** (`/admin/import/finance`).
 2. Choose **Giving History**, **Pledges**, or both. If one file holds both kinds of rows, it needs a column that says which type each row is.
-3. Upload the file (up to 4 MB), choose the date order your file uses, and match its columns to the ChurchCRM fields.
+3. Upload the file, choose the date order and the decimal separator your file uses, and match its columns to the ChurchCRM fields. The upload step shows the file size limit: 4 MB at most, or your server's upload limit when that is smaller. Choose **Decimal point (1,234.56)** or **Decimal comma (1.234,56)** to match how the amounts are written in your file; the choice starts at your site's own decimal separator setting. A currency symbol before or after an amount (`$`, `R$`, `€`, `£`) is ignored.
 4. Check the family matches. Each row is matched first by the family's **External Family ID** when your file's column for it is mapped to **Family match value**, then by the family's ChurchCRM envelope number, then by its exact family name. The **Matched By** column says which one matched. When more than one family could match, the row stays in review: keep the suggested family, choose another one, or skip the row. A shared External Family ID always stays in review. A match marked **Inactive** belongs to a family marked inactive; you can still choose it and bring in its past gifts. For a row that did not match, enter an existing family ID, or tick **Skip unresolved records** to leave those rows out.
 5. Match each fund in the file to a ChurchCRM fund, or choose **Create Fund** and name a new one.
-6. Check the preview totals by fund and calendar year. Rows that look like duplicates of giving already in ChurchCRM are left out; to include one anyway, select it and choose **Update Preview**.
+6. Check the preview totals by fund and calendar year. Rows that look like duplicates of giving already in ChurchCRM are left out; to include one anyway, select it and choose **Update Preview**. Refunds, negative amounts and zero amounts are not imported either: they are listed under **Skipped Records** in the preview and in the import summary. A payment method other than cash, check, credit card or bank draft (for example Online or PayPal) is imported with no method; a row with a check number is still recorded as a check.
 7. Commit the import. Imported payments arrive undeposited, ready to be added to a deposit like any other payment.
 
 The import saves a summary of what came in, what was skipped, and the totals. Reopen it any time under **Recent Import Summaries** on the Import Finance Records page.
@@ -187,11 +187,11 @@ Closing a deposit locks it. A closed deposit has no **Add Payment** button, a pa
 
 If a payment on a closed deposit turns out to be wrong, reopen the deposit, correct the payment, and close it again:
 
-1. Open the deposit, untick **Closed** and click **Save**.
+1. Open the deposit and click **Reopen Deposit**. Enter why you are reopening it and confirm. On a closed deposit the **Closed** switch is locked, so it cannot simply be unticked and saved.
 2. Correct the payment, or delete it and enter it again the right way.
 3. Tick **Closed** and click **Save** to close the deposit again.
 
-Every pledge and payment change is kept in the finance change history, so the correction stays visible to whoever reviews the books later.
+The deposit page's **History** card lists each close and reopen, with who did it, when, and the reason given for a reopen. Every pledge and payment change is also kept in the finance change history, so the correction stays visible to whoever reviews the books later.
 
 ## How do I enter a payment?
 
