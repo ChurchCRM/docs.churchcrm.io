@@ -61,12 +61,34 @@ The Compose example below matches the <a href={`https://github.com/ChurchCRM/CRM
 `compose.yaml`:
 
 ```yaml
+# Production stack for the published ChurchCRM release image.
+#
+# Copy this directory somewhere of your own, copy .env.example to .env and
+# fill it in, then `docker compose up -d`. It is not run from the repository
+# and shares nothing with the dev/test/CI stacks in the parent directory.
+#
+# Back up with ./backup.sh. Restore with ./restore.sh FOLDER: it checks the
+# whole backup before it replaces anything. Full instructions, the upgrade
+# procedure, and the traps worth knowing:
+# https://docs.churchcrm.io/installation/docker
+
 name: churchcrm
+
+# Docker keeps container logs forever by default; cap them so a small server
+# does not fill its disk.
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "5"
 
 services:
   db:
     image: mariadb:11.4.5
     restart: unless-stopped
+    logging: *logging
+    # InnoDB needs longer than Docker's 10 seconds to shut down cleanly.
+    stop_grace_period: 1m
     environment:
       MARIADB_DATABASE: ${CHURCHCRM_DB_NAME:?set CHURCHCRM_DB_NAME in .env}
       MARIADB_USER: ${CHURCHCRM_DB_USER:?set CHURCHCRM_DB_USER in .env}
@@ -74,8 +96,8 @@ services:
       MARIADB_ROOT_PASSWORD: ${CHURCHCRM_DB_ROOT_PASSWORD:?set CHURCHCRM_DB_ROOT_PASSWORD in .env}
     volumes:
       - db-data:/var/lib/mysql
-    # No `ports:` on purpose. The database is reachable on the compose
-    # network only, never from the host.
+    # Deliberately no `ports:` - the database is reachable only on the
+    # compose network, never from the host.
     healthcheck:
       test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
       interval: 10s
@@ -85,7 +107,8 @@ services:
     cap_drop:
       - ALL
     cap_add:
-      # MariaDB's entrypoint starts as root and drops to the mysql user.
+      # MariaDB's entrypoint starts as root and drops to the mysql user,
+      # so it needs these four. Verified: the container reaches `healthy`.
       - CHOWN
       - SETGID
       - SETUID
@@ -96,23 +119,58 @@ services:
   web:
     image: churchcrm/crm:latest-php8-apache
     restart: unless-stopped
+    logging: *logging
     depends_on:
       db:
         condition: service_healthy
+    environment:
+      # The entrypoint writes Include/Config.php from these on every start, so
+      # a replaced or upgraded container keeps the install and the setup
+      # wizard stays closed. Needs a 7.9.0 or later image; older images ignore
+      # these. Keep Include/Config.php unmounted: a read-only bind mount there
+      # stops the container from starting. An image before 7.9.0 instead needs
+      # the Config.php of the installation it ran, mounted there (restore.sh
+      # checks). The values match the db service,
+      # so the database credentials live only in .env.
+      CHURCHCRM_DB_HOST: db
+      CHURCHCRM_DB_NAME: ${CHURCHCRM_DB_NAME:?set CHURCHCRM_DB_NAME in .env}
+      CHURCHCRM_DB_USER: ${CHURCHCRM_DB_USER:?set CHURCHCRM_DB_USER in .env}
+      CHURCHCRM_DB_PASSWORD: ${CHURCHCRM_DB_PASSWORD:?set CHURCHCRM_DB_PASSWORD in .env}
+      CHURCHCRM_URL: ${CHURCHCRM_URL:?set CHURCHCRM_URL in .env}
+      # Install provenance only: read once at install time and stamped into
+      # config as sInstallSource (see TelemetryService); never read again
+      # afterwards. A hosting panel using this file names itself in .env.
+      CHURCHCRM_INSTALL_SOURCE: ${CHURCHCRM_INSTALL_SOURCE:-docker}
+      CHURCHCRM_ADMIN_PASSWORD: ${CHURCHCRM_ADMIN_PASSWORD:-}
+      # Without this the app cannot tell a request arrived over HTTPS at the
+      # reverse proxy: the session cookie is sent without Secure and passkeys
+      # are refused.
+      CHURCHCRM_TRUSTED_PROXIES: ${CHURCHCRM_TRUSTED_PROXIES:-}
     ports:
-      # Loopback only. Put a TLS reverse proxy in front of anything public.
-      # Apache inside the image listens on 8080, not 80.
+      # Loopback only. Put a TLS reverse proxy in front for anything public.
+      # Apache inside the image listens on 8080, NOT 80.
       - "${CHURCHCRM_HTTP_ADDR:-127.0.0.1:8080}:8080"
     volumes:
-      # Only the two directories that are empty in the image. Mounting all of
-      # Images/ would freeze the shipped logos and the security .htaccess;
-      # mounting Include/ would shadow application code.
+      # Only the directories that are EMPTY in the image are mounted.
+      # Mounting all of Images/ would freeze the shipped logos, letterhead
+      # and login photo; mounting Include/ would shadow the application code.
       - person-photos:/var/www/html/Images/Person
       - family-photos:/var/www/html/Images/Family
-      #
-      # Optional, see "Replacing the container" below.
-      # - ./config/Config.php:/var/www/html/Include/Config.php:ro
+      # Private storage outside the web root. The entrypoint keeps the church
+      # logo and letterhead here, and links each custom Member Portal theme
+      # folder under /var/lib/churchcrm/themes beside the shipped themes. Set
+      # Report Settings → Receipt archive folder to /var/lib/churchcrm/receipts
+      # so issued Canadian receipts survive container replacement and are in
+      # backup.sh backups.
+      - churchcrm-data:/var/lib/churchcrm
+      # Installed community plugins survive container replacement.
+      - community-plugins:/var/www/html/plugins/community
+      # Giving-statement signature image.
+      - tax-signatures:/var/www/html/Images/TaxSignatures
     healthcheck:
+      # The image ships curl but no wget, and defines no HEALTHCHECK of its own.
+      # `GET /` answers 302 (to the login page); curl without -L treats a
+      # 302 as success.
       test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1:8080/"]
       interval: 15s
       timeout: 5s
@@ -122,30 +180,65 @@ services:
       - ALL
     security_opt:
       - no-new-privileges:true
+    # Leave the root filesystem writable (no `read_only: true`): the entrypoint
+    # writes Include/Config.php on every start.
 
 volumes:
   db-data:
   person-photos:
   family-photos:
+  churchcrm-data:
+  community-plugins:
+  tax-signatures:
 ```
 
 `.env`:
 
 ```bash
+# Copy to .env and fill in. Never commit .env.
+#
+#   cp .env.example .env
+#
+# Generate the two passwords with:
+#   openssl rand -hex 24
+# Keep them out of your shell history and do not reuse them anywhere else.
+
 CHURCHCRM_DB_NAME=churchcrm
 CHURCHCRM_DB_USER=churchcrm
 
-# Generate each with: openssl rand -hex 24
+# Required, and deliberately left empty: Compose refuses to start until you
+# fill both in, so copying this file unedited cannot bring up a database with
+# a password that is public knowledge. Use two different values.
 CHURCHCRM_DB_PASSWORD=
 CHURCHCRM_DB_ROOT_PASSWORD=
 
-# Loopback by default. Only widen this if you understand that it serves
-# plain HTTP.
+# Where the app is published on the host. Loopback only by default; put a
+# TLS reverse proxy in front for anything reachable from outside this machine.
+# Use 0.0.0.0:8080 only if you understand that it exposes plain HTTP.
 CHURCHCRM_HTTP_ADDR=127.0.0.1:8080
+
+# The address people use to open ChurchCRM, with http:// or https:// and a
+# trailing slash. Behind a TLS reverse proxy, use its public https:// address.
+CHURCHCRM_URL=http://127.0.0.1:8080/
+
+# Install channel recorded on first start. Leave unset for "docker"; a hosting
+# provider can name itself here.
+# CHURCHCRM_INSTALL_SOURCE=
+
+# Password for the Admin account created on first start instead of "changeme".
+# Single-quote a value that contains "$", or Compose rewrites it.
+# CHURCHCRM_ADMIN_PASSWORD=
+
+# The address of your TLS reverse proxy as the web container sees it (IPs or
+# CIDRs, comma-separated). With the proxy on this host and the default
+# loopback port above, that is the Compose network gateway: find it with
+#   docker network inspect churchcrm_default --format '{{(index .IPAM.Config 0).Gateway}}'
+# List proxies only: every address here is believed about who the visitor is.
+# CHURCHCRM_TRUSTED_PROXIES=
 ```
 
 Add `.env` to `.gitignore` if the directory is version-controlled. Compose
-refuses to start when either password is empty.
+refuses to start while either password, or `CHURCHCRM_URL`, is still empty.
 
 Start it:
 
@@ -154,31 +247,23 @@ docker compose up -d
 docker compose ps        # wait until both services report healthy
 ```
 
-Then open `http://127.0.0.1:8080/`, which redirects to the setup wizard.
+Then open `http://127.0.0.1:8080/`. There is no setup wizard on this stack:
+the container writes `Include/Config.php` from `.env` before it serves
+anything, the first request installs the schema (59 tables) and creates the
+**Admin** account, and you land on the sign-in page.
 
-| Wizard field | Value |
-| --- | --- |
-| Database server | `db` — the Compose service name. Do not leave the wizard default `localhost`; inside the web container, that connects to a local MySQL socket, not the database container. |
-| Database port | `3306` |
-| Database name, user, password | the values from your `.env` |
-| Root path | leave empty |
-| URL | the address people will actually use, with a trailing slash |
+Sign in as **Admin** with the password you set as `CHURCHCRM_ADMIN_PASSWORD`
+in `.env`. If you left it unset, the password is `changeme` and you are asked
+to change it at that first sign-in; with `CHURCHCRM_ADMIN_PASSWORD` set, no
+change is asked for.
 
-These database settings are for the connection **from the web container** to
-the database container. Use `db` and port `3306`; do not use `localhost`, the
-server's IP address, or a host-published port. This Compose file does not
+No form ever asks for the database settings on this stack. The web container
+reaches the database as host `db` on port `3306`, both fixed in
+`compose.yaml`, and the database name, user and password come from the same
+`.env` values the database container starts with. This Compose file does not
 publish the database port to the host.
 
 Get the URL right the first time — see [the URL setting](#the-url-setting).
-
-If setup appears to finish but the first login or password change returns a
-database connection error, check that `Include/Config.php` has
-`$sSERVERNAME = 'db';`. A saved value of `localhost` makes PHP look for a
-MySQL socket inside the web container.
-
-The schema installs on the first request after the wizard, creating 59 tables.
-Log in as `admin` / `changeme`; you are forced to change the password
-immediately.
 
 That first request also records the install source: the production Compose
 file passes `CHURCHCRM_INSTALL_SOURCE=docker`, and ChurchCRM stamps it once
@@ -187,14 +272,16 @@ and in administrator diagnostics. See [Install Source](../administration/bug-rep
 
 ### Configure from environment variables
 
-Hosting platforms and single-container installs can skip the setup wizard's
-database step. When `CHURCHCRM_DB_HOST` is set, the container writes
-`Include/Config.php` from the environment on every start, so the environment
-stays the source of truth and the wizard opens past the database step.
+The Compose stack above works this way, and so do hosting platforms and
+single-container installs: when `CHURCHCRM_DB_HOST` is set, the container
+writes `Include/Config.php` from the environment on every start, so the
+environment stays the source of truth and no setup wizard appears. Keep
+`Include/Config.php` unmounted — the file is generated, and a read-only bind
+mount over it stops the container from starting.
 
 | Variable | What it does |
 | --- | --- |
-| `CHURCHCRM_DB_HOST` | Turns on environment configuration. Required. |
+| `CHURCHCRM_DB_HOST` | Turns on environment configuration. Required. The Compose file sets it to `db`. |
 | `CHURCHCRM_DB_PORT` | Database port. Optional; the database default is used when unset. |
 | `CHURCHCRM_DB_NAME` | Database name. Required when `CHURCHCRM_DB_HOST` is set. |
 | `CHURCHCRM_DB_USER` | Database user. Required when `CHURCHCRM_DB_HOST` is set. |
@@ -205,6 +292,13 @@ stays the source of truth and the wizard opens past the database step.
 If `CHURCHCRM_DB_HOST` is set but one of the required variables is missing,
 the container stops and names the missing variable.
 
+**Upgrading from the old persisted-Config.php setup:** earlier versions of
+this page had you copy `Include/Config.php` out of the container and
+bind-mount it back so the file survived container replacement. Remove that
+line from your `compose.yaml`, add `CHURCHCRM_URL` to `.env`, and recreate
+the container. The generated file replaces the mounted one; your database
+and volumes are untouched.
+
 ### Finish Church Information before anything else
 
 Until the church name is set, **every** admin page redirects to Admin → Church
@@ -213,7 +307,12 @@ country, phone and email are all required; a partial save is rejected.
 
 ## Backing up
 
-Two things need backing up: the database, and the photos.
+Backups have to cover the database and the files ChurchCRM keeps on disk.
+The production stack ships its own scripts next to the Compose file:
+`./backup.sh` takes the backup, and `./restore.sh FOLDER` restores one — it
+checks the whole backup before it replaces anything. The manual commands
+below cover the database and the two photo volumes by hand, and show what
+is inside a backup.
 
 ### Database
 
@@ -253,17 +352,15 @@ docker run --rm -v churchcrm_family-photos:/d -v "$PWD":/b \
   alpine tar czf /b/family-photos.tar.gz -C /d .
 ```
 
-:::caution The uploaded church logo is not covered
-A logo uploaded through the admin UI is written into the `Images/` root, which
-this setup deliberately does not mount — a volume there would freeze the
-shipped letterhead and login photo. The logo is therefore lost when the
-container is replaced. Keep your original file somewhere safe and re-upload it
-after an upgrade.
+:::note The uploaded church logo lives on the `churchcrm-data` volume
+The entrypoint keeps the church logo and letterhead on the `churchcrm-data`
+volume (at `/var/lib/churchcrm` inside the container), so both survive
+container replacement and are part of a `backup.sh` backup. The photo
+archives above do not include them — they hold only the photo volumes.
 
 Installs that run the image with `CHURCHCRM_PERSISTENT_DATA=1` (single-container
 and hosting-platform installs) keep the uploaded logo and community plugins on
-the persistent disk at `/var/lib/churchcrm`, so both survive container
-replacement. The Compose stack on this page does not use that mode.
+the same persistent disk at `/var/lib/churchcrm`.
 :::
 
 ### ChurchCRM's own backup
@@ -284,7 +381,7 @@ use `mariadb-dump` above.
 
 ### Restoring
 
-`docker compose down -v` removes the database volume `db-data` and the photo volumes `person-photos` and `family-photos`. Restore the photos after the database, from the archives in the section above.
+`docker compose down -v` removes every volume in the stack: `db-data`, the photo volumes `person-photos` and `family-photos`, `churchcrm-data`, `community-plugins` and `tax-signatures`. Restore the photos after the database, from the archives in the section above.
 
 ```bash
 docker compose down -v          # removes db-data, person-photos, and family-photos
@@ -344,30 +441,23 @@ immediately afterwards so the image matches the database.
 
 ## Replacing the container
 
-The setup wizard writes `Include/Config.php` inside the container, so replacing
-the container loses it and sends you back to the setup page. Your database and
-photos are untouched.
+Replacing the container loses nothing. The database and every file ChurchCRM
+keeps live on volumes, and the new container writes `Include/Config.php` from
+`.env` again as it starts, so the install carries on and the setup wizard
+stays closed.
 
-**Re-running the wizard with the same database details is safe.** The wizard
-only writes the config file; the schema installer is separate and skips a
-database that already has tables. This was verified by fingerprinting the
-database — table list, row counts, every person row, the admin password hash
-and the schema version — before and after a forced container recreate and a
-second wizard run. The two fingerprints were byte-identical: no data loss, no
-schema change, and the admin password you set still worked.
+### If you ever see the setup wizard again
 
-To skip the wizard entirely, keep the config file on the host. Complete setup
-once, then:
+On this stack you should not. The wizard appears only when
+`Include/Config.php` is missing, which means an install whose configuration
+did not come from the environment: an older stack, or one started without
+`CHURCHCRM_DB_HOST`.
 
-```bash
-mkdir -p config
-docker compose cp web:/var/www/html/Include/Config.php ./config/Config.php
-chmod 600 ./config/Config.php
-```
-
-Uncomment the `Config.php` line in `compose.yaml` and run `docker compose up -d`.
-The file contains your database password in cleartext, which is why it is
-mounted read-only and `chmod 600`.
+Treat a return to the wizard as incident recovery, not a routine step. While
+the config file is missing, the wizard is unauthenticated — anyone who can
+reach the page can submit it — so take the site off any untrusted network
+before re-running it. Re-running it with the same database details reconnects
+to the existing database without deleting its data.
 
 ## Things that will catch you out
 
@@ -380,11 +470,10 @@ service changes nothing. ChurchCRM reads its own `CHURCHCRM_*` variables — see
 Without them, configuration comes from the wizard and lives in
 `Include/Config.php`.
 
-**`read_only: true` silently breaks the setup wizard.** The wizard answers
-HTTP 200 and writes nothing, leaving you looping back to `/setup` with no error
-shown. A read-only root filesystem works only after setup is complete and only
-with the config file bind-mounted, and it still has rough edges — the logo
-upload stops working. Leave it off unless you have a specific reason.
+**Do not set `read_only: true`.** The container writes
+`Include/Config.php` on every start; with a read-only root filesystem it
+cannot, and the container stops. Leave the root filesystem writable, as the
+Compose file does.
 
 **Never mount a volume over all of `Images/` or over `Include/`.** `Include/`
 holds application code. `Images/` holds shipped assets and a security
@@ -392,17 +481,19 @@ holds application code. `Images/` holds shipped assets and a security
 
 ### The URL setting
 
-The URL you enter in the wizard is stored as `$URL[0]` and used to build links
+The URL is stored as `$URL[0]` in `Include/Config.php` and used to build links
 that leave the application: email links, the logo in emails, calendar subscribe
 URLs. Navigating the site does not depend on it, so a wrong value is silent —
 you will not notice until someone clicks a link in an email.
 
-Behind a TLS reverse proxy the wizard pre-fills `http://` because that screen
-does not read `X-Forwarded-Proto`. Correct it by hand to the `https://` address
-people will actually use, with a trailing slash.
+Behind a TLS reverse proxy, use the public `https://` address people will
+actually use, with a trailing slash. On a wizard install the address field
+pre-fills `http://` because that screen does not read `X-Forwarded-Proto`;
+correct it by hand there.
 
-There is no admin screen to change it later. Fixing it means editing
-`Include/Config.php` and restarting the container.
+There is no admin screen to change it later. On the Compose stack, fix
+`CHURCHCRM_URL` in `.env` and recreate the container; on a wizard install,
+edit `Include/Config.php` and restart.
 
 Reverse-proxy behaviour beyond this — cookie flags, scheme handling on
 redirects — was not tested before publication. If you run behind a proxy,
