@@ -27,7 +27,7 @@ Adding a family is a guided flow: it walks you through the household and its mem
 4. Add anything else you already know: groups, properties and notes. You only see the ones your permissions let you change.
 5. Review the household and its members, then create the family. The new family record opens, so you can check it straight away.
 
-To change anything the flow did not ask about, open the family and use the full editor from its page.
+To change anything the flow did not ask about, open the family and use the full editor from its page. Adding a family takes the **Add Records** permission; changing an existing family takes **Edit Records**.
 
 > **Tip:** Family members share address and phone. Enter them once on the family record — individual persons inherit them unless you override on the person record. Email is each person's own and is never inherited.
 
