@@ -27,6 +27,8 @@ Saving a family runs auto-geocode when the address changed and the family still 
 
 Administrators see **Update All Coordinates** on the map. That finds coordinates for families that are missing them (for example after an import). It runs to completion from one click and reports any addresses it could not place.
 
+If an administrator has turned on **Suggest address corrections from geocoding**, staff with Edit Records can also review corrected addresses after a run. See [Address corrections from geocoding](/administration/maps-and-geocoding#address-corrections-from-geocoding).
+
 ---
 
 ## In-app maps
