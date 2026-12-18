@@ -85,6 +85,6 @@ An administrator can clear 2FA when a staff member has lost both their authentic
 
 1. Open **Admin → System Users**.
 2. Open the person's row menu and choose **Disable 2FA**.
-3. Confirm, then ask the person to sign in and set up their authenticator again.
+3. Confirm in the dialog on the page: choose **Yes** to disable their 2FA. **No**, **Escape**, or closing the dialog leaves their 2FA as it is. Then ask the person to sign in and set up their authenticator again.
 
 This clears the old authenticator and recovery codes. If 2FA is required, the person receives a fresh grace period; a zero-day grace period requires immediate enrollment.
