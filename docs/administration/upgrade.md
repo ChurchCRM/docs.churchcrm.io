@@ -57,6 +57,8 @@ The upgrade page also shows a **File Integrity Check** comparing your installed 
 
 The download icon in the top-right navbar appears for **every staff user** when a new version is available, not only for administrators. Staff who are not administrators see **Release Notes**, which opens the notes for the newest release; only administrators see the **New Release** item that starts the upgrade.
 
+The notification centre carries the same news as a **System Update Available** notice. Open it to see how many releases you have missed and whether any of them include security fixes. **Read more** shows the highlights of each missed release, grouped by version, and **Learn more** takes an administrator to the upgrade page and other staff to the release notes. If ChurchCRM cannot read the hosted release summary, the notice shows the plain update message instead, and **Learn more** is on the notice itself.
+
 Every staff user can also open the **What's New** page (at `/releases`). It is read-only: it shows the version you have installed, how many releases are available since then, and the notes for each one, newest first. When there is nothing newer it says **You're up to date!** It cannot start an upgrade — it ends by asking you to ask your system administrator to upgrade.
 
 ---
