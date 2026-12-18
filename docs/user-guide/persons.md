@@ -344,7 +344,7 @@ Leaving inactive records in the database is often preferable for historical reco
 1. Find the person and open their Person View.
 2. Open **Actions** and choose **Delete Person**.
    > If it is not there, you do not have permission to delete records.
-3. Confirm the deletion.
+3. Confirm the deletion. A dialog on the page asks **Delete this person?**, names the person, and says the deletion cannot be undone. Choose **Delete** to delete the person. **Cancel**, **Escape**, or closing the dialog keeps the person.
 
 :::warning Deletion is blocked when the person has recorded history
 ChurchCRM refuses to delete a person whose history would be lost: recorded event attendance, giving or finance records tied to them, substantive notes (pastoral and private notes included), fundraiser participation, or volunteer assignments that were accepted, substituted, or completed. The error names the kind of history that blocks the deletion. Automatic timeline entries, email history, and **Why Came** answers do not block deletion. When deletion is blocked, make the person **inactive** instead — their history stays intact and they can no longer sign in. Deleting a family is blocked the same way when the family has pledges, payments, or substantive notes, or when a member's own history blocks the family deletion.
