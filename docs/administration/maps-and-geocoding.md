@@ -41,6 +41,38 @@ Before an address is sent to any service, ChurchCRM normalises common street-nam
 
 ---
 
+## Address corrections from geocoding
+
+When a geocoding service matches an address that differs from the one on file, ChurchCRM can show staff the difference and let them decide. Nothing changes unless a person chooses **Accept**.
+
+### Turn it on
+
+The setting starts off. As an administrator, go to **People → Admin → People Settings → Map Settings** and check **Suggest address corrections from geocoding**.
+
+### When suggestions appear
+
+A suggestion is created when an address is geocoded while the setting is on: when you save a family or person, and when **Update All Coordinates** runs. Differences in capital letters, punctuation, accents, street abbreviations (such as `St` and `Street`) and apartment or unit numbers are ignored.
+
+A suggestion belongs to the address it was made for. If someone edits that address, the suggestion is dropped. A dismissed suggestion is not offered again for the same address and values.
+
+### Review one suggestion
+
+Staff with **Edit Records** see a **Suggested address correction** banner on the family or person profile. It lists the current value and the matched value for each field that differs, and which service matched it.
+
+- Click **Accept** to save the matched values. The coordinates are kept, and a note is added to the record's timeline.
+- Click **Dismiss** to keep the address as it is.
+
+### Review many at once
+
+1. Go to **People → Congregation Map** and click **Update All Coordinates**. It works only on records that are missing coordinates, so an address that already has coordinates is not checked again until it is edited.
+2. When the run finishes, click **Address Suggestions**. The button on the map also shows how many are waiting.
+3. Check the rows you want. **Select All** picks every row.
+4. Click **Accept Selected**. Rows you leave unchecked stay in the list, and you can use **Dismiss** on any row.
+
+Accept Selected saves one record at a time, so a long list takes a little while.
+
+---
+
 ## Personal address priority
 
 When a person has their own address on record (overriding the family address), ChurchCRM uses the **personal address** for geocoding instead of the family address. Members who live at a different location from their household are mapped to the right place automatically.
@@ -91,6 +123,7 @@ If your installation does frequent bulk imports that save many family addresses 
 | Address saves but no coordinates appear | `nominatim.openstreetmap.org` or `geocoding.geo.census.gov` is unreachable from your server | Check your server's outbound HTTPS and DNS |
 | Many US suburban or rural addresses stay unresolved | Only Nominatim is picked under Geocoding services | Pick **US Census** in People Settings → Map Settings, then run **Update All Coordinates** again |
 | Map shows but centers on the wrong place | Church location not set | Open **Admin → Church Information**, save a valid address |
+| No address suggestions appear | **Suggest address corrections from geocoding** is off, the record already had coordinates, or the service matched the same address | Turn the setting on in Map Settings, then edit the address or run **Update All Coordinates** for records missing coordinates |
 | Coordinates are wrong for one family | The geocoding service couldn't parse the address | Edit the family address for clarity (spell out street suffixes, include country) and re-save |
 
 ---
