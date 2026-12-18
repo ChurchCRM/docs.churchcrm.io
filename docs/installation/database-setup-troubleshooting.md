@@ -39,6 +39,7 @@ What those values usually are depends on the hosting:
 | A running site shows **Database Connection Failed** | [A running site cannot connect](#a-running-site-cannot-connect) |
 | A running site shows **Database Access Failed** | [A running site cannot use its database](#a-running-site-cannot-use-its-database) |
 | A running site shows **Configuration Error** | [Configuration Error](#configuration-error) |
+| A site shows **PHP Version Not Supported** before setup or sign-in | [The PHP version is not supported](#the-php-version-is-not-supported) |
 | "Database out of support" banner after signing in | [Database out of support](#database-out-of-support) |
 | An upgrade or install step fails with a database permission error | [Permissions the database user needs](#permissions-the-database-user-needs) |
 
@@ -127,7 +128,23 @@ The page shows the host, port and user ChurchCRM is trying, so you can check tho
 
 ## Configuration Error
 
-The **Configuration Error** page means `Include/Config.php` itself could not be read: the file is missing, or it has a PHP syntax error from a hand edit. Restore the file from a backup, or fix the edit — the page shows the underlying error. If the file is gone entirely, run the [setup wizard](/getting-started/first-run) again by visiting `/setup`; it recreates the file and reconnects to your existing database without deleting its data. The [database settings](#the-four-settings-every-install-needs) in the file are `$sSERVERNAME`, `$sDATABASE`, `$sUSER` and `$sPASSWORD`.
+The **Configuration Error** page means ChurchCRM could not read its configuration. You reach it two ways in the current release: the front door sends you there when the required PHP version cannot be read from the installation files (`composer.json` is missing or unreadable — re-upload the release files), and a page sends you there when `Include/Config.php` exists but cannot be loaded, for example after a hand edit broke it. The page itself says to check that `Include/Config.php` exists and was not changed by hand, and, on a new install, to open the setup wizard instead. Restore the file from a backup, or fix the edit. If `Config.php` is gone entirely, ChurchCRM does not show this page: it sends you to the [setup wizard](/getting-started/first-run) at `/setup`, which recreates the file and reconnects to your existing database without deleting its data. The [database settings](#the-four-settings-every-install-needs) in the file are `$sSERVERNAME`, `$sDATABASE`, `$sUSER` and `$sPASSWORD`.
+
+## The PHP version is not supported
+
+The **PHP Version Not Supported** page appears before setup or sign-in when the web server runs an older PHP than ChurchCRM requires. ChurchCRM cannot start at all on that PHP, so there is no way to continue past this page.
+
+The page shows both numbers:
+
+- **Current PHP version** — the version the web server is running for this site.
+- **Required PHP version** — the version this ChurchCRM release needs, read from the installation files. Today that is PHP 8.4 or later (see [System Requirements](/installation/system-requirements)).
+
+What to do depends on the Current number:
+
+- **Current is below Required:** ask your hosting provider to switch this site to the required PHP version or later — the page asks for exactly that. On many shared hosts you can do it yourself in the hosting panel's PHP version selector. If you manage the server yourself, upgrade PHP, then reload the page.
+- **Your host says the site already runs the required version:** the web server may still be serving this site with the older PHP (a panel change that has not taken effect, or a different PHP set for this folder), or the upload is incomplete. Reload once the host confirms the change, and if the page persists, re-upload the release files and check that the folder you uploaded is the one the site serves.
+
+The official [Docker image](/installation/docker) already includes the right PHP, so this page does not appear on the official Docker stack unless the image was changed.
 
 ## Database out of support
 
