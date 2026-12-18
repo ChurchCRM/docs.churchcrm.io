@@ -166,6 +166,10 @@ This helps when the church shares several calendars — for example a calendar o
 2. Press **Save**. The portal gives you one **Calendar address** covering everything you ticked.
 3. **Copy** the address and add it to your calendar app as a new calendar subscription. When your church's ChurchCRM runs over `https`, you can also press **Open in calendar app** to hand it straight to the app.
 
+:::info Copy the address when you see it
+The address is shown only once: right after that first **Save**, and again after **Reset link**. Copy it into your calendar app at that point. If you lose it, **Reset link** gives you a new address, and the old one stops working.
+:::
+
 :::warning The address is personal
 The subscription address is a secret that identifies you. Do not share it. If you have given it out by mistake, press **Reset link**: the old address stops working straight away and you get a new one.
 :::
