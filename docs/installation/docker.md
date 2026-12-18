@@ -314,6 +314,42 @@ checks the whole backup before it replaces anything. The manual commands
 below cover the database and the two photo volumes by hand, and show what
 is inside a backup.
 
+### With the stack's scripts
+
+Run the scripts from the folder that holds `compose.yaml` and `.env` — the
+folder you copied the production stack into.
+
+```bash
+./backup.sh              # writes to backups/<date>-<time>
+./backup.sh my-backup    # or name the folder yourself
+```
+
+One backup folder holds everything a restore needs:
+
+- `database.sql` — the whole database.
+- `person-photos.tar.gz` and `family-photos.tar.gz` — the photo volumes.
+- `tax-signatures.tar.gz` — the giving-statement signature.
+- `receipts.tar.gz` — the Canadian receipt archive.
+- `themes.tar.gz` and `community-plugins.tar.gz` — custom Member Portal
+  themes and installed community plugins.
+- `church-images/` — the church logo and letterhead, when the install has
+  them.
+- `SHA256SUMS` — a checksum for every file above, which the restore checks
+  before it trusts the backup.
+
+The backup holds every member's personal data. Keep it private, and copy it
+off this machine.
+
+Canadian receipts are only covered when the archive lives on the
+`churchcrm-data` volume: set **Report Settings → Receipt archive folder** to
+`/var/lib/churchcrm/receipts`. If the setting names any other folder, the
+backup stops and tells you, rather than reporting success without the
+receipts. The signature is covered the same way when its storage folder is
+left at the built-in one.
+
+The commands below take the same database and photo backups by hand, and
+show what is inside a backup folder.
+
 ### Database
 
 The web image ships no `mariadb-dump`, so run it in the `db` container. The
@@ -377,34 +413,72 @@ archive. Know what it is before relying on it:
   shipped 4 MB login photo.
 
 It is convenient for an ad-hoc copy before a change. For scheduled backups,
-use `mariadb-dump` above.
+use `./backup.sh` above: it covers the receipt archive, themes, plugins,
+logo and letterhead as well, and its backups are the ones `./restore.sh`
+can check and restore.
 
 ### Restoring
 
-`docker compose down -v` removes every volume in the stack: `db-data`, the photo volumes `person-photos` and `family-photos`, `churchcrm-data`, `community-plugins` and `tax-signatures`. Restore the photos after the database, from the archives in the section above.
+Restore with the stack's own script, from the same folder:
 
 ```bash
-docker compose down -v          # removes db-data, person-photos, and family-photos
-docker compose up -d db         # wait for healthy
-set -a; . ./.env; set +a
-umask 077
-printf '[client]\nuser=%s\npassword=%s\n' \
-  "$CHURCHCRM_DB_USER" "$CHURCHCRM_DB_PASSWORD" > client.cnf
-cleanup() {
-  rm -f client.cnf
-  docker compose exec -T db rm -f /tmp/client.cnf
-}
-trap cleanup EXIT
-docker compose cp client.cnf db:/tmp/client.cnf
-docker compose exec -u root -T db chmod 600 /tmp/client.cnf
-docker compose exec -u root -T db chown mysql:mysql /tmp/client.cnf
-docker compose exec -T db \
-  mariadb --defaults-extra-file=/tmp/client.cnf \
-  "$CHURCHCRM_DB_NAME" < churchcrm-backup.sql
-docker compose up -d
+./restore.sh my-backup
 ```
 
-Restore photo archives by extracting them back into the same volumes.
+Do not start a restore with `docker compose down -v`. That command removes
+every volume in the stack — `db-data`, the photo volumes, `churchcrm-data`,
+`community-plugins` and `tax-signatures` — before the backup has been
+checked at all, so a bad backup would leave you with nothing to go back to.
+The script checks first, and only then replaces anything.
+
+**The checks come first, and a failed check changes nothing.** The script
+verifies the checksums in `SHA256SUMS`, opens every archive, checks that
+the database dump ends with its completion line, loads the dump into a
+scratch database to prove it loads, reads the folder settings the backup's
+database names, and compares the backup's ChurchCRM version with the web
+image Compose will start. If any check fails, it stops and the live data
+is untouched.
+
+**Then the live data is saved before anything is replaced.** The script
+stops the web service so nothing can change during the restore, saves the
+current data with `backup.sh` to `backups/pre-restore-<time>`, and only
+then replaces the database, photos, signature, themes, plugins, logo and
+letterhead. Receipts are the one exception: the backup's receipts are
+added to the receipt archive, and a receipt already there is never deleted
+or overwritten. Last, the web service starts again and must answer with
+the sign-in page; if it does not, the script stops it again. Only one
+restore runs at a time.
+
+If a restore ever stops part-way, the data from before it is in that
+`backups/pre-restore-<time>` folder: `./restore.sh` with that folder puts
+it back.
+
+#### Restoring an older backup (rollback)
+
+A restore never upgrades the restored database, so the backup's version
+and the web image must match. To roll back to a backup taken on an older
+release, set the web image in `compose.yaml` to that release's tag first:
+
+```yaml
+image: churchcrm/crm:<backup version>-php8-apache
+```
+
+Then run `docker compose up -d` and `./restore.sh` again. If the versions
+still differ, the script refuses and names both versions. Upgrade after
+the restore, from a backup you have tested.
+
+#### Compose files from before the backup scripts
+
+The restore needs the `churchcrm-data` volume (it holds the receipt
+archive, custom themes, logo and letterhead), and refuses to run without
+it. If your `compose.yaml` predates it, add the volume and its mount on
+the web service from the Compose file in [Install](#install), then run
+`docker compose up -d`.
+
+If receipts were issued before that volume existed, they are not on a
+volume yet, and replacing the web container would lose them. Put them on
+the volume first: run `./backup.sh`, then `docker compose up -d` with the
+volume added, then `./restore.sh` with that backup.
 
 ## Upgrading
 
