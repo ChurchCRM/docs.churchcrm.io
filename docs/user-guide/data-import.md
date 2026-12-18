@@ -65,7 +65,7 @@ Every other column is optional and can be omitted entirely or left blank. Rows t
 
 | Column | Description |
 |--------|-------------|
-| `FamilyID` | A token you assign to group people into a family. All rows sharing the same `FamilyID` are placed in one Family record. The first row with a given `FamilyID` creates the family and sets its name, address, phone and wedding date from that row's values. A person in the family keeps their own address or home phone only when their row's differs from the family's; otherwise they show the family's. Families have no email: each row's `Email` goes on that person only. Rows with an empty `FamilyID` are created as individuals with no family. |
+| `FamilyID` | A token you assign to group people into a family. All rows sharing the same `FamilyID` are placed in one Family record. The first row with a given `FamilyID` creates the family and sets its name, address, phone and wedding date from that row's values. A person in the family keeps their own address or home phone only when their row's differs from the family's; otherwise they show the family's. Families have no email: each row's `Email` goes on that person only. A row with an empty `FamilyID` and no External Family ID gets a family of its own, named after the person's last name and taking that row's address, so the person's giving has a family to attach to. A person who already exists in ChurchCRM keeps the family they already have. |
 
 ### Personal Information
 
@@ -79,9 +79,9 @@ Every other column is optional and can be omitted entirely or left blank. Rows t
 | `Gender` | See [Gender values](#gender-values) |
 | `BirthDate` | See [Date formats](#date-formats) |
 | `MembershipDate` | See [Date formats](#date-formats) |
-| `WeddingDate` | Stored on the Family record (only used when a `FamilyID` is present); see [Date formats](#date-formats) |
+| `WeddingDate` | Stored on the Family record, taken from the row that creates the family (a row with no `FamilyID` creates its own one-person family); see [Date formats](#date-formats) |
 | `Classification` | Must match an existing Classification name (case-insensitive), e.g. `Member`, `Guest`, `Regular Attender`. Unrecognised values are silently ignored — see [Troubleshooting](#troubleshooting). |
-| `FamilyRole` | Must match an existing Family Role name (case-insensitive), e.g. `Head of Household`, `Spouse`, `Child`. Only applied when a `FamilyID` is present. Unrecognised values are silently ignored. |
+| `FamilyRole` | Must match an existing Family Role name (case-insensitive), e.g. `Head of Household`, `Spouse`, `Child`. It applies to the person's family, including the one-person family created for a row with no `FamilyID`. A value that matches no Family Role name is not applied, and is listed under **Values Not Imported** after the import. |
 | `Grade` | Must match a name in the [grade list](/user-guide/school-grades) (case-insensitive), e.g. `Kindergarten`, `3rd`. An unrecognised value leaves the grade blank. |
 | `Envelope` | Giving-envelope number (integer) |
 
@@ -112,7 +112,7 @@ A row the wizard matches to an existing person in the **Likely Duplicates** step
 
 ### Second address columns
 
-A family can have an optional second address with a mailing-address flag (see [Families](./families.md#second-address-and-mailing-address)). The seven columns above are read from the first row of each `FamilyID`, like the primary address, and are ignored for rows without a `FamilyID`. Headers such as `Second Address 1`, `Mailing Address 1` or `mailing_zip` are matched to the matching field, so a file produced by the [CSV export](./export.md#second-address-columns) with **Second Address** ticked imports without manual mapping. Leave the columns blank (or out of the file) for families with a single address; `MailingAddress` is only applied when a second address was given.
+A family can have an optional second address with a mailing-address flag (see [Families](./families.md#second-address-and-mailing-address)). The seven columns above are read from the first row of each `FamilyID`, like the primary address. For a row without a `FamilyID`, they go on the one-person family that row creates. Headers such as `Second Address 1`, `Mailing Address 1` or `mailing_zip` are matched to the matching field, so a file produced by the [CSV export](./export.md#second-address-columns) with **Second Address** ticked imports without manual mapping. Leave the columns blank (or out of the file) for families with a single address; `MailingAddress` is only applied when a second address was given.
 
 ---
 
@@ -217,7 +217,7 @@ FamilyID,FirstName,LastName,Gender,BirthDate,Classification,FamilyRole,Email
 
 - Rows 1–3 share `FamilyID` `1001` → placed in one Family named "Smith".
 - Row 4 uses a different `FamilyID` → a separate Family named "Johnson".
-- Row 5 has no `FamilyID` → Alice is created as an individual with no family.
+- Row 5 has no `FamilyID` → Alice gets a family of her own, named "Walker".
 
 ---
 
@@ -256,6 +256,10 @@ Every import — people, finance, and group roster imports — is recorded as a 
 - **In ChurchCRM Now** — what is actually in ChurchCRM for that batch.
 
 The page also lists the rows that did not import, with the reason for each, and lets you spot-check that people landed in the families you expected by opening their family from the check page. Run it before you rely on an import, especially after a move from another system.
+
+### Values that were not imported
+
+A row can import and still have individual values ChurchCRM could not use: a Classification, Family Role or Grade that matches no existing name, a date that cannot be read, a custom-field value that does not fit its field type, or a Mailing Address that is not Yes or No. When that happens, the import summary and **Check Import** show a **Values Not Imported** table with the CSV row, the person's name, the field, the value from the file and the problem. At most 200 values are listed; when there are more, the page shows the total count. An Envelope value that is not a whole number is left unset rather than partly read. While any value was not used, Check Import does not show its "everything is in ChurchCRM" message. Correct the values in the file and import again, or fix them on the person's record afterwards. Custom-field values for a family that already existed before the import are not applied by an import; correct those through the Family Editor instead.
 
 ### Removing an import
 
