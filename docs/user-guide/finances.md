@@ -44,7 +44,7 @@ Once your people and families are in ChurchCRM (see [Data Import](./data-import.
 
 1. Open **Admin → Set Up Your Data → Import Data** and choose **Import Finance Records** (`/admin/import/finance`).
 2. Choose **Giving History**, **Pledges**, or both. If one file holds both kinds of rows, it needs a column that says which type each row is.
-3. Upload the file (up to 4 MB), choose the date order your file uses, and match its columns to the ChurchCRM fields. For a SimpleChurchCRM Giving Detail export, map **Date**, **Amount**, and **Category** or **Campaign**.
+3. Upload the file (up to 4 MB), choose the date order your file uses, and match its columns to the ChurchCRM fields.
 4. Check the family matches. Each row is matched first by the family's **External Family ID** when your file's column for it is mapped to **Family match value**, then by the family's ChurchCRM envelope number, then by its exact family name. The **Matched By** column says which one matched. When more than one family could match, the row stays in review: keep the suggested family, choose another one, or skip the row. A shared External Family ID always stays in review. A match marked **Inactive** belongs to a family marked inactive; you can still choose it and bring in its past gifts. For a row that did not match, enter an existing family ID, or tick **Skip unresolved records** to leave those rows out.
 5. Match each fund in the file to a ChurchCRM fund, or choose **Create Fund** and name a new one.
 6. Check the preview totals by fund and calendar year. Rows that look like duplicates of giving already in ChurchCRM are left out; to include one anyway, select it and choose **Update Preview**.
@@ -330,7 +330,7 @@ Whichever you choose, emailed statements, Canadian official receipts and the hou
    - **Filter by Deposit** uses one deposit. When you choose a deposit, the dates are ignored.
    - **Minimum Total Amount** leaves out families whose total for the period is below the amount. It compares each family's total, not single gifts.
 4. Choose **Remittance Slip** **Yes** to add a detachable slip addressed to the family below each letter.
-5. Select **Preview**. A window shows how many **Families** and **Payments** are included and the **Total**. If nothing matches it says **No Data Found**, so change the filters and preview again.
+5. Select **Preview**. A window shows how many **Families** and **Payments** are included and the **Total**. If some of the statements go to inactive families, a grey **Inactive** badge under the statement count shows how many, in the preview window and on the page; check those families' addresses before mailing. If nothing matches it says **No Data Found**, so change the filters and preview again.
 6. In the preview window, choose **Download PDF** (the letters open in a new tab) or **Download CSV** (one row per payment, for a spreadsheet).
 
 The PDF is named `GivingStatements-<year>.pdf`, or `GivingStatement-<year>-<family>.pdf` when the statement is for one family. The letters are written in the language you use ChurchCRM in.
@@ -343,6 +343,7 @@ A giver who has died and has no family still gets a statement in the batch, addr
 - The top of the page uses your church letterhead image when one is uploaded under **Letterhead** on **Reports → Admin → Report Settings**. Without one, it shows your church name and address. See [How do I set up my logo or letterhead?](/administration/faqs#how-do-i-set-up-my-logo-or-letterhead) for the image size. A very tall letterhead image prints a little smaller on giving statements, so it stays above the address.
 - The family's name and address print where a standard #10 window envelope shows them. Fold the letter in thirds and the address shows through the window, ready to mail.
 - Each letter is addressed to the family's [mailing address](./reports-and-queries.md#which-address-is-printed).
+- A gift entered once and split across several funds prints as a single payment row with the total amount, its fund line reading **Split across N funds**, and each fund with its amount listed beneath it. The lines under the payment are parts of that one payment, not separate gifts.
 
 ### One family
 
