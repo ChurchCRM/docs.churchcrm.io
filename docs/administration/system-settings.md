@@ -62,7 +62,7 @@ The same save-on-change behaviour applies to the **Finance**, **Groups**, and **
 |---------|-------------|---------|
 | **Person name display style** | How names are written (for example FirstName MiddleName LastName, or LastName, Title FirstName) | FirstName MiddleName LastName |
 | **Person initials style** | Avatar initials: one character from first and last name, or two from the first name | First + Last |
-| **Hide Address Without Family** | Hide the address field for people who are not in a family | On |
+| **Hide Address Without Family** | Hide the address field for people who are not in a family. The person editor always shows the own address of a family member who still has one; see [A person's own address](/user-guide/persons#a-persons-own-address) | On |
 | **Hide Friend Date** | Hide the Friend Date field in the Person Editor | Off |
 | **Hide Deceased from Directory** | Leave deceased members out of printed directories and CSV exports | On |
 
