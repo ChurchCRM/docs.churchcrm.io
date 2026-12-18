@@ -200,6 +200,8 @@ Payments use the same editor as pledges.
 * **From the family:** Open **Finance** on the family toolbar and choose **Add Payment**. Enter the payment and click **Save**.
 * **Batch entry:** Click **Save and Add Another** to save this payment and clear the form for the next family.
 
+To record an anonymous gift, leave the family empty. The gift still counts in the fund totals, but it belongs to no family, so it does not appear on any family's giving statement.
+
 ### Keyboard shortcut on the payment and pledge editor
 
 On a new payment or pledge, **Ctrl+Enter** (**⌘+Enter** on Mac) runs **Save and Add Another**. When you are editing an existing record, the same keys run **Save**. Pressing Enter by itself does not save.

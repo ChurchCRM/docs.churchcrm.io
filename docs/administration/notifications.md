@@ -33,6 +33,7 @@ ChurchCRM sends transactional email for specific events. Email delivery requires
 | Kiosk parent alert | Parent email on record | Sent when a child is checked out (if configured) |
 | Event reminder | Event attendees | Must be triggered manually from the Events page |
 | Volunteer scheduling and reminders | Volunteers, team leaders and ministry coordinators | Sent by [Volunteer Management (v2)](/user-guide/ministries). Queued when the action happens and delivered by the background jobs — see below |
+| Deposit closed | The **Copy Church Email** address | Only when **Deposit Posted Notification** is on in [Email Settings](./email-setup.md); shows the deposit date, the payment total and a link. Nothing is sent when the copy address is blank |
 
 ### Volunteer email needs the background jobs
 

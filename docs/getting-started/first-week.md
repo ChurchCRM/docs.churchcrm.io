@@ -100,7 +100,7 @@ See [Events](/user-guide/events) for step-by-step attendance workflows.
 ### Set Up Funds
 
 1. Go to **Finance** → **Admin** → **Donation Funds**.
-2. Add donation funds (e.g., General Fund, Building Fund, Missions).
+2. A new install already starts with one fund, **General Fund**, for general income to the operating budget. Add any other funds your church uses (e.g., Building Fund, Missions). Churches that upgraded keep the fund names they already have.
 
 ### Enter Pledges and Donations
 
