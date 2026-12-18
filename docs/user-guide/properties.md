@@ -41,7 +41,7 @@ On the group **Properties** card, a property that has a prompt shows **Edit Valu
 
 ## How do I remove a property?
 
-On the **Properties** card, use **Remove** on that property and confirm.
+On the **Properties** card, use **Remove** on that property. A dialog on the page asks whether you are sure you want to unassign it. Choose **Yes** to remove it. **No**, **Escape**, or closing the dialog keeps the property assigned.
 
 ## How do I add a property I can assign to a person?
 
