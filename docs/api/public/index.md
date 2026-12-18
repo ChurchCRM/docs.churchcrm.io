@@ -38,3 +38,8 @@ Registration endpoints are only active when **Self-registration is enabled** in 
 4. Click **"Save Settings"**
 
 When enabled, a registration link appears on the login page and the registration API endpoints become available. New sign-ups wait on **People → Self Registrations** until a user with **Edit Records** approves them. See [Self Registrations](/user-guide/self-registrations).
+
+Two limits protect the registration endpoints:
+
+- `POST /public/register/family` accepts at most **20 people** in one request. A request naming more gets a `400`, and nothing is saved.
+- Both registration endpoints share one limit of **20 requests per internet address per hour**, and requests that fail validation count too. Over the limit, the endpoint answers `429` with a `Retry-After` header saying how many seconds to wait, and nothing is saved.
