@@ -87,13 +87,13 @@ See [Key Concepts](#key-concepts) below for pledge, payment, and deposit terms.
 |------|-------------|
 | **Pledge** | A promise of support for a fund and fiscal year, entered as a total commitment or as recurring installments |
 | **Payment** | An actual donation by cash, check, credit card, or bank draft |
-| **Deposit Slip** | A batch of donations printed on a standard bank deposit form |
+| **Deposit Slip** | A batch of payments printed on a standard bank deposit form. Pledges are promises and never go on a deposit; only payments do |
 | **Reminder Statement** | Letters reminding families of their pledge and payment progress |
 | **Giving Statement** | Year-end letters acknowledging donations for tax purposes. See [Giving Statements](#giving-statements) |
 
 ## How do I enter a pledge?
 
-A pledge records a family's commitment. Record gifts separately as [payments](#how-do-i-enter-a-payment); saving a pledge does not create a payment or deposit.
+A pledge records a family's commitment. Record gifts separately as [payments](#how-do-i-enter-a-payment); saving a pledge does not create a payment or deposit, and a pledge cannot be put on a deposit. A pledge that an older version of ChurchCRM saved on a deposit no longer counts toward that deposit, and deleting the deposit leaves the pledge in place.
 
 Every pledge needs a giver. Use **Given by** to find the person who made the pledge: one search finds both families and people, and picking a person fills in their family behind them. A pledge will not save without a giver; the editor says **Choose who made this pledge** until you pick one. If the editor refuses a fund or an amount, it names what is wrong, so you can correct the entry instead of losing it: choose a fund that is still active, and check that each fund's share fits the pledge total. A payment is different: it can still be recorded with no named giver, for an anonymous gift.
 
