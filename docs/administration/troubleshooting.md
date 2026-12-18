@@ -140,7 +140,7 @@ After verifying locales are installed, if the language still doesn't switch, the
 
 2. **Process reuse:** PHP running under Apache (mod_php) or traditional LAMP setups may reuse PHP processes for multiple requests. If a previous request loaded `gettext` in locale A, switching to locale B on the next request may not fully reload the translation catalog.
 
-3. **Supported environment:** ChurchCRM's localization is fully tested and supported on **LAMP stacks** (Linux + Apache + MySQL + PHP with mod_php). Other environments (Docker, Kubernetes, FPM, serverless) may have different behavior due to process lifecycle differences.
+3. **Supported environment:** ChurchCRM's localization is fully tested and supported on **LAMP stacks** (Linux + Apache + MySQL + PHP with mod_php). Docker, the standard install path for a VPS, is supported too: its PHP processes are reused the same way, so the same catalog reload issue can appear there, and restarting the container clears it (see the Docker workaround below). Other environments (Kubernetes, FPM, serverless) may have different behavior due to process lifecycle differences.
 
 ### Diagnostic Steps
 
@@ -176,10 +176,9 @@ This forces Apache to spawn fresh PHP processes that will properly reload transl
 - Contact your hosting provider to request a PHP process restart or environment reset
 - Some providers allow you to restart via cPanel → "Restart Services"
 
-#### For Docker / Alternative Environments
-If you're running ChurchCRM in Docker or another non-traditional setup, localization support is not fully tested:
-- Consider using `docker-compose up --force-recreate` or restarting the container to clear PHP state
-- Alternatively, use a LAMP stack on a VPS for full localization support
+#### For Docker
+Docker is a standard, supported way to run ChurchCRM, localization included. If a language change does not take effect:
+- Restart the container to clear PHP state: `docker compose restart`, or recreate it with `docker compose up -d --force-recreate`
 
 ### Reporting the Issue
 If restarting does not resolve the problem:
