@@ -337,9 +337,11 @@ tried restoring.
 ChurchCRM can update itself from the admin UI, and it works in the container.
 The problem is where the new code lands: `/var/www/html` is writable, so the
 updater replaces the application in the container's writable layer. The next
-time the container is replaced — `up -d --force-recreate`, `down` then `up`, a
-host reboot — the code reverts to whatever the image tag holds, while the
-database stays migrated.
+time the container is replaced — `up -d --force-recreate`, `down` then `up` —
+the code reverts to whatever the image tag holds, while the database stays
+migrated. A host reboot does not do this: the production Compose file sets
+`restart: unless-stopped`, so a reboot restarts the same container and keeps
+the updated code.
 
 ChurchCRM does detect that state and refuses to run, redirecting every route to
 a database-upgrade page. That happens *before* authentication, so an
