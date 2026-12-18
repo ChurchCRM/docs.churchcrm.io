@@ -105,6 +105,14 @@ The **Attendance Report** shows how often each person came, for a kind of event 
 - A week-by-week chart shows how many different people came each week.
 - **Download CSV** gives the same rows for a spreadsheet.
 
+#### Following up with people below the threshold
+
+To follow up only with the people who may need a check-in, tick **Only Below Threshold** before you run the report. The table then shows only the rows below the threshold you set.
+
+- The filtered list is the list everywhere: **Download CSV**, **Add All to Cart** and **Print Labels** all use only the rows shown, so you can add just those people to the cart or print labels for just them.
+- The summary tiles at the top and the week-by-week chart do not change when you tick the box. They still describe everyone who matches the other filters, not only the filtered rows.
+- A person whose family is inactive can still appear in the filtered list. Their row carries a **This Family is Inactive** badge, and a notice at the top of the results counts how many people in the list belong to inactive families. Check those rows before adding people to the cart or printing labels. The CSV does not show whether a person's family is inactive, so check the table before you download it.
+
 The report counts events that have started, including events linked to the group you chose, and counts active people. It follows the same access rule as Events: you only see attendance for events you may open.
 
 ### Missing People
