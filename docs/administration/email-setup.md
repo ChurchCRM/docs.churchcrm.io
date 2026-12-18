@@ -38,6 +38,7 @@ Turning email off, or a mail server that stops accepting messages, doesn't turn 
    - **SMTP Username** — Your email account username
    - **SMTP Password** — Your email account password
    - **Copy Church Email** — The church's own address (e.g., `office@yourchurch.org`). When a user emails a list, the composer offers it as a removable extra recipient (**Also send to church address**) for **Copy Addresses** and **Open in Email Client**. **Send Email** never includes it.
+   - **Deposit Posted Notification** — Off by default. When it is on, closing an open deposit emails the **Copy Church Email** address with the deposit date, the payment total and a link to the deposit. If **Copy Church Email** is blank, nothing is sent.
 5. Click **Save Settings**.
 
 There is no separate SMTP port, sender name, or reply-to field.

@@ -65,6 +65,10 @@ The **Contributors** table lists one row per family. It supports sorting, search
 
 See [Donation Envelopes](/user-guide/donation-envelopes) for configuration, assignment, and matching rules.
 
+Under a family's row, one line per member of the family shows that person's own pledged and given amounts for this fund and fiscal year. The family's totals do not change. Gifts credited to a person who has no family appear on a **No family** line instead of under a family.
+
+A gift recorded with no family at all appears as one **Anonymous** line. The line links to no family, but the gift counts in the fund's totals, so this page matches the deposit totals.
+
 ### Payment status colours
 
 The **Remaining** and **% Paid** columns are colour-coded to highlight each family's payment progress:
@@ -97,7 +101,7 @@ Each row's **Actions** column contains a menu button (⋮). Click it and choose:
 - **View Pledge** — opens the full pledge detail page for this family and fund
 - **View Payment** — opens the payment detail page (shown instead of "View Pledge" for payment-only rows)
 
-The detail page shows all individual pledge or payment line items and links to the family record.
+The detail page shows all individual pledge or payment line items and links to the family record. It also shows who the pledge or payment is credited to, and its change history: who changed it, when, and what changed.
 
 If no pledge or payment record exists for a row, the Actions column shows **N/A**.
 

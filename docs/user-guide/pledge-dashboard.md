@@ -90,6 +90,10 @@ A row with payments and no pledge amount is treated as complete.
 
 Under a family's row, one line per member of the family shows that person's own pledged and given amounts for the same fund and fiscal year, so a household where each spouse pledged separately can be followed up person by person. The family's totals do not change.
 
+Gifts credited to a person who has no family appear on a **No family** line instead of under a family.
+
+A gift recorded with no family at all appears as one **Anonymous** line. The line links to no family, but the gift counts in the fund totals, so the dashboard totals match the deposit totals.
+
 For a recurring pledge, **Remaining** compares the full commitment with payments recorded for the same family, fund and fiscal year. A $100 monthly pledge from January through December totals $1,200; after $200 giving, $1,000 remains. This includes future installments. Neither the remaining balance nor the status colours calculate overdue installments or whether the family is keeping up with its schedule.
 
 Use the same fiscal year, family and fund when checking the **Pledge Family Summary** report or preparing **Pledge Reminders**. See the [entry and follow-up workflow](./finances.md#how-do-i-enter-a-pledge).
@@ -168,6 +172,8 @@ Each row's **Actions** menu contains:
 
 - **View Pledge** — opens the pledge detail page for that family-fund record.
 - **View Payment** — shown instead for families whose contributions are payments only (no pledge record). Opens the payment detail page.
+
+The detail page also shows who the pledge or payment is credited to, and its change history: who changed it, when, and what changed.
 
 ### Controls
 

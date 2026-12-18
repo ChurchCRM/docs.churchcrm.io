@@ -389,3 +389,5 @@ See the [Notes](/user-guide/notes) help topic.
 
 See the [Finances](/user-guide/finances) help topic.
 
+A person's **Giving History** tab lists the pledges credited to that person for this fiscal year, with what has been given toward each one. For giving per person across the whole church, see [Giving by Person](/user-guide/finances#giving-by-person).
+
