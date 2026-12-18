@@ -18,7 +18,7 @@ A Person record represents an individual in your congregation. Person records ca
 3. Choose a **Family** if this person belongs to one. Family is optional. You can also create a new family from the same form.
 4. Enter **Classification** (Member, Guest, and so on) if you use classifications.
 5. For a child, choose a **Grade** if you track [school grades](/user-guide/school-grades).
-6. Add address and phone, or leave them blank to inherit them from the family. Enter the person's own **Email**: email is never inherited from the family. Use plain ASCII characters before the `@`; an accented spelling such as `josé@example.org` is refused. See [Which email addresses are accepted](../administration/member-sign-in.md#which-email-addresses-are-accepted).
+6. Add phone numbers, or leave them blank to inherit them from the family. A person in a family uses the family's address (see [A person's own address](#a-persons-own-address)). Enter the person's own **Email**: email is never inherited from the family. Use plain ASCII characters before the `@`; an accented spelling such as `josé@example.org` is refused. See [Which email addresses are accepted](../administration/member-sign-in.md#which-email-addresses-are-accepted).
 7. Enter a birth date only when you have the month and the day. A birth year by itself is rejected with **Invalid Birth Date: Missing birth month and day.** Age is calculated from a complete birth date.
 8. Click **Save** or **Save and Add** to add another person.
 
@@ -232,9 +232,17 @@ Red text indicates information inherited from the associated Family record. Peop
 
 Email is not shared this way. Families have no email address of their own, and each person keeps their own: a person without one has no email. See [Families](/user-guide/families#email).
 
-For example, the Smith family has four members: John, Mary, Billy, and Sally. None of the four Person records have an address, but the Smith Family record does. When Sally's Person View is displayed, the system shows the family address in red to indicate it is inherited. If Sally moves to a college dorm and her dorm address is added to her Person record, that address will appear in black, indicating it is specific to her.
+For example, the Smith family has four members: John, Mary, Billy, and Sally. None of the four Person records have an address, but the Smith Family record does. When Sally's Person View is displayed, the system shows the family address in red to indicate it is inherited. If Sally's Person record still holds an address of her own, that address appears in black, indicating it is specific to her.
 
 This makes it easy to update shared information in one place. For a family of ten, you only need to change the address once on the Family record instead of updating ten separate Person records.
+
+## A person's own address
+
+A person who belongs to a family uses the family's address, so the person editor shows no **Address** card for them. Change the address on the [family](/user-guide/families) instead.
+
+Some family members still have an address of their own, typically one kept from before they joined the family. For them the editor shows the **Address** card with a note that this address is used instead of the family's mailing address. Their giving statements are mailed to it. To make the person use the family's mailing address again, clear **Address 1** and click **Save**: all of their own address fields are cleared and the card disappears.
+
+**Hide Address Without Family** (People settings) applies only to people without a family. It never hides the own address of a family member.
 
 ## How do I add a new person?
 
