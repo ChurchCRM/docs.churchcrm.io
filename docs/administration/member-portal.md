@@ -152,6 +152,8 @@ What you will notice after upgrading:
 6. **The portal has no on/off switch of its own.** Members reach it only while member sign-in is on; staff can always open their own. The section switches above are what you have.
 7. **A church theme must survive deployment.** Themes live under `Include/themes/` on the server, the one folder ChurchCRM never overwrites. If you deploy with a script that mirrors the release over the installation and deletes what it does not know (for example `rsync --delete`), exclude that folder, or members will see *"The Member Portal is temporarily unavailable"* until you pick a theme that still exists. See [Church themes](./member-portal-themes.md).
 
+8. **Calendar subscription addresses are no longer stored in a usable form.** The upgrade replaces each stored address with a scrambled copy, so the database holds no feed address anyone could copy and use. Subscriptions members already have keep working with no action from them. A member sees the address itself only when it is first issued, or after resetting the link — see [Subscribe in your own calendar app](../user-guide/member-portal.md#subscribe-in-your-own-calendar-app).
+
 :::warning Back up first
 The release that carries the portal also changes the database on first page load, as every upgrade does. Take a backup before upgrading — see the [Upgrade Guide](./upgrade.md).
 :::
