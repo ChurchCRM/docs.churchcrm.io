@@ -254,8 +254,11 @@ anything, the first request installs the schema (59 tables) and creates the
 
 Sign in as **Admin** with the password you set as `CHURCHCRM_ADMIN_PASSWORD`
 in `.env`. If you left it unset, the password is `changeme` and you are asked
-to change it at that first sign-in; with `CHURCHCRM_ADMIN_PASSWORD` set, no
-change is asked for.
+to change it at that first sign-in. With a strong password set in
+`CHURCHCRM_ADMIN_PASSWORD`, no change is asked for; if the value you set is
+weak — `changeme` itself, or anything the normal password rules would
+reject — you can still sign in with it, but you are asked to change it at
+that first sign-in, just as with the unset case.
 
 No form ever asks for the database settings on this stack. The web container
 reaches the database as host `db` on port `3306`, both fixed in
@@ -287,7 +290,7 @@ mount over it stops the container from starting.
 | `CHURCHCRM_DB_USER` | Database user. Required when `CHURCHCRM_DB_HOST` is set. |
 | `CHURCHCRM_DB_PASSWORD` | Database password. Required when `CHURCHCRM_DB_HOST` is set. |
 | `CHURCHCRM_URL` | The address members use to reach ChurchCRM, with a trailing slash. Required when `CHURCHCRM_DB_HOST` is set. |
-| `CHURCHCRM_ADMIN_PASSWORD` | Sets the password of the seeded **Admin** account at install, and that account is not asked to change it at first sign-in. Leave it unset to keep the `changeme` behaviour described above. |
+| `CHURCHCRM_ADMIN_PASSWORD` | Sets the password of the seeded **Admin** account at install. A strong value means that account is not asked to change it at first sign-in; a weak value is still set, but the account is asked to change it at first sign-in. Leave it unset to keep the `changeme` behaviour described above. |
 
 If `CHURCHCRM_DB_HOST` is set but one of the required variables is missing,
 the container stops and names the missing variable.
