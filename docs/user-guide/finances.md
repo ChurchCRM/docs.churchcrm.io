@@ -331,9 +331,13 @@ Whichever you choose, emailed statements, Canadian official receipts and the hou
 5. Select **Preview**. A window shows how many **Families** and **Payments** are included and the **Total**. If some of the statements go to inactive families, a grey **Inactive** badge under the statement count shows how many, in the preview window and on the page; check those families' addresses before mailing. If nothing matches it says **No Data Found**, so change the filters and preview again.
 6. In the preview window, choose **Download PDF** (the letters open in a new tab) or **Download CSV** (one row per payment, for a spreadsheet).
 
-The PDF is named `GivingStatements-<year>.pdf`, or `GivingStatement-<year>-<family>.pdf` when the statement is for one family. The letters are written in the language you use ChurchCRM in.
+The PDF is named `GivingStatements-<year>.pdf`, or `GivingStatement-<year>-<family>.pdf` when the statement is for one family. The built-in letter wording prints in your church's language, not the language on your own screen. Wording your church wrote itself in Statement Settings prints exactly as written.
 
 A giver who has died and has no family still gets a statement in the batch, addressed to them by name, so the finance office can identify it and pass it to their estate. Its mailing address is left blank.
+
+### Saved presets
+
+The year-end page has the **Saved Presets** panel the other report pages have (see [Saved report presets](./reports-and-queries.md#saved-report-presets)). A year-end preset holds the statement year. Pick the year, type a name under **Preset Name** and choose **Save Preset**. Later, choose the preset under **Preset** and choose **Load**: the year picker switches to the saved year, and **Show** runs it. To remove a preset, choose it, choose **Delete** and confirm.
 
 ### What the letter says and looks like
 
