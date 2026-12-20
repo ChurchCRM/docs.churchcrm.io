@@ -13,9 +13,9 @@ Personal API tokens let you (or your scripts and integrations) authenticate to t
 
 1. Open the user menu (your name, top right) and click **Change Settings**
 2. Open **API Access**
-3. Copy the **API Key** shown in the field. There is no separate token list.
+3. The tab shows only the first characters of your key (its prefix), so you can tell which key is current. The full key is shown only once, when it is issued. There is no separate token list.
 
-**Regenerate** replaces that key. The previous key stops working. Store the new value somewhere safe (for example, a password manager).
+**Regenerate** issues a new key and shows it in the box. Copy it then and store it somewhere safe (for example, a password manager): after you reload the page, only the prefix shows again. The previous key stops working.
 
 :::warning Treat tokens like passwords
 Anyone with your token can authenticate to the API as you. Do not commit tokens to source control or paste them in chat messages.
@@ -77,6 +77,8 @@ curl -X POST https://your-church.example.com/api/public/user/login \
 # {"apiKey":"YOUR_TOKEN_HERE"}
 ```
 
+Each successful login issues a new key and revokes the previous one, so a script that signs in again must use the key from its latest login. Changing your password also revokes your key: the **API Access** tab then shows **No API key** until you generate one again.
+
 If the account has two-factor authentication enabled, this returns
 `202 {"requiresOTP":true}` instead. Repeat the request with an `otp` field containing a
 TOTP code or a recovery code:
@@ -101,7 +103,7 @@ There is currently no way to create a token with reduced permissions relative to
 Individual endpoints are gated by role (Finance, Admin, EditRecords, DeleteRecords,
 ManageGroups, AddEvents). Calling one your account lacks returns `403`, so a
 client should treat a `403` as "this feature is unavailable to this user" rather than an
-error. Retrying will not help — tokens are static.
+error. Retrying will not help.
 
 A different `403` means the account itself is being held at a step it must finish
 first. While a user still has to change their password (for example after a reset), or
@@ -118,7 +120,7 @@ on the web and completes the step they were asked for.
 1. Open **Change Settings → API Access**
 2. Click **Regenerate**
 
-The old key stops working immediately. Update any scripts that used it. There is no token list and no separate revoke button.
+The old key stops working immediately. The new key is shown in the box this once; copy it before you reload the page. Update any scripts that used the old key. There is no token list and no separate revoke button.
 
 ---
 
