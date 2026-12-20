@@ -107,4 +107,5 @@ You can point ChurchCRM at a managed MySQL/MariaDB instance (AWS RDS, Google Clo
 - [Azure](/installation/azure)
 - [SSL / HTTPS](/installation/ssl-https)
 - [System Requirements](/installation/system-requirements)
+- [For Hosting Providers](/installation/hosting-providers) — if you offer ChurchCRM to churches as a service
 - [Upgrade Guide](/administration/upgrade)
