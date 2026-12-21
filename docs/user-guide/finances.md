@@ -344,6 +344,11 @@ The year-end page has the **Saved Presets** panel the other report pages have (s
 ### What the letter says and looks like
 
 - The opening line, closing line, questions line and signer come from **Finance → Admin → Statement Settings**. That page also holds the **Charity on receipts** details (below) and **PDF Handling**. These settings are not on System Settings.
+- The tax wording at the foot of the letter is chosen by the country on your church's record (Admin → Church Information), not by the language you use ChurchCRM in:
+  - **United States:** the fixed IRS wording, including the quid pro quo disclosure. Statement Settings shows it read-only; it cannot be edited.
+  - **Canada:** a fixed line saying *"This is not an official receipt for income tax purposes. Official donation receipts are issued separately."* The goods-and-services and tax-deductible lines are left off. Official receipts keep their own separate path (below).
+  - **Any other country:** the wording comes from the **Statement Terms** setting on Statement Settings, printed exactly as your church writes it. Leave it blank and the statement uses a short thank-you line with no tax claim; the goods-and-services and tax-deductible lines are left off.
+  - **No country set:** the statement keeps the US wording, as before.
 - The top of the page uses your church letterhead image when one is uploaded under **Letterhead** on **Reports → Admin → Report Settings**. Without one, it shows your church name and address. See [How do I set up my logo or letterhead?](/administration/faqs#how-do-i-set-up-my-logo-or-letterhead) for the image size. A very tall letterhead image prints a little smaller on giving statements, so it stays above the address.
 - The family's name and address print where a standard #10 window envelope shows them. Fold the letter in thirds and the address shows through the window, ready to mail.
 - Each letter is addressed to the family's [mailing address](./reports-and-queries.md#which-address-is-printed).
