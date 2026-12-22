@@ -40,7 +40,7 @@ This reset changes only the password. The account's API key is not changed — n
 
 ### Option 2. Reset the `admin` user to the installation default
 
-This works only when that account's person id is `1`. The hash below is `changeme` followed by `1`. See [FAQs](/administration/faqs#how-do-i-log-into-a-fresh-install). Nothing else in the database changes.
+This is for installs that have the seeded `admin` account — Docker installs, and installs created before the setup wizard began creating the Owner account. It works only when that account's person id is `1`. The hash below is `changeme` followed by `1`. See [FAQs](/administration/faqs#how-do-i-log-into-a-fresh-install). Nothing else in the database changes.
 
 ```SQL
 UPDATE `user_usr` SET
