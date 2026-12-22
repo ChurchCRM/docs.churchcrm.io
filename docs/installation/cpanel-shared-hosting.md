@@ -38,7 +38,7 @@ Files should be mode `644` and folders mode `755`. Many hosts set that when you 
 
 Open the address you chose, for example `https://mywebsite.org/churchcrm`. The setup wizard asks for the full database name, the full database user, and the password from step 2. Use the names cPanel shows, including the prefix.
 
-When setup finishes, sign in as **admin** with password **changeme**. ChurchCRM asks you to change that password. Keep at least one person with administrator access.
+The wizard also asks for your name, email address and a password, and creates that account as the install's Owner — there is no default account and no default password. When setup finishes, sign in with the email address and password you chose. Keep at least one person with administrator access.
 
 If setup stops, use [Logging & Diagnostics](/administration/logging-and-diagnostics) and [Troubleshooting](/administration/troubleshooting). Questions can go to [Discord](https://discord.gg/tuWyFzj3Nj).
 
