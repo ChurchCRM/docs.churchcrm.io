@@ -260,11 +260,18 @@ weak — `changeme` itself, or anything the normal password rules would
 reject — you can still sign in with it, but you are asked to change it at
 that first sign-in, just as with the unset case.
 
+`CHURCHCRM_ADMIN_PASSWORD` is read only at install; see [Changing settings
+later](#changing-settings-later).
+
 No form ever asks for the database settings on this stack. The web container
 reaches the database as host `db` on port `3306`, both fixed in
 `compose.yaml`, and the database name, user and password come from the same
 `.env` values the database container starts with. This Compose file does not
 publish the database port to the host.
+
+The database values in `.env` provision the database only when the `db-data`
+volume is empty. Changing them later does not change the existing database —
+see [Changing settings later](#changing-settings-later).
 
 Get the URL right the first time — see [the URL setting](#the-url-setting).
 
@@ -301,6 +308,51 @@ bind-mount it back so the file survived container replacement. Remove that
 line from your `compose.yaml`, add `CHURCHCRM_URL` to `.env`, and recreate
 the container. The generated file replaces the mounted one; your database
 and volumes are untouched.
+
+### Changing settings later
+
+ChurchCRM reads `.env` on every start and writes `Include/Config.php` from it.
+To change the site address (`CHURCHCRM_URL`) or the database connection after
+the first start, edit `.env` and run:
+
+```bash
+docker compose up -d
+```
+
+The web container is recreated with the new values. Do not edit
+`Include/Config.php` inside the container: the next start writes over it.
+
+Three settings need more than a change in `.env`:
+
+- **The Admin password.** `CHURCHCRM_ADMIN_PASSWORD` is read only when the
+  schema is installed. Changing or removing it in `.env` later does not
+  change the password of an existing Admin account. To change it afterwards,
+  sign in as Admin and choose **My Account → Change Password**, or have
+  another administrator choose **System Users → Change Password**.
+- **The database name, user and passwords.** The database container uses
+  `CHURCHCRM_DB_NAME`, `CHURCHCRM_DB_USER`, `CHURCHCRM_DB_PASSWORD` and
+  `CHURCHCRM_DB_ROOT_PASSWORD` only when it creates the `db-data` volume for
+  the first time. After that the database keeps the credentials it was
+  created with. To change the password of the database user, change it in
+  MariaDB as well as in `.env`:
+
+  ```bash
+  docker compose exec db mariadb -u root -p
+  ```
+
+  ```sql
+  ALTER USER 'churchcrm'@'%' IDENTIFIED BY 'new-password';
+  FLUSH PRIVILEGES;
+  ```
+
+  Then put the same password in `CHURCHCRM_DB_PASSWORD` in `.env` and run
+  `docker compose up -d`. Replace `churchcrm` and `new-password` with your
+  database user and the new password. To use a different database name or
+  user, create that database and user in MariaDB first, then update `.env`.
+- **The database host.** `CHURCHCRM_DB_HOST` is set to `db` in `compose.yaml`.
+  To use a database on another server, change that value (and add
+  `CHURCHCRM_DB_PORT` if the port is not the default) and run
+  `docker compose up -d`.
 
 ### Finish Church Information before anything else
 
