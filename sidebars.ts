@@ -264,6 +264,7 @@ const sidebars: SidebarsConfig = {
         'administration/faqs',
         'administration/logging-and-diagnostics',
         'administration/bug-reporting-and-diagnostics',
+        'administration/repairing-damaged-custom-fields',
       ],
     },
     {

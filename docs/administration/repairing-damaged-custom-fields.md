@@ -1,0 +1,186 @@
+---
+title: Repairing Damaged Custom Fields
+sidebar_position: 15
+---
+
+# Repairing Damaged Custom Fields
+
+## What you see
+
+You open a person or a family record and, instead of the record, you get an error. The error text includes **Invalid custom field column**. Every person or family record fails the same way, so you cannot open or edit any of them.
+
+## What causes it
+
+Each [custom field](/user-guide/custom-fields) has a definition that ChurchCRM stores in its database. Very old versions of ChurchCRM wrote some of those definitions in a format that current versions no longer recognize. The definition is damaged, and versions up to and including 7.9.0 stop with the error above when a record tries to load it.
+
+Your data is not lost. The values people entered into the field are still in the database. The repair below gives the damaged definition a format ChurchCRM recognizes again and reconnects it to its values.
+
+:::note
+ChurchCRM 7.9.1 and later no longer stop with this error. The record opens, the damaged field is skipped, and the **Person Custom Fields** and **Family Custom Fields** pages under **Admin → People** mark the field as damaged. The field and its values still stay hidden until you run this repair, so the repair is worth doing on any version.
+:::
+
+## Before you start
+
+1. **Back up your database.** The repair changes the database directly. Follow [Backup & Restore](/administration/backup-restore) and keep the backup until you have confirmed the repair worked.
+2. You need a way to run SQL against the ChurchCRM database: phpMyAdmin (offered by most hosting panels), or the MySQL or MariaDB console on the server. If a host runs the server for you, ask them to run the scripts, or to give you phpMyAdmin access.
+3. Run the script for the kind of record that fails. If both people and families fail, run both scripts, one at a time.
+
+Each script is safe to run more than once. It only touches definitions stored in the old format, it keeps every saved value, and it prints one line for each field it repairs. If nothing is damaged, it prints nothing and changes nothing.
+
+## Repair family custom fields
+
+Paste the whole script into phpMyAdmin or the database console and run it once:
+
+```sql
+DROP PROCEDURE IF EXISTS repair_family_custom_fields;
+DELIMITER $$
+CREATE PROCEDURE repair_family_custom_fields()
+BEGIN
+  DECLARE done INT DEFAULT 0;
+  DECLARE old_field VARCHAR(5);
+  DECLARE field_name VARCHAR(40);
+  DECLARE new_field VARCHAR(5);
+  DECLARE next_num INT DEFAULT 0;
+  DECLARE col_exists INT DEFAULT 0;
+  DECLARE still_there INT DEFAULT 0;
+  DECLARE cur CURSOR FOR SELECT old_value, fname FROM tmp_damaged_fields;
+  DECLARE CONTINUE HANDLER FOR NOT FOUND SET done = 1;
+
+  CREATE TEMPORARY TABLE tmp_damaged_fields AS
+    SELECT fam_custom_Field AS old_value, fam_custom_Name AS fname
+    FROM family_custom_master
+    WHERE fam_custom_Field NOT REGEXP '^c[0-9]+$';
+
+  SELECT COALESCE(MAX(CAST(SUBSTRING(fam_custom_Field, 2) AS UNSIGNED)), 0)
+    INTO next_num FROM family_custom_master
+    WHERE fam_custom_Field REGEXP '^c[0-9]+$';
+
+  SELECT COALESCE(MAX(CAST(SUBSTRING(COLUMN_NAME, 2) AS UNSIGNED)), 0)
+    INTO @max_col FROM INFORMATION_SCHEMA.COLUMNS
+    WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'family_custom'
+      AND COLUMN_NAME REGEXP '^c[0-9]+$';
+  IF @max_col > next_num THEN SET next_num = @max_col; END IF;
+
+  OPEN cur;
+  read_loop: LOOP
+    FETCH cur INTO old_field, field_name;
+    IF done THEN LEAVE read_loop; END IF;
+    SELECT COUNT(*) INTO still_there FROM family_custom_master
+      WHERE fam_custom_Field = old_field;
+    IF still_there > 0 THEN
+      SET next_num = next_num + 1;
+      SET new_field = CONCAT('c', next_num);
+      SELECT COUNT(*) INTO col_exists FROM INFORMATION_SCHEMA.COLUMNS
+        WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'family_custom'
+          AND COLUMN_NAME = old_field;
+      IF col_exists > 0 THEN
+        SET @sql = CONCAT('ALTER TABLE `family_custom` RENAME COLUMN `',
+          REPLACE(old_field, '`', '``'), '` TO `', new_field, '`');
+      ELSE
+        SET @sql = CONCAT('ALTER TABLE `family_custom` ADD COLUMN `',
+          new_field, '` TEXT NULL');
+      END IF;
+      PREPARE stmt FROM @sql; EXECUTE stmt; DEALLOCATE PREPARE stmt;
+      UPDATE family_custom_master SET fam_custom_Field = new_field
+        WHERE fam_custom_Field = old_field;
+      SELECT CONCAT('Repaired field "', field_name, '": ',
+        old_field, ' -> ', new_field) AS result;
+    END IF;
+  END LOOP;
+  CLOSE cur;
+  DROP TEMPORARY TABLE tmp_damaged_fields;
+END$$
+DELIMITER ;
+CALL repair_family_custom_fields();
+DROP PROCEDURE IF EXISTS repair_family_custom_fields;
+```
+
+Then run this check. It should return no rows:
+
+```sql
+SELECT fam_custom_Field, fam_custom_Name FROM family_custom_master
+WHERE fam_custom_Field NOT REGEXP '^c[0-9]+$';
+```
+
+## Repair person custom fields
+
+Paste the whole script into phpMyAdmin or the database console and run it once:
+
+```sql
+DROP PROCEDURE IF EXISTS repair_person_custom_fields;
+DELIMITER $$
+CREATE PROCEDURE repair_person_custom_fields()
+BEGIN
+  DECLARE done INT DEFAULT 0;
+  DECLARE old_field VARCHAR(5);
+  DECLARE field_name VARCHAR(40);
+  DECLARE new_field VARCHAR(5);
+  DECLARE next_num INT DEFAULT 0;
+  DECLARE col_exists INT DEFAULT 0;
+  DECLARE still_there INT DEFAULT 0;
+  DECLARE cur CURSOR FOR SELECT old_value, fname FROM tmp_damaged_fields;
+  DECLARE CONTINUE HANDLER FOR NOT FOUND SET done = 1;
+
+  CREATE TEMPORARY TABLE tmp_damaged_fields AS
+    SELECT custom_Field AS old_value, custom_Name AS fname
+    FROM person_custom_master
+    WHERE custom_Field NOT REGEXP '^c[0-9]+$';
+
+  SELECT COALESCE(MAX(CAST(SUBSTRING(custom_Field, 2) AS UNSIGNED)), 0)
+    INTO next_num FROM person_custom_master
+    WHERE custom_Field REGEXP '^c[0-9]+$';
+
+  SELECT COALESCE(MAX(CAST(SUBSTRING(COLUMN_NAME, 2) AS UNSIGNED)), 0)
+    INTO @max_col FROM INFORMATION_SCHEMA.COLUMNS
+    WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'person_custom'
+      AND COLUMN_NAME REGEXP '^c[0-9]+$';
+  IF @max_col > next_num THEN SET next_num = @max_col; END IF;
+
+  OPEN cur;
+  read_loop: LOOP
+    FETCH cur INTO old_field, field_name;
+    IF done THEN LEAVE read_loop; END IF;
+    SELECT COUNT(*) INTO still_there FROM person_custom_master
+      WHERE custom_Field = old_field;
+    IF still_there > 0 THEN
+      SET next_num = next_num + 1;
+      SET new_field = CONCAT('c', next_num);
+      SELECT COUNT(*) INTO col_exists FROM INFORMATION_SCHEMA.COLUMNS
+        WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'person_custom'
+          AND COLUMN_NAME = old_field;
+      IF col_exists > 0 THEN
+        SET @sql = CONCAT('ALTER TABLE `person_custom` RENAME COLUMN `',
+          REPLACE(old_field, '`', '``'), '` TO `', new_field, '`');
+      ELSE
+        SET @sql = CONCAT('ALTER TABLE `person_custom` ADD COLUMN `',
+          new_field, '` TEXT NULL');
+      END IF;
+      PREPARE stmt FROM @sql; EXECUTE stmt; DEALLOCATE PREPARE stmt;
+      UPDATE person_custom_master SET custom_Field = new_field
+        WHERE custom_Field = old_field;
+      SELECT CONCAT('Repaired field "', field_name, '": ',
+        old_field, ' -> ', new_field) AS result;
+    END IF;
+  END LOOP;
+  CLOSE cur;
+  DROP TEMPORARY TABLE tmp_damaged_fields;
+END$$
+DELIMITER ;
+CALL repair_person_custom_fields();
+DROP PROCEDURE IF EXISTS repair_person_custom_fields;
+```
+
+Then run this check. It should return no rows:
+
+```sql
+SELECT custom_Field, custom_Name FROM person_custom_master
+WHERE custom_Field NOT REGEXP '^c[0-9]+$';
+```
+
+## After the repair
+
+Open a person or family record that failed before. It opens now, and the repaired field is back on the record with the values that were saved in it.
+
+## If the repair does not work
+
+If a script reports an error, or the check still returns rows, do not delete the field. Deleting it on the Custom Fields page removes its saved values too. Instead, ask for help and share what the script printed: see [Reporting Issues](/administration/reporting-issues) for how to reach the team and what to include.
