@@ -16,7 +16,7 @@ Each [custom field](/user-guide/custom-fields) has a definition that ChurchCRM s
 Your data is not lost. The values people entered into the field are still in the database. The repair below gives the damaged definition a format ChurchCRM recognizes again and reconnects it to its values.
 
 :::note
-ChurchCRM 7.9.1 and later no longer stop with this error. The record opens, the damaged field is skipped, and the **Person Custom Fields** and **Family Custom Fields** pages under **Admin → People** mark the field as damaged. The field and its values still stay hidden until you run this repair, so the repair is worth doing on any version.
+An upcoming release, ChurchCRM 7.9.1, will no longer stop with this error: the record will open, the damaged field will be skipped, and the **Person Custom Fields** and **Family Custom Fields** pages under **Admin → People** will mark the field as damaged. The field and its values will still stay hidden until you run this repair, so the repair is worth doing on any version.
 :::
 
 ## Before you start
