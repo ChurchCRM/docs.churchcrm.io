@@ -895,11 +895,17 @@ network.
 
 ## Getting help
 
-Include the exact image tag in any bug report:
+Include the ChurchCRM version and the image in any bug report. Run these from
+the folder that holds `compose.yaml`:
 
 ```bash
-docker compose exec web sh -c 'cat /var/www/html/Include/Version.php 2>/dev/null' || \
-  docker inspect --format '{{.Config.Image}}' $(docker compose ps -q web)
+docker compose exec web php -r 'echo json_decode(file_get_contents("/var/www/html/composer.json"))->version, PHP_EOL;'
+docker inspect --format '{{.Config.Image}}' $(docker compose ps -aq web)
 ```
+
+The first command prints the version the container is running, such as `7.9.1`.
+The second prints the image tag, such as `churchcrm/crm:latest-php8-apache`, and
+still works when the `web` container has stopped. A signed-in administrator also
+finds the version under **Admin → System → Debug**, in **Software Version**.
 
 Logs are `docker compose logs web` and `docker compose logs db`.
