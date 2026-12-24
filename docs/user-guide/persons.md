@@ -167,6 +167,16 @@ The **Login as Person history** card at the bottom of the left column lists each
 
 ---
 
+## Directory Listing
+
+Every person is listed in the church directories with all their details shown until someone changes that. A person can be left out of every directory, or stay listed with single details hidden: their cell phone, work phone, email, work email, birthday, and their own home phone and address where those differ from the family's. The head of household decides whether the family's home phone and addresses show; a head of household or spouse can hide the wedding date, and either one hiding it hides it for both. Children follow their adults: when every adult of a family is left out, the children are left out too, and the family photo and anniversary drop while any living member is left out.
+
+Staff with **Edit Records** set this on the person page: **Actions → Directory Listing**. The dialog shows the current state and one checkbox for each detail that has a value, each shown with that value. Saving notes the change on the person's timeline under a **directory** note. Members can make the same choice themselves in the Member Portal (see [Member Portal → Profile](/user-guide/member-portal#profile)); if a member chose not to be listed, the staff dialog says so, and staff should list them again only if they asked.
+
+Every directory honours the choice — the Member Portal directory, the printed church directory, the cart directory and the group directory — and there is no setting that overrides it.
+
+---
+
 ## Attendance
 
 Open the person and click the **Attendance** tab. It loads the first time you open it.
