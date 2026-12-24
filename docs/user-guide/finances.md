@@ -64,7 +64,7 @@ The Import Data page offers sample giving history and pledges files with made-up
 
 1. Open the [Family](/user-guide/families) record for the donor.
 2. On the family toolbar, open **Finance** and choose **Add Payment**.
-3. Enter the date, amount, fund, and method (Cash, Check, Credit Card, or Bank Draft), and the family if it is not already filled in. A check payment also needs a **Check #** unless the check-number requirement has been turned off.
+3. Enter the date, amount, fund, and method (Cash, Check, Credit Card, Bank Draft, or Bank Transfer), and the family if it is not already filled in. A check payment also needs a **Check #** unless the check-number requirement has been turned off. A bank transfer can carry a **Transfer Reference** instead — see [Bank Transfer](#bank-transfer) below.
 4. Click **Save**. Use **Save and Add Another** when you have more payments to enter. On a new payment, **Ctrl+Enter** (**⌘+Enter** on Mac) does the same as **Save and Add Another**.
 
 ### Creating a Deposit Slip
@@ -86,7 +86,7 @@ See [Key Concepts](#key-concepts) below for pledge, payment, and deposit terms.
 | Term | Description |
 |------|-------------|
 | **Pledge** | A promise of support for a fund and fiscal year, entered as a total commitment or as recurring installments |
-| **Payment** | An actual donation by cash, check, credit card, or bank draft |
+| **Payment** | An actual donation by cash, check, credit card, bank draft, or bank transfer |
 | **Deposit Slip** | A batch of payments printed on a standard bank deposit form. Pledges are promises and never go on a deposit; only payments do |
 | **Reminder Statement** | Letters reminding families of their pledge and payment progress |
 | **Giving Statement** | Year-end letters acknowledging donations for tax purposes. See [Giving Statements](#giving-statements) |
@@ -207,6 +207,10 @@ To record an anonymous gift, leave the family empty. The gift still counts in th
 On a new payment or pledge, **Ctrl+Enter** (**⌘+Enter** on Mac) runs **Save and Add Another**. When you are editing an existing record, the same keys run **Save**. Pressing Enter by itself does not save.
 
 After each save the **Family** field is focused, so a deposit can be entered from the keyboard. A short hint sits next to the buttons on a computer with a mouse or trackpad. Phones and tablets do not show that hint. The buttons stay disabled while a save is in progress, so holding the keys does not post the same payment twice.
+
+### Bank Transfer
+
+A donor-initiated bank transfer is recorded with the payment method **Bank Transfer**. The check-number requirement does not apply to a transfer; instead the payment can carry an optional **Transfer Reference** — the alphanumeric reference that appears on the bank statement — so the gift can be matched back to the statement when reconciling. Reopen the payment to view or change the reference. Deposit reports distinguish transfers from cash, checks and bank drafts: filter a deposit report for **Bank Transfer**, or export it, and the reference comes with the payment. A finance CSV import whose method names a bank transfer is imported as a bank transfer, with its reference kept.
 
 ### Check numbers
 
