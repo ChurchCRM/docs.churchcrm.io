@@ -517,15 +517,23 @@ it back.
 
 #### Restoring photos by hand
 
-Use these only when `restore.sh` cannot run. Check the backup first, then
-replace each photo volume's contents with its archive while the web service
-is stopped. The commands touch only the two photo volumes, never `db-data`.
+Use these only when `restore.sh` cannot run. They touch only the two photo
+volumes, never `db-data`.
+
+First check the backup, from inside the backup folder:
 
 ```bash
 sha256sum -c SHA256SUMS
-tar -tzf person-photos.tar.gz > /dev/null
-tar -tzf family-photos.tar.gz > /dev/null
+tar -tzf person-photos.tar.gz > /dev/null && echo "person photos OK"
+tar -tzf family-photos.tar.gz > /dev/null && echo "family photos OK"
+```
 
+Stop here if any line fails or an `OK` is missing. The next step deletes the
+photos you have now, so a damaged archive would leave you with none.
+
+Then replace the photos:
+
+```bash
 docker compose stop web
 docker run --rm -i -v churchcrm_person-photos:/d alpine \
   sh -c 'cd /d && find . -mindepth 1 ! -path ./.htaccess -delete && tar xzf - --exclude=./.htaccess' \
@@ -536,7 +544,7 @@ docker run --rm -i -v churchcrm_family-photos:/d alpine \
 docker compose up -d
 ```
 
-Run the checks in the backup folder. The logo, letterhead, tax signature,
+The logo, letterhead, tax signature,
 receipts, themes and community plugins are not covered here; restore them
 with `./restore.sh`.
 
