@@ -515,6 +515,31 @@ If a restore ever stops part-way, the data from before it is in that
 `backups/pre-restore-<time>` folder: `./restore.sh` with that folder puts
 it back.
 
+#### Restoring photos by hand
+
+Use these only when `restore.sh` cannot run. Check the backup first, then
+replace each photo volume's contents with its archive while the web service
+is stopped. The commands touch only the two photo volumes, never `db-data`.
+
+```bash
+sha256sum -c SHA256SUMS
+tar -tzf person-photos.tar.gz > /dev/null
+tar -tzf family-photos.tar.gz > /dev/null
+
+docker compose stop web
+docker run --rm -i -v churchcrm_person-photos:/d alpine \
+  sh -c 'cd /d && find . -mindepth 1 ! -path ./.htaccess -delete && tar xzf - --exclude=./.htaccess' \
+  < person-photos.tar.gz
+docker run --rm -i -v churchcrm_family-photos:/d alpine \
+  sh -c 'cd /d && find . -mindepth 1 ! -path ./.htaccess -delete && tar xzf - --exclude=./.htaccess' \
+  < family-photos.tar.gz
+docker compose up -d
+```
+
+Run the checks in the backup folder. The logo, letterhead, tax signature,
+receipts, themes and community plugins are not covered here; restore them
+with `./restore.sh`.
+
 #### Restoring an older backup (rollback)
 
 A restore never upgrades the restored database, so the backup's version
