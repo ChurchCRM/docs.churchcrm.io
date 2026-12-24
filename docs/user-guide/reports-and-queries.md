@@ -32,6 +32,7 @@ Report forms remember more than your last run: you can save the options you chos
 
 - Select at least one classification under **Select classifications to include**. The form will not run with none selected. The classifications ticked **In Directory** under **People → Admin → Person Classifications** are selected when the form opens.
 - People who signed up through the public registration form are left out until they are approved under **People → Self Registrations**.
+- Each person's [Directory Listing](/user-guide/persons#directory-listing) choice is honoured: someone left out of the directories does not print, and a detail they hid does not print, whatever is ticked under **Information to Include**. There is no override.
 - For a directory of only the people in the [Cart](/user-guide/cart), click **Directory** in the Cart Functions bar. That form has no classification or group filters: the Cart decides who is printed.
 
 ### Email in the directory
