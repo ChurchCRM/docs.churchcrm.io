@@ -64,6 +64,8 @@ Right after an email sign-in on which you ticked **This is my own device**, the 
 - **Language** on the edit form chooses the language the Member Portal is shown in. **Church default** uses your church's language. When you save, the page reloads in the new language, and emails ChurchCRM sends you (such as your sign-in code) use it too.
 - Your household's address and home phone belong to the family, so they are changed under [My Family](#my-family), not here. Families have no email of their own: each person keeps theirs on their own profile.
 
+**Profile** and **Update your details** each carry a **Church directory** card showing your current listing state (for example *"Now: Listed; hides work phone"*). **Change your directory listing** opens **Profile → Church directory**, where you can leave the church directories altogether or stay listed and hide single details — one checkbox per detail that has a value, each shown with that value. A head of household also sees **My Family's Addresses** and **My Family's Home Phone**, and a head of household or spouse sees **Wedding date**; either spouse hiding the wedding date hides it. While **List me in the church directory** is unticked, the detail boxes gray out and keep their ticks. Saving confirms *"Your directory choice has been saved."* and notes the change on your timeline. The page is there whether or not your church shows the portal directory, because the printed directory follows the same choice. Signing in as someone else (**Login as Person**) cannot change it.
+
 Staff who opened the portal from their staff login also find **Sign-in and security** here, with **Change your password** and **Two-factor authentication**. They have no Language field: the portal uses the language set on their staff account. On the portal's change-password page, a **Password strength** meter appears as you type, measured against the minimum password length your church has set.
 
 ---
@@ -129,7 +131,7 @@ The first time each person signs in, a short tour offers to show them the menu. 
 
 ## Directory
 
-**Directory** appears only when your church turns on the member directory and lets you see it. It lists the people and families the church chooses, with only the details the church chooses to share, such as address, phones, email, photo, birthday or anniversary.
+**Directory** appears only when your church turns on the member directory and lets you see it. It lists the people and families the church chooses, with only the details the church chooses to share, such as address, phones, email, photo, birthday or anniversary. It also honours each person's own [directory listing choice](#profile): someone who left the directories, or hid a detail, is shown that way here and in the printed directories.
 
 - Type in **Find someone** to narrow the list, or pick a letter to jump to it.
 - Some churches allow search only: type at least two letters of a name and press **Search**. You see up to 20 matches, never the whole list.
