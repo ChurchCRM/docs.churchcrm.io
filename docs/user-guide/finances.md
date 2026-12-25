@@ -425,7 +425,7 @@ Go to **Finance** → **Admin** → **Statement Settings**. The page sets who st
 - [Data Import](./data-import.md) — import people and families from a spreadsheet
 - [Deposits](./deposit-search.md) — search, filter, and bulk-export deposit slips
 - [Pledge Dashboard](./pledge-dashboard.md) — pledge and payment tracking by fund and fiscal year
-- [Envelope Manager](./envelope-manager.md) — family envelope numbers
+- [Envelope Manager](./envelope-manager.md) — family and per-person envelope numbers
 - [Fundraiser](./fundraiser.md) — managing fundraisers
 - [Reports & Queries](./reports-and-queries.md) — other financial reports
 
