@@ -25,6 +25,7 @@ This page covers the popular cloud options and maps you to the right install gui
 | **[Google Cloud (GCE)](https://cloud.google.com/compute)** | Google's VMs — free tier available (e2-micro in us-east1 is permanently free). |
 | **[Microsoft Azure](https://azure.microsoft.com)** | See the dedicated [Azure installation guide](/installation/azure). |
 | **[Weeny Cloud](https://weeny.cloud/deploy/churchcrm)** | Docker template for ChurchCRM and MariaDB on a server you administer. Open the private HTTPS address and complete the setup wizard. |
+| **[Simafri](https://www.simafri.com/en/guides/self-host-churchcrm/)** | Managed VPS. A step-by-step guide for the official Apache image and production Compose file, with the setup wizard and the new admin password done through an SSH tunnel before the site goes public. |
 
 :::tip What size do I need?
 For a congregation under 500 people: **1 vCPU, 1–2 GB RAM, 20 GB disk** is fine. Under 2,000 people: 2 vCPU, 2–4 GB RAM. The database and file storage grow slowly — most churches stay under 5 GB for years.
