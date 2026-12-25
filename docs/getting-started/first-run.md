@@ -37,9 +37,9 @@ The default admin account uses the temporary password `changeme`. On first login
 
 ### Step 2: Choose How to Start
 
-After your password is set, you land on the **Setup Dashboard**. Until the church has a name, it is the only place you can go: there is no sidebar, and the top bar has a language picker, help, and Sign out. Every other page brings you back here.
+After your password is set, you land on **Set Up Your Data** (the Setup Dashboard, **/admin/setup**), with the first step highlighted. Nothing is locked while you set up: the sidebar and search show, and you can open any page before you save your church information, in any order.
 
-ChurchCRM starts in your browser's language when it has a translation for it. Change it with the picker at the top; it sets the church's language and yours. Light and dark follow your device until you choose one under your account settings.
+Until a church name is saved, an administrator still gets the first-run language picker on this page and no remote announcements. ChurchCRM starts in your browser's language when it has a translation for it. Change it with the picker at the top; it sets the church's language and yours. Light and dark follow your device until you choose one under your account settings.
 
 ---
 
@@ -93,17 +93,43 @@ Uploading a logo is optional. You can do it at any time from **Admin → Church 
 
 ## The Setup Dashboard
 
-For the first 30 days after installation, an administrator who signs in lands on the **Setup Dashboard** (**/admin/setup**). Staff who are not administrators land on their usual dashboard. The page offers three choices:
+For the first 30 days after installation, an administrator who signs in lands on **Set Up Your Data** (**Admin → Set Up Your Data**, **/admin/setup**). Staff who are not administrators land on their usual dashboard. You can come back to this page at any time from that menu.
 
-- **Explore with Demo Data**: click **Load demo data** to see ChurchCRM working before you commit. ChurchCRM fills in sample families, people, groups, events, volunteer ministries and giving, then opens the People dashboard. See [Try ChurchCRM with Demo Data](../administration/demo-data.md).
-- **Set Up Your Church**: **Start setup** opens [Church Information](#church-information-page). When you save it the first time, you come back to the Setup Dashboard, which now lists the **Next Steps**: adding your data (import a spreadsheet, restore, or enter by hand), email, HTTPS, the admin contact, your team, plugins, and localization. Each step shows a check mark when it is done, or a **Set up** link.
-- **Restore a Backup**: moving from another ChurchCRM server? **Restore** replaces everything on this install with the backup.
+### What kind of install you are on
 
-The first time you save working email settings during the setup period, ChurchCRM turns on [member sign-in](/administration/member-sign-in), so members can sign in to the Member Portal.
+The top of the page says which state this install is in:
+
+- **New install**: two choices, side by side. **Just trying it out?** loads demo data, and **Setting up your church?** is the steps below. Restore is a single line: "Coming from another ChurchCRM server? **Restore a Backup**".
+- **Demo data loaded**: the page says you are exploring demo data, that everything is sample data you can click around in freely, and that the steps below work with the demo data too. While **Start Fresh** is available, it clears the demo data so you can set up your own church from scratch.
+- **Your church data is here**: ChurchCRM already has people and families, from a restored backup or an import, and says how many of each. Demo data is not offered in this state. If you restored a backup, your settings came with it, so many steps below may already be done.
+
+See [Try ChurchCRM with Demo Data](../administration/demo-data.md) for more on demo data, and [Backup & Restore](/administration/backup-restore) for restoring a backup.
+
+### Get ChurchCRM running
+
+Below the install state, **Get ChurchCRM running** lists six numbered steps. Nothing is locked: every step opens from the first sign-in, in any order, including while you are building on demo data.
+
+1. **Add your church information**: your church name, address and contact details, which print on reports, giving statements and emails.
+2. **Check language and formats**: the formats dates, phone numbers and amounts are shown in.
+3. **Get ready to import**: if a spreadsheet you plan to import has extra columns, such as a background check date, add a matching person or family custom field, or a property, first, so that information comes along. No spreadsheet? Skip this step.
+4. **Add your people**: import your member list from a spreadsheet or another system, or add families by hand.
+5. **Invite your team**: give each person their own sign-in, so everyone sees only what they need. Add your own email address here too, so you can reset your password.
+6. **Make a backup**: save a copy of everything you entered somewhere safe, like your computer or a cloud drive.
+
+A step that is plainly done shows a check mark: church information once the church name is saved, adding your people once people exist, and inviting your team once there is more than one user. Language and formats, getting ready to import, and making a backup have no check mark. The first unfinished step that can be checked gets the solid button; the others stay outlined.
+
+### Customize as you go
+
+**Customize as you go** is marked **Optional**: none of it is needed to start, and each item can change at any time. After a few weeks of use you will know what to change.
+
+- **Labels for people and families**: rename or add the labels people are sorted by, such as Member, Visitor or Grandparent, in **Classifications** and **Family Roles**.
+- **Group and event types**: sort groups by kind, and choose the kinds of events you take attendance at.
+- **Giving**: add your donation funds before you record the first gift, in **Donation Funds** and **Finance Settings**.
+- **Plugins**: add optional features, such as email or payment tools, by turning plugins on or off.
 
 The setup period ends on its own after 30 days. Click **Finish setup** at the top of the page to end it sooner; it does not come back. To change the 30 days, open the **Admin Dashboard** and set **Setup Dashboard Days** in the **Setup Dashboard** panel. **0** turns the Setup Dashboard off.
 
-The **Admin Dashboard** is still under **Admin → Admin Dashboard**. While the setup period lasts, its header has a **Setup Dashboard** button back to this page.
+The **Admin Dashboard** also has a **Set Up Your Data** block at the top of its right column, linking back to this page.
 
 ---
 
