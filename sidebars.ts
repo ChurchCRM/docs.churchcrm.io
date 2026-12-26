@@ -254,6 +254,7 @@ const sidebars: SidebarsConfig = {
         'administration/background-jobs',
         'administration/demo-data',
         'administration/rollback',
+        'administration/upgrade-stopped-data-check',
         'administration/file-system-permissions',
       ],
     },
