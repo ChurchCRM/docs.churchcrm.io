@@ -348,9 +348,21 @@ A giver who has died and has no family still gets a statement in the batch, addr
 
 On a [family profile](./families.md), open **Finance** on the toolbar. Under **Giving Statements**, choose **Print** or **Email** for a year. Years that the family has payments are listed. **Email** sends the PDF to the family's email addresses and returns you to the profile.
 
+### Payments to Confirm
+
+The **Giving Statements** page and the **Preview** window list payments to check under **Payments to Confirm**, grouped by kind. Each section shows a count and a total, with a subtotal for each statement. The flagged list is open; open the other lists with **Review**.
+
+- **Flagged as a problem** — left off every US giving statement and the CSV. The preview names each payment with its date, amount, and method, and links to it; a flagged anonymous gift is listed under **Anonymous**. Fix the flagged payment before you rely on the statement. ChurchCRM has no screen yet that shows or clears the problem flag; it can come from older tools, migrations, or direct SQL.
+- **In an open deposit** — a card or bank-draft payment in a deposit that is not closed stays on the statement, but is listed here. Close the deposit to confirm it.
+- **On no deposit** — the payment stays on the statement, but is listed here. Put it on a deposit to confirm it. Imported giving history, which is always on no deposit, is counted in one line rather than listed payment by payment.
+
+On **Year-End Giving**, one **Payments to Confirm** check replaces the old **Payments** check. It warns while anything is flagged or waiting, and flagged payments are left out of the Year-End Giving totals.
+
 ### Official receipts for Canadian charities
 
 On the **Giving Statements** page, choose **Canadian Official Receipt** to make official donation receipts instead of the usual statement letter. The receipt prints the charity details from the **Charity on receipts** section of **Statement Settings**: the charity's legal name, its registered address, its registration number, and the place receipts are issued. If any of those are still blank, finance pages show a reminder to fill them in — finance keeps working until then.
+
+Canadian official receipts are unchanged by Payments to Confirm: a family with a flagged payment, or a card or bank-draft payment in an open deposit, is still refused a receipt, with the reason named.
 
 ChurchCRM keeps a register of the official receipts it issues, and keeps the original PDF of each one exactly as issued. Before the first receipts for a year can be issued, two things must be in place:
 
