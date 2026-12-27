@@ -115,6 +115,8 @@ While **Show giving** is off there are no tabs: the page is the year picker and 
 
 ### Pledges
 
+If a payment has been flagged as a problem, it stays in your gift list, marked **Not on a giving statement**, but it is left out of the fund subtotals and the total, and off your household and own giving statements. A note under the totals asks you to contact the church office about it.
+
 When your church has turned on **Show giving** (and uses the Finance module), **My Giving** has a second tab, **Pledges**, where you record your own pledges:
 
 1. Choose **Add a pledge**. Pick one or more funds and an **Amount per gift**, how often you give, the start date and an optional end date, then save.
