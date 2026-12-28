@@ -199,7 +199,7 @@ stays the source of truth and the wizard opens past the database step.
 | `CHURCHCRM_DB_NAME` | Database name. Required when `CHURCHCRM_DB_HOST` is set. |
 | `CHURCHCRM_DB_USER` | Database user. Required when `CHURCHCRM_DB_HOST` is set. |
 | `CHURCHCRM_DB_PASSWORD` | Database password. Required when `CHURCHCRM_DB_HOST` is set. |
-| `CHURCHCRM_URL` | The address members use to reach ChurchCRM, with a trailing slash. Required when `CHURCHCRM_DB_HOST` is set. |
+| `CHURCHCRM_URL` | The address members use to reach ChurchCRM, with a trailing slash. Required when `CHURCHCRM_DB_HOST` is set. On its own, it updates the saved site address on the next start; see [the URL setting](#the-url-setting). |
 | `CHURCHCRM_ADMIN_PASSWORD` | Sets the password of the seeded **Admin** account at install, and that account is not asked to change it at first sign-in. Leave it unset to keep the `changeme` behaviour described above. |
 
 If `CHURCHCRM_DB_HOST` is set but one of the required variables is missing,
@@ -406,12 +406,28 @@ that leave the application: email links, the logo in emails, calendar subscribe
 URLs. Navigating the site does not depend on it, so a wrong value is silent —
 you will not notice until someone clicks a link in an email.
 
-Behind a TLS reverse proxy the wizard pre-fills `http://` because that screen
-does not read `X-Forwarded-Proto`. Correct it by hand to the `https://` address
-people will actually use, with a trailing slash.
+Behind a TLS reverse proxy, use the public `https://` address people will
+actually use, with a trailing slash. The wizard pre-fills `https://` when the
+request arrived over HTTPS, including through a proxy listed in
+`CHURCHCRM_TRUSTED_PROXIES`. Check the address before you continue.
 
-There is no admin screen to change it later. Fixing it means editing
-`Include/Config.php` and restarting the container.
+There is no admin screen to change it later. To correct it, set
+`CHURCHCRM_URL` to the right address and start the container again. The
+database variables are not needed, and you do not edit `Include/Config.php`
+inside the container. On the next start the saved site address is updated and
+nothing else in the file changes.
+
+On the Compose stack, fix `CHURCHCRM_URL` in `.env` and recreate the
+container:
+
+```bash
+docker compose up -d
+```
+
+The address must start with `http://` or `https://` and end at the host name,
+with no path after it. If it is not valid, the container stops and the log
+says why. Before the wizard has run there is no saved address, so the value
+only pre-fills the wizard.
 
 Reverse-proxy behaviour beyond this — cookie flags, scheme handling on
 redirects — was not tested before publication. If you run behind a proxy,
