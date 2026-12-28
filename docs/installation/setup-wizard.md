@@ -90,21 +90,18 @@ The form shows the versions ChurchCRM needs: MySQL 8.0 or MariaDB 10.6 at least,
 
 ## Step 5: Finish
 
-When the test passes, ChurchCRM saves your settings and shows **Settings saved**. If you see **Installation Not Finished** with **Rewrite rules not saved**, the wizard could not update the `.htaccess` files it lists. Pages will show 404 errors until your host makes those files writable. The message names the files.
+When the test passes, ChurchCRM saves your settings and shows **Settings saved**. If you see **Installation Not Finished** with **Rewrite rules not saved**, ask your web host to set `RewriteBase` for your install path in each `.htaccess` file listed on the screen. Once the host has updated the rules, continue to sign in.
 
 The screen also explains what ChurchCRM shares to help the project: error reports, install and upgrade events, and a daily check-in with software versions and a random installation ID. It never sends people, giving, church contact details or your web address. You can change this later under **Admin → Telemetry**.
 
-It also shows the account to sign in with:
-
-- **Username:** `admin`
-- **Password:** `changeme`
+It also shows which password to use for the `admin` account. Use `changeme` if the screen displays it. If the screen says **Use the admin password configured by your host**, use the password your host set.
 
 Click **Finish setup**. This creates the database tables, so it may take a moment.
 
 ## Your first sign-in
 
-1. On the sign-in page, enter `admin` and `changeme`.
-2. ChurchCRM sends you straight to **Change Password**. Choose your own password. You cannot skip this step.
+1. On the sign-in page, enter `admin` and the password indicated on the completion screen.
+2. If you signed in with `changeme`, ChurchCRM sends you straight to **Change Password**. Choose your own password. You cannot skip this step. If you used a password set by your host, change it if ChurchCRM prompts you.
 3. You land on **Set Up Your Data**, where [First Run Configuration](/getting-started/first-run) continues with your church's details.
 
 Write the new password down somewhere safe before you leave the page.
