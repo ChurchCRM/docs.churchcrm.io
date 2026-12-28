@@ -594,6 +594,35 @@ If a restore ever stops part-way, the data from before it is in that
 `backups/pre-restore-<time>` folder: `./restore.sh` with that folder puts
 it back.
 
+#### When the check says the backup does not load
+
+The trial load tells three causes apart. Only the last one is a problem
+with the backup. **A failed trial load never touches your live data**:
+the script has not stopped the web service or replaced anything yet.
+
+| What the script says | What happened | What to do |
+|---|---|---|
+| The database server stopped | MariaDB was stopped or killed during the trial load, often because the host ran out of memory. The backup may be fine. | Run `docker compose logs db` and look near the end for the stop. On the host, `dmesg` (or `journalctl -k`) shows whether the system killed MariaDB for memory. Free up memory, or give the host more, then run `./restore.sh` again. |
+| The disk ran out of room | The trial load needs space for a second copy of the database. The backup may be fine. | Check the room, free some up, then run `./restore.sh` again. |
+| The database backup does not load | The dump itself is damaged or incomplete. | Use another backup. |
+
+The script shows only the first `ERROR` line from the database, without the
+failing statement. That line can still quote a value from a record, so read
+it before you share it.
+
+To check for room for a second copy, compare the size of the database
+with the free space on the disk that holds your Docker data:
+
+```bash
+docker compose exec db du -sh /var/lib/mysql
+df -h /var/lib/docker
+```
+
+The free space should be at least the size of the database, with some to
+spare. Your Docker data may live elsewhere; `docker info` lists it as
+`Docker Root Dir`. If the script restarted a stopped database for you,
+check that the site answers before you retry.
+
 **A destination with no database is fine.** On a new volume, or after
 someone dropped the database, there are no settings for `backup.sh` to
 read. If you use scripts from ChurchCRM 7.9.2 or earlier, replace both
