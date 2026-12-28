@@ -61,6 +61,16 @@ The notification centre carries the same news as a **System Update Available** n
 
 Every staff user can also open the **What's New** page (at `/releases`). It is read-only: it shows the version you have installed, how many releases are available since then, and the notes for each one, newest first. When there is nothing newer it says **You're up to date!** It cannot start an upgrade — it ends by asking you to ask your system administrator to upgrade.
 
+### Update reminder emails
+
+Once ChurchCRM has known about a newer release for seven days, it emails every administrator who has an email address on their account. Each newer release gets one reminder, and a still newer release starts a fresh seven days. Nobody is emailed about the version already installed.
+
+The email says which version you are running, which is current, how many releases behind you are, and how old your version is. It lists the headlines of each release in between and links to the release notes and to your own **System Upgrade** page.
+
+Reminders need working email: ChurchCRM must be able to send ([Email Setup](./email-setup.md)), and the church email address in your church information must be valid, because the reminder is sent from it. If email is not set up, no reminder is sent and nothing is reported. Demo and test installs never send one.
+
+To stop the reminders, open **System Upgrade**, clear **Email Admins About Updates** in its settings and save. It is on by default.
+
 ---
 
 ## Option 2 — Manual Upgrade
@@ -262,6 +272,14 @@ A **smart version check** prevents old application code from running against a n
 - Review **Admin → Get Started** for any new configuration options added in this version
 - Check the [changelog](https://github.com/ChurchCRM/CRM/releases) for feature notes
 - The docs site version of this page reflects the current release — if something looks different, check the [features overview](/getting-started/features-overview)
+
+---
+
+## Finance imports in progress
+
+An import at the final preview when you upgrade is refreshed with the current duplicate review, and its earlier **Include** choices are cleared. Review the updated **Likely Duplicates** list and totals, set your choices again, and commit the refreshed preview. See [Import giving and pledges](../user-guide/finances.md#after-an-upgrade-or-a-rollback).
+
+Before you roll back to a version older than this review, cancel any finance import that has not been committed, then restart it from the CSV files afterward.
 
 ---
 

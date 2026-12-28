@@ -48,10 +48,18 @@ Once your people and families are in ChurchCRM (see [Data Import](./data-import.
 4. Check the family matches. Each row is matched first by the family's **External Family ID** when your file's column for it is mapped to **Family match value**, then by the family's ChurchCRM envelope number, then by its exact family name. The **Matched By** column says which one matched. When more than one family could match, the row stays in review: keep the suggested family, choose another one, or skip the row. A shared External Family ID always stays in review. A match marked **Inactive** belongs to a family marked inactive; you can still choose it and bring in its past gifts. For a row that did not match, enter an existing family ID, or tick **Skip unresolved records** to leave those rows out.
 5. If any records cannot be read, the import lists every one of them in a single pass, each with the reason it cannot be read, instead of stopping at the first. Fix them in the file and upload it again, or choose **Skip Unreadable Records** to leave those records out and continue with the rest. Skipped unreadable records appear under **Skipped Records** in the preview and in the import summary, with their reason. Changing the column matches or the parsing settings and choosing Continue reads the file again, so a corrected setting can clear the list.
 6. Match each fund in the file to a ChurchCRM fund, or choose **Create Fund** and name a new one.
-7. Check the preview totals by fund and calendar year. Rows that look like duplicates of giving already in ChurchCRM are left out; to include one anyway, select it in the **Likely Duplicates** table and choose **Update Preview**. That table also flags a check payment whose check number the family has already used — either on a payment already in ChurchCRM or on an earlier row of the same file — and shows the **Family** and the **Reason** for each flag. A flagged row you leave out is listed in the import summary's skipped records as *"Check number already used by the family"*. A blank check number, or `0`, is never flagged. Refunds, negative amounts and zero amounts are not imported either: they are listed under **Skipped Records** in the preview and in the import summary. A payment method other than cash, check, credit card or bank draft (for example Online or PayPal) is imported with no method; a row with a check number is still recorded as a check.
+7. Check the preview totals by fund and calendar year. Rows that look like duplicates of giving already in ChurchCRM are left out; to include one anyway, select it in the **Likely Duplicates** table and choose **Update Preview**. That table also flags a check payment whose check number the family has already used — either on a payment already in ChurchCRM or on an earlier row of the same file — and shows the **Family** and the **Reason** for each flag. Only payments are compared, not pledges, and only within the same family. A blank check number, or `0`, is never flagged. A flagged row is skipped unless you select **Include** and choose **Update Preview**; **Commit Import** stays off while an Include box differs from the last preview. A skipped row is listed in the import summary's skipped records as *"Check number already used by the family"*. Refunds, negative amounts and zero amounts are not imported either: they are listed under **Skipped Records** in the preview and in the import summary. A payment method other than cash, check, credit card or bank draft (for example Online or PayPal) is imported with no method; a row with a check number is still recorded as a check.
 8. Commit the import. Imported payments arrive undeposited, ready to be added to a deposit like any other payment.
 
-The import saves a summary of what came in, what was skipped, and the totals. Reopen it any time under **Recent Import Summaries** on the Import Finance Records page.
+An Include choice holds only for the match you saw. If something changes before you commit (for example the same gift or check number is recorded in the meantime), the row is skipped instead. A flagged row you left unchecked stays skipped.
+
+The import saves a summary of what came in, what was skipped, and the totals. Rows you included despite a likely duplicate are listed under **Imported Despite a Likely Duplicate**, and **Check Import** counts them under **Existing Records**; skipped check-number repeats are counted under **Rows Not Imported**. Reopen it any time under **Recent Import Summaries** on the Import Finance Records page.
+
+### After an upgrade or a rollback
+
+If an import was waiting at the final preview when you upgraded, ChurchCRM refreshes that preview under the current duplicate review and clears your earlier **Include** choices. Your column and family matches stay. The page tells you the review changed. Check the **Likely Duplicates** list and the totals, tick any row you still want to include, and choose **Update Preview**. Then commit the refreshed preview. Nothing is imported until you do.
+
+Before you roll ChurchCRM back to a version older than this duplicate review, cancel any finance import that has not been committed. After the rollback, start again from the CSV files.
 
 :::tip Just trying it out?
 The Import Data page offers sample giving history and pledges files with made-up data, so you can practise the whole import before using your real export.
@@ -217,7 +225,7 @@ A donor-initiated bank transfer is recorded with the payment method **Bank Trans
 
 On a deposit payment the field is **Check #**. It is required by default: the label has a red asterisk, and a check payment will not save until the box is filled in. Turn that off with **Require check number on check payments** in the **Financial Settings** panel on the **Finance Dashboard** (the same setting is also listed under **Admin → System Settings → Financial Settings**). When it is off, **Check #** has no asterisk and may be left blank or set to `0` — both mean "no check number", and neither is checked for duplicates, so the same blank or `0` can be saved as often as needed.
 
-A real check number is still checked for duplicates: a number this family has already used is rejected: "Check number '…' for selected family already exists." With the control on, a check payment that has no number is rejected: "Must specify non-zero check number". A cash payment still cannot have a check number.
+Entering a payment by hand works as before, and the import's review does not change it. A real check number is still checked for duplicates: a number this family has already used is rejected: "Check number '…' for selected family already exists." With the control on, a check payment that has no number is rejected: "Must specify non-zero check number". A cash payment still cannot have a check number.
 
 ## How do I edit the QuickBooks Deposit Ticket Layout?
 
@@ -340,6 +348,20 @@ Whichever you choose, emailed statements, Canadian official receipts and the hou
 
 The PDF is named `GivingStatements-<year>.pdf`, or `GivingStatement-<year>-<family>.pdf` when the statement is for one family. The built-in letter wording prints in your church's language, not the language on your own screen. Wording your church wrote itself in Statement Settings prints exactly as written.
 
+### The year in progress
+
+A statement for the year still in progress is a year-to-date statement. It counts gifts through today, the church's current date, and the date range ends there. It never runs to December 31 while that date is still ahead.
+
+- **PDF:** the title reads **Year-to-date giving statement as of** and today's date. Canadian churches get the same wording before "not an official donation receipt".
+- **CSV:** the file is named `GivingStatement-YearToDate-<date>.csv`.
+- **Email:** the subject reads **2026 Year-to-Date Giving Statement** (with the statement year), and the message says it is a year-to-date statement as of today and not the final one.
+
+A gift dated after today is on no statement. With **Apply Report Dates To** set to **Deposit Date**, a year-to-date run also stops at today's payment date, so a later-dated gift on today's deposit stays off. A custom range that ends after today gets the same title and stops at today.
+
+A year-to-date statement may change before year end, because gifts keep coming in. Send the final statement after the year closes.
+
+Future years cannot be downloaded. Asking for one finds no gifts and returns you to the preview, and emailing one is refused. A gift dated ahead does not add its year to the family profile's **Giving Statements** list or to **Year-End Giving**.
+
 A giver who has died and has no family still gets a statement in the batch, addressed to them by name, so the finance office can identify it and pass it to their estate. Its mailing address is left blank.
 
 ### Saved presets
@@ -361,7 +383,7 @@ The year-end page has the **Saved Presets** panel the other report pages have (s
 
 ### One family
 
-On a [family profile](./families.md), open **Finance** on the toolbar. Under **Giving Statements**, choose **Print** or **Email** for a year. Years that the family has payments are listed. **Email** sends the PDF to the family's email addresses and returns you to the profile.
+On a [family profile](./families.md), open **Finance** on the toolbar. Under **Giving Statements**, choose **Print** or **Email** for a year. Years that the family has payments are listed, and the year in progress is a year-to-date statement (see [The year in progress](#the-year-in-progress)). **Email** sends the PDF to the family's email addresses and returns you to the profile.
 
 ### Payments to Confirm
 
@@ -387,6 +409,10 @@ ChurchCRM keeps a register of the official receipts it issues, and keeps the ori
 On the **Giving Statements** page, **Preview Draft PDF** shows the receipts with a **DRAFT** heading, no receipt number and no signature, so they can be checked first. **Issue Receipts** then gives each family its receipt number and stores its original. A number is never reused: if issuing fails part-way, that number stays in the register as cancelled. The same gifts cannot be receipted twice while an active receipt covers them.
 
 The review works one page of families at a time, so a church with hundreds of families can issue all its receipts without changing any server settings. Choose **Review Selected Families** and the review shows the first page — 50 families unless your church changed **Families per Receipt Page** (see [Charity details for receipts](#charity-details-for-receipts)) — marked **Page 1 of N**, with **Previous** and **Next** to move between pages. Check and issue one page, and the **Issued Receipts** page then shows **Review Next Families** while pages remain; choose it and repeat until the last page, which has no next button. Answers you type on a page — the donor answers, the confirmation and the acknowledgments — belong to that page only: they are not kept if you move to another page without issuing, and they never carry over to the next page's families. A family that already has a receipt for the year shows in the review as done, with its receipt number linked to the register and no **Include** checkbox, so it cannot be issued twice; if its gifts changed since that receipt was issued, the row says so and points you to replacing the receipt from the register.
+
+Under each family in the review, the **N gifts totaling $X** line opens the gifts the receipt would cover: date, method (with the check number), fund, memo and amount. Every list starts closed; click the line to open it. Click a date to open that payment in a new tab, so the answers you already gave on the review page are kept.
+
+The attestation reads "Every gift listed for the included families is a monetary gift with no advantage." Tick it only after checking that every listed gift is money, with nothing given back. Gifts of property cannot be marked as non-cash yet, so if one of a family's listed gifts is not money, leave that family out of the receipt run.
 
 Corrections stay in the register. Open a receipt and choose **Cancel**, with a reason, to mark it **CANCELLED / ANNULÉ**, or **Replace**, with a reason, to cancel it and issue a new receipt, with a new number, that says it replaces the old one. Both originals are kept, and the register shows the chain. **Export** on the register downloads a zip with the register, its event log and the originals, for backup; **Restore** writes back originals that are missing, after checking each one matches its register entry.
 

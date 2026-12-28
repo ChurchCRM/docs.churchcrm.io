@@ -229,7 +229,7 @@ FamilyID,FirstName,LastName,Gender,BirthDate,Classification,FamilyRole,Email
 4. Tell ChurchCRM the **date order** your file uses (Month/Day/Year or Day/Month/Year), then match each column: **Date**, **Family** (the giver), **Amount**, **Fund**, **Method**, **Check Number** and **Comment**. Date and Amount are required; the rest can be left unmatched.
 5. **Match the givers.** ChurchCRM links each giver name to a family. Where the match is not certain, pick the family yourself. A giver with no confident match is listed as unmatched, with the reason, and left out of the import — the wizard never guesses. You can download the unmatched rows to fix and import separately.
 6. **Map the funds.** Match each fund name in the file to a fund in ChurchCRM, or choose **Create Fund** to add it. Every fund in the file must be mapped before the import can run.
-7. **Preview.** Check the row counts and the totals by fund against your old system's report for the same dates. Nothing is saved yet; a file whose totals look wrong can be abandoned here.
+7. **Preview.** Check the row counts and the totals by fund against your old system's report for the same dates. Nothing is saved yet; a file whose totals look wrong can be abandoned here. Rows that repeat a gift or a family's check number are skipped unless you include them (see [Import giving and pledges](./finances.md#import-giving-and-pledges-from-a-spreadsheet)).
 8. **Commit.** Giving history lands as payments on one closed deposit for the file; pledges land as pledge records. The import joins **Recent Import Summaries** on the finance import page, and **Check Import** shows what was added next to what is in ChurchCRM now.
 
 ---
@@ -266,6 +266,14 @@ A row can import and still have individual values ChurchCRM could not use: a Cla
 Removing a batch removes the records it created, so a bad import can be undone and run again. Records the import updated rather than created are not removed; the changes it made to them stay in place. A removal is refused, with a message naming what depends on the batch, while later records depend on it — remove the newer batches first; a giving or roster batch may need to come out before a people batch it depends on. Removing a finance batch deletes its payments and keeps an audit note recording what was removed.
 
 Before you confirm a removal, the batch review page warns you when the removal would also delete data added after the import. Login accounts belonging to imported people are listed by name, and the page counts the stored custom-field values and the person properties assigned after the import; all of that is deleted with the imported records. Family properties assigned after the import are not deleted. If a login account, a custom-field value or a person property was added after you opened the review page, the removal is refused with the message “The records in this import batch changed. Review the updated counts before removing it.” Read the refreshed warning, then submit the removal again.
+
+A custom-field edit can also trigger this, even when the number of stored values stays the same. The review checks which person and family custom-field values exist, not only how many. For example, if a staff member fills in a field that was empty and clears another one on a different person while you have the review open, the count on your page is unchanged but the removal is still refused. When this happens:
+
+1. Choose **Check Import** again for that file under **Admin → Import Data → Import Batches**.
+2. Read the refreshed custom-field count and the rest of the warning.
+3. Choose **Remove Import Batch**, then choose **Yes** in the confirmation dialog.
+
+If someone is still editing those records, ask them to finish first, so the review you confirm is the final one.
 
 ---
 
