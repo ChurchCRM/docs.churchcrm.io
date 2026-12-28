@@ -15,7 +15,7 @@ Members don't need a user account. They sign in to the Member Portal with their 
 
 1. Open **Admin → System Users** and click **Add User** (`/admin/system/users/new`).
 2. A list of people who do not yet have a login appears. Select the person. You can also pre-select a person by appending `?personId=N` to the URL.
-3. Choose the person's [roles](#roles-who-can-do-what). A church that still has old permission switches can choose **Administrator**, or **Custom** and switch on the rights below. Click **Save**.
+3. Choose the person's [roles](#roles-who-can-do-what) and click **Save**. New staff accounts use roles in every church.
 
 The new user signs in at `/admin/`. The button in the welcome email opens the same sign-in form with their username filled in.
 
