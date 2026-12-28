@@ -5,7 +5,7 @@ sidebar_position: 1
 
 ## The Setup Wizard
 
-A fresh ChurchCRM opens the setup wizard: one page, **Install ChurchCRM**, with everything on it. Have the database details from your web host ready — it takes about two minutes.
+A fresh ChurchCRM opens the setup wizard: one page, **Install ChurchCRM**, with everything on it. Have the database details from your web host ready — it takes about two minutes. The [Setup Wizard Walkthrough](/installation/setup-wizard) goes through it step by step.
 
 The page checks your server as it opens: the software ChurchCRM needs, permission to save settings and photos, and that the ChurchCRM files match the release. It shows the web address ChurchCRM will open at; change it only if people will use a different address than the page you are on.
 
