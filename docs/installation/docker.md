@@ -515,6 +515,18 @@ If a restore ever stops part-way, the data from before it is in that
 `backups/pre-restore-<time>` folder: `./restore.sh` with that folder puts
 it back.
 
+**A destination with no database is fine.** On a new volume, or after
+someone dropped the database, there are no settings for `backup.sh` to
+read. If you use scripts from ChurchCRM 7.9.2 or earlier, replace both
+`backup.sh` and `restore.sh` with the copies from the
+[ChurchCRM 7.9.3 production Docker folder](https://github.com/ChurchCRM/CRM/tree/7.9.3/docker/production)
+before restoring. `./restore.sh` still saves whatever is there, the database
+if it exists and the stack's volumes, without reading settings, creates the
+database if it is gone, and carries on with the backup that passed the
+checks. `./backup.sh` on its own still stops when it cannot read the
+database. A `pre-restore` folder saved from an empty destination holds
+only what was there, so do not restore it onto a working site.
+
 #### Restoring an older backup (rollback)
 
 A restore never upgrades the restored database, so the backup's version
