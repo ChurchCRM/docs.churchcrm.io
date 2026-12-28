@@ -11,12 +11,11 @@ sidebar_position: 12
 
 ### How do I log into a fresh install?
 
-The installation and setup process creates an admin user that you can use to create other users:
+The setup wizard asks for your name, email address and a password, and creates that one account as the install's Owner, which you can use to create other users. Sign in with the email address and password you chose — there is no default account and no default password.
 
-- **Username:** `admin`
-- **Password:** `changeme`
+On a fresh install your site's address opens the staff sign-in page at `/admin/`.
 
-On a fresh install your site's address opens the staff sign-in page at `/admin/`. Change this password immediately after your first login.
+Docker installs are the exception: the image seeds an `admin` account instead of running the wizard. Its password is the one set with `CHURCHCRM_ADMIN_PASSWORD`, or `changeme` when that is not set, and ChurchCRM asks you to change it at first sign-in.
 
 ### Where do staff sign in?
 

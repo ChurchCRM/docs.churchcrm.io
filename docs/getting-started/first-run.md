@@ -5,7 +5,7 @@ sidebar_position: 1
 
 ## The Setup Wizard
 
-A fresh ChurchCRM opens the setup wizard: one page, **Install ChurchCRM**, with everything on it. Have the database details from your web host ready — it takes about two minutes.
+A fresh ChurchCRM opens the setup wizard: one page, **Install ChurchCRM**, with everything on it. Have the database details from your web host ready — it takes about two minutes. The [Setup Wizard Walkthrough](/installation/setup-wizard) goes through it step by step.
 
 The page checks your server as it opens: the software ChurchCRM needs, permission to save settings and photos, and that the ChurchCRM files match the release. It shows the web address ChurchCRM will open at; change it only if people will use a different address than the page you are on.
 
@@ -15,9 +15,11 @@ The messages from the server checks and the release check follow the language th
 
 Under **Connect your database**, create a MySQL or MariaDB database in your hosting control panel first (in cPanel: **MySQL Databases**), then copy its details into the form. ChurchCRM runs on MySQL 8.0+ and MariaDB 10.6+; MySQL 8.4+ and MariaDB 10.11+ are the supported versions.
 
+Pressing Enter in any field does the same as clicking **Install**. The wizard checks the fields first, before anything is sent: a field that is empty or written wrong is marked under the field, with the same sentence the server would give. The database password is required, like the other database fields. The web address must start with `http://` or `https://` and end with `/`.
+
 When you click **Install**, ChurchCRM tests the database connection before it saves anything. If something is wrong — a detail that does not connect, a file it cannot write, a field that is missing — the page says in plain language what is wrong and what to do about it, one sentence for each thing to fix. Nothing is installed until the test passes, so you can correct the details and click **Install** again.
 
-If your host's database is older than the supported versions (MySQL 8.4 / MariaDB 10.11) but at least MySQL 8.0 / MariaDB 10.6, the wizard shows **Database out of support**: the database no longer receives security fixes, and the install continues without asking you to acknowledge it. Afterward, admins see the warning in the notification center with a red badge; an admin can dismiss it for their own account, and it clears for everyone when the database is upgraded. A database older than MySQL 8.0 / MariaDB 10.6 cannot install.
+If your host's database is older than the supported versions (MySQL 8.4 / MariaDB 10.11) but at least MySQL 8.0 / MariaDB 10.6, the wizard shows **Database out of support**: the database no longer receives security fixes, and the install continues without asking you to acknowledge it. Afterward, admins see the warning in the notification center with a red badge; an admin can dismiss it for their own account, and it clears for everyone when the database is upgraded. A database older than MySQL 8.0 / MariaDB 10.6 cannot install. The wizard stops before changing anything, and its message tells you to ask your host for MySQL 8.4+ or MariaDB 10.11+, the recommended versions.
 
 **Install** stays unavailable while the server checks are still running. If a check fails, the wizard stops, names the checks that failed, and only goes ahead when you confirm you want to continue anyway; fixing the problem and reloading the page is usually the better choice. For a language problem, open **Server → Details → Server Language Support**: if the language you chose is missing, ask your web host to install support for it, or choose another language. If ChurchCRM cannot check language support at all, ask the host to look in the server error log.
 
@@ -37,9 +39,17 @@ The default admin account uses the temporary password `changeme`. On first login
 
 ### Step 2: Choose How to Start
 
-After your password is set, you land on the **Setup Dashboard**. Until the church has a name, it is the only place you can go: there is no sidebar, and the top bar has a language picker, help, and Sign out. Every other page brings you back here.
+After your password is set, you land on **Set Up Your Data** (the Setup Dashboard, **/admin/setup**), with the first step highlighted. Until you save your church information, an administrator stays here: any other page sends you back to **Set Up Your Data**. Church Information, Restore a Backup, and the password and two-factor pages stay open, and the sidebar stays hidden. Once the church name is saved, the whole menu opens.
 
-ChurchCRM starts in your browser's language when it has a translation for it. Change it with the picker at the top; it sets the church's language and yours. Light and dark follow your device until you choose one under your account settings.
+Until a church name is saved, an administrator still gets the first-run language picker on this page and no remote announcements. ChurchCRM starts in your browser's language when it has a translation for it. Change it with the picker at the top; it sets the church's language and yours. Light and dark follow your device until you choose one under your account settings.
+
+### Take the Quick tour
+
+On desktop and tablet, the **Quick tour** is a card at the bottom of the sidebar. It is not shown on phones.
+
+- **Next** and **Back** open each area in turn, and the area's entry in the menu is outlined.
+- The card header collapses it to a one-line bar, such as **Quick tour 7/13**, that stays with you from page to page. Expand it from the bar or from the **Help** menu.
+- On demo data, the last step opens the **Admin Dashboard**, where an administrator can click **Reset Database** to clear the sample data. Other staff are told their administrator can do it.
 
 ---
 
@@ -93,17 +103,43 @@ Uploading a logo is optional. You can do it at any time from **Admin → Church 
 
 ## The Setup Dashboard
 
-For the first 30 days after installation, an administrator who signs in lands on the **Setup Dashboard** (**/admin/setup**). Staff who are not administrators land on their usual dashboard. The page offers three choices:
+For the first 30 days after installation, an administrator who signs in lands on **Set Up Your Data** (**Admin → Set Up Your Data**, **/admin/setup**). Staff who are not administrators land on their usual dashboard. You can come back to this page at any time from that menu.
 
-- **Explore with Demo Data**: click **Load demo data** to see ChurchCRM working before you commit. ChurchCRM fills in sample families, people, groups, events, volunteer ministries and giving, then opens the People dashboard. See [Try ChurchCRM with Demo Data](../administration/demo-data.md).
-- **Set Up Your Church**: **Start setup** opens [Church Information](#church-information-page). When you save it the first time, you come back to the Setup Dashboard, which now lists the **Next Steps**: adding your data (import a spreadsheet, restore, or enter by hand), email, HTTPS, the admin contact, your team, plugins, and localization. Each step shows a check mark when it is done, or a **Set up** link.
-- **Restore a Backup**: moving from another ChurchCRM server? **Restore** replaces everything on this install with the backup.
+### What kind of install you are on
 
-The first time you save working email settings during the setup period, ChurchCRM turns on [member sign-in](/administration/member-sign-in), so members can sign in to the Member Portal.
+The top of the page says which state this install is in:
+
+- **New install**: two choices, side by side. **Just trying it out?** loads demo data, and **Restore a Backup** brings over a backup from another ChurchCRM server. Under restore, a small link, "Coming from ChurchInfo 1.2.14 or newer?", starts a move from ChurchInfo. The numbered steps sit directly below.
+- **Demo data loaded**: the page says you are exploring demo data, that everything is sample data you can click around in freely, and that the steps below work with the demo data too. While **Start Fresh** is available, it clears the demo data so you can set up your own church from scratch.
+- **Your church data is here**: ChurchCRM already has people and families, from a restored backup or an import, and says how many of each. Demo data is not offered in this state. If you restored a backup, your settings came with it, so many steps below may already be done.
+
+See [Try ChurchCRM with Demo Data](../administration/demo-data.md) for more on demo data, and [Backup & Restore](/administration/backup-restore) for restoring a backup.
+
+### Get ChurchCRM running
+
+Below the install state, **Get ChurchCRM running** lists six numbered steps. Save your church information first (step 1): until then, the other steps send you back to this page. With demo data loaded, every step opens in any order.
+
+1. **Add your church information**: your church name, address and contact details, which print on reports, giving statements and emails.
+2. **Check language and formats**: the formats dates, phone numbers and amounts are shown in.
+3. **Get ready to import**: if a spreadsheet you plan to import has extra columns, such as a background check date, add a matching person or family custom field, or a property, first, so that information comes along. No spreadsheet? Skip this step.
+4. **Add your people**: import your member list from a spreadsheet or another system, or add families by hand.
+5. **Invite your team**: give each person their own sign-in, so everyone sees only what they need. Add your own email address here too, so you can reset your password.
+6. **Make a backup**: save a copy of everything you entered somewhere safe, like your computer or a cloud drive.
+
+A step that is plainly done shows a check mark: church information once the church name is saved, adding your people once people exist, and inviting your team once there is more than one user. Language and formats, getting ready to import, and making a backup have no check mark. The first unfinished step that can be checked gets the solid button; the others stay outlined.
+
+### Customize as you go
+
+**Customize as you go** is marked **Optional**: none of it is needed to start, and each item can change at any time. After a few weeks of use you will know what to change.
+
+- **Labels for people and families**: rename or add the labels people are sorted by, such as Member, Visitor or Grandparent, in **Classifications** and **Family Roles**.
+- **Group and event types**: sort groups by kind, and choose the kinds of events you take attendance at.
+- **Giving**: add your donation funds before you record the first gift, in **Donation Funds** and **Finance Settings**.
+- **Plugins**: add optional features, such as email or payment tools, by turning plugins on or off.
 
 The setup period ends on its own after 30 days. Click **Finish setup** at the top of the page to end it sooner; it does not come back. To change the 30 days, open the **Admin Dashboard** and set **Setup Dashboard Days** in the **Setup Dashboard** panel. **0** turns the Setup Dashboard off.
 
-The **Admin Dashboard** is still under **Admin → Admin Dashboard**. While the setup period lasts, its header has a **Setup Dashboard** button back to this page.
+The **Admin Dashboard** also has a **Set Up Your Data** block at the top of its right column, linking back to this page.
 
 ---
 

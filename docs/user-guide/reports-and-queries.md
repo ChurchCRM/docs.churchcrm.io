@@ -32,6 +32,7 @@ Report forms remember more than your last run: you can save the options you chos
 
 - Select at least one classification under **Select classifications to include**. The form will not run with none selected. The classifications ticked **In Directory** under **People → Admin → Person Classifications** are selected when the form opens.
 - People who signed up through the public registration form are left out until they are approved under **People → Self Registrations**.
+- Each person's [Directory Listing](/user-guide/persons#directory-listing) choice is honoured: someone left out of the directories does not print, and a detail they hid does not print, whatever is ticked under **Information to Include**. There is no override. The options page says how many people asked not to be listed. See [what the directories leave out](/user-guide/persons#what-the-directories-leave-out).
 - For a directory of only the people in the [Cart](/user-guide/cart), click **Directory** in the Cart Functions bar. That form has no classification or group filters: the Cart decides who is printed.
 
 ### Email in the directory
@@ -105,6 +106,14 @@ The **Attendance Report** shows how often each person came, for a kind of event 
 - A week-by-week chart shows how many different people came each week.
 - **Download CSV** gives the same rows for a spreadsheet.
 
+#### Following up with people below the threshold
+
+To follow up only with the people who may need a check-in, tick **Only Below Threshold** before you run the report. The table then shows only the rows below the threshold you set.
+
+- The filtered list is the list everywhere: **Download CSV**, **Add All to Cart** and **Print Labels** all use only the rows shown, so you can add just those people to the cart or print labels for just them.
+- The summary tiles at the top and the week-by-week chart do not change when you tick the box. They still describe everyone who matches the other filters, not only the filtered rows.
+- A person whose family is inactive can still appear in the filtered list. Their row carries a **This Family is Inactive** badge, and a notice at the top of the results counts how many people in the list belong to inactive families. Check those rows before adding people to the cart or printing labels. The CSV does not show whether a person's family is inactive, so check the table before you download it.
+
 The report counts events that have started, including events linked to the group you chose, and counts active people. It follows the same access rule as Events: you only see attendance for events you may open.
 
 ### Missing People
@@ -155,14 +164,14 @@ Every report has the **Classification** filter. The table lists only the additio
 | Report | Returns | Extra filters |
 |--------|---------|---------------|
 | **Person by Property** | People assigned the chosen property | **Property** |
-| **Birthdays** | People whose birthday falls in the month | **Month** |
+| **Birthdays** | People whose birthday falls in the month; deceased people are left out | **Month** |
 | **Membership Anniversaries** | People whose membership date falls in the month. It is not limited to Members; pick the classifications you want | **Month** |
 | **Volunteers** | Volunteers for one opportunity | **Volunteer Opportunity** |
 | **Volunteers for Two Opportunities** | People who volunteer for both chosen opportunities | **First** and **Second Volunteer Opportunity** |
-| **Recent Friends** | Friends who signed up in the last N months | **Months** (1–24) |
+| **Recent Friends** | Friends who signed up in the last N months; deceased people are left out | **Months** (1–24) |
 | **Missing People** | People who did not attend the chosen events. For one finished event whose groups are linked, the event page has its own [Did Not Attend](./events.md#people-who-did-not-attend) list of those group members | **Events** (multi-select) |
 | **Wedding Anniversaries** | People whose family wedding date falls in the month | **Month** |
-| **Birthdays & Anniversaries** | Birthdays and wedding anniversaries for the month in one list, with a **Type** column | **Month** |
+| **Birthdays & Anniversaries** | Birthdays and wedding anniversaries for the month in one list, with a **Type** column; deceased people are left out of the birthday rows | **Month** |
 
 Wedding Anniversaries and Birthdays & Anniversaries list **one anniversary row per spouse**. **Print Labels** prints one label per couple. See [Print Labels on People Reports](#print-labels-on-people-reports). Families with no wedding date are not included.
 

@@ -208,8 +208,18 @@ If a plugin throws while loading or booting, ChurchCRM automatically
 - You cannot re-enable it until you explicitly clear the quarantine.
 
 Typical causes: a missing PHP extension, a syntax error after an upgrade,
-or a revoked registry entry. Fix the underlying issue, then click the
-shield icon on the plugin card to clear the quarantine.
+the plugin being dropped from the approved list, or the installed copy
+no longer matching the approved entry (for example, the approved list
+now names a different build). If the approved list cannot be reached,
+nothing is quarantined for that reason: an outage changes nothing.
+
+Fix the underlying issue, then click the shield icon on the plugin card
+to clear the quarantine. For the two approved-list reasons, clearing the
+quarantine is not enough on its own: while the list still withdraws the
+plugin, it is quarantined again the next time it would load. To run it
+again, install the currently approved build. When a newer version has
+been approved, **Update** in the approved list does this. When the entry
+changed without a new version, uninstall the plugin and install it again.
 
 ---
 
@@ -234,5 +244,6 @@ for the audit commands to run against an installed plugin.
 
 **A plugin disappeared from the approved list.**
 The ChurchCRM maintainers revoked it, usually because of a disclosed
-vulnerability. Disable it immediately and wait for a fixed version to
-re-appear.
+vulnerability. ChurchCRM quarantines the installed copy on its own, so
+it stops running without you doing anything. Wait for a fixed version
+to re-appear, then install the currently approved build to run it again.

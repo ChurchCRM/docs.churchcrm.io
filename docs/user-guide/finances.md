@@ -44,13 +44,22 @@ Once your people and families are in ChurchCRM (see [Data Import](./data-import.
 
 1. Open **Admin → Set Up Your Data → Import Data** and choose **Import Finance Records** (`/admin/import/finance`).
 2. Choose **Giving History**, **Pledges**, or both. If one file holds both kinds of rows, it needs a column that says which type each row is.
-3. Upload the file (up to 4 MB), choose the date order your file uses, and match its columns to the ChurchCRM fields. For a SimpleChurchCRM Giving Detail export, map **Date**, **Amount**, and **Category** or **Campaign**.
+3. Upload the file, choose the date order and the decimal separator your file uses, and match its columns to the ChurchCRM fields. The upload step shows the file size limit: 4 MB at most, or your server's upload limit when that is smaller. Choose **Decimal point (1,234.56)** or **Decimal comma (1.234,56)** to match how the amounts are written in your file; the choice starts at your site's own decimal separator setting. A currency symbol before or after an amount (`$`, `R$`, `€`, `£`) is ignored.
 4. Check the family matches. Each row is matched first by the family's **External Family ID** when your file's column for it is mapped to **Family match value**, then by the family's ChurchCRM envelope number, then by its exact family name. The **Matched By** column says which one matched. When more than one family could match, the row stays in review: keep the suggested family, choose another one, or skip the row. A shared External Family ID always stays in review. A match marked **Inactive** belongs to a family marked inactive; you can still choose it and bring in its past gifts. For a row that did not match, enter an existing family ID, or tick **Skip unresolved records** to leave those rows out.
-5. Match each fund in the file to a ChurchCRM fund, or choose **Create Fund** and name a new one.
-6. Check the preview totals by fund and calendar year. Rows that look like duplicates of giving already in ChurchCRM are left out; to include one anyway, select it and choose **Update Preview**.
-7. Commit the import. Imported payments arrive undeposited, ready to be added to a deposit like any other payment.
+5. If any records cannot be read, the import lists every one of them in a single pass, each with the reason it cannot be read, instead of stopping at the first. Fix them in the file and upload it again, or choose **Skip Unreadable Records** to leave those records out and continue with the rest. Skipped unreadable records appear under **Skipped Records** in the preview and in the import summary, with their reason. Changing the column matches or the parsing settings and choosing Continue reads the file again, so a corrected setting can clear the list.
+6. Match each fund in the file to a ChurchCRM fund, or choose **Create Fund** and name a new one.
+7. Check the preview totals by fund and calendar year. Rows that look like duplicates of giving already in ChurchCRM are left out; to include one anyway, select it in the **Likely Duplicates** table and choose **Update Preview**. That table also flags a check payment whose check number the family has already used — either on a payment already in ChurchCRM or on an earlier row of the same file — and shows the **Family** and the **Reason** for each flag. Only payments are compared, not pledges, and only within the same family. A blank check number, or `0`, is never flagged. A flagged row is skipped unless you select **Include** and choose **Update Preview**; **Commit Import** stays off while an Include box differs from the last preview. A skipped row is listed in the import summary's skipped records as *"Check number already used by the family"*. Refunds, negative amounts and zero amounts are not imported either: they are listed under **Skipped Records** in the preview and in the import summary. A payment method other than cash, check, credit card or bank draft (for example Online or PayPal) is imported with no method; a row with a check number is still recorded as a check.
+8. Commit the import. Imported payments arrive undeposited, ready to be added to a deposit like any other payment.
 
-The import saves a summary of what came in, what was skipped, and the totals. Reopen it any time under **Recent Import Summaries** on the Import Finance Records page.
+An Include choice holds only for the match you saw. If something changes before you commit (for example the same gift or check number is recorded in the meantime), the row is skipped instead. A flagged row you left unchecked stays skipped.
+
+The import saves a summary of what came in, what was skipped, and the totals. Rows you included despite a likely duplicate are listed under **Imported Despite a Likely Duplicate**, and **Check Import** counts them under **Existing Records**; skipped check-number repeats are counted under **Rows Not Imported**. Reopen it any time under **Recent Import Summaries** on the Import Finance Records page.
+
+### After an upgrade or a rollback
+
+If an import was waiting at the final preview when you upgraded, ChurchCRM refreshes that preview under the current duplicate review and clears your earlier **Include** choices. Your column and family matches stay. The page tells you the review changed. Check the **Likely Duplicates** list and the totals, tick any row you still want to include, and choose **Update Preview**. Then commit the refreshed preview. Nothing is imported until you do.
+
+Before you roll ChurchCRM back to a version older than this duplicate review, cancel any finance import that has not been committed. After the rollback, start again from the CSV files.
 
 :::tip Just trying it out?
 The Import Data page offers sample giving history and pledges files with made-up data, so you can practise the whole import before using your real export.
@@ -64,7 +73,7 @@ The Import Data page offers sample giving history and pledges files with made-up
 
 1. Open the [Family](/user-guide/families) record for the donor.
 2. On the family toolbar, open **Finance** and choose **Add Payment**.
-3. Enter the date, amount, fund, and method (Cash, Check, Credit Card, or Bank Draft), and the family if it is not already filled in. A check payment also needs a **Check #** unless the check-number requirement has been turned off.
+3. Enter the date, amount, fund, and method (Cash, Check, Credit Card, Bank Draft, or Bank Transfer), and the family if it is not already filled in. A check payment also needs a **Check #** unless the check-number requirement has been turned off. A bank transfer can carry a **Transfer Reference** instead — see [Bank Transfer](#bank-transfer) below.
 4. Click **Save**. Use **Save and Add Another** when you have more payments to enter. On a new payment, **Ctrl+Enter** (**⌘+Enter** on Mac) does the same as **Save and Add Another**.
 
 ### Creating a Deposit Slip
@@ -86,7 +95,7 @@ See [Key Concepts](#key-concepts) below for pledge, payment, and deposit terms.
 | Term | Description |
 |------|-------------|
 | **Pledge** | A promise of support for a fund and fiscal year, entered as a total commitment or as recurring installments |
-| **Payment** | An actual donation by cash, check, credit card, or bank draft |
+| **Payment** | An actual donation by cash, check, credit card, bank draft, or bank transfer |
 | **Deposit Slip** | A batch of payments printed on a standard bank deposit form. Pledges are promises and never go on a deposit; only payments do |
 | **Reminder Statement** | Letters reminding families of their pledge and payment progress |
 | **Giving Statement** | Year-end letters acknowledging donations for tax purposes. See [Giving Statements](#giving-statements) |
@@ -187,11 +196,11 @@ Closing a deposit locks it. A closed deposit has no **Add Payment** button, a pa
 
 If a payment on a closed deposit turns out to be wrong, reopen the deposit, correct the payment, and close it again:
 
-1. Open the deposit, untick **Closed** and click **Save**.
+1. Open the deposit and click **Reopen Deposit**. Enter why you are reopening it and confirm. On a closed deposit the **Closed** switch is locked, so it cannot simply be unticked and saved.
 2. Correct the payment, or delete it and enter it again the right way.
 3. Tick **Closed** and click **Save** to close the deposit again.
 
-Every pledge and payment change is kept in the finance change history, so the correction stays visible to whoever reviews the books later.
+The deposit page's **History** card lists each close and reopen, with who did it, when, and the reason given for a reopen. Every pledge and payment change is also kept in the finance change history, so the correction stays visible to whoever reviews the books later.
 
 ## How do I enter a payment?
 
@@ -208,11 +217,33 @@ On a new payment or pledge, **Ctrl+Enter** (**⌘+Enter** on Mac) runs **Save an
 
 After each save the **Family** field is focused, so a deposit can be entered from the keyboard. A short hint sits next to the buttons on a computer with a mouse or trackpad. Phones and tablets do not show that hint. The buttons stay disabled while a save is in progress, so holding the keys does not post the same payment twice.
 
+### Bank Transfer
+
+Use **Bank Transfer** when the donor sends the money from their own bank, as a one-off transfer or a standing order, and your church never holds their bank details. It is not **Bank Draft**: with a bank draft your church pulls the money from the donor's account, using bank details they gave you. With a transfer the donor pushes it to you.
+
+**Record a transfer**
+
+1. Open the deposit the transfer belongs to, or start a new payment from **Finance**, and choose **Add Payment**.
+2. Set **Method** to **Bank Transfer**.
+3. Fill in the family, date, fund and amount.
+4. Optional: in **Transfer Reference**, type the reference shown on your bank statement for that transfer. It is not required, and **Check #** does not apply to a transfer.
+5. Save. To add the reference later, reopen the payment and edit **Transfer Reference**.
+
+A transfer is not receipted until its deposit is closed, so close the deposit once the money has reached your account.
+
+**Reconcile with the bank statement**
+
+1. Open **Deposit Reports** (`/finance/reports/deposits`).
+2. Open **Advanced Settings** and set **Filter by Payment Type** to **Bank Transfer**. Choose a deposit or a date range as usual, then choose **Preview Totals**.
+3. Compare each payment's reference and amount with the statement. Download the report to get the **Transfer Reference** for every payment.
+
+A finance CSV import whose payment method says bank transfer is imported as a bank transfer, and the value in its check-number column is kept as the **Transfer Reference**.
+
 ### Check numbers
 
 On a deposit payment the field is **Check #**. It is required by default: the label has a red asterisk, and a check payment will not save until the box is filled in. Turn that off with **Require check number on check payments** in the **Financial Settings** panel on the **Finance Dashboard** (the same setting is also listed under **Admin → System Settings → Financial Settings**). When it is off, **Check #** has no asterisk and may be left blank or set to `0` — both mean "no check number", and neither is checked for duplicates, so the same blank or `0` can be saved as often as needed.
 
-A real check number is still checked for duplicates: a number this family has already used is rejected: "Check number '…' for selected family already exists." With the control on, a check payment that has no number is rejected: "Must specify non-zero check number". A cash payment still cannot have a check number.
+Entering a payment by hand works as before, and the import's review does not change it. A real check number is still checked for duplicates: a number this family has already used is rejected: "Check number '…' for selected family already exists." With the control on, a check payment that has no number is rejected: "Must specify non-zero check number". A cash payment still cannot have a check number.
 
 ## How do I edit the QuickBooks Deposit Ticket Layout?
 
@@ -330,27 +361,79 @@ Whichever you choose, emailed statements, Canadian official receipts and the hou
    - **Filter by Deposit** uses one deposit. When you choose a deposit, the dates are ignored.
    - **Minimum Total Amount** leaves out families whose total for the period is below the amount. It compares each family's total, not single gifts.
 4. Choose **Remittance Slip** **Yes** to add a detachable slip addressed to the family below each letter.
-5. Select **Preview**. A window shows how many **Families** and **Payments** are included and the **Total**. If nothing matches it says **No Data Found**, so change the filters and preview again.
+5. Select **Preview**. A window shows how many **Families** and **Payments** are included and the **Total**. If some of the statements go to inactive families, a grey **Inactive** badge under the statement count shows how many, in the preview window and on the page; check those families' addresses before mailing. If nothing matches it says **No Data Found**, so change the filters and preview again.
 6. In the preview window, choose **Download PDF** (the letters open in a new tab) or **Download CSV** (one row per payment, for a spreadsheet).
 
-The PDF is named `GivingStatements-<year>.pdf`, or `GivingStatement-<year>-<family>.pdf` when the statement is for one family. The letters are written in the language you use ChurchCRM in.
+The PDF is named `GivingStatements-<year>.pdf`, or `GivingStatement-<year>-<family>.pdf` when the statement is for one family. The built-in letter wording prints in your church's language, not the language on your own screen. Wording your church wrote itself in Statement Settings prints exactly as written.
+
+### The year in progress
+
+A statement for the year still in progress is a year-to-date statement. It counts gifts through today, the church's current date, and the date range ends there. It never runs to December 31 while that date is still ahead.
+
+- **PDF:** the title reads **Year-to-date giving statement as of** and today's date. Canadian churches get the same wording before "not an official donation receipt".
+- **CSV:** the file is named `GivingStatement-YearToDate-<date>.csv`.
+- **Email:** the subject reads **2026 Year-to-Date Giving Statement** (with the statement year), and the message says it is a year-to-date statement as of today and not the final one.
+
+A gift dated after today is on no statement. With **Apply Report Dates To** set to **Deposit Date**, a year-to-date run also stops at today's payment date, so a later-dated gift on today's deposit stays off. A custom range that ends after today gets the same title and stops at today.
+
+A year-to-date statement may change before year end, because gifts keep coming in. Send the final statement after the year closes.
+
+Future years cannot be downloaded. Asking for one finds no gifts and returns you to the preview, and emailing one is refused. A gift dated ahead does not add its year to the family profile's **Giving Statements** list or to **Year-End Giving**.
 
 A giver who has died and has no family still gets a statement in the batch, addressed to them by name, so the finance office can identify it and pass it to their estate. Its mailing address is left blank.
+
+### Saved presets
+
+The year-end page has the **Saved Presets** panel the other report pages have (see [Saved report presets](./reports-and-queries.md#saved-report-presets)). A year-end preset holds the statement year. Pick the year, type a name under **Preset Name** and choose **Save Preset**. Later, choose the preset under **Preset** and choose **Load**: the year picker switches to the saved year, and **Show** runs it. To remove a preset, choose it, choose **Delete** and confirm.
+
+### One donor
+
+To run a statement for a single person, for example someone who asks for a copy or whose gifts moved between families:
+
+1. Open **Finance → Financial Reports → Giving Statements**.
+2. Set **Report Start Date** and **Report End Date** for the period you need.
+3. Under **Filter by Donor**, choose the person. The list is sorted by last name; **All donors** is the normal run.
+4. Select **Preview**. The window shows the one statement, with its **Payments** and **Total**.
+5. Choose **Download PDF** or **Download CSV**.
+
+A donor-only statement lists every gift credited to that person in the period, including gifts credited while they belonged to an earlier household. It matches the individual statement the person sees in the [Member Portal](./member-portal.md). It is one statement for that person whatever **Statements go to** is set to.
+
+- **Family filters:** leave **Filter by Family** empty for a donor-only statement. If you also choose families, the report adds the chosen families' gifts to the donor's, and the letters follow your **Statements go to** setting instead of being one statement for the donor. To keep it to one donor, clear the family filter.
+- **Other filters:** the dates, **Filter by Fund**, **Classification** and **Minimum Total Amount** still apply. The minimum is compared with the donor's total for the period.
+- **Deceased donors:** people who have died are in the list, marked **— Deceased**, so you can still run a final year-end statement. The preview marks them **Deceased**, and the statement is addressed to the donor by name.
 
 ### What the letter says and looks like
 
 - The opening line, closing line, questions line and signer come from **Finance → Admin → Statement Settings**. That page also holds the **Charity on receipts** details (below) and **PDF Handling**. These settings are not on System Settings.
+- The tax wording at the foot of the letter is chosen by the country on your church's record (Admin → Church Information), not by the language you use ChurchCRM in:
+  - **United States:** the fixed IRS wording, including the quid pro quo disclosure. Statement Settings shows it read-only; it cannot be edited.
+  - **Canada:** a fixed line saying *"This is not an official receipt for income tax purposes. Official donation receipts are issued separately."* The goods-and-services and tax-deductible lines are left off. Official receipts keep their own separate path (below).
+  - **Any other country:** the wording comes from the **Statement Terms** setting on Statement Settings, printed exactly as your church writes it. Leave it blank and the statement uses a short thank-you line with no tax claim; the goods-and-services and tax-deductible lines are left off.
+  - **No country set:** the statement keeps the US wording, as before.
 - The top of the page uses your church letterhead image when one is uploaded under **Letterhead** on **Reports → Admin → Report Settings**. Without one, it shows your church name and address. See [How do I set up my logo or letterhead?](/administration/faqs#how-do-i-set-up-my-logo-or-letterhead) for the image size. A very tall letterhead image prints a little smaller on giving statements, so it stays above the address.
 - The family's name and address print where a standard #10 window envelope shows them. Fold the letter in thirds and the address shows through the window, ready to mail.
 - Each letter is addressed to the family's [mailing address](./reports-and-queries.md#which-address-is-printed).
+- A gift entered once and split across several funds prints as a single payment row with the total amount, its fund line reading **Split across N funds**, and each fund with its amount listed beneath it. The lines under the payment are parts of that one payment, not separate gifts.
 
 ### One family
 
-On a [family profile](./families.md), open **Finance** on the toolbar. Under **Giving Statements**, choose **Print** or **Email** for a year. Years that the family has payments are listed. **Email** sends the PDF to the family's email addresses and returns you to the profile.
+On a [family profile](./families.md), open **Finance** on the toolbar. Under **Giving Statements**, choose **Print** or **Email** for a year. Years that the family has payments are listed, and the year in progress is a year-to-date statement (see [The year in progress](#the-year-in-progress)). **Email** sends the PDF to the family's email addresses and returns you to the profile.
+
+### Payments to Confirm
+
+The **Giving Statements** page and the **Preview** window list payments to check under **Payments to Confirm**, grouped by kind. Each section shows a count and a total, with a subtotal for each statement. The flagged list is open; open the other lists with **Review**.
+
+- **Flagged as a problem** — left off every US giving statement and the CSV. The preview names each payment with its date, amount, and method, and links to it; a flagged anonymous gift is listed under **Anonymous**. Fix the flagged payment before you rely on the statement. ChurchCRM has no screen yet that shows or clears the problem flag; it can come from older tools, migrations, or direct SQL.
+- **In an open deposit** — a card or bank-draft payment in a deposit that is not closed stays on the statement, but is listed here. Close the deposit to confirm it.
+- **On no deposit** — the payment stays on the statement, but is listed here. Put it on a deposit to confirm it. Imported giving history, which is always on no deposit, is counted in one line rather than listed payment by payment.
+
+On **Year-End Giving**, one **Payments to Confirm** check replaces the old **Payments** check. It warns while anything is flagged or waiting, and flagged payments are left out of the Year-End Giving totals.
 
 ### Official receipts for Canadian charities
 
 On the **Giving Statements** page, choose **Canadian Official Receipt** to make official donation receipts instead of the usual statement letter. The receipt prints the charity details from the **Charity on receipts** section of **Statement Settings**: the charity's legal name, its registered address, its registration number, and the place receipts are issued. If any of those are still blank, finance pages show a reminder to fill them in — finance keeps working until then.
+
+Canadian official receipts are unchanged by Payments to Confirm: a family with a flagged payment, or a card or bank-draft payment in an open deposit, is still refused a receipt, with the reason named.
 
 ChurchCRM keeps a register of the official receipts it issues, and keeps the original PDF of each one exactly as issued. Before the first receipts for a year can be issued, two things must be in place:
 
@@ -359,7 +442,15 @@ ChurchCRM keeps a register of the official receipts it issues, and keeps the ori
 
 On the **Giving Statements** page, **Preview Draft PDF** shows the receipts with a **DRAFT** heading, no receipt number and no signature, so they can be checked first. **Issue Receipts** then gives each family its receipt number and stores its original. A number is never reused: if issuing fails part-way, that number stays in the register as cancelled. The same gifts cannot be receipted twice while an active receipt covers them.
 
+The review works one page of families at a time, so a church with hundreds of families can issue all its receipts without changing any server settings. Choose **Review Selected Families** and the review shows the first page — 50 families unless your church changed **Families per Receipt Page** (see [Charity details for receipts](#charity-details-for-receipts)) — marked **Page 1 of N**, with **Previous** and **Next** to move between pages. Check and issue one page, and the **Issued Receipts** page then shows **Review Next Families** while pages remain; choose it and repeat until the last page, which has no next button. Answers you type on a page — the donor answers, the confirmation and the acknowledgments — belong to that page only: they are not kept if you move to another page without issuing, and they never carry over to the next page's families. A family that already has a receipt for the year shows in the review as done, with its receipt number linked to the register and no **Include** checkbox, so it cannot be issued twice; if its gifts changed since that receipt was issued, the row says so and points you to replacing the receipt from the register.
+
+Under each family in the review, the **N gifts totaling $X** line opens the gifts the receipt would cover: date, method (with the check number), fund, memo and amount. Every list starts closed; click the line to open it. Click a date to open that payment in a new tab, so the answers you already gave on the review page are kept.
+
+The attestation reads "Every gift listed for the included families is a monetary gift with no advantage." Tick it only after checking that every listed gift is money, with nothing given back. Gifts of property cannot be marked as non-cash yet, so if one of a family's listed gifts is not money, leave that family out of the receipt run.
+
 Corrections stay in the register. Open a receipt and choose **Cancel**, with a reason, to mark it **CANCELLED / ANNULÉ**, or **Replace**, with a reason, to cancel it and issue a new receipt, with a new number, that says it replaces the old one. Both originals are kept, and the register shows the chain. **Export** on the register downloads a zip with the register, its event log and the originals, for backup; **Restore** writes back originals that are missing, after checking each one matches its register entry.
+
+If a donor loses their receipt, you can give them a copy of the original instead of a new receipt. Open the receipt in the register and, on its Detail page, choose **Download Copy**. ChurchCRM returns the stored original with every page stamped **COPY — not a second receipt / COPIE — pas un second reçu**, with a COPY/COPIE watermark across it, and the file name ends in `-Receipt-<serial>-COPY.pdf`, using the receipt's own serial number. The download is recorded in the receipt's **History** as “Copy downloaded.” The archived original and its serial number do not change.
 
 The words printed on a receipt use your church's language, not the language on your own screen: the **DRAFT** marker on a receipt still being prepared and the label for a gift with no fund chosen both print in the church's language. An original you download later is the stored copy, exactly as it was issued, in the language it was issued in. The messages on your screen are the other way around: if the register asks you to fix something before issuing, that message appears in the language you are signed in with, while the receipt itself prints in your church's language. A French-speaking treasurer at an English-language church may see a French message and an English receipt; both are expected.
 
@@ -375,6 +466,7 @@ The signature image is a picture of a signature, not a secure digital signature.
 - **Charity Registration Number** — printed on official receipts; leave blank to use the Tax ID on Church Information.
 - **Receipt Issue Locality** — the place receipts are issued; leave blank to use the city on Church Information.
 - **Receipt Closing** — the closing phrase above the signer, for example *Sincerely*.
+- **Families per Receipt Page** — how many families the Canadian receipt review shows on one page, from 1 to 100. The standard number is 50; lower it if issuing a page takes too long on a slow host.
 
 The signer's printed name is the **Signer** field in the same page's **Statement Wording** section. The signature **image** is separate: upload it under **Reports → Admin → Report Settings**, where it prints above the signer's name on giving statements and receipts.
 
@@ -406,7 +498,7 @@ Go to **Finance** → **Admin** → **Statement Settings**. The page sets who st
 - [Data Import](./data-import.md) — import people and families from a spreadsheet
 - [Deposits](./deposit-search.md) — search, filter, and bulk-export deposit slips
 - [Pledge Dashboard](./pledge-dashboard.md) — pledge and payment tracking by fund and fiscal year
-- [Envelope Manager](./envelope-manager.md) — family envelope numbers
+- [Envelope Manager](./envelope-manager.md) — family and per-person envelope numbers
 - [Fundraiser](./fundraiser.md) — managing fundraisers
 - [Reports & Queries](./reports-and-queries.md) — other financial reports
 

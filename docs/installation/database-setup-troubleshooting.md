@@ -40,6 +40,7 @@ What those values usually are depends on the hosting:
 | A running site shows **Database Access Failed** | [A running site cannot use its database](#a-running-site-cannot-use-its-database) |
 | A running site shows **Configuration Error** | [Configuration Error](#configuration-error) |
 | A site shows **PHP Version Not Supported** before setup or sign-in | [The PHP version is not supported](#the-php-version-is-not-supported) |
+| An error page is in English, or in a language you did not expect | [Language of error pages](#language-of-error-pages) |
 | "Database out of support" banner after signing in | [Database out of support](#database-out-of-support) |
 | An upgrade or install step fails with a database permission error | [Permissions the database user needs](#permissions-the-database-user-needs) |
 
@@ -126,6 +127,12 @@ The page shows the host, port and user ChurchCRM is trying, so you can check tho
 - The user's **privileges were revoked** or the user was unassigned from the database. Re-assign it with ALL PRIVILEGES (see [the rejection causes](#the-username-or-password-was-rejected)).
 - The account hit a hosting limit (some hosts suspend databases on resource or size limits) — your host can confirm.
 
+## Language of error pages
+
+Error pages that appear before you sign in, such as **Database Connection Failed**, **Database Access Failed**, **Configuration Error**, **PHP Version Not Supported** and the page-not-found page, show in the language your browser prefers. This works even when ChurchCRM cannot reach its database, because the page does not use your ChurchCRM language setting. Right-to-left languages such as Arabic read right to left.
+
+The page falls back to English when your browser's language has no translation, when the translation files are missing from an incomplete install, or when the server's PHP has no gettext support. If an error page is in English and you expected another language, check your browser's language list, then re-upload the release files. The English text is complete and safe to follow.
+
 ## Configuration Error
 
 The **Configuration Error** page means ChurchCRM could not read its configuration. You reach it two ways in the current release: the front door sends you there when the required PHP version cannot be read from the installation files (`composer.json` is missing or unreadable — re-upload the release files), and a page sends you there when `Include/Config.php` exists but cannot be loaded, for example after a hand edit broke it. The page itself says to check that `Include/Config.php` exists and was not changed by hand, and, on a new install, to open the setup wizard instead. Restore the file from a backup, or fix the edit. If `Config.php` is gone entirely, ChurchCRM does not show this page: it sends you to the [setup wizard](/getting-started/first-run) at `/setup`, which recreates the file and reconnects to your existing database without deleting its data. The [database settings](#the-four-settings-every-install-needs) in the file are `$sSERVERNAME`, `$sDATABASE`, `$sUSER` and `$sPASSWORD`.
@@ -194,8 +201,17 @@ You do not create anything by hand. Put `CHURCHCRM_DB_NAME`, `CHURCHCRM_DB_USER`
 
 **Docker lessons from the official compose setup**
 
-- **Config.php does not survive replacing the web container unless you persist it.** The database lives in its own volume and is safe, but a fresh web container has no `Include/Config.php` and sends you back to `/setup`. Re-running setup reconnects to the existing database without deleting it — or persist the file the way the compose file's comments describe: finish setup once, copy the file out with `docker compose cp web:/var/www/html/Include/Config.php ./config/Config.php`, run `chmod 600 ./config/Config.php` (it contains the database password), then enable the bind-mount line in the compose file and recreate the container.
-- **Do not start the web container read-only before setup is finished.** With `read_only: true` the wizard cannot write Config.php and fails silently — it answers as if it worked and writes nothing. Enable read-only only after setup, with the Config.php bind-mount in place.
+- **Config.php does not survive replacing the web container unless something rewrites it.** The database lives in its own volume and is safe. On the production Compose stack this is handled for you: the container writes `Include/Config.php` from `.env` on every start, so a replaced container keeps the install and the setup wizard stays closed. On a stack that got its `Config.php` from the setup wizard, a fresh web container has no file and sends you back to `/setup`. Treat that as recovery, not routine: while `Config.php` is missing the wizard is unauthenticated, so take the site off any untrusted network before re-running it; it reconnects to the existing database without deleting it. If you persist the file by hand on such a stack, finish setup once, then copy the file out and give it to the web user:
+
+  ```bash
+  mkdir -p config
+  docker compose cp web:/var/www/html/Include/Config.php ./config/Config.php
+  chmod 600 ./config/Config.php          # it contains the DB password
+  sudo chown 33:33 ./config/Config.php   # Apache in the image runs as UID 33
+  ```
+
+  Then enable the bind-mount line in the compose file and recreate the container. A file the web user cannot read makes every page answer HTTP 500. On the production Compose stack, do not bind-mount the file at all: a read-only mount there stops the container from starting.
+- **Do not start the web container read-only.** The container writes `Include/Config.php` on every start; with `read_only: true` a production-stack container cannot write it and stops, and on a wizard-based install the wizard fails silently — it answers as if it worked and writes nothing. Leave the root filesystem writable.
 - **The database publishes no port.** In the official compose file the database is reachable only inside the compose network, so you cannot connect to it from the host machine with a desktop MySQL client. Test from inside instead: `docker compose exec db mariadb -u <user> -p <database>`.
 - **The official database is a supported version.** The compose file runs MariaDB 11.4, above the supported floor — the [out-of-support banner](#database-out-of-support) never appears on the official stack. If you see it, the compose file was changed to an older database image.
 

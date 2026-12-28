@@ -38,7 +38,7 @@ What a church sees on its first visit depends on how you install ChurchCRM.
 
 **Pre-configured installs skip the database step.** If your service writes the configuration itself, there is no database step for the church to fill in. With the Docker image, setting `CHURCHCRM_DB_HOST` and the other `CHURCHCRM_*` database values makes the container write `Include/Config.php` from the environment on every start, so the wizard opens past the database step. One-click services such as [PikaPods](/installation/pikapods) and [Softaculous](/installation/softaculous) work the same way from the church's point of view: the database is already connected when they first arrive.
 
-**First sign-in.** Send the church to its ChurchCRM address with `/admin/` added at the end. On a wizard install the first account is `admin` with the temporary password `changeme`, and ChurchCRM asks for a new password straight away. On a pre-configured install, use the admin password your service set, for example through `CHURCHCRM_ADMIN_PASSWORD` on Docker, or the password shown in your control panel.
+**First sign-in.** Send the church to its ChurchCRM address with `/admin/` added at the end. On a wizard install, the wizard creates the Owner account with the name, email address and password the installer chose, so they sign in with those — there is no default password. On a pre-configured install, use the admin password your service set, for example through `CHURCHCRM_ADMIN_PASSWORD` on Docker, or the password shown in your control panel.
 
 ## What must survive upgrades
 

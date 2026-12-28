@@ -21,6 +21,7 @@ const sidebars: SidebarsConfig = {
       collapsed: false,
       items: [
         'installation/index',
+        'installation/setup-wizard',
         'installation/moving-to-churchcrm',
         'installation/system-requirements',
         'installation/database-setup-troubleshooting',
@@ -34,6 +35,7 @@ const sidebars: SidebarsConfig = {
         'installation/vps-cloud',
         'installation/repocloud',
         'installation/docker',
+        'installation/frankenphp-upgrade',
         'installation/hosting-providers',
         'installation/windows',
         'installation/ssl-https',
@@ -64,6 +66,7 @@ const sidebars: SidebarsConfig = {
       items: [
         'user-guide/persons',
         'user-guide/families',
+        'user-guide/important-dates',
         'user-guide/self-registrations',
         'user-guide/classifications',
         'user-guide/school-grades',
@@ -254,6 +257,7 @@ const sidebars: SidebarsConfig = {
         'administration/background-jobs',
         'administration/demo-data',
         'administration/rollback',
+        'administration/upgrade-stopped-data-check',
         'administration/file-system-permissions',
       ],
     },
