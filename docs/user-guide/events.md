@@ -257,13 +257,19 @@ Those links do nothing for outside apps until an administrator turns on **Enable
 
 **Calendar Embed Origins** (also under **Calendar Settings**) lists which websites may place the public calendar in a frame. The default `*` allows any site.
 
-An administrator also chooses how much of the calendar the shared feed carries, under **Admin → Settings → Calendar**:
+An administrator chooses how much of the calendar the shared feed carries, under **Admin → Settings → Public Calendar**. Each setting is a list to pick from:
 
-- **How far back** the feed reaches: 1 month back to start with.
-- **How far ahead** it reaches: 12 months ahead to start with.
-- **How many events** it carries at most: 1,000 to start with.
+| Setting | Choices | Starts at | Unlimited means |
+|---|---|---|---|
+| **Public Calendar Feed - Months Back** | Unlimited, 1, 3, 6, 12, 24, 36 | 1 | No start date: the feed reaches back to the oldest event |
+| **Public Calendar Feed - Months Ahead** | Unlimited, 1, 3, 6, 12, 24, 36 | 12 | No end date: the feed reaches forward to the latest event |
+| **Public Calendar Feed - Max Events** | Unlimited, 100, 250, 500, 1000, 2500, 5000, 10000 | 1000 | No limit on how many events the feed carries |
 
-Setting one of them to 0 removes that bound. These settings shape the feed when a calendar app does not ask for a particular range; a request that carries its own start and end dates is answered for those dates.
+These settings apply to public JSON and ICS feed requests that leave out start, end, and max. A calendar app that sends its own start and end dates is answered for those dates, and one that sends max gets that many events.
+
+:::tip
+A feed with every setting at **Unlimited** can be very large on a church with years of events. Keep a limit unless an outside app needs the full history.
+:::
 
 ### Calendar style and color
 
