@@ -269,9 +269,9 @@ Before you confirm a removal, the batch review page warns you when the removal w
 
 A custom-field edit can also trigger this, even when the number of stored values stays the same. The review checks which person and family custom-field values exist, not only how many. For example, if a staff member fills in a field that was empty and clears another one on a different person while you have the review open, the count on your page is unchanged but the removal is still refused. When this happens:
 
-1. Choose **Review Batch** again for that file under **Admin → Import Data → Import Batches**.
+1. Choose **Check Import** again for that file under **Admin → Import Data → Import Batches**.
 2. Read the refreshed custom-field count and the rest of the warning.
-3. Choose **Remove Import Batch** to confirm.
+3. Choose **Remove Import Batch**, then choose **Yes** in the confirmation dialog.
 
 If someone is still editing those records, ask them to finish first, so the review you confirm is the final one.
 
