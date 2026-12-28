@@ -342,6 +342,20 @@ Whichever you choose, emailed statements, Canadian official receipts and the hou
 
 The PDF is named `GivingStatements-<year>.pdf`, or `GivingStatement-<year>-<family>.pdf` when the statement is for one family. The built-in letter wording prints in your church's language, not the language on your own screen. Wording your church wrote itself in Statement Settings prints exactly as written.
 
+### The year in progress
+
+A statement for the year still in progress is a year-to-date statement. It counts gifts through today, the church's current date, and the date range ends there. It never runs to December 31 while that date is still ahead.
+
+- **PDF:** the title reads **Year-to-date giving statement as of** and today's date. Canadian churches get the same wording before "not an official donation receipt".
+- **CSV:** the file is named `GivingStatement-YearToDate-<date>.csv`.
+- **Email:** the subject reads **2026 Year-to-Date Giving Statement** (with the statement year), and the message says it is a year-to-date statement as of today and not the final one.
+
+A gift dated after today is on no statement. With **Apply Report Dates To** set to **Deposit Date**, a year-to-date run also stops at today's payment date, so a later-dated gift on today's deposit stays off. A custom range that ends after today gets the same title and stops at today.
+
+A year-to-date statement may change before year end, because gifts keep coming in. Send the final statement after the year closes.
+
+Future years cannot be downloaded. Asking for one finds no gifts and returns you to the preview, and emailing one is refused. A gift dated ahead does not add its year to the family profile's **Giving Statements** list or to **Year-End Giving**.
+
 A giver who has died and has no family still gets a statement in the batch, addressed to them by name, so the finance office can identify it and pass it to their estate. Its mailing address is left blank.
 
 ### Saved presets
@@ -363,7 +377,7 @@ The year-end page has the **Saved Presets** panel the other report pages have (s
 
 ### One family
 
-On a [family profile](./families.md), open **Finance** on the toolbar. Under **Giving Statements**, choose **Print** or **Email** for a year. Years that the family has payments are listed. **Email** sends the PDF to the family's email addresses and returns you to the profile.
+On a [family profile](./families.md), open **Finance** on the toolbar. Under **Giving Statements**, choose **Print** or **Email** for a year. Years that the family has payments are listed, and the year in progress is a year-to-date statement (see [The year in progress](#the-year-in-progress)). **Email** sends the PDF to the family's email addresses and returns you to the profile.
 
 ### Payments to Confirm
 
