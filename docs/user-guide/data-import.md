@@ -267,6 +267,14 @@ Removing a batch removes the records it created, so a bad import can be undone a
 
 Before you confirm a removal, the batch review page warns you when the removal would also delete data added after the import. Login accounts belonging to imported people are listed by name, and the page counts the stored custom-field values and the person properties assigned after the import; all of that is deleted with the imported records. Family properties assigned after the import are not deleted. If a login account, a custom-field value or a person property was added after you opened the review page, the removal is refused with the message “The records in this import batch changed. Review the updated counts before removing it.” Read the refreshed warning, then submit the removal again.
 
+A custom-field edit can also trigger this, even when the number of stored values stays the same. The review checks which person and family custom-field values exist, not only how many. For example, if a staff member fills in a field that was empty and clears another one on a different person while you have the review open, the count on your page is unchanged but the removal is still refused. When this happens:
+
+1. Choose **Check Import** again for that file under **Admin → Import Data → Import Batches**.
+2. Read the refreshed custom-field count and the rest of the warning.
+3. Choose **Remove Import Batch**, then choose **Yes** in the confirmation dialog.
+
+If someone is still editing those records, ask them to finish first, so the review you confirm is the final one.
+
 ---
 
 ## Troubleshooting
