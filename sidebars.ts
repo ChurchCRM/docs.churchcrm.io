@@ -34,6 +34,7 @@ const sidebars: SidebarsConfig = {
         'installation/vps-cloud',
         'installation/repocloud',
         'installation/docker',
+        'installation/frankenphp-upgrade',
         'installation/hosting-providers',
         'installation/windows',
         'installation/ssl-https',
