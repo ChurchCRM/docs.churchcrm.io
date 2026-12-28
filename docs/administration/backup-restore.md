@@ -68,6 +68,19 @@ A restore needs room for two copies of your data. ChurchCRM renames the current 
 After a restore, the database upgrade runs on the next page load. If that upgrade fails on the restored data, the previous data is already gone. Make a backup before you restore an older one.
 :::
 
+## Restore says the backup does not have some tables {#missing-tables}
+
+A restore needs a backup of the whole database. Before ChurchCRM drops the old copy, it checks the backup for every table this version needs. If tables are missing, the restore stops with a message that names them (after ten names it ends "… and N more"):
+
+> Restore failed: the backup does not have these tables: family_fam, pledge_plg. It looks like only part of the database was exported. Your previous data was put back, so ChurchCRM works as before. Make the backup again with every table (Admin → Backup Database, or export the whole database in phpMyAdmin), then try again.
+
+Nothing was lost, and staff can keep working. To fix it:
+
+1. Make a new backup that includes every table. Use **Admin → Backup Database**. If the backup comes from phpMyAdmin or another tool, export the whole database, not selected tables.
+2. Restore the new file as described in [Restoring a backup](#restoring-a-backup).
+
+A backup from an older ChurchCRM version is still accepted when it lacks only tables that a later version added. The upgrade creates those.
+
 ## Backup larger than the upload limit {#backup-too-large}
 
 Your server refuses to restore a file larger than its upload limit. The Restore page shows the limit under the upload area as **Maximum upload size**.
