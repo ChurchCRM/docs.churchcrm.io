@@ -265,6 +265,14 @@ A **smart version check** prevents old application code from running against a n
 
 ---
 
+## Finance imports in progress
+
+An import at the final preview when you upgrade is refreshed with the current duplicate review, and its earlier **Include** choices are cleared. Review the updated **Likely Duplicates** list and totals, set your choices again, and commit the refreshed preview. See [Import giving and pledges](../user-guide/finances.md#after-an-upgrade-or-a-rollback).
+
+Before you roll back to a version older than this review, cancel any finance import that has not been committed, then restart it from the CSV files afterward.
+
+---
+
 ## Volunteer Opportunities were removed in 7.8.6
 
 Volunteer Opportunities (V1) was removed in ChurchCRM 7.8.6: its screens, its API, the two V1 People Reports and its data tables are gone. The 7.8.6 upgrade converted any opportunities that were still there to Ministries, and the people linked to them to qualifications, so no volunteer data is lost.

@@ -53,6 +53,12 @@ Once your people and families are in ChurchCRM (see [Data Import](./data-import.
 
 The import saves a summary of what came in, what was skipped, and the totals. Reopen it any time under **Recent Import Summaries** on the Import Finance Records page.
 
+### After an upgrade or a rollback
+
+If an import was waiting at the final preview when you upgraded, ChurchCRM refreshes that preview under the current duplicate review and clears your earlier **Include** choices. Your column and family matches stay. The page tells you the review changed. Check the **Likely Duplicates** list and the totals, tick any row you still want to include, and choose **Update Preview**. Then commit the refreshed preview. Nothing is imported until you do.
+
+Before you roll ChurchCRM back to a version older than this duplicate review, cancel any finance import that has not been committed. After the rollback, start again from the CSV files.
+
 :::tip Just trying it out?
 The Import Data page offers sample giving history and pledges files with made-up data, so you can practise the whole import before using your real export.
 :::
