@@ -64,6 +64,7 @@ const sidebars: SidebarsConfig = {
       items: [
         'user-guide/persons',
         'user-guide/families',
+        'user-guide/important-dates',
         'user-guide/self-registrations',
         'user-guide/classifications',
         'user-guide/school-grades',
