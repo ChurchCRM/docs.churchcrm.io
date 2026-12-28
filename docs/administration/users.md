@@ -115,6 +115,24 @@ When a user changes their own password, the form shows a strength meter as they 
 
 Minimum password length, the failed-login lockout, and whether 2FA is required are under **System Users → Settings → Quick Settings**. A locked account shows **Locked** in the **Status** column. It unlocks by itself after the lockout period, or at once with **Reset Failed Logins**. See [Security → Sign-in limits](./security.md#sign-in-limits).
 
+## Forgot your password?
+
+Staff can reset their own password from the sign-in page. Choose **Forgot password**, enter the username you sign in with, and press **Send Reset Email**. You can also enter the email address on your account.
+
+- **Username.** A username always finds its own account.
+- **Email address.** The reset link goes out only when exactly one staff account uses that email.
+- **An email shared by two or more accounts.** ChurchCRM sends nothing, so the wrong account is never reset. Staff who share an address should enter their username instead.
+
+Every request gets the same answer, **Check your email for a password reset link**, whether or not an account matched. The page never shows which usernames or emails exist.
+
+If the message does not arrive:
+
+1. Check the spam or junk folder, and wait a few minutes.
+2. Try your username instead of your email. If your email is shared with another account, this is the only way.
+3. Check that the address on your account is the one you read. An administrator can see it on **System Users**.
+4. Remember the limit of three reset emails an hour for one account, and that sign-in limits may refuse a request ([Security → Sign-in limits](./security.md#sign-in-limits)). Wait and try again.
+5. Ask an administrator to use **Reset Password via Email** or **Change Password** (see [How do I edit Users?](#how-do-i-edit-users)). Reset emails are sent only when email is set up; see [Email Setup](./email-setup.md).
+
 ## Blocked accounts
 
 A staff account can't sign in while its person is deceased or inactive, or has **Disable sign-in** on (on the **Portal sign-in** card of the person page). The **Status** column on **System Users** shows *Deceased — cannot sign in*, *Inactive — cannot sign in* or *Sign-in disabled*. The family's status and *awaiting review* don't block staff; they apply to member sign-in only. See [Member sign-in](./member-sign-in.md#who-may-sign-in).
