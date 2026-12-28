@@ -40,7 +40,11 @@ People and group roster uploads accept a CSV file saved as UTF-8, including a fi
 
 To correct people you already imported, upload the corrected file with the **External Person ID** column matched. A row whose ID matches one existing person updates that person in place and keeps their household; it does not create a second record. If two records share one ID, fix the records so only one carries it, then upload the file again. The import summary shows how many people were added, updated and skipped.
 
-Importing the same rows again creates more records, and using the same household number in a second file creates a separate family. To add a missing person to a family you already imported, open that family and choose **Add Member**.
+To add a new person to a household you already imported, put them in the file with the same `FamilyID` as the household's other members, and match both the **Family ID** and **External Person ID** columns. When the people already matched by External Person ID under that `FamilyID` belong to one active household, the new row joins that household instead of creating a second one. This works wherever the new person appears in the file, including the first row. If the matched people sit in different households, or the household is inactive, the new row is not added to either; open the family and choose **Add Member** instead.
+
+After the import, check the summary counts. For one new member added to an existing household you should see one person added, the existing members updated, and zero families created. A families-created count above zero means a household was not recognized, so open the new family and fix it before importing again.
+
+Importing the same rows again without External Person IDs creates more records, and using the same household number in a second file without matching existing people creates a separate family.
 
 ---
 
