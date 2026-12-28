@@ -229,7 +229,7 @@ FamilyID,FirstName,LastName,Gender,BirthDate,Classification,FamilyRole,Email
 4. Tell ChurchCRM the **date order** your file uses (Month/Day/Year or Day/Month/Year), then match each column: **Date**, **Family** (the giver), **Amount**, **Fund**, **Method**, **Check Number** and **Comment**. Date and Amount are required; the rest can be left unmatched.
 5. **Match the givers.** ChurchCRM links each giver name to a family. Where the match is not certain, pick the family yourself. A giver with no confident match is listed as unmatched, with the reason, and left out of the import — the wizard never guesses. You can download the unmatched rows to fix and import separately.
 6. **Map the funds.** Match each fund name in the file to a fund in ChurchCRM, or choose **Create Fund** to add it. Every fund in the file must be mapped before the import can run.
-7. **Preview.** Check the row counts and the totals by fund against your old system's report for the same dates. Nothing is saved yet; a file whose totals look wrong can be abandoned here.
+7. **Preview.** Check the row counts and the totals by fund against your old system's report for the same dates. Nothing is saved yet; a file whose totals look wrong can be abandoned here. Rows that repeat a gift or a family's check number are skipped unless you include them (see [Import giving and pledges](./finances.md#import-giving-and-pledges-from-a-spreadsheet)).
 8. **Commit.** Giving history lands as payments on one closed deposit for the file; pledges land as pledge records. The import joins **Recent Import Summaries** on the finance import page, and **Check Import** shows what was added next to what is in ChurchCRM now.
 
 ---
