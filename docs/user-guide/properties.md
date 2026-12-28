@@ -67,6 +67,15 @@ Property types for families are **Manage Family Property Types**.
 
 Property types for groups are **Manage Group Property Types**.
 
+## How do I add many properties at once?
+
+1. As an administrator, open the person, family or group property list.
+2. Click **Add Many**.
+3. Choose the property type and paste the names, one per line.
+4. Click **Add Properties**.
+
+Blank lines and names already on that list are skipped (ignoring case), as are names over 200 characters. The message shows how many were created and how many lines were skipped. The new properties have no description or prompt; use **Edit** on a property to add them.
+
 ## What is a property type?
 
 A property type groups related properties. A property belongs to one type. For example, a type named Physical Status might hold Disabled, Home-bound, and Hospitalized.

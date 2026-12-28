@@ -23,7 +23,7 @@ ChurchCRM stores latitude and longitude with each family for map pins and proxim
 
 The Family Map does not draw until the church address itself has been geocoded. If it has not, the page says the church address has not been geocoded yet.
 
-Saving a family runs auto-geocode when the address changed and the family still has no coordinates.
+Saving a family runs auto-geocode when the address changed. A changed address clears the old coordinates so they are looked up again.
 
 Administrators see **Update All Coordinates** on the map. That finds coordinates for families that are missing them (for example after an import). It runs to completion from one click and reports any addresses it could not place.
 

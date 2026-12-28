@@ -39,9 +39,17 @@ The default admin account uses the temporary password `changeme`. On first login
 
 ### Step 2: Choose How to Start
 
-After your password is set, you land on **Set Up Your Data** (the Setup Dashboard, **/admin/setup**), with the first step highlighted. Nothing is locked while you set up: the sidebar and search show, and you can open any page before you save your church information, in any order.
+After your password is set, you land on **Set Up Your Data** (the Setup Dashboard, **/admin/setup**), with the first step highlighted. Until you save your church information, an administrator stays here: any other page sends you back to **Set Up Your Data**. Church Information, Restore a Backup, and the password and two-factor pages stay open, and the sidebar stays hidden. Once the church name is saved, the whole menu opens.
 
 Until a church name is saved, an administrator still gets the first-run language picker on this page and no remote announcements. ChurchCRM starts in your browser's language when it has a translation for it. Change it with the picker at the top; it sets the church's language and yours. Light and dark follow your device until you choose one under your account settings.
+
+### Take the Quick tour
+
+On desktop and tablet, the **Quick tour** is a card at the bottom of the sidebar. It is not shown on phones.
+
+- **Next** and **Back** open each area in turn, and the area's entry in the menu is outlined.
+- The card header collapses it to a one-line bar, such as **Quick tour 7/13**, that stays with you from page to page. Expand it from the bar or from the **Help** menu.
+- On demo data, the last step opens the **Admin Dashboard**, where an administrator can click **Reset Database** to clear the sample data. Other staff are told their administrator can do it.
 
 ---
 
@@ -101,7 +109,7 @@ For the first 30 days after installation, an administrator who signs in lands on
 
 The top of the page says which state this install is in:
 
-- **New install**: two choices, side by side. **Just trying it out?** loads demo data, and **Setting up your church?** is the steps below. Restore is a single line: "Coming from another ChurchCRM server? **Restore a Backup**".
+- **New install**: two choices, side by side. **Just trying it out?** loads demo data, and **Restore a Backup** brings over a backup from another ChurchCRM server. Under restore, a small link, "Coming from ChurchInfo 1.2.14 or newer?", starts a move from ChurchInfo. The numbered steps sit directly below.
 - **Demo data loaded**: the page says you are exploring demo data, that everything is sample data you can click around in freely, and that the steps below work with the demo data too. While **Start Fresh** is available, it clears the demo data so you can set up your own church from scratch.
 - **Your church data is here**: ChurchCRM already has people and families, from a restored backup or an import, and says how many of each. Demo data is not offered in this state. If you restored a backup, your settings came with it, so many steps below may already be done.
 
@@ -109,7 +117,7 @@ See [Try ChurchCRM with Demo Data](../administration/demo-data.md) for more on d
 
 ### Get ChurchCRM running
 
-Below the install state, **Get ChurchCRM running** lists six numbered steps. Nothing is locked: every step opens from the first sign-in, in any order, including while you are building on demo data.
+Below the install state, **Get ChurchCRM running** lists six numbered steps. Save your church information first (step 1): until then, the other steps send you back to this page. With demo data loaded, every step opens in any order.
 
 1. **Add your church information**: your church name, address and contact details, which print on reports, giving statements and emails.
 2. **Check language and formats**: the formats dates, phone numbers and amounts are shown in.

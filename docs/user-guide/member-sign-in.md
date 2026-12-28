@@ -57,6 +57,17 @@ Both the code page and the link page have a box: **This is my own device. Keep m
 
 If your church has turned this off, the box is not there.
 
+### If a device is signed out for you
+
+Each time a remembered device signs you back in, it gets a new saved sign-in and the old one stops working. If an old one is used again more than a minute later, ChurchCRM signs that device out, for whoever holds either copy. This usually means someone copied it. Rarely, the device lost its connection at the wrong moment and never received the new one.
+
+You get an email with the subject *"\<church name\>: A device was signed out of your Member Portal"*. It says when the device was signed out, names it when it has a name, and gives the IP address the repeated sign-in came from (or says it is unknown). Its **Sign-in and devices** button opens the page below.
+
+- **If it was your device,** sign in with your email again. Tick **This is my own device** again to stay signed in.
+- **If you don't recognise it,** open **Sign-in and devices**, sign out any device you don't know (or use **Sign out every device**), and contact the church office.
+
+The email goes to your own email address, in your language, even when you are marked Do Not Email, like the passkey notice. You get at most 3 a day.
+
 ---
 
 ## Passkeys

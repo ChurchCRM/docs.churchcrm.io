@@ -64,7 +64,7 @@ Staff with **Edit Records** see a **Suggested address correction** banner on the
 
 ### Review many at once
 
-1. Go to **People → Congregation Map** and click **Update All Coordinates**. It works only on records that are missing coordinates, so an address that already has coordinates is not checked again until it is edited.
+1. Go to **People → Family Map** and click **Update All Coordinates**. It works only on records that are missing coordinates, so an address that already has coordinates is not checked again until it is edited.
 2. When the run finishes, click **Address Suggestions**. The button on the map also shows how many are waiting.
 3. Check the rows you want. **Select All** picks every row.
 4. Click **Accept Selected**. Rows you leave unchecked stay in the list, and you can use **Dismiss** on any row.
@@ -89,13 +89,13 @@ The church location centers the main map view and the Church Information preview
 4. Under **Map Coordinates**, click **Generate Coordinates** to look up the latitude and longitude from the address, or type them in yourself
 5. Click **Save Church Information**. If both coordinates are blank, ChurchCRM looks them up from the address when you save. Once coordinates are saved, a Leaflet map shows the church's location.
 
-Saving does not look up the address again while coordinates are filled in. If you move or correct the address, the card warns that the address has changed since the coordinates were set: click **Generate Coordinates** before you save to refresh them.
+If you move or correct the address, the card warns that the address has changed since the coordinates were set. Click **Generate Coordinates** before you save to refresh them. If you save without doing that, the old coordinates are cleared and ChurchCRM looks the new address up again.
 
 ---
 
 ## Geocoding family addresses
 
-Geocoding a family record happens automatically when you save a family whose address changed and who has no coordinates yet. The coordinates are filled in as soon as the save succeeds. Saving an address change does not refresh coordinates a family already has.
+Geocoding a family record happens automatically when you save a family whose address changed. A real address change clears the old coordinates, and the new address is looked up as soon as the save succeeds. Coordinates you generate or enter yourself in the same save are kept. A save that leaves the address as it was does not look it up again.
 
 To backfill coordinates for existing records, open **People → Family Map** as an administrator and click **Update All Coordinates**. The button shows how many families are still missing coordinates. It works through them in batches of 50 (about a minute per batch) using the geocoding services chosen in Map Settings, runs to completion from one click, and lists the families it could not resolve when it finishes. Each batch reports at most 20 failed families; if a batch has more, the page shows how many are not listed. You can keep the page open while it runs.
 
@@ -123,7 +123,7 @@ If your installation does frequent bulk imports that save many family addresses 
 | Address saves but no coordinates appear | `nominatim.openstreetmap.org` or `geocoding.geo.census.gov` is unreachable from your server | Check your server's outbound HTTPS and DNS |
 | Many US suburban or rural addresses stay unresolved | Only Nominatim is picked under Geocoding services | Pick **US Census** in People Settings → Map Settings, then run **Update All Coordinates** again |
 | Map shows but centers on the wrong place | Church location not set | Open **Admin → Church Information**, save a valid address |
-| No address suggestions appear | **Suggest address corrections from geocoding** has been turned off, the record already had coordinates, or the service matched the same address | Make sure the setting is checked in Map Settings, then edit the address or run **Update All Coordinates** for records missing coordinates |
+| No address suggestions appear | **Suggest address corrections from geocoding** has been turned off, the address was not looked up again (it was not changed, or **Update All Coordinates** skipped it because it already had coordinates), or the service matched the same address | Make sure the setting is checked in Map Settings, then change the address to a different one or run **Update All Coordinates** for records missing coordinates |
 | Coordinates are wrong for one family | The geocoding service couldn't parse the address | Edit the family address for clarity (spell out street suffixes, include country) and re-save |
 
 ---
