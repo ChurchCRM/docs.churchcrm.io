@@ -20,11 +20,11 @@ Only administrators can import.
 ## Import people and families
 
 1. Open **Admin → Import Data → Import People**.
-2. **Where Is Your Data Now?** Choose the system your file came from: Planning Center, Breeze, ChurchTrac, Church Community Builder (CCB), or a spreadsheet of your own. ChurchCRM tailors the next steps to that system, and remembers how you matched its columns last time.
+2. **Where Is Your Data Now?** Choose the system your file came from: Planning Center, Breeze, ChurchTrac, Church Community Builder (CCB), or a spreadsheet of your own. ChurchCRM tailors the next steps to that system, and can remember how you matched its columns (see [Remembered column matches](#remembered-column-matches)).
 3. **Get Your Files Ready** shows the export steps for the system you chose, in the order to do them. Follow them to produce your CSV file. If your file is in Excel format, save it as CSV first.
 4. Prepare the file: one row per person, with the column names in the first row. See [Required Columns](#required-columns) and the [Column Reference](#column-reference) below.
 5. Upload the file.
-6. **Check the Column Matches.** ChurchCRM suggests a field for each column, using the matches saved from your last import of the same system where there are any. Check the suggestions against the sample values, fix any that are wrong, and leave columns you do not need unmapped.
+6. **Check the Column Matches.** ChurchCRM suggests a field for each column, using the matches remembered from your last import of the same system where there are any. Check the suggestions against the sample values, fix any that are wrong, and leave columns you do not need unmapped.
 7. **Likely Duplicates.** If someone in the file looks like a person already in ChurchCRM, the wizard asks before creating a second record. For each likely duplicate, choose **Use existing record** (the row updates that person) or **Keep Both** (the row becomes a new person). **Accept All Recommendations** takes the suggested choice for everyone on the list. A row whose External Person ID exactly matches an existing record updates that record without asking; when you choose **Keep Both**, the existing person keeps the ID. Names are shown exactly as they appear in your file, apostrophes and all: Sean O'Brien appears as Sean O'Brien in the match review and the duplicate list, so you can confirm the match is the right person.
 8. **Import Complete** shows how many people and families were added, updated and skipped, and lists the duplicate choices you made. Choose **Check Import** to verify the result (see [Import Batches and Check Import](#import-batches-and-check-import)).
 
@@ -159,7 +159,18 @@ When you upload a CSV, ChurchCRM compares each column header against a list of k
 | `Grade` | `grade level`, `school grade` |
 | `FamilyID` | `family_id`, `fid` |
 
-The matches you confirm are saved for the source system you chose, so the next file from that system starts with your matches already filled in. A column with no suggestion can be matched by hand from the dropdown, or left unmapped to skip it.
+A column with no suggestion can be matched by hand from the dropdown, or left unmapped to skip it.
+
+### Remembered column matches
+
+When you run an import, ChurchCRM remembers the matches you chose, including columns you left unmapped. The next time you upload a file for the same source with the same set of column headers, those matches are filled in for you. This works the same way in the people import and the group roster import; the roster import has no source to choose, so it remembers one set of matches for rosters.
+
+- **Column order does not matter.** An export that lists the same columns in a different order still gets your remembered matches.
+- **Any change to the headers starts fresh.** If a column is added, removed or renamed, ChurchCRM suggests matches as usual, and nothing remembered is applied.
+- **Remembered matches live in your browser.** They are kept in the browser you used, on that computer, so another browser, another computer or a private window starts from ChurchCRM's suggestions. Clearing the browser's site data forgets them. If the browser blocks storage, the import still works and simply does not remember.
+- **Your matches are saved when you run the import**, not when you upload the file.
+
+Remembered matches are only a head start. On **Check the Column Matches**, look over each column against the sample values and change any that are wrong before you continue.
 
 ---
 
@@ -238,7 +249,7 @@ Groups and their memberships come in from files too, in two ways.
 
 **Groups in the people file.** In the people import, match a column to **Group** and, if your file has one, a column to **Group Role**. A cell can name more than one group, separated by semicolons. Before the import runs you choose the group type for new groups and see a preview of the groups and memberships the file will create. When a group row could match more than one person, the review shows the row number, the name as submitted, and the person or earlier row it matches; a group row that stays ambiguous is skipped, while the person still imports. A row with a unique External Person ID can be resolved against that ID: correct the file and upload it again. Rows with a blank **Group** and no ID import as ordinary people. A role your file names that the group does not have is left out, and a membership with no role uses the group's default role.
 
-**Group rosters.** Open **Admin → Import Data → Import Group Rosters** to bring in one row per membership: the person, the group, and their role. People are matched by External Person ID first, then by first and last name. A row whose person cannot be found is listed as unmatched; correct it or skip it and continue. The group type you choose applies to groups the file creates. Running the same file again skips memberships that are already there.
+**Group rosters.** Open **Admin → Import Data → Import Group Rosters** to bring in one row per membership: the person, the group, and their role. The column matches you chose are remembered for the next roster file with the same headers (see [Remembered column matches](#remembered-column-matches)). People are matched by External Person ID first, then by first and last name. A row whose person cannot be found is listed as unmatched; correct it or skip it and continue. The group type you choose applies to groups the file creates. Running the same file again skips memberships that are already there.
 
 **Teachers of linked classes.** When a group is a class linked to a ministry team, a roster row naming someone as **Teacher** is skipped: teachers of those classes are looked after on the team, not by the roster import. The preview and the import summary list each skipped Teacher row and name the ministry and team it belongs to, so you can add those teachers there. Student memberships in the same file still import, and in the people import a skipped Teacher membership never skips the person's own record.
 
