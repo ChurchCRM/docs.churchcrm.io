@@ -129,7 +129,7 @@ You see only your own pledges. A head of household can also pledge for the whole
 
 ## The first-sign-in tour
 
-The first time each person signs in, a short tour offers to show them the menu. **Show me** starts it; **Next** walks through the stops, and **Skip** or **Finish** ends it. Staff see the same tour in the staff area. To see it again later, reopen it from **My Account** (staff) or your portal **Profile**.
+The first time each person signs in, a short tour offers to show them the menu. **Next** and **Back** walk through the stops, and **Skip** or **Finish** ends it. Staff get the **Quick tour** card at the bottom of the sidebar instead; see [Take the Quick tour](/getting-started/first-run#take-the-quick-tour). To see it again later, reopen it from **My Account** (staff) or your portal **Profile**.
 
 ## Directory
 
