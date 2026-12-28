@@ -15,34 +15,47 @@ after that it is yours. Rebuilding the image or recreating the service does
 **not** replace the application files in it, so you copy the new release into
 the volume yourself. The in-app updater refuses to run in this container.
 
-The steps assume the default project name `churchcrm-frankenphp`, and that you
-run them from the root of your ChurchCRM checkout. If you chose another project name with `-p`, use it
-everywhere below.
+Use a ChurchCRM checkout at tag `7.9.3` or a later published release that includes
+the compiled-release quick start. Run these commands from the checkout root in
+a Bash shell. Set `PROJECT` to the name you used when starting the stack and
+use the same database passwords as the quick start. If any command fails,
+stop and resolve the error before moving to the next step.
+
+These steps cover the reference application's named volume. If your setup also
+stores files elsewhere, such as a Canadian receipt archive, confirm that those
+files are backed up and on persistent storage before recreating the container.
 
 ```bash
-export COMPOSE="docker compose -p churchcrm-frankenphp -f docker/examples/docker-compose.frankenphp.yaml"
+set -e
+PROJECT=churchcrm-frankenphp
+COMPOSE=(docker compose -p "$PROJECT" -f docker/examples/docker-compose.frankenphp.yaml)
+VOLUME="${PROJECT}_churchcrm-www"
+docker volume inspect "$VOLUME" >/dev/null
 ```
 
 ## 1. Back up
 
-Take all three backups before you change anything. A ChurchCRM upgrade changes
-the database, and the only way back is to restore.
+Stop the web service before backing up the database and application volume so
+the two backups capture the same state. Leave the database running.
 
 ```bash
-mkdir -p backup
+"${COMPOSE[@]}" stop churchcrm
+umask 077
+BACKUP_DIR=$(mktemp -d "$PWD/churchcrm-backup.XXXXXXXX")
 
 # Database
-$COMPOSE exec -T database sh -c 'mariadb-dump -uroot -p"$MYSQL_ROOT_PASSWORD" --single-transaction churchcrm' > backup/churchcrm.sql
+"${COMPOSE[@]}" exec -T database sh -c 'mariadb-dump -uroot -p"$MYSQL_ROOT_PASSWORD" --single-transaction churchcrm' > "$BACKUP_DIR/churchcrm.sql"
+test -s "$BACKUP_DIR/churchcrm.sql"
 
 # Configuration and uploaded files: the whole application volume
-docker run --rm -v churchcrm-frankenphp_churchcrm-www:/www:ro -v "$PWD/backup":/backup debian:stable-slim \
-  tar czf /backup/churchcrm-www.tar.gz -C /www .
+docker run --rm -v "$VOLUME:/www:ro" debian:stable-slim \
+  tar czf - -C /www . > "$BACKUP_DIR/churchcrm-www.tar.gz"
+tar tzf "$BACKUP_DIR/churchcrm-www.tar.gz" ./Include/Config.php
 ```
 
 The volume copy holds `Include/Config.php` (database connection and settings),
 `Images/` (photos, signatures, logo, letterhead), `plugins/community`, and
-`logs`. Check that `backup/churchcrm.sql` is not empty, and keep both files off this
-server.
+`logs`. Keep both backup files somewhere secure off this server before continuing.
 
 ## 2. Build the new release
 
@@ -53,45 +66,45 @@ same commands as the quick start, with a new, empty folder for the release.
 rm -rf temp/docker-reference
 gh release download --repo ChurchCRM/CRM --pattern 'ChurchCRM-*.zip' --clobber --output temp/reference-release.zip
 node docker/prepare-release-context.js temp/reference-release.zip temp/docker-reference
-$COMPOSE build churchcrm
+"${COMPOSE[@]}" build churchcrm
 ```
 
 ## 3. Copy the release into the volume
 
-Stop the web service, then copy the new files from the image into the volume.
-This removes the old application code and keeps `Include/Config.php`,
-`Images/`, `plugins/community`, and `logs` exactly as they are.
+With the web service stopped, copy the new files from the image into the volume.
+This replaces the old application code and keeps `Include/Config.php`,
+`Images/`, custom portal themes, `plugins/community`, and `logs`.
 
 ```bash
-$COMPOSE stop churchcrm
+IMAGE="${PROJECT}-churchcrm"
 
-IMAGE=$($COMPOSE config --images | grep -v mariadb)
-
-docker run --rm -u root -v churchcrm-frankenphp_churchcrm-www:/target "$IMAGE" sh -c '
+docker run --rm --pull=never -u root --entrypoint sh -v "$VOLUME:/target" "$IMAGE" -c '
   set -e
+  test -f /var/www/html/index.php
+  test -f /var/www/html/vendor/autoload.php
   cd /target
+  test -s Include/Config.php
   find . -depth -mindepth 1 \
     ! -path ./Include/Config.php \
     ! -path ./Images ! -path "./Images/*" \
+    ! \( -path "./Include/themes/*" ! -path ./Include/themes/default ! -path "./Include/themes/default/*" \) \
     ! -path ./plugins/community ! -path "./plugins/community/*" \
     ! -path ./logs ! -path "./logs/*" \
-    -delete 2>/dev/null || true
-  cp -a -n /var/www/html/. /target/
+    \( ! -type d -o -empty \) -delete
+  cp -a --update=none /var/www/html/. /target/
 '
 ```
 
-Files that ship in `Images/` keep your copy if you changed them. Errors about
-folders that are not empty are expected: they hold the files you are keeping.
+Files that ship in `Images/` keep your copy if you changed them.
 
 ## 4. Start and let the database upgrade
 
 ```bash
-$COMPOSE up -d
+"${COMPOSE[@]}" up -d
 ```
 
-Open ChurchCRM and sign in as an administrator. The database upgrade runs on the
-first page load, and everyone else sees the **getting ready** page until it
-finishes.
+Open ChurchCRM to start the database upgrade. Wait for **Database Upgrade** to
+finish if it appears, then sign in as an administrator.
 
 ## 5. Check the result
 
@@ -99,20 +112,21 @@ finishes.
 2. The database agrees with it:
 
    ```bash
-   $COMPOSE exec -T database sh -c 'mariadb -uroot -p"$MYSQL_ROOT_PASSWORD" churchcrm -e "SELECT ver_version FROM version_ver ORDER BY ver_ID DESC LIMIT 1"'
+   "${COMPOSE[@]}" exec -T database sh -c 'mariadb -uroot -p"$MYSQL_ROOT_PASSWORD" churchcrm -e "SELECT ver_version FROM version_ver ORDER BY ver_ID DESC LIMIT 1"'
    ```
 
 3. People, Families, and a family photo are all still there.
 
-If the **Database Upgrade** page appears again, or the site reports that the
-files are older than the database, the volume still holds the old code. Repeat
-step 3.
+If you see **Database Upgrade Failed**, check the server logs before retrying.
+If you see **Software Update Required**, check which release you copied into
+the volume.
 
 ## Rolling back
 
-Stop the web service, restore `backup/churchcrm.sql` into the database, and
-restore `backup/churchcrm-www.tar.gz` into the volume. Restoring only one of
-the two leaves the files and database on different versions.
+Keep the web service stopped while restoring `churchcrm.sql` to an empty
+database and `churchcrm-www.tar.gz` to an empty application volume. Restore both
+from the same backup. Files and tables left over from the upgrade can interfere
+with the restored release.
 
 ## Checked on
 
