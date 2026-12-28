@@ -589,6 +589,10 @@ Recovery means restoring a backup.
 If you do use the in-app updater, pull `churchcrm/crm:latest-php8-apache` again
 immediately afterwards so the image matches the database.
 
+### FrankenPHP reference deployment
+
+The FrankenPHP example in the ChurchCRM repository keeps its application files in a volume, so pulling an image does not upgrade it. See [Upgrade the FrankenPHP reference deployment](/installation/frankenphp-upgrade).
+
 ## Replacing the container
 
 Replacing the container loses nothing. The database and every file ChurchCRM
