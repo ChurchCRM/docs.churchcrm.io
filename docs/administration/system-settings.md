@@ -222,12 +222,12 @@ This is not a Security menu.
 
 | Setting | Description | Default |
 |---------|-------------|---------|
-| **Minimum password length** | Shortest password a person may choose | 8 |
+| **Minimum password length** | Fewest characters a password may have. Letters with accents, such as é or ñ, count as one character each | 8 |
 | **Minimum password change** | How many characters must differ from the old password. 0 turns this off | 4 |
 | **Disallowed passwords** | Comma-separated list that cannot be used | password, god, jesus, church, christian |
 | **Max failed logins** | Failures before the account locks. An administrator unlocks it. 0 turns this off | 5 |
 | **Session timeout** | Idle time in seconds for a staff sign-in. 0 turns the timeout off. Member Portal sessions use **Idle time (minutes)** on the Member Portal **Sign-in** tab | 3600 |
-| **Lost password link** | Show or hide **Forgot password?** on the staff sign-in page. It appears only while email sending works. Members have no password | On |
+| **Lost password link** | Show or hide **Forgot password?** on the staff sign-in page. It appears only while email sending works. The reset form asks for the account's username, and the link goes to the email address on that account. Members have no password | On |
 | **Require 2FA** | Require every user to enroll | Off |
 | **2FA grace period** | Days to enroll after 2FA is required. 0 enforces it immediately | 7 |
 | **Email when a user is deleted** | Tell the person their account was removed | Off |
