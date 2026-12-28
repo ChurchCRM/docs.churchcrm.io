@@ -67,6 +67,7 @@ In the portal, an **adult** is a head of household or spouse aged 18 or over. On
 - **Limits.** One address may ask five times an hour, one person gets five sign-in emails a day, and one IP address may ask **Sign-in emails per IP address per hour** times (20). Set the IP limit to 0 when everyone reaches ChurchCRM through one address. A request over a limit gets the same answer and no email.
 - **Sessions** end after **Idle time** (30 minutes) without a click, or when the browser closes.
 - **Remembered devices.** A member who ticks *This is my own device. Keep me signed in.* is signed back in on that device for **Keep me signed in** days (14), counted from the day they ticked it. Setting it to **0** removes the box and stops every device that is remembered now; lowering it shortens them too.
+- **A remembered device used twice is signed out.** Each sign-in on a remembered device replaces its saved sign-in. If an old one is used again more than a minute later, the device is signed out and its portal sessions end, and the member gets an email with a **Sign-in and devices** button. It goes to their own address even when they are marked Do Not Email, at most 3 a day per person. The [audit](#the-audit) shows *Remembered device signed out: its sign-in was used twice* and a refused sign-in with the reason *Its remembered device was used twice*. The detail says *No personal email* when the person has no email, and *No email was sent: too many today.* past the daily limit.
 - **One sign-in per browser.** A member sign-in ends a staff session in the same browser, and a staff sign-in replaces a member session.
 - **The email history** records that a sign-in email was sent, never the code or link.
 
@@ -171,7 +172,7 @@ Login as Person lets an administrator see the Member Portal exactly as a member 
 
 ## The audit
 
-The **Audit** tab records every member sign-in, refusal and change to sign-in, newest first, in plain words: *Sign-in email requested*, *Emailed sign-in code and link cancelled*, *Signed in* (with how), *Sign-in refused* and *Too many attempts* (with the reason), *Session ended* (with why), *Device remembered* and *Remembered device removed*, *Passkey added* and *Passkey removed*, *Email changed* and *Email confirmed*, *Sign-in disabled* and *Sign-in enabled*, *Portal permission given* and *Portal permission removed*, *Login as Person started* and *Login as Person stopped*, and *Family details confirmed*. Each row shows the person, how, the reason, who did it and the address. Filter by **Person**, **From** and **To** dates and **Event**. It never holds a code, link or passkey.
+The **Audit** tab records every member sign-in, refusal and change to sign-in, newest first, in plain words: *Sign-in email requested*, *Emailed sign-in code and link cancelled*, *Signed in* (with how), *Sign-in refused* and *Too many attempts* (with the reason), *Session ended* (with why), *Device remembered*, *Remembered device removed* and *Remembered device signed out: its sign-in was used twice*, *Passkey added* and *Passkey removed*, *Email changed* and *Email confirmed*, *Sign-in disabled* and *Sign-in enabled*, *Portal permission given* and *Portal permission removed*, *Login as Person started* and *Login as Person stopped*, and *Family details confirmed*. Each row shows the person, how, the reason, who did it and the address. Filter by **Person**, **From** and **To** dates and **Event**. It never holds a code, link or passkey.
 
 ![The Audit tab: a sign-in email requested, a code sign-in, a device remembered and a passkey added](https://cdn.churchcrm.io/screenshots/en/desktop/admin-member-portal-audit.png)
 
@@ -228,6 +229,7 @@ The upgrade that brings member sign-in changes these things. Take a backup befor
 - **The user editor** offers **Administrator** or **Custom** only; there is no self-service account any more. Other staff accounts are not touched.
 - **Family emails move to people.** See [Email belongs to people](#email-belongs-to-people).
 - **Staff sign in at `/admin/`.** `/session/begin` still shows the same form.
+- **Upgrading signs nobody out.** A device that was mid-rotation during the upgrade and comes back with its old sign-in is treated as used twice, and signs in again by email.
 
 ---
 

@@ -54,6 +54,12 @@ As you type or select a format string, a **live preview** updates instantly show
 
 ---
 
+## February 29 dates
+
+The **Dates** card sets the day a February 29 birthday or anniversary is observed in years without one: February 28, March 1, or leap years only. The recorded date never changes. See [Important Dates](/user-guide/important-dates#february-29) for what it applies to.
+
+---
+
 ## Phone Number Formats
 
 Configure how phone numbers are displayed and masked in input fields. International presets (North America, EU, UK, and others) are available for quick setup.

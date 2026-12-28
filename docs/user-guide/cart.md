@@ -17,6 +17,8 @@ A real-time counter in the header shows how many records are in the Cart; it upd
 
 To see the actual records in your Cart, click on the cart icon in the upper right corner. This will display a context menu for quick cart actions. You may also choose to "View Cart" to show all people currently in the cart.
 
+If another count in the header fails to load, the cart menu still opens. You can still view the cart, assign the people in it to a family or group, and check them into an event. Reload the page to bring the other counts back.
+
 ## How do I add a Person to the Cart?
 
 There several ways to do this:

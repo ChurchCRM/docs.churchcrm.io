@@ -40,6 +40,7 @@ What those values usually are depends on the hosting:
 | A running site shows **Database Access Failed** | [A running site cannot use its database](#a-running-site-cannot-use-its-database) |
 | A running site shows **Configuration Error** | [Configuration Error](#configuration-error) |
 | A site shows **PHP Version Not Supported** before setup or sign-in | [The PHP version is not supported](#the-php-version-is-not-supported) |
+| An error page is in English, or in a language you did not expect | [Language of error pages](#language-of-error-pages) |
 | "Database out of support" banner after signing in | [Database out of support](#database-out-of-support) |
 | An upgrade or install step fails with a database permission error | [Permissions the database user needs](#permissions-the-database-user-needs) |
 
@@ -125,6 +126,12 @@ The page shows the host, port and user ChurchCRM is trying, so you can check tho
 - The database was **deleted or renamed** in the hosting panel. Restore it or update `$sDATABASE`.
 - The user's **privileges were revoked** or the user was unassigned from the database. Re-assign it with ALL PRIVILEGES (see [the rejection causes](#the-username-or-password-was-rejected)).
 - The account hit a hosting limit (some hosts suspend databases on resource or size limits) — your host can confirm.
+
+## Language of error pages
+
+Error pages that appear before you sign in, such as **Database Connection Failed**, **Database Access Failed**, **Configuration Error**, **PHP Version Not Supported** and the page-not-found page, show in the language your browser prefers. This works even when ChurchCRM cannot reach its database, because the page does not use your ChurchCRM language setting. Right-to-left languages such as Arabic read right to left.
+
+The page falls back to English when your browser's language has no translation, when the translation files are missing from an incomplete install, or when the server's PHP has no gettext support. If an error page is in English and you expected another language, check your browser's language list, then re-upload the release files. The English text is complete and safe to follow.
 
 ## Configuration Error
 

@@ -9,7 +9,7 @@ ChurchCRM runs a background-job scheduler for work that should happen on a sched
 
 ## Recommended setup: cron
 
-For self-hosted installations, run the scheduler hourly with cron. Replace `/path/to/churchcrm` with the path to your ChurchCRM installation:
+For self-hosted installations that are not using the Docker stack, run the scheduler hourly with cron. Replace `/path/to/churchcrm` with the path to your ChurchCRM installation:
 
 ```bash
 0 * * * * /usr/bin/php /path/to/churchcrm/src/cli/timerjobs.php >> /var/log/churchcrm-cron.log 2>&1
@@ -24,6 +24,24 @@ composer run timerjobs
 ```
 
 The scheduler returns exit code `0` when jobs complete successfully and `1` when ChurchCRM cannot bootstrap or a job fails. Redirecting output to a log file makes cron failures easier to diagnose.
+
+## Docker
+
+The production Docker stack runs the scheduler for you. Its `scheduler`
+service runs the job runner once an hour, with no cron job on the host and no
+page load needed. Run `docker compose logs --tail 50 scheduler` and look for
+a recent `Timer jobs completed at` line to verify an automatic run.
+
+- **You already have a host cron job** that calls `timerjobs.php` in the
+  container: remove it after the scheduler logs show a successful automatic run.
+- **Your `compose.yaml` has no `scheduler` service:**
+  follow the [Docker update steps](../installation/docker.md#background-jobs)
+  to preserve existing receipts before updating the stack.
+- **Backup, restore and rollback:** `./backup.sh` and `./restore.sh` stop the
+  scheduler along with the web service and start it again afterwards. After a
+  restore it starts last, and only if it uses the same image as `web`. When you
+  roll back to an older release, follow the [Docker rollback steps](../installation/docker.md#restoring-an-older-backup-rollback)
+  to keep both services stopped until the restore can start them safely.
 
 ## Page-load fallback
 

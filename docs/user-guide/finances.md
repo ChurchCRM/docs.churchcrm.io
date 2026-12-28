@@ -219,7 +219,25 @@ After each save the **Family** field is focused, so a deposit can be entered fro
 
 ### Bank Transfer
 
-A donor-initiated bank transfer is recorded with the payment method **Bank Transfer**. The check-number requirement does not apply to a transfer; instead the payment can carry an optional **Transfer Reference** — the alphanumeric reference that appears on the bank statement — so the gift can be matched back to the statement when reconciling. Reopen the payment to view or change the reference. Deposit reports distinguish transfers from cash, checks and bank drafts: filter a deposit report for **Bank Transfer**, or export it, and the reference comes with the payment. A finance CSV import whose method names a bank transfer is imported as a bank transfer, with its reference kept.
+Use **Bank Transfer** when the donor sends the money from their own bank, as a one-off transfer or a standing order, and your church never holds their bank details. It is not **Bank Draft**: with a bank draft your church pulls the money from the donor's account, using bank details they gave you. With a transfer the donor pushes it to you.
+
+**Record a transfer**
+
+1. Open the deposit the transfer belongs to, or start a new payment from **Finance**, and choose **Add Payment**.
+2. Set **Method** to **Bank Transfer**.
+3. Fill in the family, date, fund and amount.
+4. Optional: in **Transfer Reference**, type the reference shown on your bank statement for that transfer. It is not required, and **Check #** does not apply to a transfer.
+5. Save. To add the reference later, reopen the payment and edit **Transfer Reference**.
+
+A transfer is not receipted until its deposit is closed, so close the deposit once the money has reached your account.
+
+**Reconcile with the bank statement**
+
+1. Open **Deposit Reports** (`/finance/reports/deposits`).
+2. Open **Advanced Settings** and set **Filter by Payment Type** to **Bank Transfer**. Choose a deposit or a date range as usual, then choose **Preview Totals**.
+3. Compare each payment's reference and amount with the statement. Download the report to get the **Transfer Reference** for every payment.
+
+A finance CSV import whose payment method says bank transfer is imported as a bank transfer, and the value in its check-number column is kept as the **Transfer Reference**.
 
 ### Check numbers
 
@@ -367,6 +385,22 @@ A giver who has died and has no family still gets a statement in the batch, addr
 ### Saved presets
 
 The year-end page has the **Saved Presets** panel the other report pages have (see [Saved report presets](./reports-and-queries.md#saved-report-presets)). A year-end preset holds the statement year. Pick the year, type a name under **Preset Name** and choose **Save Preset**. Later, choose the preset under **Preset** and choose **Load**: the year picker switches to the saved year, and **Show** runs it. To remove a preset, choose it, choose **Delete** and confirm.
+
+### One donor
+
+To run a statement for a single person, for example someone who asks for a copy or whose gifts moved between families:
+
+1. Open **Finance → Financial Reports → Giving Statements**.
+2. Set **Report Start Date** and **Report End Date** for the period you need.
+3. Under **Filter by Donor**, choose the person. The list is sorted by last name; **All donors** is the normal run.
+4. Select **Preview**. The window shows the one statement, with its **Payments** and **Total**.
+5. Choose **Download PDF** or **Download CSV**.
+
+A donor-only statement lists every gift credited to that person in the period, including gifts credited while they belonged to an earlier household. It matches the individual statement the person sees in the [Member Portal](./member-portal.md). It is one statement for that person whatever **Statements go to** is set to.
+
+- **Family filters:** leave **Filter by Family** empty for a donor-only statement. If you also choose families, the report adds the chosen families' gifts to the donor's, and the letters follow your **Statements go to** setting instead of being one statement for the donor. To keep it to one donor, clear the family filter.
+- **Other filters:** the dates, **Filter by Fund**, **Classification** and **Minimum Total Amount** still apply. The minimum is compared with the donor's total for the period.
+- **Deceased donors:** people who have died are in the list, marked **— Deceased**, so you can still run a final year-end statement. The preview marks them **Deceased**, and the statement is addressed to the donor by name.
 
 ### What the letter says and looks like
 
