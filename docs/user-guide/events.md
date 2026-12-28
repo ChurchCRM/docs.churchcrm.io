@@ -286,7 +286,11 @@ Two settings under **Admin → Settings → Calendar** decide what a month view 
 - **Month View Shows Only Its Month**: the screen shows only the chosen month, with no days spilling in from the months before and after.
 - **Printed Calendar Shows Only Its Month**: the printed sheet does the same. It is separate from the screen setting, so the screen and the paper can differ.
 
-For a printed copy, open **Calendar → Print**, choose the calendars and the month, look at the preview, and print. **Previous** and **Next** move between months in the print view. That staff print view is one way to print; you can also use your browser's own **Print** command on the staff, public and Member Portal month views, and the printed setting above decides what comes out. Either way, let the calendar finish loading before you print: the page says when it is ready, and the screen comes back as it was after printing.
+For a printed copy, open **Calendar → Print**, choose the calendars and the month, look at the preview, and print. **Previous** and **Next** move between months in the print view, and the layout and calendars you chose stay selected as you move.
+
+The print view has a **Grid** and a **List** switch above the preview. Grid is the default: the month as a calendar of day boxes. List shows only the days that have events, in date order, with the time and title of each event on its own line, which reads better in a busy month where titles wrap in narrow day boxes. The list prints as black text on white, without links. The switch is for the screen only and does not appear on paper.
+
+That staff print view is one way to print; you can also use your browser's own **Print** command on the staff, public and Member Portal month views, and the printed setting above decides what comes out. Either way, let the calendar finish loading before you print: the page says when it is ready, and the screen comes back as it was after printing.
 
 ## Volunteer Ministry and the Volunteers card
 
