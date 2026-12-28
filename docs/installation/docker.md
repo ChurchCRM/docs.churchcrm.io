@@ -401,25 +401,28 @@ host, and the jobs run whether or not anyone opens ChurchCRM.
 `docker compose ps` lists `scheduler` as running. It has no health status,
 because it does not serve web pages.
 
-To check that it works:
+To verify an automatic run, look for a recent `Timer jobs completed at`
+line in the scheduler logs:
 
 ```bash
-docker compose logs --tail 50 scheduler   # output of the latest run
-docker compose exec -T web php /var/www/html/cli/timerjobs.php && echo OK
+docker compose logs --tail 50 scheduler
 ```
 
-The second command runs the jobs now and prints `OK` when they all finish. A
-failed run is tried again an hour later, and the service keeps running.
+To run the jobs now, use
+`docker compose exec -T web php /var/www/html/cli/timerjobs.php && echo OK`.
+A failed automatic run is tried again an hour later, and the service keeps running.
 Administrators also get a dashboard warning when no run has been recorded for
 more than 26 hours; see [Background Jobs & Scheduler](../administration/background-jobs.md).
 
 **If you already have a cron job on the host** that runs `timerjobs.php` in the
-container, remove it once `scheduler` is running. Two runners do
-the same work twice, and the dashboard warning and logs are easier to read with one.
+container, keep it until the scheduler logs show a successful automatic run.
+Then remove the cron job so only one runner handles scheduled work.
 
-**If your `compose.yaml` has no `scheduler` service**, replace it with the file in [Install](#install), keep your `.env`, and
-run `docker compose up -d`. Until then, jobs run only when someone loads a
-page.
+**If your `compose.yaml` has no `scheduler` service**, keep your `.env`,
+Compose project name and existing volume names when updating from the file in
+[Install](#install). Before running `docker compose up -d`, follow the
+[receipt migration steps](#compose-files-from-before-the-backup-scripts) if
+you have receipts outside the `churchcrm-data` volume.
 
 If `scheduler` and `web` name different images, the restore below leaves
 `scheduler` stopped. Keep the two `image:` lines identical.
@@ -583,8 +586,9 @@ restore runs at a time.
 The scheduler stops with web, so no reminder or email goes out against
 half-restored data. It starts last, after sign-in answers, and only when its
 image is the web image the restore checked. If the restore fails, or the two
-images differ, it stays stopped and the script says why. After you fix the
-image lines, `docker compose up -d` starts it.
+images differ, check the script's output before restarting it. If the restore
+succeeded and only the scheduler image differed, set it to the checked web
+image and run `docker compose up -d scheduler`.
 
 If a restore ever stops part-way, the data from before it is in that
 `backups/pre-restore-<time>` folder: `./restore.sh` with that folder puts
@@ -600,24 +604,32 @@ release, set the web image in `compose.yaml` to that release's tag first:
 image: churchcrm/crm:<backup version>-php8-apache
 ```
 
-Change the `image:` line of **both** `web` and `scheduler`, because the
-scheduler runs the same application code and must match the restored
-database. Then run `docker compose up -d` and `./restore.sh` again. If the versions
-still differ, the script refuses and names both versions. Upgrade after
-the restore, from a backup you have tested.
+Stop the scheduler and web services with `docker compose stop scheduler web`.
+Set the image for both services to the backup's tag. In the Compose example,
+changing the image under `web` updates both services through `*churchcrm-image`.
+Run `./restore.sh` again with the backup folder. The script starts the database
+as needed and starts the matching scheduler only after it has restored the data
+and checked sign-in. If the versions still differ, the script refuses and names
+both versions. Upgrade after the restore, from a backup you have tested.
 
 #### Compose files from before the backup scripts
 
 The restore needs the `churchcrm-data` volume (it holds the receipt
 archive, custom themes, logo and letterhead), and refuses to run without
-it. If your `compose.yaml` predates it, add the volume and its mount on
-the web service from the Compose file in [Install](#install), then run
-`docker compose up -d`.
+it. If your receipt archive is outside that volume, find its path under
+**Report Settings → Receipt archive folder**. Before you replace the web
+container, pause receipt issuance and use
+`docker compose cp web:/path/to/receipt-archive /path/to/private-backup`
+with your actual paths. Verify the copy contains your receipts. The stack's
+`backup.sh` only covers receipts already on `churchcrm-data`.
 
-If receipts were issued before that volume existed, they are not on a
-volume yet, and replacing the web container would lose them. Put them on
-the volume first: run `./backup.sh`, then `docker compose up -d` with the
-volume added, then `./restore.sh` with that backup.
+If your Compose file predates the volume, add it and its mount from
+[Install](#install). Start `web` with `docker compose up -d web` so you can
+copy the archive contents into `/var/lib/churchcrm/receipts` on the new volume.
+Make sure the web service can read and write that folder. Set **Report Settings
+→ Receipt archive folder** to `/var/lib/churchcrm/receipts`, then verify you can
+open an existing receipt before resuming issuance. Run `docker compose up -d`
+when the migration is complete.
 
 ## Upgrading
 
