@@ -35,7 +35,7 @@ After the setup wizard completes and you log in for the first time, ChurchCRM as
 
 ### Step 1: Change Your Password
 
-The default admin account uses the temporary password `changeme`. On first login you are immediately redirected to the **Change Password** page. Choose a strong password — you cannot skip this step. Mistyping the current password on this required first change does not count toward the sign-in lockout, so the only account on a new install cannot lock itself out here. On the regular password form later, a mistyped current password does count toward the lockout, and the form tells you how many minutes to wait when too many attempts block a change for a while.
+The default admin account uses the temporary password `changeme`. On first login you are immediately redirected to the **Change Password** page. Enter `changeme` as **Current Password**: on this screen it means the password you just used to sign in. Then choose a strong password — you cannot skip this step. The password must reach the minimum length in characters, so an accented letter counts once. Mistyping the current password on this required first change does not count toward the sign-in lockout, so the only account on a new install cannot lock itself out here. On the regular password form later, a mistyped current password does count toward the lockout, and the form tells you how many minutes to wait when too many attempts block a change for a while.
 
 ### Step 2: Choose How to Start
 
