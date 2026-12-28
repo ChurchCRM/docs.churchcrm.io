@@ -117,13 +117,13 @@ services:
       - no-new-privileges:true
 
   web:
-    image: churchcrm/crm:latest-php8-apache
+    image: &churchcrm-image churchcrm/crm:latest-php8-apache
     restart: unless-stopped
     logging: *logging
     depends_on:
       db:
         condition: service_healthy
-    environment:
+    environment: &churchcrm-env
       # The entrypoint writes Include/Config.php from these on every start, so
       # a replaced or upgraded container keeps the install and the setup
       # wizard stays closed. Needs a 7.9.0 or later image; older images ignore
@@ -182,6 +182,37 @@ services:
       - no-new-privileges:true
     # Leave the root filesystem writable (no `read_only: true`): the entrypoint
     # writes Include/Config.php on every start.
+
+  # Runs the timed background jobs (reminders, queued email, scheduled tasks)
+  # hourly. Without it they only run when someone loads a page. Same image,
+  # environment and volumes as web, no published port.
+  scheduler:
+    image: *churchcrm-image
+    restart: unless-stopped
+    # Forwards the stop signal, which a shell running as PID 1 ignores.
+    init: true
+    # The image's HEALTHCHECK probes Apache, which this container does not run.
+    healthcheck:
+      disable: true
+    logging: *logging
+    depends_on:
+      web:
+        condition: service_healthy
+    environment: *churchcrm-env
+    volumes:
+      - person-photos:/var/www/html/Images/Person
+      - family-photos:/var/www/html/Images/Family
+      - churchcrm-data:/var/lib/churchcrm
+      - community-plugins:/var/www/html/plugins/community
+      - tax-signatures:/var/www/html/Images/TaxSignatures
+    command:
+      - sh
+      - -c
+      - 'while true; do php /var/www/html/cli/timerjobs.php || true; sleep 3600; done'
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
 
 volumes:
   db-data:
@@ -244,7 +275,7 @@ Start it:
 
 ```bash
 docker compose up -d
-docker compose ps        # wait until both services report healthy
+docker compose ps        # wait until db and web report healthy
 ```
 
 Then open `http://127.0.0.1:8080/`. There is no setup wizard on this stack:
@@ -360,6 +391,42 @@ Until the church name is set, **every** admin page redirects to Admin → Church
 Information — including the backup page. Name, street, city, state, ZIP,
 country, phone and email are all required; a partial save is rejected.
 
+## Background jobs
+
+Reminders, queued email and other timed jobs run in the stack's `scheduler`
+service. It uses the same image, settings and volumes as `web`, runs the job
+runner once an hour, and publishes no port. Nothing needs to be set up on the
+host, and the jobs run whether or not anyone opens ChurchCRM.
+
+`docker compose ps` lists `scheduler` as running. It has no health status,
+because it does not serve web pages.
+
+To verify an automatic run, look for a recent `Timer jobs completed at`
+line in the scheduler logs:
+
+```bash
+docker compose logs --tail 50 scheduler
+```
+
+To run the jobs now, use
+`docker compose exec -T web php /var/www/html/cli/timerjobs.php && echo OK`.
+A failed automatic run is tried again an hour later, and the service keeps running.
+Administrators also get a dashboard warning when no run has been recorded for
+more than 26 hours; see [Background Jobs & Scheduler](../administration/background-jobs.md).
+
+**If you already have a cron job on the host** that runs `timerjobs.php` in the
+container, keep it until the scheduler logs show a successful automatic run.
+Then remove the cron job so only one runner handles scheduled work.
+
+**If your `compose.yaml` has no `scheduler` service**, keep your `.env`,
+Compose project name and existing volume names when updating from the file in
+[Install](#install). Before running `docker compose up -d`, follow the
+[receipt migration steps](#compose-files-from-before-the-backup-scripts) if
+you have receipts outside the `churchcrm-data` volume.
+
+If `scheduler` and `web` name different images, the restore below leaves
+`scheduler` stopped. Keep the two `image:` lines identical.
+
 ## Backing up
 
 Backups have to cover the database and the files ChurchCRM keeps on disk.
@@ -391,6 +458,11 @@ One backup folder holds everything a restore needs:
   them.
 - `SHA256SUMS` — a checksum for every file above, which the restore checks
   before it trusts the backup.
+
+`./backup.sh` stops `web` and `scheduler` while it copies the files, so
+nothing changes during the backup, and starts them again afterwards. Plan it
+for a quiet hour: sign-in is unavailable for that time, and a job due during it
+waits for the next hourly run.
 
 The backup holds every member's personal data. Keep it private, and copy it
 off this machine.
@@ -511,6 +583,13 @@ or overwritten. Last, the web service starts again and must answer with
 the sign-in page; if it does not, the script stops it again. Only one
 restore runs at a time.
 
+The scheduler stops with web, so no reminder or email goes out against
+half-restored data. It starts last, after sign-in answers, and only when its
+image is the web image the restore checked. If the restore fails, or the two
+images differ, check the script's output before restarting it. If the restore
+succeeded and only the scheduler image differed, set it to the checked web
+image and run `docker compose up -d scheduler`.
+
 If a restore ever stops part-way, the data from before it is in that
 `backups/pre-restore-<time>` folder: `./restore.sh` with that folder puts
 it back.
@@ -537,22 +616,32 @@ release, set the web image in `compose.yaml` to that release's tag first:
 image: churchcrm/crm:<backup version>-php8-apache
 ```
 
-Then run `docker compose up -d` and `./restore.sh` again. If the versions
-still differ, the script refuses and names both versions. Upgrade after
-the restore, from a backup you have tested.
+Stop the scheduler and web services with `docker compose stop scheduler web`.
+Set the image for both services to the backup's tag. In the Compose example,
+changing the image under `web` updates both services through `*churchcrm-image`.
+Run `./restore.sh` again with the backup folder. The script starts the database
+as needed and starts the matching scheduler only after it has restored the data
+and checked sign-in. If the versions still differ, the script refuses and names
+both versions. Upgrade after the restore, from a backup you have tested.
 
 #### Compose files from before the backup scripts
 
 The restore needs the `churchcrm-data` volume (it holds the receipt
 archive, custom themes, logo and letterhead), and refuses to run without
-it. If your `compose.yaml` predates it, add the volume and its mount on
-the web service from the Compose file in [Install](#install), then run
-`docker compose up -d`.
+it. If your receipt archive is outside that volume, find its path under
+**Report Settings → Receipt archive folder**. Before you replace the web
+container, pause receipt issuance and use
+`docker compose cp web:/path/to/receipt-archive /path/to/private-backup`
+with your actual paths. Verify the copy contains your receipts. The stack's
+`backup.sh` only covers receipts already on `churchcrm-data`.
 
-If receipts were issued before that volume existed, they are not on a
-volume yet, and replacing the web container would lose them. Put them on
-the volume first: run `./backup.sh`, then `docker compose up -d` with the
-volume added, then `./restore.sh` with that backup.
+If your Compose file predates the volume, add it and its mount from
+[Install](#install). Start `web` with `docker compose up -d web` so you can
+copy the archive contents into `/var/lib/churchcrm/receipts` on the new volume.
+Make sure the web service can read and write that folder. Set **Report Settings
+→ Receipt archive folder** to `/var/lib/churchcrm/receipts`, then verify you can
+open an existing receipt before resuming issuance. Run `docker compose up -d`
+when the migration is complete.
 
 ## Upgrading
 
@@ -564,7 +653,9 @@ docker compose pull && docker compose up -d
 
 Back up first. The application code comes from the image, so this is the path
 that behaves like Docker expects: the new container is the new release, and
-rolling back means restoring your backup and the previous image.
+rolling back means restoring your backup and the previous image. `web` and
+`scheduler` use the same image, so both move together; the scheduler restarts
+on the new release with the rest of the stack.
 
 An upgrade from an older image to a newer one was not run before this page was
 written. Treat the first one cautiously and take a backup you have actually
