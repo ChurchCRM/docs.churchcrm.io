@@ -527,8 +527,9 @@ the script has not stopped the web service or replaced anything yet.
 | The disk ran out of room | The trial load needs space for a second copy of the database. The backup may be fine. | Check the room, free some up, then run `./restore.sh` again. |
 | The database backup does not load | The dump itself is damaged or incomplete. | Use another backup. |
 
-The script shows only the first `ERROR` line from the database. It never
-prints the failing statement, so no member records appear on screen.
+The script shows only the first `ERROR` line from the database, without the
+failing statement. That line can still quote a value from a record, so read
+it before you share it.
 
 To check for room for a second copy, compare the size of the database
 with the free space on the disk that holds your Docker data:
