@@ -10,6 +10,14 @@ Use [One-Click Install (Softaculous)](/installation/softaculous) on shared hosti
 
 Once ChurchCRM's files are on your server, the [Setup Wizard Walkthrough](/installation/setup-wizard) takes you through the install screen by screen.
 
+## Which route is easier
+
+Softaculous, Docker, and PikaPods write the ChurchCRM configuration for you. There is no setup wizard to run and no database connection step to get wrong.
+
+The manual routes run the setup wizard. Its Connect Your Database step is where installs most often fail: the database credentials are wrong, the database is older than the supported version, or the host will not let the setup write its configuration file.
+
+If your church has no technical person, start with Softaculous, Docker, or PikaPods. Choose a manual route only if you are comfortable creating a database and entering its details yourself.
+
 ## System Requirements
 
 Before installing, confirm your server meets the minimum requirements:

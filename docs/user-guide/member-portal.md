@@ -64,7 +64,7 @@ Right after an email sign-in on which you ticked **This is my own device**, the 
 - **Language** on the edit form chooses the language the Member Portal is shown in. **Church default** uses your church's language. When you save, the page reloads in the new language, and emails ChurchCRM sends you (such as your sign-in code) use it too.
 - Your household's address and home phone belong to the family, so they are changed under [My Family](#my-family), not here. Families have no email of their own: each person keeps theirs on their own profile.
 
-**Profile** and **Update your details** each carry a **Church directory** card showing your current listing state (for example *"Now: Listed; hides work phone"*). **Change your directory listing** opens **Profile → Church directory**, where you can leave the church directories altogether or stay listed and hide single details — one checkbox per detail that has a value, each shown with that value. A head of household also sees **My Family's Addresses** and **My Family's Home Phone**, and a head of household or spouse sees **Wedding date**; either spouse hiding the wedding date hides it. While **List me in the church directory** is unticked, the detail boxes gray out and keep their ticks. Saving confirms *"Your directory choice has been saved."* and notes the change on your timeline. The page is there whether or not your church shows the portal directory, because the printed directory follows the same choice. Signing in as someone else (**Login as Person**) cannot change it.
+**Profile** and **Update your details** each carry a **Church directory** card showing your current listing state (for example *"Now: Listed; hides work phone"*). **Change your directory listing** opens **Profile → Church directory**, where you can leave the church directories altogether or stay listed and hide single details — one checkbox per detail under **Show in the directory** that has a value, each shown with that value. You decide on your own cell phone, work phone, email, work email and birthday, and on your own home phone and address when they differ from the family's. A head of household also sees **My Family's Addresses** and **My Family's Home Phone**, and a head of household or spouse sees **Wedding date**; either spouse hiding the wedding date hides it. While **List me in the church directory (printed and in the Member Portal)** is unticked, the detail boxes gray out and keep their ticks. Saving confirms *"Your directory choice has been saved."* and notes the change on your timeline as **Directory (via the Member Portal): …**. The page is there whether or not your church shows the portal directory, because the printed directory follows the same choice. Signing in as someone else (**Login as Person**) cannot change it.
 
 Staff who opened the portal from their staff login also find **Sign-in and security** here, with **Change your password** and **Two-factor authentication**. They have no Language field: the portal uses the language set on their staff account. On the portal's change-password page, a **Password strength** meter appears as you type, measured against the minimum password length your church has set.
 
@@ -103,15 +103,20 @@ An adult of the household can also press **Add a family member**. It opens a sho
 
 ## My Giving
 
-**My Giving** opens on the **Giving** tab for this year. Pick a **Year** to see the gifts recorded for that year, newest first, with a subtotal per fund and the total. Refunds show as negative rows. An adult of the household sees the household's gifts, with who gave each one; everyone else sees only the gifts credited to them.
+**My Giving** opens on the **Giving** tab for the last completed year when there are gifts in it. The year in progress is listed as, for example, **2026 (year to date)**. Pick a **Year** to see the gifts recorded for that year, newest first, with a subtotal per fund and the total. Refunds show as negative rows. An adult of the household sees the household's gifts, with who gave each one; everyone else sees only the gifts credited to them.
 
 Statements for the year sit on the same tab:
 
-- Adults of the household can always download the household statement — the year-end PDF of the family's gifts for that year.
+- Household adults (head and spouse) get the household statement — the year-end PDF of the family's gifts for that year.
 - When the **Pledges** tab is on (see below), anyone with gifts of their own in that year can also download their own statement, labelled **My gifts** or **Download statement**. Where the church's statement settings give them no statement of their own, the download is a giving summary marked *not a tax statement*.
+- Other members get a statement of the gifts entered under their own name. A year with no such gifts gives an empty statement.
+- The year in progress is a year-to-date statement. Its title says **Year-to-date giving statement as of** today's date, and it counts gifts through today. It may change before the year ends, so wait for the final statement in January before you file from it. Your own giving summary reads **Year-to-date giving summary as of** today's date.
+- Future years are not offered and cannot be downloaded.
 - A year with no gifts says **No contributions**.
 
-While **Show giving** is off there are no tabs: the page is the year picker and the household statement, and other family members see *"Contribution statements are issued to the adults of a household. Please contact the church office if you need one."*
+While **Show giving** is off there are no tabs: the page is the year picker and the household statement, and other family members are sent to the **Giving** page, which explains that statements go to the household adults: *"Contribution statements are issued to the adults of a household. Please contact the church office if you need one."*
+
+During **Login as Person**, **My Giving** shows gifts and statements only when your administrator account has Finance and the member's giving is turned on. Otherwise the page says *"Giving is hidden during Login as Person."*, and the household statement cannot be downloaded.
 
 ### Pledges
 
@@ -129,7 +134,7 @@ You see only your own pledges. A head of household can also pledge for the whole
 
 ## The first-sign-in tour
 
-The first time each person signs in, a short tour offers to show them the menu. **Show me** starts it; **Next** walks through the stops, and **Skip** or **Finish** ends it. Staff see the same tour in the staff area. To see it again later, reopen it from **My Account** (staff) or your portal **Profile**.
+The first time each person signs in, a short tour offers to show them the menu. **Next** and **Back** walk through the stops, and **Skip** or **Finish** ends it. Staff get the **Quick tour** card at the bottom of the sidebar instead; see [Take the Quick tour](/getting-started/first-run#take-the-quick-tour). To see it again later, reopen it from **My Account** (staff) or your portal **Profile**.
 
 ## Directory
 

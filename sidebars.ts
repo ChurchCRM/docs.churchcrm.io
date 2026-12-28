@@ -35,6 +35,7 @@ const sidebars: SidebarsConfig = {
         'installation/vps-cloud',
         'installation/repocloud',
         'installation/docker',
+        'installation/frankenphp-upgrade',
         'installation/hosting-providers',
         'installation/windows',
         'installation/ssl-https',
@@ -65,6 +66,7 @@ const sidebars: SidebarsConfig = {
       items: [
         'user-guide/persons',
         'user-guide/families',
+        'user-guide/important-dates',
         'user-guide/self-registrations',
         'user-guide/classifications',
         'user-guide/school-grades',
