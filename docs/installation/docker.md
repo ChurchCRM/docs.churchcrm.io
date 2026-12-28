@@ -411,18 +411,24 @@ actually use, with a trailing slash. The wizard pre-fills `https://` when the
 request arrived over HTTPS, including through a proxy listed in
 `CHURCHCRM_TRUSTED_PROXIES`. Check the address before you continue.
 
-There is no admin screen to change it later. To correct it, set
-`CHURCHCRM_URL` to the right address and start the container again. The
-database variables are not needed, and you do not edit `Include/Config.php`
-inside the container. On the next start the saved site address is updated and
-nothing else in the file changes.
+There is no admin screen to change it later. If your deployment keeps
+`Include/Config.php` in a writable, persistent directory, pass `CHURCHCRM_URL`
+to the container with the corrected address. On the next start, only the saved
+site address changes. The database variables are optional for this update.
 
-On the Compose stack, fix `CHURCHCRM_URL` in `.env` and recreate the
-container:
+If you use the [production Compose stack](https://github.com/ChurchCRM/CRM/tree/7.9.3/docker/production),
+change `CHURCHCRM_URL` in its `.env` file and recreate the services. That stack
+passes the address and existing database settings to ChurchCRM:
 
 ```bash
 docker compose up -d
 ```
+
+The wizard-based Compose example on this page does not pass `CHURCHCRM_URL`
+from `.env` to the web container. If you recreate that container, keep it
+unreachable from untrusted networks until you [run the wizard again](#replacing-the-container)
+with the corrected address. With the optional read-only config mount, update
+`$URL[0]` in the host copy at `config/Config.php` and restart the web service.
 
 The address must start with `http://` or `https://` and end at the host name,
 with no path after it. If it is not valid, the container stops and the log
