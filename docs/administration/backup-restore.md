@@ -43,6 +43,14 @@ While a restore or an upgrade rebuilds the database, anyone who opens the site s
 
 When photos move to their new names, ChurchCRM renames every photo it can match to a record, including photos whose file names end in an uppercase or mixed-case extension such as `.JPG`. A few files are left in place on purpose: photos with no matching record, and a photo whose new name is already taken by a different picture. To see what happened, open **Admin → System Logs** and search for `Photo GUID migration`: the entry gives the summary and the exact paths of the files left in place, so you can review them by hand.
 
+### Photos added after the backup
+
+After a successful `.sql` or `.sql.gz` restore, ChurchCRM removes the person and family photo files it can no longer match to a restored record. This applies to photos whose file names are long random strings (GUIDs), such as photos uploaded after the backup was taken. Older photos named by record number still show when the restored record can find them. To see which files were removed, open **Admin → System Logs** and search for `Removed an unreferenced photo after SQL-only restore`.
+
+:::caution Keep a full backup if you want those photos
+Before you restore older SQL, make a **Full Backup** of the current site. Photos added since the older backup cannot be recovered after the restore unless you have that full backup.
+:::
+
 :::caution Destructive operation
 Restoring **replaces** your current data. If you have made changes since the backup was taken, those changes will be lost. Take a fresh backup of the current state first if you're not sure.
 :::
