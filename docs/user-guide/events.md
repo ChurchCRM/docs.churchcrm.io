@@ -265,6 +265,32 @@ An administrator also chooses how much of the calendar the shared feed carries, 
 
 Setting one of them to 0 removes that bound. These settings shape the feed when a calendar app does not ask for a particular range; a request that carries its own start and end dates is answered for those dates.
 
+### Calendar style and color
+
+An administrator chooses how every calendar looks under **Admin → Settings → Calendar**, with two settings:
+
+- **Calendar Style**: **Forma** (the default), **Classic**, **Breezy**, **Monarch** or **Pulse**.
+- **Color**: the accent color. The list shows only the colors that go with the chosen style.
+
+| Calendar Style | Color choices |
+|---|---|
+| Forma | Blue (default), Green, Purple, Red |
+| Breezy | Amber, Emerald, Indigo, Rose |
+| Monarch | Blue, Green, Purple, Red, Yellow |
+| Pulse | Blue, Green, Purple, Red |
+| Classic | None. Classic has one built-in look, so **Color** is turned off. |
+
+When you change the style, ChurchCRM saves the new style's first color if the one you had does not exist there. A calendar is never left with a color its style lacks. Installs that have not changed these settings keep the Forma style with blue.
+
+The choice applies to the staff calendar, the public calendar, the Member Portal calendar and the printed calendar. Event colors are not affected: each event keeps the color of its own calendar.
+
+Each staff member can pick their own look. Under **My Account → Calendar**, **Calendar Style** offers **System default** or any of the five styles. The order is:
+
+1. Your own **Calendar Style**, when you have chosen one. It applies on the staff calendar and the print sheet you open from it.
+2. Otherwise the church's **Calendar Style** from Admin Settings.
+
+The public calendar and the Member Portal calendar always use the church's setting, whatever any staff member has chosen. Your own style has no color choice: it uses the church's **Color** when that color exists in your style, and the style's first color when it does not.
+
 ### Printing the calendar
 
 Two settings under **Admin → Settings → Calendar** decide what a month view contains, and both start turned off:
