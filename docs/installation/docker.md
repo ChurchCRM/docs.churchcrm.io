@@ -392,6 +392,12 @@ One backup folder holds everything a restore needs:
 - `SHA256SUMS` — a checksum for every file above, which the restore checks
   before it trusts the backup.
 
+While it runs, `backup.sh` takes the web service offline so the database and
+the files describe the same moment, then starts it again if it was running.
+Run it in a quiet hour: ChurchCRM is unavailable until the backup finishes. A
+service that was already stopped stays stopped. A backup and a restore never
+run at the same time.
+
 The backup holds every member's personal data. Keep it private, and copy it
 off this machine.
 
@@ -501,6 +507,16 @@ database names, and compares the backup's ChurchCRM version with the web
 image Compose will start. If any check fails, it stops and the live data
 is untouched.
 
+**A restore never drops a live receipt.** If the backup's receipt register
+lacks a serial or a cancellation the live data has, including a paper receipt
+that has no PDF, the restore refuses and changes nothing. The safety folder
+`backups/pre-restore-<time>` then holds `receipt-register-conflicts.txt`,
+listing the year, serial and live state of each entry the backup would lose.
+Pick a backup that contains those entries and run `./restore.sh` again. A
+receipt PDF in the archive that the backup's register does not list does not
+refuse the restore; it closes receipt issuing for that year until you
+reconcile it in the receipt register.
+
 **Then the live data is saved before anything is replaced.** The script
 stops the web service so nothing can change during the restore, saves the
 current data with `backup.sh` to `backups/pre-restore-<time>`, and only
@@ -541,6 +557,12 @@ If receipts were issued before that volume existed, they are not on a
 volume yet, and replacing the web container would lose them. Put them on
 the volume first: run `./backup.sh`, then `docker compose up -d` with the
 volume added, then `./restore.sh` with that backup.
+
+`backup.sh` needs the current `churchcrm-data` volume to capture files
+consistently, because it reads them while the web service is stopped. Any
+other file ChurchCRM wrote inside the old container, outside a volume, is
+lost when the container is replaced. Copy those files out with
+`docker cp` before you add the volume and recreate the container.
 
 ## Upgrading
 
