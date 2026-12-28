@@ -43,6 +43,12 @@ You can also link to `/portal/register` from your church website. While **Self-R
 
 After submitting, a **Welcome to the Family!** card replaces the form, with **Register another family** and, while member sign-in is on, **Go to sign in**.
 
+### Limits
+
+One registration can add at most **20 family members**. A larger family can register the rest in a second registration.
+
+One internet address can send at most **20 registrations in an hour**. Past that, the form answers **Too many registrations from this IP address** and saves nothing until the hour passes. Everyone on the same connection counts together, so visitors sharing the church Wi-Fi at a sign-up event share the count and can reach it between them.
+
 The people chosen under **Notification Recipients** in the same **New Members & Greeting** section get an email about each new family.
 
 A registered person cannot sign in to the Member Portal until staff approve them, and then only if your sign-in rules let them in. See [Member sign-in](/administration/member-sign-in).

@@ -33,7 +33,7 @@ Take a fresh backup before every upgrade. The [Upgrade Wizard](/administration/u
 
 1. On the **Admin Dashboard**, under **Advanced Operations**, click **Restore**. The page title is **Restore Database**.
 2. Drag your backup archive onto the upload area (or click to browse). Supported files are `.sql`, `.sql.gz`, and `.tar.gz`. If the file you pick is larger than the server's upload limit, a warning appears before you restore — the upload cannot go through until that limit is raised.
-3. Click **Restore Database**. The system replaces the current database with the contents of the backup. If a `.sql.gz` backup is damaged, the restore stops before anything in your database is changed.
+3. Click **Restore Database**. The system replaces the current database with the contents of the backup. The old data is dropped only after the restored data checks out.
 
 Restoring member photos takes a **Full Backup** (`.tar.gz`): it is the only kind that holds both the database and the photo files. The restore page warns you about this before you choose a file. If you restore a database-only backup (`.sql` or `.sql.gz`) taken before ChurchCRM changed how it names photo files, the old photo files stay on the server but no longer appear on member records, because the records now point at the new names. Restore a full backup from after the change, or re-upload the photos, to bring them back.
 
@@ -43,8 +43,29 @@ While a restore or an upgrade rebuilds the database, anyone who opens the site s
 
 When photos move to their new names, ChurchCRM renames every photo it can match to a record, including photos whose file names end in an uppercase or mixed-case extension such as `.JPG`. A few files are left in place on purpose: photos with no matching record, and a photo whose new name is already taken by a different picture. To see what happened, open **Admin → System Logs** and search for `Photo GUID migration`: the entry gives the summary and the exact paths of the files left in place, so you can review them by hand.
 
+### Photos added after the backup
+
+After a successful `.sql` or `.sql.gz` restore, ChurchCRM removes the person and family photo files it can no longer match to a restored record. This applies to photos whose file names are long random strings (GUIDs), such as photos uploaded after the backup was taken. Older photos named by record number still show when the restored record can find them. To see which files were removed, open **Admin → System Logs** and search for `Removed an unreferenced photo after SQL-only restore`.
+
+:::caution Keep a full backup if you want those photos
+Before you restore older SQL, make a **Full Backup** of the current site. Photos added since the older backup cannot be recovered after the restore unless you have that full backup.
+:::
+
 :::caution Destructive operation
 Restoring **replaces** your current data. If you have made changes since the backup was taken, those changes will be lost. Take a fresh backup of the current state first if you're not sure.
+:::
+
+## If a restore fails {#restore-fails}
+
+A restore needs room for two copies of your data. ChurchCRM renames the current tables aside, loads the backup next to them, and drops the old copy only after the restored data checks out. For the length of a restore, the database must hold the current data and the backup's data together. On shared hosting with a database quota, check the quota first. If it runs out, the restore fails and the previous data is put back.
+
+- **A cut-off backup is refused before anything changes.** A file that ends part way, or a ChurchCRM backup missing its last `-- Dump completed` line, is refused with "the backup file is incomplete. The database was not changed."
+- **A failed import puts the previous data back.** Staff can keep signing in, and the message says the previous data was put back.
+- **If the restore is interrupted** (a time limit, a server restart), the next page load puts the previous data back. Tables whose names start with `crmrb_` belong to a restore in progress or an interrupted one. Do not delete them by hand.
+- **Database privileges.** The database user needs ALTER, CREATE, DROP, INSERT and REFERENCES on the database. Without them the restore stops before changing anything and says which privileges are missing.
+
+:::caution Restoring an older backup
+After a restore, the database upgrade runs on the next page load. If that upgrade fails on the restored data, the previous data is already gone. Make a backup before you restore an older one.
 :::
 
 ## Restore says the backup does not have some tables {#missing-tables}

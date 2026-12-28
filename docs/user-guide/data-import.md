@@ -20,11 +20,11 @@ Only administrators can import.
 ## Import people and families
 
 1. Open **Admin → Import Data → Import People**.
-2. **Where Is Your Data Now?** Choose the system your file came from: Planning Center, Breeze, ChurchTrac, Church Community Builder (CCB), or a spreadsheet of your own. ChurchCRM tailors the next steps to that system, and remembers how you matched its columns last time.
+2. **Where Is Your Data Now?** Choose the system your file came from: Planning Center, Breeze, ChurchTrac, Church Community Builder (CCB), or a spreadsheet of your own. ChurchCRM tailors the next steps to that system, and can remember how you matched its columns (see [Remembered column matches](#remembered-column-matches)).
 3. **Get Your Files Ready** shows the export steps for the system you chose, in the order to do them. Follow them to produce your CSV file. If your file is in Excel format, save it as CSV first.
 4. Prepare the file: one row per person, with the column names in the first row. See [Required Columns](#required-columns) and the [Column Reference](#column-reference) below.
-5. Upload the file.
-6. **Check the Column Matches.** ChurchCRM suggests a field for each column, using the matches saved from your last import of the same system where there are any. Check the suggestions against the sample values, fix any that are wrong, and leave columns you do not need unmapped.
+5. Upload the file. The upload box shows the maximum upload size for your server, and a file over that limit is refused before it uploads, with the limit named. The group roster import shows its limit the same way.
+6. **Check the Column Matches.** ChurchCRM suggests a field for each column, using the matches remembered from your last import of the same system where there are any. Check the suggestions against the sample values, fix any that are wrong, and leave columns you do not need unmapped.
 7. **Likely Duplicates.** If someone in the file looks like a person already in ChurchCRM, the wizard asks before creating a second record. For each likely duplicate, choose **Use existing record** (the row updates that person) or **Keep Both** (the row becomes a new person). **Accept All Recommendations** takes the suggested choice for everyone on the list. A row whose External Person ID exactly matches an existing record updates that record without asking; when you choose **Keep Both**, the existing person keeps the ID. Names are shown exactly as they appear in your file, apostrophes and all: Sean O'Brien appears as Sean O'Brien in the match review and the duplicate list, so you can confirm the match is the right person.
 8. **Import Complete** shows how many people and families were added, updated and skipped, and lists the duplicate choices you made. Choose **Check Import** to verify the result (see [Import Batches and Check Import](#import-batches-and-check-import)).
 
@@ -40,7 +40,13 @@ People and group roster uploads accept a CSV file saved as UTF-8, including a fi
 
 To correct people you already imported, upload the corrected file with the **External Person ID** column matched. A row whose ID matches one existing person updates that person in place and keeps their household; it does not create a second record. If two records share one ID, fix the records so only one carries it, then upload the file again. The import summary shows how many people were added, updated and skipped.
 
-Importing the same rows again creates more records, and using the same household number in a second file creates a separate family. To add a missing person to a family you already imported, open that family and choose **Add Member**.
+A matched row may leave the name cells blank. For example, to change Jane Smith's email address, reimport a row with her External Person ID, blank `FirstName` and `LastName` cells, and the new `Email`: the update keeps her saved name and changes only the email. You can also match the **Group** column in the same file, so matched people are added to a group by the same upload. A row that creates a new person still needs both names filled in.
+
+To add a new person to a household you already imported, put them in the file with the same `FamilyID` as the household's other members, and match both the **Family ID** and **External Person ID** columns. When the people already matched by External Person ID under that `FamilyID` belong to one active household, the new row joins that household instead of creating a second one. This works wherever the new person appears in the file, including the first row. If the matched people belong to different households, or the household is inactive, the import may put the new person in a separate family. To move them, open the imported person's record, choose **Edit**, select the intended **Family**, and choose **Save**.
+
+After the import, check the summary counts. For one new member added to an existing household you should see one person added, the existing members updated, and zero families created. A families-created count above zero means a household was not recognized, so open the new family and fix it before importing again.
+
+Importing the same rows again without External Person IDs creates more records, and using the same household number in a second file without matching existing people creates a separate family.
 
 ---
 
@@ -50,8 +56,8 @@ Only two columns are required in every row:
 
 | Column | Notes |
 |--------|-------|
-| `FirstName` | Cannot be blank — rows without a first name do not import |
-| `LastName` | Cannot be blank — rows without a last name do not import |
+| `FirstName` | Cannot be blank for a new person — a reimport row matched by External Person ID may leave it blank (see [Bringing in a corrected file](#bringing-in-a-corrected-file)) |
+| `LastName` | Cannot be blank for a new person — a reimport row matched by External Person ID may leave it blank (see [Bringing in a corrected file](#bringing-in-a-corrected-file)) |
 
 Every other column is optional and can be omitted entirely or left blank. Rows that do not import are listed, with the reason, on the batch's **Check Import** page.
 
@@ -63,7 +69,7 @@ Every other column is optional and can be omitted entirely or left blank. Rows t
 
 | Column | Description |
 |--------|-------------|
-| `FamilyID` | A token you assign to group people into a family. All rows sharing the same `FamilyID` are placed in one Family record. The first row with a given `FamilyID` creates the family and sets its name, address, phone and wedding date from that row's values. Families have no email: each row's `Email` goes on that person only. Rows with an empty `FamilyID` are created as individuals with no family. |
+| `FamilyID` | A token you assign to group people into a family. All rows sharing the same `FamilyID` are placed in one Family record. The first row with a given `FamilyID` creates the family and sets its name, address, phone and wedding date from that row's values. A person in the family keeps their own address or home phone only when their row's differs from the family's; otherwise they show the family's. Families have no email: each row's `Email` goes on that person only. A row with an empty `FamilyID` and no External Family ID gets a family of its own, named after the person's last name and taking that row's address, so the person's giving has a family to attach to. A person who already exists in ChurchCRM keeps the family they already have. |
 
 ### Personal Information
 
@@ -77,9 +83,9 @@ Every other column is optional and can be omitted entirely or left blank. Rows t
 | `Gender` | See [Gender values](#gender-values) |
 | `BirthDate` | See [Date formats](#date-formats) |
 | `MembershipDate` | See [Date formats](#date-formats) |
-| `WeddingDate` | Stored on the Family record (only used when a `FamilyID` is present); see [Date formats](#date-formats) |
+| `WeddingDate` | Stored on the Family record, taken from the row that creates the family (a row with no `FamilyID` creates its own one-person family); see [Date formats](#date-formats) |
 | `Classification` | Must match an existing Classification name (case-insensitive), e.g. `Member`, `Guest`, `Regular Attender`. Unrecognised values are silently ignored — see [Troubleshooting](#troubleshooting). |
-| `FamilyRole` | Must match an existing Family Role name (case-insensitive), e.g. `Head of Household`, `Spouse`, `Child`. Only applied when a `FamilyID` is present. Unrecognised values are silently ignored. |
+| `FamilyRole` | Must match an existing Family Role name (case-insensitive), e.g. `Head of Household`, `Spouse`, `Child`. It applies to the person's family, including the one-person family created for a row with no `FamilyID`. A value that matches no Family Role name is not applied, and is listed under **Values Not Imported** after the import. |
 | `Grade` | Must match a name in the [grade list](/user-guide/school-grades) (case-insensitive), e.g. `Kindergarten`, `3rd`. An unrecognised value leaves the grade blank. |
 | `Envelope` | Giving-envelope number (integer) |
 
@@ -110,7 +116,7 @@ A row the wizard matches to an existing person in the **Likely Duplicates** step
 
 ### Second address columns
 
-A family can have an optional second address with a mailing-address flag (see [Families](./families.md#second-address-and-mailing-address)). The seven columns above are read from the first row of each `FamilyID`, like the primary address, and are ignored for rows without a `FamilyID`. Headers such as `Second Address 1`, `Mailing Address 1` or `mailing_zip` are matched to the matching field, so a file produced by the [CSV export](./export.md#second-address-columns) with **Second Address** ticked imports without manual mapping. Leave the columns blank (or out of the file) for families with a single address; `MailingAddress` is only applied when a second address was given.
+A family can have an optional second address with a mailing-address flag (see [Families](./families.md#second-address-and-mailing-address)). The seven columns above are read from the first row of each `FamilyID`, like the primary address. For a row without a `FamilyID`, they go on the one-person family that row creates. Headers such as `Second Address 1`, `Mailing Address 1` or `mailing_zip` are matched to the matching field, so a file produced by the [CSV export](./export.md#second-address-columns) with **Second Address** ticked imports without manual mapping. Leave the columns blank (or out of the file) for families with a single address; `MailingAddress` is only applied when a second address was given.
 
 ---
 
@@ -159,7 +165,18 @@ When you upload a CSV, ChurchCRM compares each column header against a list of k
 | `Grade` | `grade level`, `school grade` |
 | `FamilyID` | `family_id`, `fid` |
 
-The matches you confirm are saved for the source system you chose, so the next file from that system starts with your matches already filled in. A column with no suggestion can be matched by hand from the dropdown, or left unmapped to skip it.
+A column with no suggestion can be matched by hand from the dropdown, or left unmapped to skip it.
+
+### Remembered column matches
+
+When you run an import, ChurchCRM remembers the matches you chose, including columns you left unmapped. The next time you upload a file for the same source with the same set of column headers, those matches are filled in for you. This works the same way in the people import and the group roster import; the roster import has no source to choose, so it remembers one set of matches for rosters.
+
+- **Column order does not matter.** An export that lists the same columns in a different order still gets your remembered matches.
+- **Any change to the headers starts fresh.** If a column is added, removed or renamed, ChurchCRM suggests matches as usual, and nothing remembered is applied.
+- **Remembered matches live in your browser.** They are kept in the browser you used, on that computer, so another browser, another computer or a private window starts from ChurchCRM's suggestions. Clearing the browser's site data forgets them. If the browser blocks storage, the import still works and simply does not remember.
+- **Your matches are saved when you run the import**, not when you upload the file.
+
+Remembered matches are only a head start. On **Check the Column Matches**, look over each column against the sample values and change any that are wrong before you continue.
 
 ---
 
@@ -215,7 +232,7 @@ FamilyID,FirstName,LastName,Gender,BirthDate,Classification,FamilyRole,Email
 
 - Rows 1–3 share `FamilyID` `1001` → placed in one Family named "Smith".
 - Row 4 uses a different `FamilyID` → a separate Family named "Johnson".
-- Row 5 has no `FamilyID` → Alice is created as an individual with no family.
+- Row 5 has no `FamilyID` → Alice gets a family of her own, named "Walker".
 
 ---
 
@@ -227,7 +244,7 @@ FamilyID,FirstName,LastName,Gender,BirthDate,Classification,FamilyRole,Email
 4. Tell ChurchCRM the **date order** your file uses (Month/Day/Year or Day/Month/Year), then match each column: **Date**, **Family** (the giver), **Amount**, **Fund**, **Method**, **Check Number** and **Comment**. Date and Amount are required; the rest can be left unmatched.
 5. **Match the givers.** ChurchCRM links each giver name to a family. Where the match is not certain, pick the family yourself. A giver with no confident match is listed as unmatched, with the reason, and left out of the import — the wizard never guesses. You can download the unmatched rows to fix and import separately.
 6. **Map the funds.** Match each fund name in the file to a fund in ChurchCRM, or choose **Create Fund** to add it. Every fund in the file must be mapped before the import can run.
-7. **Preview.** Check the row counts and the totals by fund against your old system's report for the same dates. Nothing is saved yet; a file whose totals look wrong can be abandoned here.
+7. **Preview.** Check the row counts and the totals by fund against your old system's report for the same dates. Nothing is saved yet; a file whose totals look wrong can be abandoned here. Rows that repeat a gift or a family's check number are skipped unless you include them (see [Import giving and pledges](./finances.md#import-giving-and-pledges-from-a-spreadsheet)).
 8. **Commit.** Giving history lands as payments on one closed deposit for the file; pledges land as pledge records. The import joins **Recent Import Summaries** on the finance import page, and **Check Import** shows what was added next to what is in ChurchCRM now.
 
 ---
@@ -238,7 +255,7 @@ Groups and their memberships come in from files too, in two ways.
 
 **Groups in the people file.** In the people import, match a column to **Group** and, if your file has one, a column to **Group Role**. A cell can name more than one group, separated by semicolons. Before the import runs you choose the group type for new groups and see a preview of the groups and memberships the file will create. When a group row could match more than one person, the review shows the row number, the name as submitted, and the person or earlier row it matches; a group row that stays ambiguous is skipped, while the person still imports. A row with a unique External Person ID can be resolved against that ID: correct the file and upload it again. Rows with a blank **Group** and no ID import as ordinary people. A role your file names that the group does not have is left out, and a membership with no role uses the group's default role.
 
-**Group rosters.** Open **Admin → Import Data → Import Group Rosters** to bring in one row per membership: the person, the group, and their role. People are matched by External Person ID first, then by first and last name. A row whose person cannot be found is listed as unmatched; correct it or skip it and continue. The group type you choose applies to groups the file creates. Running the same file again skips memberships that are already there.
+**Group rosters.** Open **Admin → Import Data → Import Group Rosters** to bring in one row per membership: the person, the group, and their role. The column matches you chose are remembered for the next roster file with the same headers (see [Remembered column matches](#remembered-column-matches)). People are matched by External Person ID first, then by first and last name. A row whose person cannot be found is listed as unmatched; correct it or skip it and continue. The group type you choose applies to groups the file creates. Running the same file again skips memberships that are already there.
 
 **Teachers of linked classes.** When a group is a class linked to a ministry team, a roster row naming someone as **Teacher** is skipped: teachers of those classes are looked after on the team, not by the roster import. The preview and the import summary list each skipped Teacher row and name the ministry and team it belongs to, so you can add those teachers there. Student memberships in the same file still import, and in the people import a skipped Teacher membership never skips the person's own record.
 
@@ -255,9 +272,23 @@ Every import — people, finance, and group roster imports — is recorded as a 
 
 The page also lists the rows that did not import, with the reason for each, and lets you spot-check that people landed in the families you expected by opening their family from the check page. Run it before you rely on an import, especially after a move from another system.
 
+### Values that were not imported
+
+A row can import and still have individual values ChurchCRM could not use: a Classification, Family Role or Grade that matches no existing name, a date that cannot be read, a custom-field value that does not fit its field type, or a Mailing Address that is not Yes or No. When that happens, the import summary and **Check Import** show a **Values Not Imported** table with the CSV row, the person's name, the field, the value from the file and the problem. At most 200 values are listed; when there are more, the page shows the total count. An Envelope value that is not a whole number is left unset rather than partly read. While any value was not used, Check Import does not show its "everything is in ChurchCRM" message. Correct the values in the file and import again, or fix them on the person's record afterwards. Custom-field values for a family that already existed before the import are not applied by an import; correct those through the Family Editor instead.
+
 ### Removing an import
 
 Removing a batch removes the records it created, so a bad import can be undone and run again. Records the import updated rather than created are not removed; the changes it made to them stay in place. A removal is refused, with a message naming what depends on the batch, while later records depend on it — remove the newer batches first; a giving or roster batch may need to come out before a people batch it depends on. Removing a finance batch deletes its payments and keeps an audit note recording what was removed.
+
+Before you confirm a removal, the batch review page warns you when the removal would also delete data added after the import. Login accounts belonging to imported people are listed by name, and the page counts the stored custom-field values and the person properties assigned after the import; all of that is deleted with the imported records. Family properties assigned after the import are not deleted. If a login account, a custom-field value or a person property was added after you opened the review page, the removal is refused with the message “The records in this import batch changed. Review the updated counts before removing it.” Read the refreshed warning, then submit the removal again.
+
+A custom-field edit can also trigger this, even when the number of stored values stays the same. The review checks which person and family custom-field values exist, not only how many. For example, if a staff member fills in a field that was empty and clears another one on a different person while you have the review open, the count on your page is unchanged but the removal is still refused. When this happens:
+
+1. Choose **Check Import** again for that file under **Admin → Import Data → Import Batches**.
+2. Read the refreshed custom-field count and the rest of the warning.
+3. Choose **Remove Import Batch**, then choose **Yes** in the confirmation dialog.
+
+If someone is still editing those records, ask them to finish first, so the review you confirm is the final one.
 
 ---
 
@@ -265,7 +296,7 @@ Removing a batch removes the records it created, so a bad import can be undone a
 
 ### Row did not import
 
-A row does not import when either `FirstName` or `LastName` is blank. Open the batch's **Check Import** page: it lists every row that did not import and why. Check your CSV for blank name cells or header-only rows, fix the file, and import just those rows.
+A row does not import when either `FirstName` or `LastName` is blank, unless its External Person ID matches an existing person (see [Bringing in a corrected file](#bringing-in-a-corrected-file)). Open the batch's **Check Import** page: it lists every row that did not import and why. Check your CSV for blank name cells or header-only rows, fix the file, and import just those rows.
 
 ### Classification / FamilyRole not applied
 

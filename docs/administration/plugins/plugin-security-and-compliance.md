@@ -194,19 +194,28 @@ Investigate every finding.
 ## When a plugin is revoked
 
 If ChurchCRM maintainers drop a plugin from `approved-plugins.json`,
-it usually means a vulnerability was disclosed. Your server does not
-automatically roll back — the old files are still on disk — so you
-need to take action:
+it usually means a vulnerability was disclosed. You no longer have to
+act first: ChurchCRM checks every active plugin against the approved
+list before it loads, and **quarantines it on its own** when the list
+has dropped it, or when the installed copy no longer matches the
+approved entry. A quarantined plugin does not run — its hooks do not
+fire and its routes are not served — and its card in
+**Admin → Plugins** shows it as quarantined, with the reason. The old
+files are still on disk.
 
-1. **Disable the plugin immediately.** Click Disable in
-   **Admin → Plugins**, or call `POST /plugins/api/plugins/{id}/disable`.
-2. **Do not re-enable it** until a fixed version is added back to the
-   registry with a new SHA-256.
-3. **Check the relevant logs.** If the plugin had
+If the approved list cannot be reached, nothing changes: an outage
+never quarantines a plugin.
+
+1. **Leave it quarantined.** Clearing the quarantine does not bring
+   the plugin back while the approved list still withdraws it — it
+   is quarantined again the next time it would load. To run it again,
+   install the currently approved build; see
+   [Installing Community Plugins](./installing-community-plugins.md#if-a-plugin-is-quarantined).
+2. **Check the relevant logs.** If the plugin had
    `hooks.financial` + `network.outbound`, treat it as a potential
    data leak until proven otherwise. Look at your donation ledger,
    email queue, and access logs for anything unusual.
-4. **Subscribe to the release notes** so you learn about replacements.
+3. **Subscribe to the release notes** so you learn about replacements.
 
 ---
 
