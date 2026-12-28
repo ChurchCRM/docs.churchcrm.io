@@ -45,9 +45,9 @@ Before an address is sent to any service, ChurchCRM normalises common street-nam
 
 When a geocoding service matches an address that differs from the one on file, ChurchCRM can show staff the difference and let them decide. Nothing changes unless a person chooses **Accept**.
 
-### Turn it on
+### Turn it on or off
 
-The setting starts off. As an administrator, go to **People → Admin → People Settings → Map Settings** and check **Suggest address corrections from geocoding**.
+The setting starts on, for new and upgraded installations alike. Addresses are never changed until someone accepts a suggestion. To turn it off, go to **People → Admin → People Settings → Map Settings** and uncheck **Suggest address corrections from geocoding**.
 
 ### When suggestions appear
 
@@ -123,7 +123,7 @@ If your installation does frequent bulk imports that save many family addresses 
 | Address saves but no coordinates appear | `nominatim.openstreetmap.org` or `geocoding.geo.census.gov` is unreachable from your server | Check your server's outbound HTTPS and DNS |
 | Many US suburban or rural addresses stay unresolved | Only Nominatim is picked under Geocoding services | Pick **US Census** in People Settings → Map Settings, then run **Update All Coordinates** again |
 | Map shows but centers on the wrong place | Church location not set | Open **Admin → Church Information**, save a valid address |
-| No address suggestions appear | **Suggest address corrections from geocoding** is off, the record already had coordinates, or the service matched the same address | Turn the setting on in Map Settings, then edit the address or run **Update All Coordinates** for records missing coordinates |
+| No address suggestions appear | **Suggest address corrections from geocoding** has been turned off, the record already had coordinates, or the service matched the same address | Make sure the setting is checked in Map Settings, then edit the address or run **Update All Coordinates** for records missing coordinates |
 | Coordinates are wrong for one family | The geocoding service couldn't parse the address | Edit the family address for clarity (spell out street suffixes, include country) and re-save |
 
 ---
