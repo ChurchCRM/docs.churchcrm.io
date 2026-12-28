@@ -113,6 +113,8 @@ Statements for the year sit on the same tab:
 
 While **Show giving** is off there are no tabs: the page is the year picker and the household statement, and other family members see *"Contribution statements are issued to the adults of a household. Please contact the church office if you need one."*
 
+During **Login as Person**, **My Giving** shows gifts and statements only when your administrator account has Finance and the member's giving is turned on. Otherwise the page says *"Giving is hidden during Login as Person."*, and the household statement cannot be downloaded.
+
 ### Pledges
 
 If a payment has been flagged as a problem, it stays in your gift list, marked **Not on a giving statement**, but it is left out of the fund subtotals and the total, and off your household and own giving statements. A note under the totals asks you to contact the church office about it.
