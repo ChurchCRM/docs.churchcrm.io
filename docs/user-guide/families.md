@@ -25,7 +25,7 @@ Adding a family is a guided flow: it walks you through the household and its mem
 2. Enter the household: the **Family Name**, the shared **Address**, **City**, **State**, **ZIP**, **Country**, and **Home Phone**. If the family's mail goes somewhere else (a PO Box, for example), expand **Second Address (optional)** and see [Second Address and Mailing Address](#second-address-and-mailing-address). There is no family email: each person's own email goes on their person record.
 3. Add the members. Enter a first name for each person; enter a last name only when it differs from the family name. Set **Classification** for each person (Member, Guest, etc.), and a **Grade** for each child if you track [school grades](/user-guide/school-grades).
 4. Add anything else you already know: groups, properties and notes. You only see the ones your permissions let you change.
-5. Review the household and its members, then create the family. The new family record opens, so you can check it straight away.
+5. Review the household and its members, then create the family. Dates, such as a wedding date or a date custom field, show in the **Date Picker Format** your church has set and in the church language, including abbreviated or full month and weekday names (for example, `25 September 2026` in English). The family is saved with the same dates whichever format you display. The new family record opens, so you can check it straight away.
 
 To change anything the flow did not ask about, open the family and use the full editor from its page. Adding a family takes the **Add Records** permission; changing an existing family takes **Edit Records**.
 
