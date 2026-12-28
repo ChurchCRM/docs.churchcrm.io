@@ -78,6 +78,20 @@ Past and inactive events are grouped into collapsible **month sections** below t
 - Your expanded/collapsed state is remembered per browser — refreshing the page keeps the same sections open.
 - If a month contains *only* past events (no upcoming events fall in that month), its section expands automatically so the events are visible without an extra click.
 
+### Deleting several events at once
+
+You need the Add Events permission. Without it, the checkboxes and **Delete Selected** do not appear.
+
+1. Open **Events → Events Dashboard**. Narrow the list with the **Type**, **Month** and **Year** filters if that helps.
+2. Tick the box beside each event you want to remove. **Select All** ticks every event on the page, including undated events and past months. The count of selected events shows next to it.
+3. Click **Delete Selected**.
+4. ChurchCRM lists the events and how many attendance records each one has. The window asks **Delete N events?** and says how many attendance records will go with them.
+5. Click **Delete** to confirm. Deleting events also deletes their attendance records, and you cannot undo it.
+
+Up to 500 events can be deleted in one go.
+
+**When an event is refused.** ChurchCRM will not delete an event while people are still checked in to it, or while a kiosk is assigned to it. If any selected event is refused, the window reads **These events cannot be deleted**, names the reason beside each one, and deletes nothing, not even the events that were fine. Check the people out, or unassign the event from its kiosk (see [Kiosk Devices](/user-guide/kiosk-devices)). Or untick the refused events. Then click **Delete Selected** again.
+
 ---
 
 ## Step-by-step: Recording Attendance
@@ -272,7 +286,11 @@ Two settings under **Admin → Settings → Calendar** decide what a month view 
 - **Month View Shows Only Its Month**: the screen shows only the chosen month, with no days spilling in from the months before and after.
 - **Printed Calendar Shows Only Its Month**: the printed sheet does the same. It is separate from the screen setting, so the screen and the paper can differ.
 
-For a printed copy, open **Calendar → Print**, choose the calendars and the month, look at the preview, and print. **Previous** and **Next** move between months in the print view. That staff print view is one way to print; you can also use your browser's own **Print** command on the staff, public and Member Portal month views, and the printed setting above decides what comes out. Either way, let the calendar finish loading before you print: the page says when it is ready, and the screen comes back as it was after printing.
+For a printed copy, open **Calendar → Print**, choose the calendars and the month, look at the preview, and print. **Previous** and **Next** move between months in the print view, and the layout and calendars you chose stay selected as you move.
+
+The print view has a **Grid** and a **List** switch above the preview. Grid is the default: the month as a calendar of day boxes. List shows only the days that have events, in date order, with the time and title of each event on its own line, which reads better in a busy month where titles wrap in narrow day boxes. The list prints as black text on white, without links. The switch is for the screen only and does not appear on paper.
+
+That staff print view is one way to print; you can also use your browser's own **Print** command on the staff, public and Member Portal month views, and the printed setting above decides what comes out. Either way, let the calendar finish loading before you print: the page says when it is ready, and the screen comes back as it was after printing.
 
 ## Volunteer Ministry and the Volunteers card
 

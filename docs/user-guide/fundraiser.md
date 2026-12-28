@@ -57,6 +57,8 @@ Fundraisers marked **Closed**, or whose End Date has passed, move to a collapsib
 
 From the fundraiser's menu on the list, choose **Delete**. If donated items are still attached to the fundraiser, ChurchCRM refuses and an alert says the fundraiser cannot be deleted while donated items remain on it. Buyer numbers block deletion in the same way: while buyer numbers remain on the fundraiser, it cannot be deleted. Review those items first: remove them, or give them to another fundraiser, and remove the buyer numbers, and then delete the fundraiser.
 
+A fund that a fundraiser uses cannot be deleted from Finance either. Change the fundraiser's **Associated Fund** first.
+
 ---
 
 ## How is a fundraiser created?
@@ -74,7 +76,7 @@ Select **Fundraiser → Create New Fundraiser**. Fill in the fields and press **
 | **Type** | Auction, Silent Auction, Live Auction, Raffle, Gala, or Mixed |
 | **Status** | Planning, Active, or Closed |
 | **Goal Amount** | Fundraising target; displayed as a progress bar on the dashboard |
-| **Associated Fund** | Links the fundraiser to a Finance fund for reporting |
+| **Associated Fund** | Optional. Links the fundraiser to a Finance fund for reporting. Leave it unassigned if the fundraiser has no fund |
 
 ---
 
@@ -98,16 +100,20 @@ Once the fundraiser is saved, press **Add Donated Item** from either the edit or
 |-------|-------------|
 | **Item** | Identifier used for sorting |
 | **Multiple items: Sell to everyone** | Enable to allow multiple copies to be sold; buyers are charged per quantity |
-| **Donor** | A [person](/user-guide/persons) in the database |
+| **Donor** | Optional. A [person](/user-guide/persons) in the database. Leave it unassigned for an anonymous donation |
 | **Title** | Short description |
 | **Estimated Price** | Reference value for the item |
 | **Material Value** | Donation value excluding labor |
 | **Minimum Price** | Lowest acceptable price, for reference |
 | **Description** | Longer description for catalog and bid sheet |
-| **Buyer** | Filled in once a purchase is finalized |
+| **Buyer** | Optional. Filled in once a purchase is finalized. Choose a person who has a buyer number in this fundraiser |
 | **Final Price** | Price paid; applies to all _Sell to everyone_ copies |
 
 To remove a donated item or a paddle number, use its **Delete** button. A dialog asks you to confirm. Choose **Yes** to delete; **No**, **Escape**, or closing the dialog keeps it.
+
+ChurchCRM keeps fundraiser history safe. A multiple-purchase item that a buyer has bought cannot be deleted. A buyer number cannot be deleted while it holds the buyer's last record of a multiple purchase. In both cases ChurchCRM tells you which history is in the way.
+
+If you delete the buyer number of a single-purchase sale, the sale keeps its buyer and price. It shows as **Unassigned** so you can review it and choose the right buyer.
 
 ---
 
@@ -128,7 +134,7 @@ These restrictions are enforced in both the UI and at the route level — access
 
 ## Why and how are buyers registered?
 
-Buyers are registered so they can purchase multiple items and pay at the end. Open the fundraiser view and click **View Buyers**, then **Add Buyer**. Buyer numbers increment automatically (or type them to match a bidding paddle). The buyer must be a person in the database. **View Buyers** is a button on that view, not a Fundraiser menu item.
+Buyers are registered so they can purchase multiple items and pay at the end. Open the fundraiser view and click **View Buyers**, then **Add Buyer**. Buyer numbers increment automatically (or type them to match a bidding paddle). The buyer must be a person in the database. You can also reserve a buyer number without a person, and assign the person later. A person cannot be deleted while they are a donor or buyer on a fundraiser item, or hold a buyer number. Make them inactive instead. **View Buyers** is a button on that view, not a Fundraiser menu item.
 
 ---
 
@@ -149,6 +155,8 @@ On the fundraiser editor, press **Batch Winner Entry**. Select Item and Winner, 
 On the fundraiser view, click **View Buyers** and open the buyer. Enter quantities for each _Sell to Everyone_ item on their page.
 
 A multiple-purchase item counts toward the fundraiser's **Raised** total and its goal progress at quantity times the unit price, and the fundraiser overview shows the quantity, the unit price and its **Sold** status. A multiple purchase counts for as long as its buyer holds a number in that fundraiser.
+
+Recorded purchases stay with the original buyer. If they bought a **Sell to everyone** item and this is their only buyer number in the fundraiser, assign a new number to the other person. When you can reassign a number, save the new buyer first (ChurchCRM says **Save the buyer number before entering purchases.**), then enter that buyer's own quantities. If someone else changed the quantities while you had the page open, ChurchCRM says the form expired. Reload the buyer and enter them again.
 
 ---
 
