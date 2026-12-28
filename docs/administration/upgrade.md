@@ -291,6 +291,12 @@ You do not have to convert by hand before you upgrade — the upgrade does it fo
 
 ---
 
+## Directory listing choices arrive in 7.9.1
+
+After the upgrade, everyone stays listed with every detail shown until someone changes it, so no directory changes on its own. From then on staff (**Actions → Directory Listing** on the person page) and members (**Profile → Church directory** in the Member Portal) can leave the directories or hide single details, and every directory follows. See [Persons → Directory Listing](/user-guide/persons#directory-listing).
+
+---
+
 ## The family email field was removed in 7.9.0
 
 ChurchCRM 7.9.0 removes the family email field for good. A family has no email of its own: every email address belongs to a person, and members sign in with their own address. See [Email belongs to people](./member-sign-in.md#email-belongs-to-people).
