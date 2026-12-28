@@ -21,7 +21,7 @@ There is no **Properties** menu.
 | Assign, edit the value of, or remove a property on a group | Users with **Manage Groups and Roles** |
 | Define properties and property types | Administrators only |
 
-A user who cannot assign a property does not see the **Assign** control on the **Properties** card. See [Users](/administration/users#what-are-the-different-rights-available).
+A user who cannot assign a property does not see the **Assign** control on the **Properties** card. See [Roles: who can do what](/administration/users#roles-who-can-do-what), and [the old permission switches](/administration/users#what-are-the-old-permission-switches) for a church that has not yet moved to roles only.
 
 ## How do I know what properties have been assigned?
 

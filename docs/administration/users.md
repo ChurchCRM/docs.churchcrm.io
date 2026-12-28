@@ -15,13 +15,56 @@ Members don't need a user account. They sign in to the Member Portal with their 
 
 1. Open **Admin → System Users** and click **Add User** (`/admin/system/users/new`).
 2. A list of people who do not yet have a login appears. Select the person. You can also pre-select a person by appending `?personId=N` to the URL.
-3. Under **Access level**, choose **Administrator**, or **Custom** and switch on the rights below. Click **Save**. A Custom account with every right off is a read-only staff account.
+3. Choose the person's [roles](#roles-who-can-do-what) and click **Save**. New staff accounts use roles in every church.
 
 The new user signs in at `/admin/`. The button in the welcome email opens the same sign-in form with their username filled in.
 
 ![The staff sign-in page](https://cdn.churchcrm.io/screenshots/en/desktop/staff-sign-in.png)
 
-## What are the different rights available?
+## Roles: who can do what
+
+Access comes from **roles**. A role is a job, such as Pastor or Finance Manager, and one person can hold several. Someone with several roles gets everything each of them allows. With no role, a login can still view people and families and change nothing. **Admin → Users & Roles** is where you give roles, build your own and choose the Owner.
+
+**Give someone access**
+
+1. Open **Users & Roles → Add User** and pick the person.
+2. Tick every role they play. The side panel shows what those roles allow.
+3. Save. The access starts at once, and the person is emailed that their roles changed.
+
+Nobody can change their own roles. Another administrator does it.
+
+**The built-in roles**
+
+| Role | For |
+|------|-----|
+| **Church Administrator** | The person who runs ChurchCRM: users, roles, settings, people, groups, events and ministries. Not giving, fundraisers or notes. |
+| **Office Staff** | The church office: people, families, groups, Sunday School, events, places and email. Cannot delete people or see giving or notes. |
+| **Pastor** | Everything Office Staff can do, plus reading and writing notes. Private notes stay with whoever wrote them. |
+| **Finance Manager** | The treasurer or bookkeeper: deposits, pledges, finance reports, fundraisers and finance settings. Cannot see notes. |
+| **Ministry Coordinator** | The ministries they coordinate, and no others. |
+
+Disable a built-in role you don't use, or copy one to start a role of your own. Under **Custom roles**, build a role from access areas, then edit it later to change what everyone who holds it can do. A disabled role gives nothing until you enable it again.
+
+**The Owner** is the one login that can do everything, including giving and every note. Other administrators cannot change or remove the Owner. Only the Owner can choose a new Owner or reset the database. The person who installs ChurchCRM is the Owner, and a church with one user gets an Owner automatically. If the Owner can no longer sign in, any administrator can choose a new one. Every administrator and the church email address are told when the Owner changes.
+
+### Churches that upgraded from permission switches
+
+After an upgrade to 7.10.0, everyone keeps the access they had. The old switches still work alongside roles, and an upgraded administrator appears as **Legacy Administrator**, which holds everything they could do before. A new church uses roles only.
+
+An administrator sees a notice listing who still has old permissions.
+
+1. Open **Move to roles**. Each person is listed with their old permissions, the closest roles, and what they would gain or lose.
+2. Tick the people whose suggestion you agree with, or choose other roles for someone. Nothing is ticked for you.
+3. Confirm. Their old permissions are turned off and cannot be turned back on.
+
+Saving a user who still has old permissions does the same, after a confirmation.
+
+When nobody has old permissions left, **Users & Roles** offers **Use only roles**. The Permission Model setting then reads **Roles Only** instead of **Roles and Legacy Permissions**. **Use only roles is permanent**: old permissions stop working for everyone and you cannot go back. ChurchCRM refuses it unless you are signed in as the Owner or with an administrator role, and it lists any login that would lose access so you can give them roles first.
+
+## What are the old permission switches?
+
+These apply to a church that has not yet moved to roles only.
+
 
 - **Add Records** — create new records.
 - **Edit Records** — modify existing records. It also covers assigning [properties](/user-guide/properties) to people and families, the **Why Came** editor on a person, and **Verify People** (the verify report and the email to families). It is also the permission required to approve entries on [Self Registrations](/user-guide/self-registrations).
