@@ -36,7 +36,7 @@ If you cannot wait for the next release, you can clear the stop yourself. This n
 
 ### Step 1: Find the records the check stopped on
 
-Open the app log (see [Logging & Diagnostics](/administration/logging-and-diagnostics)). Look for lines that begin **Fundraiser foreign keys: restore the missing parent or verify the correct reference before retrying**. Each line names the table, the record's ID, and the ID of the record that is missing.
+Open the app log (see [Logging & Diagnostics](/administration/logging-and-diagnostics)). Look for lines that begin **Fundraiser foreign keys: restore the missing parent or verify the correct reference before retrying**. Each line names the table, the record's ID, and the ID of the record that is missing. The upgrade also logs how many references of each kind were unassigned (`0`) or missing, so you can see how much needs attention before you start. A past sale whose buyer number no longer exists is listed for review and is not changed.
 
 ### Step 2: Repair each named record
 
