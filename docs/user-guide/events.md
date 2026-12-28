@@ -257,13 +257,21 @@ Those links do nothing for outside apps until an administrator turns on **Enable
 
 **Calendar Embed Origins** (also under **Calendar Settings**) lists which websites may place the public calendar in a frame. The default `*` allows any site.
 
-An administrator also chooses how much of the calendar the shared feed carries, under **Admin → Settings → Calendar**:
+An administrator chooses how much of the calendar the shared feed carries, under **Admin → Settings → Public Calendar**:
 
-- **How far back** the feed reaches: 1 month back to start with.
-- **How far ahead** it reaches: 12 months ahead to start with.
-- **How many events** it carries at most: 1,000 to start with.
+| Setting | Accepts | Starts at | 0 means |
+|---|---|---|---|
+| **Months Back** | Whole numbers, 0 to 120 | 1 | No start date: the feed reaches back to the oldest event |
+| **Months Ahead** | Whole numbers, 0 to 120 | 12 | No end date: the feed reaches forward to the latest event |
+| **Max Events** | Whole numbers, 0 to 10,000 | 1,000 | No limit on how many events the feed carries |
 
-Setting one of them to 0 removes that bound. These settings shape the feed when a calendar app does not ask for a particular range; a request that carries its own start and end dates is answered for those dates.
+ChurchCRM does not save a fraction, a negative number, or a number above the range.
+
+These settings apply to public JSON and ICS feed requests that leave out start, end, and max. A calendar app that sends its own start and end dates is answered for those dates, and one that sends max gets that many events.
+
+:::tip
+A feed with every setting at 0 can be very large on a church with years of events. Keep a limit unless an outside app needs the full history.
+:::
 
 ### Printing the calendar
 
