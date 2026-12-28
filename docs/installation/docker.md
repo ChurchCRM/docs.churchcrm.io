@@ -513,9 +513,11 @@ that has no PDF, the restore refuses and changes nothing. The safety folder
 `backups/pre-restore-<time>` then holds `receipt-register-conflicts.txt`,
 listing the year, serial and live state of each entry the backup would lose.
 Pick a backup that contains those entries and run `./restore.sh` again. A
-receipt PDF in the archive that the backup's register does not list does not
-refuse the restore; it closes receipt issuing for that year until you
-reconcile it in the receipt register.
+receipt PDF in the live archive that the backup's register does not list does
+not refuse the restore; it closes receipt issuing for that year until you
+reconcile it in the receipt register. A PDF that only the backup holds is
+added without this check, so compare it with the register before you issue
+receipts for that year.
 
 **Then the live data is saved before anything is replaced.** The script
 stops the web service so nothing can change during the restore, saves the
