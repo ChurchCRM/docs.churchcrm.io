@@ -156,7 +156,7 @@ On the fundraiser view, click **View Buyers** and open the buyer. Enter quantiti
 
 A multiple-purchase item counts toward the fundraiser's **Raised** total and its goal progress at quantity times the unit price, and the fundraiser overview shows the quantity, the unit price and its **Sold** status. A multiple purchase counts for as long as its buyer holds a number in that fundraiser.
 
-When you move a buyer number to a different person, the quantities already recorded go with it. To change the person and the quantities, save the new person first (ChurchCRM says **Save the buyer number before entering purchases.**), then edit the quantities. If someone else changed the quantities while you had the page open, ChurchCRM says the form expired. Reload the buyer and enter them again.
+Recorded purchases stay with the original buyer. If they bought a **Sell to everyone** item and this is their only buyer number in the fundraiser, assign a new number to the other person. When you can reassign a number, save the new buyer first (ChurchCRM says **Save the buyer number before entering purchases.**), then enter that buyer's own quantities. If someone else changed the quantities while you had the page open, ChurchCRM says the form expired. Reload the buyer and enter them again.
 
 ---
 
