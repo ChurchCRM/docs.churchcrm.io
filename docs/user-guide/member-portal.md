@@ -105,11 +105,12 @@ An adult of the household can also press **Add a family member**. It opens a sho
 
 Statements for the year sit on the same tab:
 
-- Adults of the household can always download the household statement — the year-end PDF of the family's gifts for that year.
+- Household adults (head and spouse) get the household statement — the year-end PDF of the family's gifts for that year.
 - When the **Pledges** tab is on (see below), anyone with gifts of their own in that year can also download their own statement, labelled **My gifts** or **Download statement**. Where the church's statement settings give them no statement of their own, the download is a giving summary marked *not a tax statement*.
+- Other members get a statement of the gifts entered under their own name. A year with no such gifts gives an empty statement.
 - A year with no gifts says **No contributions**.
 
-While **Show giving** is off there are no tabs: the page is the year picker and the household statement, and other family members see *"Contribution statements are issued to the adults of a household. Please contact the church office if you need one."*
+While **Show giving** is off there are no tabs: the page is the year picker and the household statement, and other family members are sent to the **Giving** page, which explains that statements go to the household adults: *"Contribution statements are issued to the adults of a household. Please contact the church office if you need one."*
 
 ### Pledges
 
