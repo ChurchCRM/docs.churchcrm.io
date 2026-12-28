@@ -386,6 +386,22 @@ A giver who has died and has no family still gets a statement in the batch, addr
 
 The year-end page has the **Saved Presets** panel the other report pages have (see [Saved report presets](./reports-and-queries.md#saved-report-presets)). A year-end preset holds the statement year. Pick the year, type a name under **Preset Name** and choose **Save Preset**. Later, choose the preset under **Preset** and choose **Load**: the year picker switches to the saved year, and **Show** runs it. To remove a preset, choose it, choose **Delete** and confirm.
 
+### One donor
+
+To run a statement for a single person, for example someone who asks for a copy or whose gifts moved between families:
+
+1. Open **Finance → Financial Reports → Giving Statements**.
+2. Set **Report Start Date** and **Report End Date** for the period you need.
+3. Under **Filter by Donor**, choose the person. The list is sorted by last name; **All donors** is the normal run.
+4. Select **Preview**. The window shows the one statement, with its **Payments** and **Total**.
+5. Choose **Download PDF** or **Download CSV**.
+
+A donor-only statement lists every gift credited to that person in the period, including gifts credited while they belonged to an earlier household. It matches the individual statement the person sees in the [Member Portal](./member-portal.md). It is one statement for that person whatever **Statements go to** is set to.
+
+- **Family filters:** leave **Filter by Family** empty for a donor-only statement. If you also choose families, the report adds the chosen families' gifts to the donor's, and the letters follow your **Statements go to** setting instead of being one statement for the donor. To keep it to one donor, clear the family filter.
+- **Other filters:** the dates, **Filter by Fund**, **Classification** and **Minimum Total Amount** still apply. The minimum is compared with the donor's total for the period.
+- **Deceased donors:** people who have died are in the list, marked **— Deceased**, so you can still run a final year-end statement. The preview marks them **Deceased**, and the statement is addressed to the donor by name.
+
 ### What the letter says and looks like
 
 - The opening line, closing line, questions line and signer come from **Finance → Admin → Statement Settings**. That page also holds the **Charity on receipts** details (below) and **PDF Handling**. These settings are not on System Settings.

@@ -71,6 +71,10 @@ The printed class list includes each student's [custom fields](/user-guide/custo
 
 The class list and the photo book print birthdays in your church's language: the month names are written out in that language, and the dates follow your church's birthday date patterns. In a French church, a class list shows a stored birthday as, for example, *12 mai 1980* when the year is shown, and *12 mai* when no birth year is recorded; the photo book always uses the no-year form. The all-classes photo book also opens for a family with no home phone number: the phone line is simply left off that family's page.
 
+## Class List Export and Hide Age
+
+The **Class List Export** on the Sunday School dashboard downloads a CSV of every class. A person whose record has **Hide Age** turned on shows a blank **Birth Date** cell unless you hold the **Edit Records** permission. Staff with both **Manage Groups** and **Edit Records** get the full birth date.
+
 ## Birthdays on the class page
 
 The class page has a **Birthdays** card: the twelve months with a count for each, and the names and dates for the month you pick. A cake marker sits beside each student and teacher whose birthday falls in the next 7 days, so the class can plan a card or a song. Teachers appear in a compact two-column list on the same card.

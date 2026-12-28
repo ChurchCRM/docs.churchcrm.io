@@ -80,3 +80,9 @@ Now when viewing or editing any person's record:
 - **For people and families**, open the editor under **Admin → People** and change the name, special option, who can see the field, and Person-View side, then save. Use the field's row menu to move it up or down, or to delete it: reordering and deleting take effect immediately. If the type needs to be changed, it can only be done by creating a new field and deleting the undesired field.
 
 - **For groups**, you can change the name, description, and person view. Enabling the person view allows this property to be shown when viewing an individual in Person View. If the type needs to be changed, it can only be done by creating a new field and deleting the undesired field. If you wish to change the order in which the fields are displayed, use the up and down arrows to the left to move its location. To delete a field, click the _"X"_ on the left side.
+
+## What if a custom field is flagged as damaged?
+
+A custom field saved by an older version of ChurchCRM can sometimes be stored in a format the current version can't read. The **Person Custom Fields** and **Family Custom Fields** pages flag that field in red under its name.
+
+The person and family editors still open normally. They show a warning that a custom field could not be loaded, and they leave that field out until it is repaired. The values already saved for the field are kept, so nothing is lost.
