@@ -14,10 +14,10 @@ ChurchCRM displays interactive maps and geocodes addresses (converting street ad
 
 ## No API key required
 
-Maps use **OpenStreetMap** tiles rendered via **Leaflet**. Addresses are geocoded with **Nominatim** (OpenStreetMap), a free, keyless service. Administrators can also turn on the free **US Census Bureau** geocoder for United States addresses that Nominatim cannot place — see [Geocoding services](#geocoding-services).
+Maps use **OpenStreetMap** tiles rendered via **Leaflet**. Addresses are geocoded with **Nominatim** (OpenStreetMap), a free, keyless service. Administrators can also choose the free **US Census Bureau** geocoder (United States) or **Postcodes.io** (United Kingdom), each backed up by Nominatim, or choose **None** to turn geocoding off — see [Geocoding services](#geocoding-services).
 
 :::tip Zero configuration
-There is nothing to set up. No Google Cloud account, no API key, no billing. Maps work out of the box on every new install and every upgrade.
+There is nothing to set up. No Google Cloud account, no API key, no billing. Maps and Nominatim geocoding work out of the box on every new install and every upgrade.
 :::
 
 ---
@@ -28,12 +28,12 @@ There is nothing to set up. No Google Cloud account, no API key, no billing. Map
 
 | Choice | What happens |
 |--------|--------------|
-| **None (geocoding off)** | ChurchCRM sends no address to a geocoding service. Coordinates already saved are kept. |
+| **None (geocoding off)** | ChurchCRM stops new lookups and sends no address to a geocoding service. Coordinates already saved are kept, and new or changed addresses get none until you choose a service. |
 | **Nominatim (worldwide)** | Nominatim looks up every address. |
 | **US Census (United States), Nominatim as backup** | US Census is asked first for United States addresses, then Nominatim. US Census stays off until you choose it. |
 | **Postcodes.io (United Kingdom), Nominatim as backup** | Postcodes.io is asked first for United Kingdom addresses, then Nominatim. |
 
-All three services are free and need no key. Nominatim needs the street spelled the way OpenStreetMap has it, and house-number coverage is thin outside well-mapped cities. US Census interpolates house numbers from TIGER street ranges, so it resolves most suburban and rural US addresses that Nominatim misses. Postcodes.io places a United Kingdom address at the center of its postcode rather than at the building.
+Every service listed is free and need no key. Nominatim needs the street spelled the way OpenStreetMap has it, and house-number coverage is thin outside well-mapped cities. US Census interpolates house numbers from TIGER street ranges, so it resolves most suburban and rural US addresses that Nominatim misses. Postcodes.io places a United Kingdom address at the center of its postcode rather than at the building.
 
 - US Census is offered when the church's country is the United States or is blank, and Postcodes.io when it is the United Kingdom or is blank. A choice that is already saved stays in the list wherever the church is.
 - A country-specific service is skipped for an address outside its country, and Nominatim is asked instead. To decide the country, ChurchCRM uses the record's own country, then the **Default Country** in People Settings, then the church's country.
@@ -130,7 +130,7 @@ If your installation does frequent bulk imports that save many family addresses 
 | Symptom | Cause | Solution |
 |---------|-------|----------|
 | Map tiles don't load | Server or client can't reach `tile.openstreetmap.org` | Check outbound HTTPS from your server and from the user's browser |
-| Address saves but no coordinates appear | `nominatim.openstreetmap.org` or `geocoding.geo.census.gov` is unreachable from your server | Check your server's outbound HTTPS and DNS |
+| Address saves but no coordinates appear | Geocoding service is set to **None**, or `nominatim.openstreetmap.org` or `geocoding.geo.census.gov` is unreachable from your server | Choose a service in Map Settings, or check your server's outbound HTTPS and DNS |
 | Many US suburban or rural addresses stay unresolved | Only Nominatim is picked under Geocoding services | Pick **US Census** in People Settings → Map Settings, then run **Update All Coordinates** again |
 | Map shows but centers on the wrong place | Church location not set | Open **Admin → Church Information**, save a valid address |
 | No address suggestions appear | **Suggest address corrections from geocoding** is off, the record already had coordinates, or the service matched the same address | Turn the setting on in Map Settings, then edit the address or run **Update All Coordinates** for records missing coordinates |
