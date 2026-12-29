@@ -624,16 +624,20 @@ failing statement. That line can still quote a value from a record, so read
 it before you share it.
 
 To check for room for a second copy, compare the size of the database
-with the free space on the disk that holds your Docker data:
+with the free space on the filesystem that holds the database files. Run
+both commands in the database container, so the reading is right even when
+the database is stored on a different filesystem from your Docker data:
 
 ```bash
 docker compose exec db du -sh /var/lib/mysql
-df -h /var/lib/docker
+docker compose exec db df -h /var/lib/mysql
 ```
 
-The free space should be at least the size of the database, with some to
-spare. Your Docker data may live elsewhere; `docker info` lists it as
-`Docker Root Dir`. If the script restarted a stopped database for you,
+The trial load writes the restored database, including its indexes, into a
+scratch database next to the current one, so the free space should be at
+least the size of the restored database, with some to spare. The current
+database size is only a rough estimate of that, and only when the backup is
+about the same size. If the script restarted a stopped database for you,
 check that the site answers before you retry.
 
 **A destination with no database is fine.** On a new volume, or after
