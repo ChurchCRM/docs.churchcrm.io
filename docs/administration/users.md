@@ -47,6 +47,8 @@ Disable a built-in role you don't use, or copy one to start a role of your own. 
 
 **The Owner** is the one login that can do everything, including giving and every note. Other administrators cannot change or remove the Owner. Only the Owner can choose a new Owner or reset the database. The person who installs ChurchCRM is the Owner, and a church with one user gets an Owner automatically. If the Owner can no longer sign in, any administrator can choose a new one. Every administrator and the church email address are told when the Owner changes.
 
+**Account security alerts.** ChurchCRM emails the Owner after the Owner's password is changed, after a password reset is completed with the reset link, and after two-factor authentication is turned on, replaced or turned off. The alert goes to the email address on the Owner's account, and only when [outgoing email is configured](./email-setup.md). If the Owner's account has no email address, no alert is sent. The alert contains no password, reset link or two-factor setup key. Starting two-factor setup without finishing it sends no alert.
+
 ### Churches that upgraded from permission switches
 
 After an upgrade to 7.10.0, everyone keeps the access they had. The old switches still work alongside roles, and an upgraded administrator appears as **Legacy Administrator**, which holds everything they could do before. A new church uses roles only.
