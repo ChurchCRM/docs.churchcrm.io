@@ -42,6 +42,7 @@ What those values usually are depends on the hosting:
 | A site shows **PHP Version Not Supported** before setup or sign-in | [The PHP version is not supported](#the-php-version-is-not-supported) |
 | "Database out of support" banner after signing in | [Database out of support](#database-out-of-support) |
 | An upgrade or install step fails with a database permission error | [Permissions the database user needs](#permissions-the-database-user-needs) |
+| **Installation in progress** stays on screen | [Installation in progress](#installation-in-progress) |
 
 ## The database host cannot be reached
 
@@ -164,6 +165,17 @@ The setup wizard stops when the database server is older than **MySQL 8.0** or *
 ## A first install needs an empty database
 
 The wizard checks that the database you choose is empty before installing into it. If the database already holds tables, choose a new, empty database for the first install. If the tables are an existing ChurchCRM install whose `Include/Config.php` was lost, do not install over it: the wizard can reconnect to that database instead, without deleting its data — see [Configuration Error](#configuration-error).
+
+## Installation in progress
+
+**Installation in progress** means the database has ChurchCRM tables, but setup has not finished recording the install. The page says "This takes a moment. This page will continue on its own." and reloads every 5 seconds.
+
+If the same browser has been waiting for 60 seconds, the page adds: "Still waiting? Ask your host to check the ChurchCRM log and the database permissions." Then:
+
+- Ask your host to look in the ChurchCRM log for the error that stopped setup. [Logging & Diagnostics](/administration/logging-and-diagnostics) explains where the log is and what to copy.
+- Ask your host to check that the database user has the rights in [Permissions the database user needs](#permissions-the-database-user-needs).
+
+Once setup finishes, the next reload leaves this page and opens the sign-in form.
 
 ## Permissions the database user needs
 
