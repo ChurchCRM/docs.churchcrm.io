@@ -17,9 +17,10 @@ the volume yourself. The in-app updater refuses to run in this container.
 
 Use a ChurchCRM checkout at tag `7.9.3` or a later published release that includes
 the compiled-release quick start. Run these commands from the checkout root in
-a Bash shell. Set `PROJECT` to the name you used when starting the stack and
-use the same database passwords as the quick start. If any command fails,
-stop and resolve the error before moving to the next step.
+a Bash shell. Enter the Compose project name you used when starting the stack
+(`churchcrm-frankenphp` in the quick start). Export the same
+`MYSQL_ROOT_PASSWORD` and `MYSQL_PASSWORD` you used to start it. If any command
+fails, stop and resolve the error before moving to the next step.
 
 These steps cover the reference application's named volume. If your setup also
 stores files elsewhere, such as a Canadian receipt archive, confirm that those
@@ -27,7 +28,8 @@ files are backed up and on persistent storage before recreating the container.
 
 ```bash
 set -e
-PROJECT=churchcrm-frankenphp
+read -r -p 'Compose project name: ' PROJECT
+: "${PROJECT:?Enter the existing Compose project name}"
 COMPOSE=(docker compose -p "$PROJECT" -f docker/examples/docker-compose.frankenphp.yaml)
 VOLUME="${PROJECT}_churchcrm-www"
 docker volume inspect "$VOLUME" >/dev/null
@@ -35,6 +37,7 @@ docker volume inspect "$VOLUME" >/dev/null
 
 ## 1. Back up
 
+Record the current ChurchCRM version with your backups so you can return to it.
 Stop the web service before backing up the database and application volume so
 the two backups capture the same state. Leave the database running.
 
@@ -59,12 +62,13 @@ The volume copy holds `Include/Config.php` (database connection and settings),
 
 ## 2. Build the new release
 
-Download the release you are upgrading to and rebuild the image. These are the
-same commands as the quick start, with a new, empty folder for the release.
+Enter the published release tag you are upgrading to and rebuild the image.
 
 ```bash
+read -r -p 'Release tag: ' RELEASE_TAG
+: "${RELEASE_TAG:?Enter a published ChurchCRM release tag}"
 rm -rf temp/docker-reference
-gh release download --repo ChurchCRM/CRM --pattern 'ChurchCRM-*.zip' --clobber --output temp/reference-release.zip
+gh release download "$RELEASE_TAG" --repo ChurchCRM/CRM --pattern 'ChurchCRM-*.zip' --clobber --output temp/reference-release.zip
 node docker/prepare-release-context.js temp/reference-release.zip temp/docker-reference
 "${COMPOSE[@]}" build churchcrm
 ```
@@ -127,21 +131,24 @@ Roll back by restoring both backups from step 1 into **empty** targets, with the
 release the backup was taken on. Restore both from the same backup. Files and
 tables left over from the upgrade can interfere with the restored release.
 
-Docker fills a new, empty named volume from the image the first time a container
-is created with it. So create and fill the volume yourself, before the web
-service exists. This removes the upgraded database and application volume. Run
-it only after you have confirmed both backup files are good and stored off this
-server.
+Use the same Compose project, database passwords, and port as in the upgrade.
+If you opened a new shell, rerun the setup block at the top of this page with
+those settings. Run step 2 again and enter the release tag you recorded in
+step 1. After that build succeeds, continue here.
+
+The commands below remove the upgraded database and application volume,
+including changes made since the backup. Confirm that both backup files are
+good and stored off this server before continuing. Fill the volume before
+starting the web service so Docker uses the restored files.
 
 ```bash
 set -e
-PROJECT=churchcrm-frankenphp
-COMPOSE=(docker compose -p "$PROJECT" -f docker/examples/docker-compose.frankenphp.yaml)
-VOLUME="${PROJECT}_churchcrm-www"
 BACKUP_DIR=/path/to/churchcrm-backup.XXXXXXXX   # the folder from step 1
 
-# Rebuild the image for the release you are returning to: repeat step 2 with
-# that release's zip, but do not run step 3.
+: "${PROJECT:?Run the setup block first}"
+test -r "$BACKUP_DIR/churchcrm.sql"
+test -s "$BACKUP_DIR/churchcrm.sql"
+tar tzf "$BACKUP_DIR/churchcrm-www.tar.gz" ./Include/Config.php >/dev/null
 
 "${COMPOSE[@]}" down -v
 
