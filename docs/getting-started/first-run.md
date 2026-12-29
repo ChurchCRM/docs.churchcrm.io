@@ -158,7 +158,7 @@ Open **Communication** → **Email**, then click **Email Settings**.
 
 ### Backups
 
-Backups are not kept in `churchcrm/SQL`. On the **Admin Dashboard**, open **System Info** and click **Backup**. The archive is temporary and is deleted after you download it. See [Backup & Restore](/administration/backup-restore).
+Backups are not kept in `churchcrm/SQL`. On the **Admin Dashboard**, under **Database**, click **Back Up Database**. The archive is temporary and is deleted after you download it. See [Backup & Restore](/administration/backup-restore).
 
 ---
 

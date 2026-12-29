@@ -280,7 +280,7 @@ docker compose ps        # wait until db and web report healthy
 
 Then open `http://127.0.0.1:8080/`. There is no setup wizard on this stack:
 the container writes `Include/Config.php` from `.env` before it serves
-anything, the first request installs the schema (59 tables) and creates the
+anything, the first request installs the schema (87 tables) and creates the
 **Admin** account, and you land on the sign-in page.
 
 Sign in as **Admin** with the password you set as `CHURCHCRM_ADMIN_PASSWORD`
@@ -481,7 +481,7 @@ show what is inside a backup folder.
 ### Database
 
 The web image ships no `mariadb-dump`, so run it in the `db` container. The
-dump is consistent while the app stays live, because all 59 tables are InnoDB.
+dump is consistent while the app stays live, because all 87 tables are InnoDB.
 
 The password goes in a file the database container can read, not on the command line. The file is removed when the command finishes, including when it fails.
 
@@ -710,9 +710,27 @@ rolling back means restoring your backup and the previous image. `web` and
 `scheduler` use the same image, so both move together; the scheduler restarts
 on the new release with the rest of the stack.
 
-An upgrade from an older image to a newer one was not run before this page was
-written. Treat the first one cautiously and take a backup you have actually
-tried restoring.
+Image upgrades are tested. The Docker release checks run
+[`tests/docker/test-upgrade.js`](https://github.com/ChurchCRM/CRM/blob/master/tests/docker/test-upgrade.js),
+which upgrades a populated stack from one release image to the next and checks
+that the database migrated and the files survived. The 7.9.3 release check
+upgraded a populated 7.9.2 stack this way and kept its data, photos, logo and
+admin password. Still take a backup you have actually tried restoring before
+you upgrade.
+
+:::warning Compose files from 7.9.0 or 7.8.8
+
+`docker compose pull` never updates `compose.yaml`. The production
+`compose.yaml` shipped with 7.9.0 and 7.8.8 does not pass
+`CHURCHCRM_DB_HOST` or `CHURCHCRM_URL` to the container, so after
+`docker compose pull && docker compose up -d` the new container opens the
+unauthenticated setup wizard instead of your site. Your data and photos are
+still there. Before you pull, replace `compose.yaml` with the
+[7.9.1 or later production file](https://github.com/ChurchCRM/CRM/blob/master/docker/production/compose.yaml)
+and set `CHURCHCRM_URL` in `.env`. If the wizard already appears, see
+[If you ever see the setup wizard again](#if-you-ever-see-the-setup-wizard-again).
+
+:::
 
 ### The in-app updater — not recommended in Docker
 
@@ -749,7 +767,11 @@ stays closed.
 On this stack you should not. The wizard appears only when
 `Include/Config.php` is missing, which means an install whose configuration
 did not come from the environment: an older stack, or one started without
-`CHURCHCRM_DB_HOST`.
+`CHURCHCRM_DB_HOST`. This includes a stack installed from the 7.9.0 or 7.8.8
+production `compose.yaml`, which does not pass `CHURCHCRM_DB_HOST` or
+`CHURCHCRM_URL`: after an image upgrade it opens the wizard. Replace
+`compose.yaml` with the 7.9.1 or later file and set `CHURCHCRM_URL` in
+`.env` before you pull. See [Upgrading](#upgrading).
 
 Treat a return to the wizard as incident recovery, not a routine step. While
 the config file is missing, the wizard is unauthenticated — anyone who can

@@ -12,7 +12,7 @@ Windows, including XAMPP, is not a supported system. You may try it. See [Window
 
 If a PHP requirement is missing on a site that already has configuration, **ChurchCRM System Check** lists each requirement as **Passed** or **Failed** and stops the page you opened. A new installation still uses setup's **System Check** step and its **PHP Extensions** list. On a site that is already running, the **Admin Dashboard** also shows an **Unmet Prerequisites** warning, and its link opens the **Debug** page, which lists each prerequisite. Follow the [PHP requirements recovery checklist](/administration/troubleshooting#missing-php-requirements): enable every missing extension in the web server's PHP configuration, restart the web server, and reload the original page.
 
-Validation occurs in the [`getApplicationPrerequisites()` function](https://github.com/ChurchCRM/CRM/blob/master/src/ChurchCRM/Service/AppIntegrityService.php#L184).
+Validation occurs in the [`getApplicationPrerequisites()` function](https://github.com/ChurchCRM/CRM/blob/master/src/ChurchCRM/Service/AppIntegrityService.php#L210).
 
 ## Authoritative Requirements Table
 
@@ -46,28 +46,31 @@ For a complete list of tested versions and configurations, see the [GitHub Actio
 
 ### Required PHP Extensions
 
-**ChurchCRM System Check** uses these **Requirement** names. Setup's **PHP Extensions** list uses the same PHP checks, and the **Admin Dashboard** and **Debug** page report them on a running site, via [`getApplicationPrerequisites()`](https://github.com/ChurchCRM/CRM/blob/master/src/ChurchCRM/Service/AppIntegrityService.php#L184):
+**ChurchCRM System Check** uses these **Requirement** names. Setup's **PHP Extensions** list uses the same PHP checks, and the **Admin Dashboard** and **Debug** page report them on a running site, via [`getApplicationPrerequisites()`](https://github.com/ChurchCRM/CRM/blob/master/src/ChurchCRM/Service/AppIntegrityService.php#L210):
 
-- **PHP 8.4+**
-- **PCRE and UTF-8 Support**
-- **Multibyte Encoding**
-- **PHP Phar**
-- **PHP Session**
+- **PHP 8.4 or later**
+- **Text matching with UTF-8 (PCRE)**
+- **Multibyte text (mbstring)**
+- **PHP Phar (archive files)**
+- **PHP Session (sign-in state)**
 - **PHP XML**
-- **PHP iconv**
-- **PHP PDO MySQL**
-- **PHP BCMath**
-- **PHP Filter**
-- **PHP Zlib**
-- **GD Library for image manipulation**
-- **FileInfo Extension for image manipulation**
-- **cURL**
-- **locale gettext** — recommended, not required (see below)
-- **PHP ZipArchive**
+- **PHP iconv (text conversion)**
+- **PHP PDO MySQL (database access)**
+- **PHP Filter (input checking)**
+- **PHP Zlib (compression)**
+- **GD library (image handling)**
+- **FileInfo extension (image file types)**
+- **cURL** — a warning only, not required (see below)
+- **gettext (translations)** — a warning only, not required (see below)
+- **PHP ZipArchive (zip files)**
+
+**PHP BCMath** is not on this list. ChurchCRM's dependencies need it (`ext-bcmath` in `composer.json`), but **ChurchCRM System Check** does not check for it.
 
 **URL Rewriting (mod_rewrite / nginx / LiteSpeed)** is not on **ChurchCRM System Check**. Setup still checks it with the other prerequisites.
 
-**locale gettext** is recommended, not required: ChurchCRM still installs and runs without it — setup, the **Admin Dashboard** and the **Debug** page show a warning instead of stopping, and some text will stay in English until the gettext PHP extension is enabled.
+**gettext (translations)** is a warning only, not required: ChurchCRM still installs and runs without it — setup, the **Admin Dashboard** and the **Debug** page show a warning instead of stopping, and some text will stay in English until the gettext PHP extension is enabled.
+
+**cURL** is also a warning only: without it, ChurchCRM still runs, but cloud backups, plugin installs, Mailchimp and some upgrades will not work until your web host enables the cURL PHP extension.
 
 exif, soap, sodium, and intl are not required.
 
@@ -87,7 +90,7 @@ An unsupported example that encodes those rules is [`docker/examples/nginx/defau
 
 **MySQL @@mysql@@+ or MariaDB @@mariadb@@+**
 
-ChurchCRM supports **MySQL @@mysql@@ or higher** and **MariaDB @@mariadb@@ or higher**: the long-term-support releases that still receive security fixes. ChurchCRM also installs and upgrades on **MySQL 8.0 or higher** and **MariaDB 10.6 or higher**. Those versions are end of life and are not supported: the setup wizard warns that the database is out of support and might be unsafe, and after install every admin page shows that warning as a banner that cannot be dismissed, until the database is upgraded. Anything older than MySQL 8.0 or MariaDB 10.6 is too old — install and upgrade stop. The supported versions give you:
+ChurchCRM supports **MySQL @@mysql@@ or higher** and **MariaDB @@mariadb@@ or higher**: the long-term-support releases that still receive security fixes. ChurchCRM also installs and upgrades on **MySQL 8.0 or higher** and **MariaDB 10.6 or higher**. Those versions are end of life and are not supported: the setup wizard warns that the database is out of support and might be unsafe, and after install the warning appears for admins as a **Database out of support** notification. Each admin can dismiss it for their own account, and it clears for everyone once the database is upgraded. Anything older than MySQL 8.0 or MariaDB 10.6 is too old — install and upgrade stop. The supported versions give you:
 - Modern schema features and compatibility
 - UTF-8mb4 character set support
 - Improved performance and reliability
@@ -100,7 +103,7 @@ Database must support:
 
 ### File System Permissions
 
-These write permissions are validated during setup and at every page load via the [`getFilesystemPrerequisites()` function](https://github.com/ChurchCRM/CRM/blob/master/src/ChurchCRM/Service/AppIntegrityService.php#L216).
+These write permissions are validated during setup and at every page load via the [`getFilesystemPrerequisites()` function](https://github.com/ChurchCRM/CRM/blob/master/src/ChurchCRM/Service/AppIntegrityService.php#L336).
 
 #### Include/Config Directory
 **Path:** `Include/` directory (contains `Config.php`)  

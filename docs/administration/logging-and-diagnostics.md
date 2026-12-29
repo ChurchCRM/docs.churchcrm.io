@@ -70,7 +70,7 @@ You do not need ChurchCRM running to get its logs — they are plain files on th
 System administrators can view, filter, and manage logs directly from the ChurchCRM admin interface:
 
 1. Log in to ChurchCRM as an administrator
-2. Open the **Admin Dashboard**. Under **Advanced Operations**, **System Logs** has the button **View Logs**. System Logs is not in the Admin sidebar.
+2. Open the **Admin Dashboard**. Under **Troubleshooting**, **System Logs** has the button **View Logs**. System Logs is not in the Admin sidebar.
 3. On **System Logs**, click **Settings** and set **Log Level**. The only levels are **DEBUG**, **INFO**, **WARNING**, and **ERROR**.
 4. On the same page you can:
    - **View** any log file by clicking the eye icon - this opens a modal where you can filter by log level and view specific entries

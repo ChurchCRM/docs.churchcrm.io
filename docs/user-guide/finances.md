@@ -17,7 +17,7 @@ See [Pairing ChurchCRM with your online giving service](./online-giving.md) to r
 
 ## Fiscal years
 
-Finance views use the church's fiscal year, which may not match the calendar year. Set it under **Admin → System Settings → Financial Settings**. The setting is **iFYMonth**: the month that starts your organization's fiscal year. Giving statements are the one exception: their dates follow the **Statement year** setting instead — see [Giving Statements](#giving-statements).
+Finance views use the church's fiscal year, which may not match the calendar year. Set it under **Finance → Admin → Finance Settings → Deposits & Payments**. The setting is **First month of the fiscal year** (`iFYMonth`): the month that starts your organization's fiscal year. Giving statements are the one exception: their dates follow the **Statement year** setting instead — see [Giving Statements](#giving-statements).
 
 The same year shows up in a few places:
 
@@ -82,8 +82,8 @@ The Import Data page offers sample giving history and pledges files with made-up
 2. Fill in the deposit **Type** (Bank, Credit Card, or Bank Draft) and **Date** in the modal. The **Comment** comes last and is optional — add a note only if there is one. Then click **Add New Deposit**.
 3. The page redirects to the **Deposit Slip Editor** (breadcrumb: Finance → Deposits → Edit Deposit).
 4. Click **Add Payment** to add each donation — the new payment form opens pre-linked to this deposit. Fill in Method, Fund, Amount, and a Family record, then save. Repeat for every payment in the batch. The **Method** starts on the one that matches the slip's type — **Check** on a Bank slip, **Credit Card** on a card slip, **Bank Draft** on a draft — because the defaults come from the deposit slip you opened, not from the last slip you worked on.
-5. The payments table lists **Family**, **Check Number**, **Fund**, **Amount**, and **Method**.
-6. Click **Generate Report** to download a PDF bank deposit form.
+5. The payments table lists **Family**, **Check Number / Transfer Reference**, **Fund**, **Amount**, and **Method**.
+6. Click **Print Bank Slip** to download a PDF bank deposit form.
 7. When the deposit is ready to be finalised, toggle **Closed** and click **Save**. Closing a deposit keeps every payment on it, including on **Credit Card** and **Bank Draft** deposits — nothing is deleted when a deposit closes.
 
 See [Key Concepts](#key-concepts) below for pledge, payment, and deposit terms.
@@ -109,8 +109,8 @@ Every pledge needs a giver. Use **Given by** to find the person who made the ple
 ### Record a recurring commitment
 
 1. On a [family profile](./families.md), open **Finance → Add Pledge**, or open **Finance → Pledge Dashboard** and choose **New Pledge**.
-2. Check **Family** and **Fiscal Year** in the editor. Choose **Weekly**, **Monthly** or **Quarterly** under **Pledge Schedule**.
-3. Set **Amounts represent** to **Each installment**. Enter the **First installment date** and **Last installment on or before**. Both dates must be within the selected fiscal year. Enter a separate pledge for the next fiscal year.
+2. Check **Family** and **Fiscal Year** in the editor. Choose **Weekly**, **Monthly** or **Quarterly** under **Payment Schedule**.
+3. Set **Amounts entered are** to **Amount per installment**. Enter the **First installment** and **Last installment on or before**. Both dates must be within the selected fiscal year. Enter a separate pledge for the next fiscal year.
 4. Under **Fund Allocation**, choose the fund and enter the amount of each installment. Use **Add Fund** to split each installment between funds; the amounts you enter apply to every installment.
 5. Review the preview's installment count and **Total commitment** before saving. Correct any date or amount errors until the preview matches the family's promise.
 6. Click **Save**, then check the saved commitment on **Finance → Pledge Dashboard** with the same fiscal year selected.
@@ -119,10 +119,10 @@ Installments repeat from the first date through the last boundary, including dat
 
 ### Enter a total instead
 
-Choose **Total commitment** under **Amounts represent** when you already know the full amount promised. Enter that full amount in the fund allocation. A Monthly schedule alone does not multiply a total commitment. **Once** and **Other** schedules use total commitments.
+Choose **Total commitment** under **Amounts entered are** when you already know the full amount promised. Enter that full amount in the fund allocation. A Monthly schedule alone does not multiply a total commitment. **Once** and **Other** schedules use total commitments.
 
 :::caution Existing pledges
-Existing pledges keep their recorded totals, including those with a Monthly schedule. Opening and saving one does not multiply its amount. To correct a pledge that was entered as a single installment, explicitly choose **Each installment**, check the installment amount and dates, and review the new full commitment before saving.
+Existing pledges keep their recorded totals, including those with a Monthly schedule. Opening and saving one does not multiply its amount. To correct a pledge that was entered as a single installment, explicitly choose **Amount per installment**, check the installment amount and dates, and review the new full commitment before saving.
 :::
 
 When you reopen a pledge entered as installments, the editor retains its installment amount and period. Check the preview again after changing either.
@@ -169,13 +169,6 @@ Letters use the same full-period commitment and giving as the family summary. In
 
 A short message confirms **Deleted successfully**, or explains why the delete failed. Saving a pledge or payment shows the same kind of message.
 
-## How do I delete a pledge or payment?
-
-1. Open the pledge or payment and click **Delete**.
-2. A dialog asks whether to permanently delete the record. Choose **Yes** to delete it. **No**, **Escape**, or closing the dialog keeps the record.
-
-A short message confirms **Deleted successfully**, or explains why the delete failed. Saving a pledge or payment shows the same kind of message.
-
 ## How do I deposit donations?
 
 When a batch of cash and check donations is received, create a deposit slip in ChurchCRM so the donating families receive credit against their pledges and for tax purposes.
@@ -184,8 +177,8 @@ When a batch of cash and check donations is received, create a deposit slip in C
 
 1. **Create the deposit slip:** Go to **Finance** → **View All Deposits**, then click **New Deposit** (top-right of the results card). Choose type **Bank**, enter a comment and date, then click **Add New Deposit**.
 2. **Add payments:** On the Deposit Slip Editor, click **Add Payment** for each donation. Fill in the payment method (Cash, Check, etc.), fund, amount, and donor family, then save. Repeat until all donations are recorded.
-3. **Review the payments:** Each row shows **Family**, **Check Number**, **Fund**, **Amount**, and **Method**.
-4. **Print the deposit form:** Click **Generate Report** to download a PDF that can be printed on a standard bank deposit form.
+3. **Review the payments:** Each row shows **Family**, **Check Number / Transfer Reference**, **Fund**, **Amount**, and **Method**.
+4. **Print the deposit form:** Click **Print Bank Slip** to download a PDF that can be printed on a standard bank deposit form.
 5. **Finalise the deposit:** Toggle **Closed** and click **Save** once the batch is packaged for the bank.
 
 > **Tip:** See [Deposits](./deposit-search.md) for searching deposits and for the **CSV** and **OFX** buttons on the search page.
@@ -241,7 +234,7 @@ A finance CSV import whose payment method says bank transfer is imported as a ba
 
 ### Check numbers
 
-On a deposit payment the field is **Check #**. It is required by default: the label has a red asterisk, and a check payment will not save until the box is filled in. Turn that off with **Require check number on check payments** in the **Financial Settings** panel on the **Finance Dashboard** (the same setting is also listed under **Admin → System Settings → Financial Settings**). When it is off, **Check #** has no asterisk and may be left blank or set to `0` — both mean "no check number", and neither is checked for duplicates, so the same blank or `0` can be saved as often as needed.
+On a deposit payment the field is **Check #**. It is required by default: the label has a red asterisk, and a check payment will not save until the box is filled in. Turn that off with **Require check number on check payments** under **Finance → Admin → Finance Settings → Deposits & Payments**. When it is off, **Check #** has no asterisk and may be left blank or set to `0` — both mean "no check number", and neither is checked for duplicates, so the same blank or `0` can be saved as often as needed.
 
 Entering a payment by hand works as before, and the import's review does not change it. A real check number is still checked for duplicates: a number this family has already used is rejected: "Check number '…' for selected family already exists." With the control on, a check payment that has no number is rejected: "Must specify non-zero check number". A cash payment still cannot have a check number.
 
@@ -249,10 +242,9 @@ Entering a payment by hand works as before, and the import's review does not cha
 
 The layout for most QuickBooks deposit tickets should be nearly identical; however, differences in printers and deposit ticket providers may require you to adjust the position of various elements of the report.
 
-1. Go to **Admin → System Settings**.
-2. Open **Report Settings**.
-3. Edit **QuickBooks Deposit Ticket Settings** (`sQBDTSettings`).
-4. Adjust the values for your deposit ticket and printer.
+1. Go to **Finance → Admin → Finance Settings**.
+2. Open **QuickBooks Deposit Ticket Settings** (`sQBDTSettings`).
+3. Adjust the values for your deposit ticket and printer.
 
 ## Finding and managing deposits
 
@@ -272,9 +264,9 @@ See [Deposits](./deposit-search.md) for full details.
 
 **Finance → Dashboard** is the finance home page.
 
-**Current Deposit** shows the open deposit you are working in: deposit number, date, type, **Total Amount**, and **Edit Deposit**. If nothing is open, the card is **No Active Deposit** and offers **Create Deposit**.
+The open deposit card shows the deposit you are working in as **Open deposit** followed by its number, date and type, with the total below. Its buttons are **Add Payment** and **Review and Close Deposit**. If nothing is open, the card reads **No open deposit**. Either way, the card offers **Create Deposit**.
 
-**Recent Deposits** lists the five most recent deposits, whatever **Time Range** is picked at the top of the dashboard — the range does not filter this list. Columns are ID, Date, Type, Comment, Total, and Status (**Open** or **Closed**). **View All** opens the deposits search, where you can look up earlier periods.
+**Recent Deposits** lists the five most recent deposits, whatever **Time Range** is picked at the top of the dashboard — the range does not filter this list. Columns are ID, Date, Type, Comment, Total, and Status (**Open** or **Closed**). **View All Deposits** opens the deposits search, where you can look up earlier periods.
 
 **Donation Funds** lists the church's active donation funds. The **Year-End Giving** card is the way into year-end statements from the dashboard — see [Giving Statements](#giving-statements).
 
@@ -438,7 +430,7 @@ Canadian official receipts are unchanged by Payments to Confirm: a family with a
 ChurchCRM keeps a register of the official receipts it issues, and keeps the original PDF of each one exactly as issued. Before the first receipts for a year can be issued, two things must be in place:
 
 - Set the **Receipt archive folder** under **Reports → Admin → Report Settings**, in **Private Storage**. It must be a folder outside the ChurchCRM folder and outside the web server's document root, and ChurchCRM must be able to write to it. Originals are stored there and are only ever downloaded through ChurchCRM; they are never re-created.
-- The year must be reconciled. Open the receipt register and either use **Import Receipt** for each receipt issued before the register existed, or confirm there are none. An imported receipt can bring its original PDF with it; without one, the register says no original is kept.
+- The year must be reconciled. Open the receipt register and either use **Add to Register** for each receipt issued before the register existed, or confirm there are none. An imported receipt can bring its original PDF with it; without one, the register says no original is kept.
 
 On the **Giving Statements** page, **Preview Draft PDF** shows the receipts with a **DRAFT** heading, no receipt number and no signature, so they can be checked first. **Issue Receipts** then gives each family its receipt number and stores its original. A number is never reused: if issuing fails part-way, that number stays in the register as cancelled. The same gifts cannot be receipted twice while an active receipt covers them.
 
@@ -448,7 +440,7 @@ Under each family in the review, the **N gifts totaling $X** line opens the gift
 
 The attestation reads "Every gift listed for the included families is a monetary gift with no advantage." Tick it only after checking that every listed gift is money, with nothing given back. Gifts of property cannot be marked as non-cash yet, so if one of a family's listed gifts is not money, leave that family out of the receipt run.
 
-Corrections stay in the register. Open a receipt and choose **Cancel**, with a reason, to mark it **CANCELLED / ANNULÉ**, or **Replace**, with a reason, to cancel it and issue a new receipt, with a new number, that says it replaces the old one. Both originals are kept, and the register shows the chain. **Export** on the register downloads a zip with the register, its event log and the originals, for backup; **Restore** writes back originals that are missing, after checking each one matches its register entry.
+Corrections stay in the register. Open a receipt and choose **Cancel Receipt**, with a reason, to mark it **CANCELLED / ANNULÉ**, or **Replace Receipt**, with a reason, to cancel it and issue a new receipt, with a new number, that says it replaces the old one. Both originals are kept, and the register shows the chain. **Export Register and Originals** on the register downloads a zip with the register, its event log and the originals, for backup; **Restore Originals** writes back originals that are missing, after checking each one matches its register entry.
 
 If a donor loses their receipt, you can give them a copy of the original instead of a new receipt. Open the receipt in the register and, on its Detail page, choose **Download Copy**. ChurchCRM returns the stored original with every page stamped **COPY — not a second receipt / COPIE — pas un second reçu**, with a COPY/COPIE watermark across it, and the file name ends in `-Receipt-<serial>-COPY.pdf`, using the receipt's own serial number. The download is recorded in the receipt's **History** as “Copy downloaded.” The archived original and its serial number do not change.
 
@@ -458,9 +450,8 @@ The signature image is a picture of a signature, not a secure digital signature.
 
 ## Charity details for receipts
 
-**Finance → Admin → Statement Settings** holds everything printed about your charity, in one place, in its **Charity on receipts** section:
+**Finance → Admin → Statement Settings** holds everything printed about your charity, in one place, in its **Charity on receipts** section. The Tax ID printed on ordinary giving statements (for example, the EIN in the United States) is set in **Admin → Church Information**, not here.
 
-- **Tax ID on statements** — printed on ordinary giving statements; for example, the EIN in the United States.
 - **Charity Legal Name** — the name the charity is registered under, which can differ from the church name.
 - **Charity Registered Address** — leave blank to use the address on Church Information.
 - **Charity Registration Number** — printed on official receipts; leave blank to use the Tax ID on Church Information.

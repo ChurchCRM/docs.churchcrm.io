@@ -11,7 +11,7 @@ ChurchCRM has a built-in backup and restore tool that dumps your database (and o
 
 1. Log in as an administrator.
 2. Open the **Admin Dashboard**. Backup is not in the Admin sidebar.
-3. In **System Info**, click **Backup**. The page title is **Backup Database**.
+3. Under **Database**, click **Back Up Database**. The page title is **Backup Database**.
 4. Choose a backup type:
    - **Database Only** — database structure and data, compressed as a `.sql.gz` file
    - **Full Backup** — database plus your uploaded files (`.tar.gz`)
@@ -31,7 +31,7 @@ Take a fresh backup before every upgrade. The [Upgrade Wizard](/administration/u
 
 ## Restoring a backup
 
-1. On the **Admin Dashboard**, under **Advanced Operations**, click **Restore**. The page title is **Restore Database**.
+1. On the **Admin Dashboard**, under **Database**, click **Restore Database**. The page title is **Restore Database**.
 2. Drag your backup archive onto the upload area (or click to browse). Supported files are `.sql`, `.sql.gz`, and `.tar.gz`. If the file you pick is larger than the server's upload limit, a warning appears before you restore — the upload cannot go through until that limit is raised.
 3. Click **Restore Database**. The system replaces the current database with the contents of the backup. The old data is dropped only after the restored data checks out.
 
@@ -76,7 +76,7 @@ A restore needs a backup of the whole database. Before ChurchCRM drops the old c
 
 Nothing was lost, and staff can keep working. To fix it:
 
-1. Make a new backup that includes every table, as described in [Creating a backup](#creating-a-backup): on the **Admin Dashboard**, in **System Info**, click **Backup**. If the backup comes from phpMyAdmin or another tool, export the whole database, not selected tables.
+1. Make a new backup that includes every table, as described in [Creating a backup](#creating-a-backup): on the **Admin Dashboard**, under **Database**, click **Back Up Database**. If the backup comes from phpMyAdmin or another tool, export the whole database, not selected tables.
 2. Restore the new file as described in [Restoring a backup](#restoring-a-backup).
 
 Two kinds of missing table do not stop a restore:

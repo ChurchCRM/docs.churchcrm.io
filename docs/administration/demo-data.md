@@ -44,7 +44,7 @@ The sample is a working church, not a handful of test records: more than 300 fam
 
 ## If the import fails
 
-If you see **Import failed**, leave **Force Import** alone. The first attempt may already have added some records. Start over with a clean practice copy. An administrator can find the details under **Admin → Admin Dashboard → Advanced Operations → System Logs → View Logs**. See [Logging and Diagnostics](./logging-and-diagnostics.md).
+If you see **Import failed**, leave **Force Import** alone. The first attempt may already have added some records. Start over with a clean practice copy. An administrator can find the details under **Admin → Admin Dashboard → Troubleshooting → System Logs → View Logs**. See [Logging and Diagnostics](./logging-and-diagnostics.md).
 
 ## Start fresh
 
@@ -62,6 +62,6 @@ When you are ready to use ChurchCRM for your church, **Start Fresh** clears the 
 
 If **Start Fresh** is unavailable, an administrator can use **Reset Database** on the practice copy. It clears all records and settings, including any real records entered during practice. If you saved a backup before loading the demo and want those settings and records back, [restore that backup](./backup-restore.md) instead.
 
-1. Open **Admin → Admin Dashboard**. Under **Advanced Operations**, find **Reset Database** and click **Reset**.
+1. Open **Admin → Admin Dashboard**. Under **Database**, find **Reset Database** and click **Reset**.
 2. If you need a copy of the current data, choose **Generate & Download Backup**. Keep the backup outside the practice installation.
 3. Type `RESET`, click **Reset Database**, then click **Reset Database** again in **Final Confirmation**. The **Reset Complete** message shows the default administrator credentials. Use them to sign in and set up your church as in [Start fresh](#start-fresh).
