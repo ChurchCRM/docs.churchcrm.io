@@ -17,9 +17,10 @@ the volume yourself. The in-app updater refuses to run in this container.
 
 Use a ChurchCRM checkout at tag `7.9.3` or a later published release that includes
 the compiled-release quick start. Run these commands from the checkout root in
-a Bash shell. Set `PROJECT` to the name you used when starting the stack and
-use the same database passwords as the quick start. If any command fails,
-stop and resolve the error before moving to the next step.
+a Bash shell. Enter the Compose project name you used when starting the stack
+(`churchcrm-frankenphp` in the quick start). Export the same
+`MYSQL_ROOT_PASSWORD` and `MYSQL_PASSWORD` you used to start it. If any command
+fails, stop and resolve the error before moving to the next step.
 
 These steps cover the reference application's named volume. If your setup also
 stores files elsewhere, such as a Canadian receipt archive, confirm that those
@@ -27,7 +28,8 @@ files are backed up and on persistent storage before recreating the container.
 
 ```bash
 set -e
-PROJECT=churchcrm-frankenphp
+read -r -p 'Compose project name: ' PROJECT
+: "${PROJECT:?Enter the existing Compose project name}"
 COMPOSE=(docker compose -p "$PROJECT" -f docker/examples/docker-compose.frankenphp.yaml)
 VOLUME="${PROJECT}_churchcrm-www"
 docker volume inspect "$VOLUME" >/dev/null
@@ -35,6 +37,7 @@ docker volume inspect "$VOLUME" >/dev/null
 
 ## 1. Back up
 
+Record the current ChurchCRM version with your backups so you can return to it.
 Stop the web service before backing up the database and application volume so
 the two backups capture the same state. Leave the database running.
 
@@ -59,12 +62,13 @@ The volume copy holds `Include/Config.php` (database connection and settings),
 
 ## 2. Build the new release
 
-Download the release you are upgrading to and rebuild the image. These are the
-same commands as the quick start, with a new, empty folder for the release.
+Enter the published release tag you are upgrading to and rebuild the image.
 
 ```bash
+read -r -p 'Release tag: ' RELEASE_TAG
+: "${RELEASE_TAG:?Enter a published ChurchCRM release tag}"
 rm -rf temp/docker-reference
-gh release download --repo ChurchCRM/CRM --pattern 'ChurchCRM-*.zip' --clobber --output temp/reference-release.zip
+gh release download "$RELEASE_TAG" --repo ChurchCRM/CRM --pattern 'ChurchCRM-*.zip' --clobber --output temp/reference-release.zip
 node docker/prepare-release-context.js temp/reference-release.zip temp/docker-reference
 "${COMPOSE[@]}" build churchcrm
 ```
@@ -123,14 +127,63 @@ the volume.
 
 ## Rolling back
 
-Keep the web service stopped while restoring `churchcrm.sql` to an empty
-database and `churchcrm-www.tar.gz` to an empty application volume. Restore both
-from the same backup. Files and tables left over from the upgrade can interfere
-with the restored release.
+Roll back by restoring both backups from step 1 into **empty** targets, with the
+release the backup was taken on. Restore both from the same backup. Files and
+tables left over from the upgrade can interfere with the restored release.
+
+Use the same Compose project, database passwords, and port as in the upgrade.
+If you opened a new shell, rerun the setup block at the top of this page with
+those settings. Run step 2 again and enter the release tag you recorded in
+step 1. After that build succeeds, continue here.
+
+The commands below remove the upgraded database and application volume,
+including changes made since the backup. Confirm that both backup files are
+good and stored off this server before continuing. Fill the volume before
+starting the web service so Docker uses the restored files.
+
+```bash
+set -e
+BACKUP_DIR=/path/to/churchcrm-backup.XXXXXXXX   # the folder from step 1
+
+: "${PROJECT:?Run the setup block first}"
+test -r "$BACKUP_DIR/churchcrm.sql"
+test -s "$BACKUP_DIR/churchcrm.sql"
+tar tzf "$BACKUP_DIR/churchcrm-www.tar.gz" ./Include/Config.php >/dev/null
+
+"${COMPOSE[@]}" down -v
+
+# Empty application volume, filled from the backup
+docker volume create "$VOLUME"
+docker run --rm -i -v "$VOLUME:/www" debian:stable-slim \
+  sh -c 'test -z "$(ls -A /www)" && tar xzf - -C /www' < "$BACKUP_DIR/churchcrm-www.tar.gz"
+
+# Empty database, filled from the backup
+"${COMPOSE[@]}" up -d --wait database
+"${COMPOSE[@]}" exec -T database sh -c 'mariadb -uroot -p"$MYSQL_ROOT_PASSWORD" churchcrm' < "$BACKUP_DIR/churchcrm.sql"
+
+"${COMPOSE[@]}" up -d
+```
+
+Without `-i`, `docker run` does not read the archive and `tar` fails. Check the
+version shown on the sign-in page and the database version from step 5 against
+the release you restored, then confirm People, Families, and a family photo.
 
 ## Checked on
 
-The copy in step 3 was run against a populated volume: old code was removed, the
-new code arrived, and `Include/Config.php`, a person photo, community plugin
-files, and logs were unchanged. The full upgrade, including the database
-migration, was not run end to end.
+The upgrade and the rollback were run end to end on 29 December 2026 against the
+FrankenPHP reference stack, built from the published release zips.
+
+- **Before:** release `7.9.2` installed through the setup wizard, with a family,
+  two people, a person photo, a community plugin file, and a log file added.
+- **Upgrade:** steps 1 to 4 as written, to release `7.9.3`, which includes
+  database migrations. Opening ChurchCRM ran the upgrade without a prompt. The
+  sign-in page and `version_ver` both reported `7.9.3`, the new device-token
+  table existed, the people and family were unchanged, the log file was still
+  there, and `Include/Config.php`, the photo, and the plugin file had identical
+  checksums.
+- **Rollback:** the `7.9.2` image, the database backup, and the volume backup
+  restored to an empty database and an empty volume. The version reported
+  `7.9.2`, the device-token table was gone, and the same records were present, and
+  `Include/Config.php`, the photo, and the plugin file had identical checksums.
+
+Other release pairs and a larger database were not run.
