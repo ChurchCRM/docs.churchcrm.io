@@ -242,6 +242,14 @@ Groups and their memberships come in from files too, in two ways.
 
 **Group rosters.** Open **Admin → Import Data → Import Group Rosters** to bring in one row per membership: the person, the group, and their role. People are matched by External Person ID first, then by first and last name. A row whose person cannot be found is listed as unmatched; correct it or skip it and continue. The group type you choose applies to groups the file creates. Running the same file again skips memberships that are already there.
 
+**Check and correct matches before you import.** The preview lists every row under **Roster Rows**, with its **CSV Row** number, **Person**, **Group**, **Role** and **Status**. The role shown is the one the person will have in the group: the role the group already has, the group's default role, or the default role a new group will get. **Status** tells you whether the row will be added, the person is **Already a member**, or the row is skipped because the teacher is managed in Ministries.
+
+1. Look down the **Person** column for names that are not who you meant, especially when the file matched on a first and last name.
+2. To change a match, pick another person in that row's **Person** box (search by name). This works for an automatic match as well as for a row that was unmatched.
+3. The preview refreshes after each change, so **Group**, **Role** and **Status** always show what the import will do. Import when every row looks right.
+
+A group row that cannot be resolved is listed with its row number, what is wrong and how to fix it, for example a blank group name, a name that is too long, a file that is not UTF-8, or a name that is ambiguous. Correct those cells in your CSV, save it as UTF-8 and upload the file again; the wizard reads the new file and shows a fresh preview. Your column matches are remembered, so you only review the rows.
+
 Before the import runs, the preview lists each roster row that has a matched person and a usable group under **Roster Rows**, with the **CSV Row**, the matched **Person**, the **Group**, the **Role** the membership will get, and a **Status**: *Add*, *Already a member*, or *Skipped (teacher managed in Ministries)*. The role shown is the one the membership gets: the role named in the file when the group has it, otherwise the group's default role. To change an automatic match, pick another person in that row's **Person** box. The preview refreshes with the new person, and the import uses your choice.
 
 A row whose group cannot be used is listed under **Rows with unresolved groups**, with the problem and how to fix it:
