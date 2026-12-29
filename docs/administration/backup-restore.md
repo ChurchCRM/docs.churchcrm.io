@@ -35,7 +35,7 @@ Take a fresh backup before every upgrade. The [Upgrade Wizard](/administration/u
 2. Drag your backup archive onto the upload area (or click to browse). Supported files are `.sql`, `.sql.gz`, and `.tar.gz`. If the file you pick is larger than the server's upload limit, a warning appears before you restore — the upload cannot go through until that limit is raised.
 3. Click **Restore Database**. The system replaces the current database with the contents of the backup. The old data is dropped only after the restored data checks out.
 
-Restoring member photos takes a **Full Backup** (`.tar.gz`): it is the only kind that holds both the database and the photo files. The restore page warns you about this before you choose a file. If you restore a database-only backup (`.sql` or `.sql.gz`) taken before ChurchCRM changed how it names photo files, the old photo files stay on the server but no longer appear on member records, because the records now point at the new names. Restore a full backup from after the change, or re-upload the photos, to bring them back.
+Restoring member photos takes a **Full Backup** (`.tar.gz`): it is the only kind that holds both the database and the photo files. The restore page warns you about this before you choose a file. A database-only backup (`.sql` or `.sql.gz`) holds no photo files, so the photos already on the server stay where they are. What happens to them, including when the backup is from before ChurchCRM changed how it names photo files, is explained in [Photos added after the backup](#photos-added-after-the-backup).
 
 While a restore or an upgrade rebuilds the database, anyone who opens the site sees a calm **getting ready** page instead of an error. The browser carries on by itself when the rebuild finishes; there is nothing to click.
 
@@ -45,7 +45,7 @@ When photos move to their new names, ChurchCRM renames every photo it can match 
 
 ### Photos added after the backup
 
-After a successful `.sql` or `.sql.gz` restore, ChurchCRM removes the person and family photo files it can no longer match to a restored record. This applies to photos whose file names are long random strings (GUIDs), such as photos uploaded after the backup was taken. Older photos named by record number still show when the restored record can find them. To see which files were removed, open **Admin → System Logs** and search for `Removed an unreferenced photo after SQL-only restore`.
+After a successful `.sql` or `.sql.gz` restore, ChurchCRM removes the person and family photo files it can no longer match to a restored record. This applies to photos whose file names are long random strings (GUIDs), such as photos uploaded after the backup was taken. ChurchCRM skips this cleanup in the person or family photo folder when it cannot read that record type's GUIDs, including when the restored backup is from before GUID photo names and has no GUID column. Older photos named by record number are not removed by this cleanup, and they still show when the restored record can find them. To see which files were removed, open **Admin → System Logs** and search for `Removed an unreferenced photo after SQL-only restore`.
 
 :::caution Keep a full backup if you want those photos
 Before you restore older SQL, make a **Full Backup** of the current site. Photos added since the older backup cannot be recovered after the restore unless you have that full backup.
