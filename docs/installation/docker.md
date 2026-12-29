@@ -3,7 +3,6 @@ title: Docker
 description: Run ChurchCRM from the official Docker images, and back it up.
 ---
 
-import crmRelease from '../../crm-release.json';
 
 # Docker
 
@@ -12,7 +11,8 @@ ChurchCRM publishes official Docker images on Docker Hub as
 
 > **Setting up a development environment instead?** This page covers running the published images in production. Contributors should see the [Docker Development Environment](../developers/docker.md).
 
-Every command on this page was run against `churchcrm/crm:latest-php8-apache`
+Every command on this page was run against the published Apache image
+(`churchcrm/crm:latest-php8-apache`, or the version tag the Compose file pins)
 before publication. Where something was reasoned about rather than executed, it
 says so.
 
@@ -20,16 +20,18 @@ says so.
 
 | Tag | What it is |
 | --- | --- |
-| `latest-php8-apache` | The current release. Apache + PHP 8.5, serves HTTP on port 8080. **Use this.** |
+| `<version>-php8-apache` | One release, for example `7.9.3-php8-apache`. Apache + PHP 8.5, serves HTTP on port 8080. **Use this**, through `CHURCHCRM_VERSION` in `.env`. |
+| `latest-php8-apache` | The current release. It moves to each new release, so a stack that uses it upgrades when it pulls. |
 | `latest` | The same image as `latest-php8-apache`. |
 | `latest-php8-fpm` | PHP-FPM, FastCGI on port 9000. **Not supported** — see [PHP-FPM](#php-fpm) below. |
 
 All tags are built for `linux/amd64` and `linux/arm64`, so Apple Silicon and
 64-bit Raspberry Pi work.
 
-Use `churchcrm/crm:latest-php8-apache`. Docker Hub also publishes a tag named
-after the release, with `-php8-apache` on the end. There is no tag that is only
-the release number.
+The production Compose file runs `churchcrm/crm:<version>-php8-apache`, and
+`CHURCHCRM_VERSION` in `.env` picks the release. A tag named after the release
+stays on that release, so pulling again does not upgrade ChurchCRM. There is no
+tag that is only the release number.
 
 A ChurchCRM upgrade also migrates the database, and there is no supported way
 back down without restoring a backup. Pull a new image only when you mean to
@@ -56,7 +58,7 @@ networking, or any added capabilities.
 
 Create a directory with these two files.
 
-The Compose example below matches the <a href={`https://github.com/ChurchCRM/CRM/blob/${crmRelease.version}/docker/production/compose.yaml`}>production Compose file for ChurchCRM {crmRelease.version}</a>.
+The Compose example below matches the production Compose file that selects the release with `CHURCHCRM_VERSION` ([ChurchCRM/CRM#14792](https://github.com/ChurchCRM/CRM/pull/14792)).
 
 `compose.yaml`:
 
@@ -117,13 +119,17 @@ services:
       - no-new-privileges:true
 
   web:
-    image: churchcrm/crm:latest-php8-apache
+    # Pinned on purpose: a routine `docker compose pull` must not be a silent
+    # ChurchCRM upgrade (the database migrates on the first request, with no
+    # backup). Change CHURCHCRM_VERSION in .env only after a backup.
+    # Rollback: set the previous version, restore that backup, `docker compose up -d`.
+    image: &churchcrm-image churchcrm/crm:${CHURCHCRM_VERSION:?set CHURCHCRM_VERSION in .env}-php8-apache
     restart: unless-stopped
     logging: *logging
     depends_on:
       db:
         condition: service_healthy
-    environment:
+    environment: &churchcrm-env
       # The entrypoint writes Include/Config.php from these on every start, so
       # a replaced or upgraded container keeps the install and the setup
       # wizard stays closed. Needs a 7.9.0 or later image; older images ignore
@@ -183,6 +189,37 @@ services:
     # Leave the root filesystem writable (no `read_only: true`): the entrypoint
     # writes Include/Config.php on every start.
 
+  # Runs the timed background jobs (reminders, queued email, scheduled tasks)
+  # hourly. Without it they only run when someone loads a page. Same image,
+  # environment and volumes as web, no published port.
+  scheduler:
+    image: *churchcrm-image
+    restart: unless-stopped
+    # Forwards the stop signal, which a shell running as PID 1 ignores.
+    init: true
+    # The image's HEALTHCHECK probes Apache, which this container does not run.
+    healthcheck:
+      disable: true
+    logging: *logging
+    depends_on:
+      web:
+        condition: service_healthy
+    environment: *churchcrm-env
+    volumes:
+      - person-photos:/var/www/html/Images/Person
+      - family-photos:/var/www/html/Images/Family
+      - churchcrm-data:/var/lib/churchcrm
+      - community-plugins:/var/www/html/plugins/community
+      - tax-signatures:/var/www/html/Images/TaxSignatures
+    command:
+      - sh
+      - -c
+      - 'while true; do php /var/www/html/cli/timerjobs.php || true; sleep 3600; done'
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
 volumes:
   db-data:
   person-photos:
@@ -202,6 +239,12 @@ volumes:
 # Generate the two passwords with:
 #   openssl rand -hex 24
 # Keep them out of your shell history and do not reuse them anywhere else.
+
+# ChurchCRM release to run (image churchcrm/crm:<version>-php8-apache).
+# Upgrade: ./backup.sh, change this value, `docker compose up -d`.
+# Rollback: set the previous value, ./restore.sh with that backup, `docker compose up -d`.
+# Releases: https://github.com/ChurchCRM/CRM/releases
+CHURCHCRM_VERSION=7.9.3
 
 CHURCHCRM_DB_NAME=churchcrm
 CHURCHCRM_DB_USER=churchcrm
@@ -238,7 +281,7 @@ CHURCHCRM_URL=http://127.0.0.1:8080/
 ```
 
 Add `.env` to `.gitignore` if the directory is version-controlled. Compose
-refuses to start while either password, or `CHURCHCRM_URL`, is still empty.
+refuses to start while either password, `CHURCHCRM_URL`, or `CHURCHCRM_VERSION` is still empty.
 
 Start it:
 
@@ -519,15 +562,13 @@ it back.
 
 A restore never upgrades the restored database, so the backup's version
 and the web image must match. To roll back to a backup taken on an older
-release, set the web image in `compose.yaml` to that release's tag first:
+release, set `CHURCHCRM_VERSION` in `.env` to the release that backup came
+from before you restore. Leave `compose.yaml` as it is: `web` and
+`scheduler` both take their image from that value.
 
-```yaml
-image: churchcrm/crm:<backup version>-php8-apache
-```
-
-Then run `docker compose up -d` and `./restore.sh` again. If the versions
-still differ, the script refuses and names both versions. Upgrade after
-the restore, from a backup you have tested.
+Then run `./restore.sh` with the backup folder, and `docker compose up -d`
+afterwards. If the versions still differ, the script refuses and names both
+versions. Upgrade after the restore, from a backup you have tested.
 
 #### Compose files from before the backup scripts
 
@@ -544,19 +585,45 @@ volume added, then `./restore.sh` with that backup.
 
 ## Upgrading
 
-### Swap the image tag — recommended
+### Change `CHURCHCRM_VERSION` — recommended
 
-```bash
-docker compose pull && docker compose up -d
-```
+The application code comes from the image, and `CHURCHCRM_VERSION` in `.env`
+chooses it. `docker compose pull` fetches the release you already run, so it
+does not upgrade ChurchCRM.
 
-Back up first. The application code comes from the image, so this is the path
-that behaves like Docker expects: the new container is the new release, and
-rolling back means restoring your backup and the previous image.
+**If your stack still uses `churchcrm/crm:latest-php8-apache`**, move it to the
+pinned file before you upgrade:
 
-An upgrade from an older image to a newer one was not run before this page was
-written. Treat the first one cautiously and take a backup you have actually
-tried restoring.
+1. Note the release the stack runs now. ChurchCRM shows it after you sign in.
+2. Replace `compose.yaml` with the file in [Install](#install).
+3. Add `CHURCHCRM_VERSION` to `.env`, set to the release you noted. The example
+   file sets `7.9.3`; change it if your stack runs another release.
+4. Run `docker compose up -d`. The stack stays on the release it already runs.
+
+Compose refuses to start while `CHURCHCRM_VERSION` is missing, and names it.
+
+If your `compose.yaml` came from ChurchCRM 7.9.0 or earlier, do this before any
+upgrade. That file does not pass the database settings to the container, so a
+new container opens the setup wizard. See
+[If you ever see the setup wizard again](#if-you-ever-see-the-setup-wizard-again).
+
+**To upgrade:**
+
+1. Note the release you run now, so you can roll back to it.
+2. Back up with `./backup.sh`, and keep a backup you have tried restoring.
+3. Set `CHURCHCRM_VERSION` in `.env` to the new release.
+4. Run `docker compose up -d`. Compose fetches that release if it is not on the
+   machine, and starts `web` and `scheduler` on it. The database upgrades on the
+   first page load.
+
+Rolling back means setting `CHURCHCRM_VERSION` back to the release you noted and
+restoring the backup from before the upgrade, as
+[Restoring an older backup (rollback)](#restoring-an-older-backup-rollback)
+describes.
+
+Image upgrades are tested. The Docker release check upgrades a populated stack
+from the previous release to the new one; for 7.9.3 it upgraded 7.9.2 and kept
+the data, photos, logo and admin password.
 
 ### The in-app updater — not recommended in Docker
 
@@ -574,8 +641,9 @@ a database-upgrade page. That happens *before* authentication, so an
 administrator cannot log in to fix it, and there is no schema downgrade path.
 Recovery means restoring a backup.
 
-If you do use the in-app updater, pull `churchcrm/crm:latest-php8-apache` again
-immediately afterwards so the image matches the database.
+If you do use the in-app updater, set `CHURCHCRM_VERSION` to the release it
+installed and run `docker compose up -d` immediately afterwards so the image
+matches the database.
 
 ## Replacing the container
 
