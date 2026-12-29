@@ -242,6 +242,15 @@ Groups and their memberships come in from files too, in two ways.
 
 **Group rosters.** Open **Admin → Import Data → Import Group Rosters** to bring in one row per membership: the person, the group, and their role. People are matched by External Person ID first, then by first and last name. A row whose person cannot be found is listed as unmatched; correct it or skip it and continue. The group type you choose applies to groups the file creates. Running the same file again skips memberships that are already there.
 
+Before the import runs, the preview lists each roster row that has a matched person and a usable group under **Roster Rows**, with the **CSV Row**, the matched **Person**, the **Group**, the **Role** the membership will get, and a **Status**: *Add*, *Already a member*, or *Skipped (teacher managed in Ministries)*. The role shown is the one the membership gets: the role named in the file when the group has it, otherwise the group's default role. To change an automatic match, pick another person in that row's **Person** box. The preview refreshes with the new person, and the import uses your choice.
+
+A row whose group cannot be used is listed under **Rows with unresolved groups**, with the problem and how to fix it:
+
+- *Group name is blank. Enter a group name in the CSV and upload again.*
+- *Group name has unreadable characters. Save the CSV as UTF-8 and upload again.*
+- *Group name is longer than 50 characters. Shorten it in the CSV and upload again.*
+- *More than one existing group uses this name. Rename the duplicate group in ChurchCRM or fix the CSV and upload again.*
+
 **Teachers of linked classes.** When a group is a class linked to a ministry team, a roster row naming someone as **Teacher** is skipped: teachers of those classes are looked after on the team, not by the roster import. The preview and the import summary list each skipped Teacher row and name the ministry and team it belongs to, so you can add those teachers there. Student memberships in the same file still import, and in the people import a skipped Teacher membership never skips the person's own record.
 
 ---
