@@ -117,6 +117,8 @@ So if one administrator can open a page and another cannot, check which of the t
 
 Clicking a person's name on **System Users** opens their **User Details** page (`/admin/system/users/{personId}`): identity, sign-in status (last successful login, failed attempts, whether a password change is required, 2FA enrolled, and any lockout time left), effective permissions, **Login as Person** history, and the same account actions as the row menu. Opening your own entry takes you to your own **Change Settings** instead — administrators do not get a User Details page for themselves.
 
+Under **Roles & permissions**, each role the person holds is listed with who gave it and when, for example *Assigned by Cory Coreadmin on 12/29/2026 9:05 am*. If the role was taken away and given again, the line shows the most recent grant. A role given before ChurchCRM started recording grants shows *Assignment details unavailable*. The Owner is shown as **Owner**, and a login with no roles shows *View only*.
+
 ## Which rights should each person get?
 
 Give each person the least they need for their job. These are starting points; adjust them to how your church works. A person can hold more than one job, so combine rows when you need to.
