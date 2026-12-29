@@ -615,12 +615,13 @@ the script has not stopped the web service or replaced anything yet.
 
 | What the script says | What happened | What to do |
 |---|---|---|
-| The database server stopped | MariaDB was stopped or killed during the trial load, often because the host ran out of memory. The backup may be fine. | Run `docker compose logs db` and look near the end for the stop. On the host, `dmesg` (or `journalctl -k`) shows whether the system killed MariaDB for memory. Free up memory, or give the host more, then run `./restore.sh` again. |
-| The disk ran out of room | The trial load needs space for a second copy of the database. The backup may be fine. | Check the room, free some up, then run `./restore.sh` again. |
-| The database backup does not load | The dump itself is damaged or incomplete. | Use another backup. |
+| The database server stopped during the trial load | MariaDB was stopped or killed during the trial load, often because the host ran out of memory. The backup may be fine. | Run `docker compose logs db` and look near the end for the stop. On the host, `dmesg` (or `journalctl -k`) shows whether the system killed MariaDB for memory. Free up memory, or give the host more, then run `./restore.sh` again. |
+| The database disk ran out of space during the trial load | The trial load needs space for a second copy of the database. The backup may be fine. | Check the room, free some up, then run `./restore.sh` again. |
+| The database backup does not load | The fallback for any failure outside the two cases above. It does not show that the dump is damaged. | Keep the backup. Read the first error the script reports, if it shows one, and use it to decide what to try next. |
 
-The script shows only the first `ERROR` line from the database, without the
-failing statement. That line can still quote a value from a record, so read
+Only for "The database backup does not load", and only when MariaDB
+reported an `ERROR` line, the script adds the first `ERROR` line from the
+database, without the failing statement. That line can still quote a value from a record, so read
 it before you share it.
 
 To check for room for a second copy, compare the size of the database
