@@ -151,7 +151,7 @@ CSV columns (one row per payment, not per deposit):
 
 Exporting a deposit with no payments in it reports an error instead of producing an empty file. If your browser blocks the bank-slip PDF's preview tab, the same PDF downloads as a file instead, so the slip is never lost.
 
-On the editor, **Generate Report** downloads the PDF deposit form for the deposit you have open.
+On the editor, **Print Bank Slip** downloads the PDF deposit form for the deposit you have open.
 
 ---
 

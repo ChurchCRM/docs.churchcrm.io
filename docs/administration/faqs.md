@@ -35,7 +35,7 @@ With their own email address, once an administrator turns member sign-in on. The
 
 Go through the latest 6.x release first. The current release has no upgrade steps for a 5.x database.
 
-1. Take an in-app backup from the **Admin Dashboard** (**System Info → Backup**). Choose **Full Backup** (or **Database Only** if the full archive times out) and click **Generate & Download Backup**.
+1. Take an in-app backup from the **Admin Dashboard** (**Database → Back Up Database**). Choose **Full Backup** (or **Database Only** if the full archive times out) and click **Generate & Download Backup**.
 2. Check your database is MySQL @@mysql@@+ or MariaDB @@mariadb@@+. Set your host to PHP 8.2 or higher and upload the newest 6.x zip from the [releases page](https://github.com/ChurchCRM/CRM/releases) over your files. Keep your `Include/Config.php`.
 3. Open the site so the database migrates, check it works, and take another backup.
 4. Set PHP to 8.4 or higher and upgrade to the latest release. If your host cannot offer PHP 8.4, stay on the latest 6.x release.
@@ -66,7 +66,7 @@ See the [PHP error reporting constants](https://www.php.net/manual/en/errorfunc.
 
 Explore various methods for debugging the ChurchCRM application, including turning on error reporting and enabling app logs.
 
-Set the log level on **System Logs → Settings** (on the Admin Dashboard, **View Logs** under **Advanced Operations**). The default is INFO, but you may want to change that. The logs are created in the `/logs` dir. Please note that logs are not cleaned by the system and it is up to the admin to clean files.
+Set the log level on **System Logs → Settings** (on the Admin Dashboard, **View Logs** under **Troubleshooting**). The default is INFO, but you may want to change that. The logs are created in the `/logs` dir. Please note that logs are not cleaned by the system and it is up to the admin to clean files.
 
 ## How do I upload my church logo?
 

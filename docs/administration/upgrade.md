@@ -32,7 +32,7 @@ See [Member sign-in → After the upgrade](./member-sign-in.md#after-the-upgrade
 
 1. Sign in at `/admin/` as an administrator.
 2. If a new version is available, a **download icon** appears in the top-right navbar.
-3. Click it and select **New Release**, or open the **Admin Dashboard**, then **System Info**, and click **Upgrade**. Upgrade is not in the Admin sidebar. The page title is **System Upgrade**.
+3. Click it and select **New Release**, or open the **Admin Dashboard**, then click **Upgrade** at the bottom of the **System Health** card. Upgrade is not in the Admin sidebar. The page title is **System Upgrade**.
 4. Click **Refresh** to fetch the latest release info.
 
 ### Step 2: Back up
@@ -140,7 +140,7 @@ The in-app wizard is not available on 5.x and older, so this upgrade uses a manu
 
 ### Step 1: Back up with the in-app backup
 
-1. On your current version, open the in-app backup and download it. On the current release that is **Admin Dashboard → System Info → Backup** — there is no Backup item in the Admin sidebar.
+1. On your current version, open the in-app backup and download it. On the current release that is **Admin Dashboard → Database → Back Up Database** — there is no Backup item in the Admin sidebar.
 2. Choose **Full Backup**. If the archive times out on your host, choose **Database Only**.
 3. Click **Generate & Download Backup** and keep the file on your own computer. The archive is deleted from the server after download.
 4. Also copy `Include/Config.php` and download a copy of the site folder, or take a full cPanel backup.
@@ -166,11 +166,11 @@ Stay on your current release and ask your host about PHP 8.4, or move to a host 
 2. Upload and extract it over your existing files. Overwrite everything, then restore your `Include/Config.php`.
 3. Open ChurchCRM in your browser and keep loading pages. The database migrations run one per page load — the 2.x to 5.x migrations first, then the current ones — until the sign-in screen returns.
 4. Log in and check People, Families, Groups, and Finances. Check the version number at the bottom of any page and run the **File Integrity Check** on the upgrade page.
-5. Take another backup from the Admin Dashboard (**System Info → Backup**) and download it.
+5. Take another backup from the Admin Dashboard (**Database → Back Up Database**) and download it.
 
 ### If something goes wrong
 
-Put back the files you copied for the backup, then open **Restore Database** from the Admin Dashboard (**Advanced Operations → Restore**) and click **Restore Database**. If the site no longer opens, restore the database dump from phpMyAdmin. See [Rollback](/administration/rollback).
+Put back the files you copied for the backup, then open **Restore Database** from the Admin Dashboard (**Database → Restore Database**) and click **Restore Database**. If the site no longer opens, restore the database dump from phpMyAdmin. See [Rollback](/administration/rollback).
 
 :::tip Try it on a copy first
 Make a second database and a subfolder, restore your backup into it, and run the upgrade there before touching the live site.
@@ -269,7 +269,7 @@ A **smart version check** prevents old application code from running against a n
 
 ## After upgrading
 
-- Review **Admin → Get Started** for any new configuration options added in this version
+- Review **Admin → Set Up Your Data** for any new configuration options added in this version
 - Check the [changelog](https://github.com/ChurchCRM/CRM/releases) for feature notes
 - The docs site version of this page reflects the current release — if something looks different, check the [features overview](/getting-started/features-overview)
 
