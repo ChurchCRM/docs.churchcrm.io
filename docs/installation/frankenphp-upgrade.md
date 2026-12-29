@@ -123,14 +123,60 @@ the volume.
 
 ## Rolling back
 
-Keep the web service stopped while restoring `churchcrm.sql` to an empty
-database and `churchcrm-www.tar.gz` to an empty application volume. Restore both
-from the same backup. Files and tables left over from the upgrade can interfere
-with the restored release.
+Roll back by restoring both backups from step 1 into **empty** targets, with the
+release the backup was taken on. Restore both from the same backup. Files and
+tables left over from the upgrade can interfere with the restored release.
+
+Docker fills a new, empty named volume from the image the first time a container
+is created with it. So create and fill the volume yourself, before the web
+service exists. This removes the upgraded database and application volume. Run
+it only after you have confirmed both backup files are good and stored off this
+server.
+
+```bash
+set -e
+PROJECT=churchcrm-frankenphp
+COMPOSE=(docker compose -p "$PROJECT" -f docker/examples/docker-compose.frankenphp.yaml)
+VOLUME="${PROJECT}_churchcrm-www"
+BACKUP_DIR=/path/to/churchcrm-backup.XXXXXXXX   # the folder from step 1
+
+# Rebuild the image for the release you are returning to: repeat step 2 with
+# that release's zip, but do not run step 3.
+
+"${COMPOSE[@]}" down -v
+
+# Empty application volume, filled from the backup
+docker volume create "$VOLUME"
+docker run --rm -i -v "$VOLUME:/www" debian:stable-slim \
+  sh -c 'test -z "$(ls -A /www)" && tar xzf - -C /www' < "$BACKUP_DIR/churchcrm-www.tar.gz"
+
+# Empty database, filled from the backup
+"${COMPOSE[@]}" up -d --wait database
+"${COMPOSE[@]}" exec -T database sh -c 'mariadb -uroot -p"$MYSQL_ROOT_PASSWORD" churchcrm' < "$BACKUP_DIR/churchcrm.sql"
+
+"${COMPOSE[@]}" up -d
+```
+
+Without `-i`, `docker run` does not read the archive and `tar` fails. Check the
+version shown on the sign-in page and the database version from step 5 against
+the release you restored, then confirm People, Families, and a family photo.
 
 ## Checked on
 
-The copy in step 3 was run against a populated volume: old code was removed, the
-new code arrived, and `Include/Config.php`, a person photo, community plugin
-files, and logs were unchanged. The full upgrade, including the database
-migration, was not run end to end.
+The upgrade and the rollback were run end to end on 29 December 2026 against the
+FrankenPHP reference stack, built from the published release zips.
+
+- **Before:** release `7.9.2` installed through the setup wizard, with a family,
+  two people, a person photo, a community plugin file, and a log file added.
+- **Upgrade:** steps 1 to 4 as written, to release `7.9.3`, which includes
+  database migrations. Opening ChurchCRM ran the upgrade without a prompt. The
+  sign-in page and `version_ver` both reported `7.9.3`, the new device-token
+  table existed, the people and family were unchanged, the log file was still
+  there, and `Include/Config.php`, the photo, and the plugin file had identical
+  checksums.
+- **Rollback:** the `7.9.2` image, the database backup, and the volume backup
+  restored to an empty database and an empty volume. The version reported
+  `7.9.2`, the device-token table was gone, and the same records were present, and
+  `Include/Config.php`, the photo, and the plugin file had identical checksums.
+
+Other release pairs and a larger database were not run.
