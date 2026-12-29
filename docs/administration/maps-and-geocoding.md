@@ -24,18 +24,28 @@ There is nothing to set up. No Google Cloud account, no API key, no billing. Map
 
 ## Geocoding services
 
-**People → Admin → People Settings → Map Settings** (administrators only) has a **Geocoding services** field. The **Map Settings** button on the Family Map opens the same place. Pick the services ChurchCRM should ask: it tries them in the order you picked them until one returns coordinates. Changes save as soon as you make them. The default is **Nominatim** alone, and Nominatim is also used when nothing is picked.
+**People → Admin → People Settings → Map Settings** (administrators only) has a **Geocoding service** choice. The **Map Settings** button on the Family Map opens the same place. The choice saves as soon as you make it. The default is **Nominatim (worldwide)**.
 
-| Service | Coverage | Strengths and limits |
-|---------|----------|----------------------|
-| **Nominatim** (OpenStreetMap) | Worldwide | Free, no key. Needs the street spelled the way OpenStreetMap has it, and house-number coverage is thin outside well-mapped cities. |
-| **US Census** (US Census Bureau geocoder) | United States only | Free, no key, off until you pick it. Interpolates house numbers from TIGER street ranges, so it resolves most suburban and rural US addresses that Nominatim misses. Skipped for addresses outside the United States. |
+| Choice | What happens |
+|--------|--------------|
+| **None (geocoding off)** | ChurchCRM sends no address to a geocoding service. Coordinates already saved are kept. |
+| **Nominatim (worldwide)** | Nominatim looks up every address. |
+| **US Census (United States), Nominatim as backup** | US Census is asked first for United States addresses, then Nominatim. US Census stays off until you choose it. |
+| **Postcodes.io (United Kingdom), Nominatim as backup** | Postcodes.io is asked first for United Kingdom addresses, then Nominatim. |
 
-- To turn on US Census, pick it after Nominatim. To stop using a service, click the **×** on it.
-- Order matters: the first service that finds the address wins. To try US Census first, remove both and pick US Census first.
-- To decide whether an address is in the United States, ChurchCRM uses the record's own country, then the **Default Country** in People Settings, then the church's country. When all three are blank, US Census is not asked.
-- Once about 18 seconds have passed on one lookup, ChurchCRM stops trying further services, so a slow service cannot hold up saving an address for long.
-- The order applies everywhere ChurchCRM geocodes — family and person addresses on save, the church address on the Church Information page, and **Update All Coordinates** on the Family Map.
+All three services are free and need no key. Nominatim needs the street spelled the way OpenStreetMap has it, and house-number coverage is thin outside well-mapped cities. US Census interpolates house numbers from TIGER street ranges, so it resolves most suburban and rural US addresses that Nominatim misses. Postcodes.io places a United Kingdom address at the center of its postcode rather than at the building.
+
+- US Census is offered when the church's country is the United States or is blank, and Postcodes.io when it is the United Kingdom or is blank. A choice that is already saved stays in the list wherever the church is.
+- A country-specific service is skipped for an address outside its country, and Nominatim is asked instead. To decide the country, ChurchCRM uses the record's own country, then the **Default Country** in People Settings, then the church's country.
+- A church that saved its own order of services in an earlier release keeps that order, and the list shows it as saved. If a saved value names no known service, Nominatim is used.
+- Once about 18 seconds have passed on one lookup, ChurchCRM stops trying further services.
+- The choice applies everywhere ChurchCRM geocodes: family and person addresses, the church address on the Church Information page, and **Update All Coordinates** on the Family Map.
+
+### Upgrade and rollback
+
+After the upgrade, a church that had already saved a blank geocoding setting has geocoding off. Older releases used Nominatim when the setting was blank. To use geocoding again, choose a service in Map Settings.
+
+If you roll back to an older release and need geocoding to stay off, block your server's outbound access to the geocoding services before you roll back, because the older release treats the blank setting as Nominatim.
 
 Before an address is sent to any service, ChurchCRM normalises common street-name variants (for example `NW 10 Street` is looked up as `NW 10th Street`), which improves the hit rate for addresses typed in a hurry.
 
@@ -95,7 +105,7 @@ Saving does not look up the address again while coordinates are filled in. If yo
 
 ## Geocoding family addresses
 
-Geocoding a family record happens automatically when you save a family whose address changed and who has no coordinates yet. The coordinates are filled in as soon as the save succeeds. Saving an address change does not refresh coordinates a family already has.
+Geocoding a family record happens automatically when you save a family whose address changed and who has no coordinates yet. The save finishes without waiting for the lookup, and the coordinates arrive moments later. Saving an address change does not refresh coordinates a family already has.
 
 To backfill coordinates for existing records, open **People → Family Map** as an administrator and click **Update All Coordinates**. The button shows how many families are still missing coordinates. It works through them in batches of 50 (about a minute per batch) using the geocoding services chosen in Map Settings, runs to completion from one click, and lists the families it could not resolve when it finishes. Each batch reports at most 20 failed families; if a batch has more, the page shows how many are not listed. You can keep the page open while it runs.
 
