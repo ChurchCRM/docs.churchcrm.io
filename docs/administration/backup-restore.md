@@ -76,10 +76,13 @@ A restore needs a backup of the whole database. Before ChurchCRM drops the old c
 
 Nothing was lost, and staff can keep working. To fix it:
 
-1. Make a new backup that includes every table. Use **Admin → Backup Database**. If the backup comes from phpMyAdmin or another tool, export the whole database, not selected tables.
+1. Make a new backup that includes every table, as described in [Creating a backup](#creating-a-backup): on the **Admin Dashboard**, in **System Info**, click **Backup**. If the backup comes from phpMyAdmin or another tool, export the whole database, not selected tables.
 2. Restore the new file as described in [Restoring a backup](#restoring-a-backup).
 
-A backup from an older ChurchCRM version is still accepted when it lacks only tables that a later version added. The upgrade creates those.
+Two kinds of missing table do not stop a restore:
+
+- A backup from an older ChurchCRM version is still accepted when it lacks only tables that a later version added. The upgrade creates those.
+- A backup is also accepted when it lacks a table that the database being replaced does not have either. A database that never had a table cannot have it in its backups.
 
 ## Backup larger than the upload limit {#backup-too-large}
 
