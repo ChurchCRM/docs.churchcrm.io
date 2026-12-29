@@ -90,6 +90,20 @@ If either answer is no, the action is refused, for administrators too. Turning a
 
 When a person is refused, the reason is not hidden. Their **User Details** page and the **Permissions** section of their own **Change Settings** page show what they can do right now, with the reason for each capability that is denied.
 
+### When someone sees Permission Required
+
+A staff member who opens a page their account is not allowed to use lands on the **Access Denied** page, headed **Permission Required**. When ChurchCRM knows which permission the page needs, the page shows a **Required Permission** callout with that permission's name.
+
+Most pages show the permission's description, the same wording the role screens use. To find what to give the person:
+
+1. Ask them for the name in the **Required Permission** callout.
+2. Open **Users & Roles** and look through the roles. Each role lists what it allows, and a role with a long list has **Show all** and the count, which opens the full list.
+3. Give the person a role that lists that permission, or add the permission to a custom role they hold. The access starts at once.
+
+Some older pages show a broader name instead, such as **Finance access**, **Administrator privileges** or **Notes access**. Look for a role that covers that area, such as **Finance Manager** for finance or **Pastor** for notes.
+
+If the page shows no **Required Permission** callout, it does not name what is missing. Check the person's roles and their effective permissions on their [User Details](#user-details) page.
+
 ### Administrator and Legacy Administrator are not the same
 
 Two accounts can both look like administrators and still be able to do different things:
