@@ -17,7 +17,7 @@ The person and family custom-field editors live with the people settings: open *
 
 ### For groups
 
-Open the group, click **Edit Group**, and under **Group-Specific Properties** click **Enable**, then confirm with **Enable Group-Specific Properties**. Click **Edit Form** in the same card. Choose the field's type, name and description, then click **Add**. The **Edit Form** link is available only when group-specific properties are enabled.
+Open the group, click **Edit**, and under **Group-Specific Properties** click **Enable**, then confirm with **Enable Group-Specific Properties**. Click **Edit Form** in the same card. Choose the field's type, name and description, then click **Add**. The **Edit Form** link is available only when group-specific properties are enabled.
 
 ## What are the Types?
 
