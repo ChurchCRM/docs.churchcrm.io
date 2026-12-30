@@ -69,7 +69,7 @@ about 42,000 gifts):
 | The ChurchCRM and MariaDB images | about 1.4 GB |
 | The database volume | about 220 MB |
 | Photos | about 25 MB |
-| Container logs (Compose keeps five 10 MB files per container) | up to 100 MB |
+| Container logs (Compose keeps five 10 MB files per container) | up to 150 MB |
 | One backup from `backup.sh` | about 45 MB |
 
 Leave room for two backups: a restore saves the live data before it replaces
@@ -77,8 +77,9 @@ it. An upgrade downloads the new image next to the old one, which takes up to
 another 1.5 GB until you remove the old one with `docker image prune` once the
 new container is running.
 
-The two containers use under 400 MB of memory when idle and about 550 MB at
-their peak, while a backup is restored. Don't give the database container less
+The web and database containers use under 400 MB of memory when idle and about
+550 MB at their peak, while a backup is restored. The `scheduler` container that
+7.9.3 adds uses a few MB. Don't give the database container less
 than 512 MB: with a 448 MB limit, MariaDB was stopped during every restore we
 tried. 2 GB of memory leaves room for the operating system and Docker.
 
