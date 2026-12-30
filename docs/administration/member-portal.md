@@ -28,7 +28,7 @@ How much the portal is being used: *"Member Portal sign-ins and activity, for me
 
 | Number | Meaning |
 |--------|---------|
-| **Active now** | People who opened a portal page in the last 15 minutes |
+| **Active Now** | People who opened a portal page in the last 15 minutes |
 | **Last 24 hours / Last 7 days / Last 30 days** | People who signed in within that period |
 | **May sign in** | Everyone on the **May sign in now** list of the Members tab |
 | **Never signed in** | People who may sign in but never have |
@@ -41,7 +41,7 @@ Member sign-in on or off, who may sign in, and how long codes, sessions and devi
 
 | Setting | What it does | Default |
 |---------|--------------|---------|
-| **Let members sign in with their email** | Members sign in at `/portal/login` with an emailed code or link. It can only be turned on while ChurchCRM can send email; until then the switch is grayed out and the tab says why, with a **Set up email** link. Turning it on or off asks first. | Off |
+| **Let members sign in with their email** | Members sign in at `/portal/login` with an emailed code or link. It can only be turned on while ChurchCRM can send email; until then the switch is grayed out and the tab says why, with a **Set Up Email** link. Turning it on or off asks first. | Off |
 | **Home page opens** | Where your plain ChurchCRM address takes a signed-out visitor: **Sign-in choices** (the chooser at `/session/`), **Congregation login** (`/portal/login`) or **Staff login**. Grayed out while member sign-in is off, and the address then shows the chooser. See [The web root](./member-sign-in.md#staff-sign-in-at-admin). | Sign-in choices |
 | **Family Roles** | Which family roles may sign in, plus **No family role**. | Head of Household, Spouse |
 | **Classifications** | Which classifications may sign in, each with its number of active people, plus **Unassigned**. *"This is where you decide about guests."* | None |
@@ -106,7 +106,7 @@ If the folder of the active theme has been removed from the server, the page ope
 
 ### Calendars
 
-Which calendars members see. Every calendar on the installation is listed with its **Kind** — *Church calendar*, *Ministry calendar* (a calendar that belongs to a volunteer ministry) or *System calendar* (Birthdays, Anniversaries, Fundraisers, Unpinned Events, and any calendar a plugin adds, such as the Holidays plugin's) — its **Colour**, and a **Show in Member Portal** switch.
+Which calendars members see. Every calendar on the installation is listed with its **Kind** — *Church Calendar*, *Ministry calendar* (a calendar that belongs to a volunteer ministry) or *System calendar* (Birthdays, Anniversaries, Fundraisers, Unpinned Events, and any calendar a plugin adds, such as the Holidays plugin's) — its **Color**, and a **Show in Member Portal** switch.
 
 The tab's own rule is the one to remember: **Members see only the calendars switched on here. Birthdays and anniversaries show first names and last initials only.** A member never sees an age or a full surname from a shared birthday or anniversary calendar, but sharing those calendars is still a decision about members' personal information, and it is yours to make.
 
@@ -126,7 +126,7 @@ The **Directory** tab switches the portal's member directory on and chooses who 
 - **Information to Include** matches the printed directory's choices: **Primary Address**, **Mailing Address if Different**, **Family Home Phone**, **Personal Home Phone**, **Personal Work Phone**, **Personal Cell Phone**, **Personal Email**, **Personal Work/Other Email** and **Photos**. All are on at first except **Mailing Address if Different**. A detail switched off here is never read, so neither the page nor its API can return it.
 - **Birthday** and **Wedding Anniversary** can be **Show with year**, **Show without year** (the default) or **Do not show**. A person whose record has **Hide Age** ticked never shows a birth year.
 
-Deceased, inactive and unreviewed people, and people in deactivated families, never appear. There is no way for one person to leave themselves out: everyone in a listed classification appears.
+Deceased, inactive and unreviewed people, and people in deactivated families, never appear. A person who left the church directories under **Profile → Church directory** does not appear either. Children and other non-adult members are also left out when every adult in their family has left the directories.
 
 ---
 

@@ -103,7 +103,7 @@ If you don't recognise a device, sign it out, and tell the church office.
 Your email address is how you sign in, so a change takes effect only once the new address is proven to be yours.
 
 1. Open **Profile → Update your details** and type the new address under **Email**. The hint says *"A new address changes only after you use the link we send to it."*
-2. Press **Save changes**. ChurchCRM emails a link to the new address, and a notice to your old one. Until you use the link, the hint reads *"Waiting for you to confirm \<new address\>. Use the link we sent to that address."*
+2. Press **Save Changes**. ChurchCRM emails a link to the new address, and a notice to your old one. Until you use the link, the hint reads *"Waiting for you to confirm \<new address\>. Use the link we sent to that address."*
 3. Open the link and press **Confirm Email Address**. The page says *"Your email address is confirmed"*, and from then on you sign in with the new address.
 
 If the field is locked with *"To change this email, please contact the church office."*, the church has given you extra access in the portal or a staff login, and only an administrator can change your email.

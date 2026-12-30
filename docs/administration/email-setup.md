@@ -20,7 +20,7 @@ ChurchCRM uses email for:
 For outbound email (notifications, alerts, composer messages), open **Communication** → **Email** and click **Email Settings**.
 
 :::warning Members sign in by email
-Turning email off, or a mail server that stops accepting messages, doesn't turn member sign-in off: members just stop getting their codes. The **Sign-in** tab on **Admin → Member Portal** shows a warning while email is off. Send a test after every change to these settings.
+Turning email off, or a mail server that stops accepting messages, doesn't turn member sign-in off: members just stop getting their codes. The **Sign-in** tab on **People → Admin → Member Portal** shows a warning while email is off. Send a test after every change to these settings.
 :::
 
 ---

@@ -107,7 +107,7 @@ Content Security Policy (`bEnforceCSP`) is enforced by default. To switch it to 
 
 ## 🏠 Member Portal sign-in
 
-These are on **Admin → Member Portal → Sign-in**. Changes save as you make them. See [Member sign-in](./member-sign-in.md).
+These are on **People → Admin → Member Portal → Sign-in**. Changes save as you make them. See [Member sign-in](./member-sign-in.md).
 
 | I want to... | Setting | Default |
 |---|---|---|
@@ -177,7 +177,7 @@ Open the upgrade page from **Admin → Admin Dashboard → Upgrade**.
 | **Admin → Church Information** | Church name, address, contact email, logo, and Address Defaults |
 | **Admin → Localization & Formats** | Language, time zone, dates, currency display, phone formats |
 | **Admin → System Users → Settings → Quick Settings** | Password rules, account lockout, the per-IP sign-in limit, session timeout, 2FA |
-| **Admin → Member Portal → Sign-in** | Member sign-in, who may sign in, code and session times, passkeys, office list, Login as Person |
+| **People → Admin → Member Portal → Sign-in** | Member sign-in, who may sign in, code and session times, passkeys, office list, Login as Person |
 | **Communication → Admin → Email Settings** | SMTP and sending |
 | **People → Admin → People Settings** | Name and initials style, hidden fields, family roles, self-registration, new-member notifications and greeter messages, new-record defaults, map zoom and geocoding |
 | **People → Admin → Person Classifications** | Classification names and order, Inactive and In Directory flags |

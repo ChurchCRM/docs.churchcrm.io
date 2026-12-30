@@ -17,7 +17,7 @@ Any person record in ChurchCRM can be promoted to a staff user account, which si
 
 Members sign in to the Member Portal with their own email address and have no user account. Whether they may, and what they can do there, is set on [Member sign-in](./member-sign-in.md) and [Portal permissions](./portal-permissions.md). **Disable sign-in** on a person's page stops both kinds of sign-in, and so does the person being deceased or inactive.
 
-With **Allow Login as Person** on (**Admin → Member Portal → Sign-in**, off at first), an administrator can open a person's Member Portal as that person from the person's **Actions** menu while member sign-in is on. It is read-only unless **Allow changes during Login as Person** is also on, it never opens a person who has a staff account, and every session is recorded. See [Login as Person](./member-sign-in.md#login-as-person).
+With **Allow Login as Person** on (**People → Admin → Member Portal → Sign-in**, off at first), an administrator can open a person's Member Portal as that person from the person's **Actions** menu while member sign-in is on. It is read-only unless **Allow changes during Login as Person** is also on, it never opens a person who has a staff account, and every session is recorded. See [Login as Person](./member-sign-in.md#login-as-person).
 
 ## Role-Based Access Control
 
@@ -64,7 +64,7 @@ These protect the staff sign-in at `/admin/`. The settings are on **Admin → Sy
 The IP limits count the address ChurchCRM sees for each visitor. When a connection comes through a reverse proxy that is listed in `CHURCHCRM_TRUSTED_PROXIES` and adds each visitor's own address in the `X-Forwarded-For` header, the sign-in limits (staff password sign-in, member email-code sign-in and passkeys) count each visitor's own address, so the per-IP limits work per visitor. The shared count only happens when the direct connection is not a trusted proxy, or the header is missing or malformed: then everyone behind that one address, such as a whole office on one connection, shares one count and can reach the limit together. If your setup can't pass on each visitor's own address, set the per-IP limits to 0.
 :::
 
-Member sign-in has its own limits per email address, per person and per IP address (**Sign-in emails per IP address per hour** on **Admin → Member Portal → Sign-in**). See [Member sign-in](./member-sign-in.md#how-email-sign-in-behaves).
+Member sign-in has its own limits per email address, per person and per IP address (**Sign-in emails per IP address per hour** on **People → Admin → Member Portal → Sign-in**). See [Member sign-in](./member-sign-in.md#how-email-sign-in-behaves).
 
 ## Other access switches
 

@@ -16,7 +16,7 @@ This page is for administrators. What members see is on [Signing in to the Membe
 
 Member sign-in is **off** on a new installation and after the upgrade that brings it. Turn it on when you are ready:
 
-1. **Make sure ChurchCRM can send email.** Members get their code by email, so the switch stays grayed out until email works, with a **Set up email** link beside it. Set up the mail server under **Communication → Admin → Email Settings** ([Email Setup](./email-setup.md)) and send yourself a test.
+1. **Make sure ChurchCRM can send email.** Members get their code by email, so the switch stays grayed out until email works, with a **Set Up Email** link beside it. Set up the mail server under **Communication → Admin → Email Settings** ([Email Setup](./email-setup.md)) and send yourself a test.
 2. **Choose who may sign in.** Open **People → Admin → Member Portal** and the **Sign-in** tab. Head of Household and Spouse are ticked under **Family Roles**, but **no classification is ticked**, so nobody may sign in until you tick at least one, for example *Member* and *Regular Attender*. Check **Minimum age** (13). See [Who may sign in](#who-may-sign-in).
 3. **Fill in the office list.** Pick the people who should hear about failed sign-in attempts. Only living people with their own email can be added.
 4. **Check the emails.** On the **Members** tab, open **Email needs attention**: people the rules let in who have no personal email, share one with someone else, or have one that isn't confirmed yet. Fix what you can now. See [The sign-in email](#the-sign-in-email).
