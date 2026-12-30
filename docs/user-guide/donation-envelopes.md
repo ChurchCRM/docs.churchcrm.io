@@ -44,7 +44,7 @@ Duplicate numbers are highlighted in the manager. Review these before saving.
 
 If people can have their own envelope numbers, the **People** and **Everyone**
 views save with **Update Envelopes** instead of **Update Family Records**.
-Changing a person's envelope number requires **Edit Records** permission. See
+Changing a person's envelope number requires permission to **Edit people**. See
 [Envelope Manager](./envelope-manager.md#envelope-numbers-for-individual-people).
 
 ## Find the right family when entering a payment
