@@ -17,17 +17,17 @@ A Group is a collection of [People](/user-guide/persons) who occupy Roles within
 
 The **Groups** menu opens a dashboard with:
 
-- **Group list** with filter/search and live counts
-- **Group types** quick access
-- **Reports** — membership, attendance, and directory exports in one place
-- **Group Map** — view groups with members plotted on the map
-- **Group Settings** panel — for type and role configuration
+- Counts for **Total Groups**, **Active Groups**, **Inactive Groups**, and **Memberships**
+- An **Add New Group** card above the group list
+- The **Groups** list, where you can search and open a group
+- **Group Reports**, where you can create reports for a group or role
+- **Group Properties** and **Group Types**, shown only to administrators
 
-Click any group to open the **Group View** page, which has been rebuilt as a modern MVC page with an offcanvas editor, inline role changes, and a dedicated tab for Sunday School classes.
+Click any group to open the **Group View** page. **Edit Group** at the top of that page opens a separate **Group Editor** page. Sunday School groups also have a **Sunday School** button that opens the class page.
 
 ### Key Features
 
-- **Map This Group** — plots all group members on a Leaflet map directly from the Group View page, useful for geographic outreach planning.
+- **Map** — plots all group members on a Leaflet map directly from the Group View page, useful for geographic outreach planning.
 - **Text** — copies phone numbers or opens the device messaging app for everyone in the group, or for one role. See [Text Messages](/user-guide/text-messages).
 - **Kiosk check-in for all groups** — any group can be assigned to a kiosk station, not just Sunday School. Link a group to an event, then assign that event to a kiosk device.
 - **Event roster with member photos** — group event rosters show member photos on each row with improved badge contrast.
@@ -36,19 +36,19 @@ Click any group to open the **Group View** page, which has been rebuilt as a mod
 
 ## Step-by-step: Creating a Group
 
-1. Go to **Groups** → **Dashboard**, then click **Add New Group** (top-right of the page).
-2. Enter **Group Name** (e.g., "3rd Grade Sunday School").
-3. Enter **Description** (optional).
-4. Choose **Group Type** (e.g., Sunday School, Small Group, Committee).
-5. A default "Member" role is created — add more roles if needed (Leader, Teacher, etc.).
-6. Click **Save**.
+1. Go to **Groups** → **Dashboard** and find the **Add New Group** card above the group list.
+2. Enter **Group Name** (e.g., "Friday Night Bible Study").
+3. Optionally choose **Group Type** (e.g., Sunday School, Small Group, Committee).
+4. Click **Add Group**. The **Group Editor** page opens.
+5. Enter the **Description** (optional) and click **Save**.
+6. Most groups start with a default "Member" role; Sunday School groups start with "Teacher" and "Student". Add more roles in **Group Roles** if needed (Leader, Teacher, etc.).
 
 ### Adding People to a Group
 
 1. Search for people or go to **People → Person Listing**.
 2. Add the people to the [Cart](/user-guide/cart).
-3. Open the cart and choose **Empty Cart to Group**.
-4. The page title is **Add Cart to Group**. Select the group and, if you want, a role, then click **Add to Group**.
+3. Under **Cart Functions** in the cart, choose **To Group**, or choose **Empty Cart to Group** from the cart's dropdown menu.
+4. The page title is **Add Cart to Group**. Choose the group under **Select Group** and, if you want, a role under **Select Role**, then click **Add to Group**.
 
 ---
 
@@ -59,9 +59,9 @@ Click any group to open the **Group View** page, which has been rebuilt as a mod
 ### How to use Empty Cart to Group
 
 1. Add the people to the [Cart](/user-guide/cart).
-2. Open the cart and choose **Empty Cart to Group**.
-3. Select the **Group**.
-4. Optionally select a **Role**. If you leave it blank, people are added in the group's default role.
+2. Under **Cart Functions** in the cart, choose **To Group**, or choose **Empty Cart to Group** from the cart's dropdown menu.
+3. Choose the group under **Select Group**.
+4. Optionally choose a role under **Select Role**. If you leave **Select Role** set to **All Roles**, people are added in the group's default role.
 5. Click **Add to Group**.
 
 All members of the cart will be added to the specified Group _if_ they do not already exist in that Group. Existing members will not be duplicated.
@@ -92,13 +92,13 @@ Every pool Group has the type "Ministry", but giving a Group that type does not 
 
 ## How do I add a new Group?
 
-1. Go to **Groups** → **Dashboard**, then click **Add New Group** (top-right of the page).
+1. Go to **Groups** → **Dashboard** and find the **Add New Group** card above the group list.
 
-2. Complete the form.
+2. Enter **Group Name** and, optionally, choose **Group Type**.
 
-3. Press _"Save"_.
+3. Click **Add Group**. The **Group Editor** page opens, where you can enter a **Description** and click **Save**.
 
-4. When a new Group is created, a Role of "Member" is automatically created and assigned as the Default Role for that Group. (You may immediately change the name of this role, however.)
+4. When a new Group is created, a Role of "Member" is automatically created and assigned as the Default Role for that Group, unless it is a Sunday School group, which starts with "Teacher" and "Student" roles. (You may immediately change the name of the "Member" role, however.)
 
 ## How do I change the Name/Description/Type of a Group?
 
@@ -106,7 +106,7 @@ Every pool Group has the type "Ministry", but giving a Group that type does not 
 
 2. Click on the desired Group to open its Group View page.
 
-3. Click the **edit (pencil) icon** in the Group View header to open the offcanvas editor.
+3. Click **Edit Group** in the Group View header to open the separate **Group Editor** page.
 
 4. Update the group name, description, or type in the editor.
 
@@ -118,7 +118,7 @@ Every pool Group has the type "Ministry", but giving a Group that type does not 
 
 2. Click on the desired Group to open its Group View page.
 
-3. Click the **edit (pencil) icon** in the Group View header to open the offcanvas editor.
+3. Click **Edit Group** in the Group View header to open the separate **Group Editor** page.
 
 4. In the **Group Roles** card, click the **Add Role** button (top-right of the card).
 
@@ -138,7 +138,7 @@ Sunday School groups have two protected roles — **Student** and **Teacher** �
 
 2. Click on the desired Group to open its Group View page.
 
-3. Click the **edit (pencil) icon** in the Group View header to open the offcanvas editor.
+3. Click **Edit Group** in the Group View header to open the separate **Group Editor** page.
 
 4. In the **Group Roles** table, click the role name in the **Role Name** column and type the new name.
 
@@ -154,7 +154,7 @@ Role name changes take effect immediately. The success notification confirms the
 
 2. Click on the desired Group to open its Group View page.
 
-3. Click the **edit (pencil) icon** in the Group View header to open the offcanvas editor.
+3. Click **Edit Group** in the Group View header to open the separate **Group Editor** page.
 
 4. In the **Group Roles** table, click the **trash** icon (🗑) in the **Delete** column for the role you want to remove.
 
@@ -182,7 +182,7 @@ Default Roles allow you to quickly add new Members to a group. If you have 200 P
 
 2. Click on the desired Group to open its Group View page.
 
-3. Click the **edit (pencil) icon** in the Group View header to open the offcanvas editor.
+3. Click **Edit Group** in the Group View header to open the separate **Group Editor** page.
 
 4. In the **Group Roles** table, click the **Default** button next to the role you want to set as default. The current default role shows a checkmark (✓ Default) instead of a button.
 
@@ -210,9 +210,9 @@ See the [Custom Fields](/user-guide/custom-fields) help topic.
 
 1. Add the desired people to your Cart.
 
-2. With people in the cart, open the cart and choose **Empty Cart to Group**. The page title is **Add Cart to Group**.
+2. With people in the cart, choose **To Group** under **Cart Functions** in the cart, or choose **Empty Cart to Group** from the cart's dropdown menu. The page title is **Add Cart to Group**.
 
-3. On the resulting screen, select the desired Group, then press _"Add to Group"_.
+3. On the resulting screen, choose the desired group under **Select Group** and, optionally, a role under **Select Role**, then click **Add to Group**.
 
 All members of the cart will be added to the specified Group _if_ they do not already exist in that Group. If a Person in the cart already exists in the specified Group, that Person will not be added again.
 
@@ -226,7 +226,7 @@ All People will be added to the Group in that group's Default Role, unless you s
 
 3. Members are listed on the group page. There is no **View Members** step. The list includes **Home Phone** and **Address**. A blank personal home phone or address uses the family's. A personal value is kept when the person has one. On a narrow screen the wider columns fold away first. Open the row's expand control to see **Home Phone** and **Address**. The row actions stay on the row.
 
-4. Find the member and click **Change Role**.
+4. Find the member, open the dropdown menu in that member's row, and click **Change Role**.
 
 5. Choose the new role.
 
@@ -238,7 +238,7 @@ When a whole team changes role together — a new class year, a rotated rota —
 
 ### What is _"Add Group Members to Cart"_?
 
-Adding group members to the cart is an easy way to add a group of individuals to the cart. Right now, the cart can be used to add individuals to a group. However, in future releases, the cart will be able to make group mailing lists and other features.
+On the Group View page, click **Cart** → **All Members**, or choose a single role from the **Cart** menu. You can then use the cart to add those people to another group. When email is enabled, click **Email** on the Group View page to email the group, or click **Email** in the cart to email the people in the cart.
 
 For more information, see the [Cart](/user-guide/cart) help topic.
 
