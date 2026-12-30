@@ -15,8 +15,8 @@ The menu item is always listed. A count badge appears when registrations are wai
 
 Self-registration is off until an administrator enables it.
 
-1. Go to **People → Admin → People Settings**.
-2. Open **New Members & Greeting**.
+1. Go to **Admin → Feature Toggles**.
+2. Find **Access Control & Security**.
 3. Turn **Self-Registration** on.
 
 The review page itself stays available when the form is off, so existing sign-ups can still be reviewed.
@@ -27,7 +27,7 @@ The review page itself stays available when the form is off, so existing sign-up
 
 The form is at your ChurchCRM address followed by `/portal/register`. Visitors find it here:
 
-- **While member sign-in is off,** your ChurchCRM address opens a **Welcome** page with a **Register your family** button. The page also has a **Church leader sign-in** link for staff.
+- **While member sign-in is off,** your ChurchCRM address opens a **Sign in** page with a **Register your family with our church** button. The page also has a **Staff login** link for staff.
 - **While member sign-in is on,** the member sign-in page has **Register your family** in its top bar.
 - The older address `/external/register/` forwards to the form.
 
@@ -37,7 +37,7 @@ You can also link to `/portal/register` from your church website. While **Self-R
 
 **Register your family** takes about three minutes, in three steps:
 
-1. **Family Info** — **Family Name**, **Address**, **City** and **Zip Code** (required), **State**, **Country** and an optional **Home Phone**. City, state, zip and country start from your church's address defaults.
+1. **Family Info** — **Family Name**, **Address**, **City** and **ZIP Code** (required), **State**, **Country** and an optional **Home Phone**. City, state, zip and country start from your church's address defaults.
 2. **Members** — one card per person, with **First Name** and **Last Name** (required), **Role in Family**, **Gender**, **Email Address**, **Phone Number** with **Phone Type**, **Birthday** and **Hide Age**. **Add Family Member** adds another card.
 3. **Review** — the details as entered. **Previous** goes back to change them, and **Submit Registration** sends them.
 
@@ -64,7 +64,7 @@ A status banner at the top says either **Self-registration is enabled** or **Sel
 - Enabled: **Visitors can sign up on your public registration form.**
 - Disabled: **The public registration form is turned off. Existing registrations are listed below.**
 
-Administrators get a **Change in People Settings** button on that banner. Other users see the status without the settings link.
+Administrators get a **Feature Toggles** button on that banner. Other users see the status without the settings link.
 
 Three counters sit under the banner and refresh after each approval:
 
@@ -102,7 +102,7 @@ Approving requires the **Edit Records** permission. See [User permissions](/admi
 
 **One row:** open the row **Actions** menu and choose **Approve**.
 
-**Several rows:** tick the rows, a whole month, or **Select all**, then click **Approve selected**. The button stays disabled until at least one row is selected and shows how many are selected.
+**Several rows:** tick the rows, a whole month, or **Select All**, then click **Approve selected**. The button stays disabled until at least one row is selected and shows how many are selected.
 
 Approving a family also approves its members. The pending, approved, and total counters update after a successful approval. ChurchCRM only approves records that are still pending self-registrations.
 
@@ -112,8 +112,8 @@ Approving a family also approves its members. The pending, approved, and total c
 
 While a person or family is still waiting:
 
-- The home dashboard shows **self-registrations are waiting for review** and a **Review now** button for users who have **Edit Records**. The alert is hidden when nothing is pending.
-- Person and family lists and views show a **Pending review** badge. A family view can link to **Review self registrations**.
+- **People → Dashboard** shows a **Self-Registration** card with the number of pending registrations to users who can review them. Click the card to open **Self Registrations**.
+- Person and family lists and views show a **Pending review** badge. On a family view, the **Pending review** badge links to **Self Registrations**.
 - In the Member Portal, a proposed family member shows **Waiting for review** on the family's **My Family** page.
 
 People who are still awaiting review are left out of the printed **People Directory**, out of emails addressed to the people in the [Cart](./cart.md), and out of [mailing labels](./reports-and-queries.md#mailing-labels) — including the **Newsletter labels** and **Confirm data labels**. They are also left out of the CSV export from **Admin → Export**, and out of the **Families** and **People** counts and the classification, gender, age and family-role breakdowns on the People dashboard, where a pending registration is counted only in the dashboard's own **Self-Registration** card. Approving them is what makes them eligible for all of these. See [Reports & Queries](/user-guide/reports-and-queries).
