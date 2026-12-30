@@ -35,7 +35,7 @@ sudo dnf install php php-cli php-fpm php-mysqlnd php-zip php-curl php-gd \
 ```
 
 :::tip PHP extensions
-All extensions in that last `dnf install` line are required. The app validates them at every page load and will display a warning if any are missing.
+ChurchCRM checks for most of the extensions in that last `dnf install` line at every page load. If a required one is missing, ChurchCRM stops and shows **ChurchCRM System Check**. There are three exceptions. Without cURL, ChurchCRM still starts, but some features will not work. bcmath is needed by ChurchCRM's dependencies, but is not checked on page load. intl is not required. See [System Requirements](/installation/system-requirements).
 :::
 
 ## 3. Configure MariaDB
@@ -89,8 +89,10 @@ Download the latest release:
 
 ```sh
 cd /var/www/html
-sudo wget https://github.com/ChurchCRM/CRM/releases/latest/download/ChurchCRM-latest.zip
-sudo unzip ChurchCRM-latest.zip
+# Find and download the latest release
+CHURCHCRM_VERSION="$(LC_ALL=C wget --server-response --max-redirect=0 --spider https://github.com/ChurchCRM/CRM/releases/latest 2>&1 | awk '$1=="Location:" && $2 ~ /releases\/tag\// {n=split($2,a,"/"); print a[n]; exit}')"
+sudo wget "https://github.com/ChurchCRM/CRM/releases/download/$CHURCHCRM_VERSION/ChurchCRM-$CHURCHCRM_VERSION.zip"
+sudo unzip "ChurchCRM-$CHURCHCRM_VERSION.zip"
 sudo chown -R apache:apache churchcrm
 ```
 

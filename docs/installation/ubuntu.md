@@ -45,7 +45,7 @@ sudo apt install -y php8.4 php8.4-cli php8.4-fpm php8.4-mysql \
 ```
 
 :::tip PHP extensions
-All extensions in that `apt install` line are required. The app validates them at every page load.
+ChurchCRM checks for most of the extensions in that `apt install` line at every page load. There are three exceptions. Without cURL, ChurchCRM still starts, but some features will not work. bcmath is needed by ChurchCRM's dependencies, but is not checked on page load. intl is not required. See [System Requirements](/installation/system-requirements).
 :::
 
 Enable the PHP module and disable older versions if present:
@@ -112,8 +112,10 @@ sudo systemctl reload apache2
 
 ```sh
 cd /var/www/html
-sudo wget https://github.com/ChurchCRM/CRM/releases/latest/download/ChurchCRM-latest.zip
-sudo unzip ChurchCRM-latest.zip
+# Find and download the latest release
+CHURCHCRM_VERSION="$(LC_ALL=C wget --server-response --max-redirect=0 --spider https://github.com/ChurchCRM/CRM/releases/latest 2>&1 | awk '$1=="Location:" && $2 ~ /releases\/tag\// {n=split($2,a,"/"); print a[n]; exit}')"
+sudo wget "https://github.com/ChurchCRM/CRM/releases/download/$CHURCHCRM_VERSION/ChurchCRM-$CHURCHCRM_VERSION.zip"
+sudo unzip "ChurchCRM-$CHURCHCRM_VERSION.zip"
 sudo chown -R www-data:www-data churchcrm
 ```
 

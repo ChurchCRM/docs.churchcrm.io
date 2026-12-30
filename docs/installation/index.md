@@ -49,7 +49,6 @@ Once the application is running:
 
 - **[Moving to ChurchCRM](./moving-to-churchcrm.md)** — Bring people, groups and giving records from another system or spreadsheet
 - **[First Run Configuration](/getting-started/first-run)** — Configure your church details and initial settings
-- **[Moving to ChurchCRM](./moving-to-churchcrm.md)** — Bring people, groups and giving records from another system or spreadsheet
 - **[Volunteer handover checklist](../administration/volunteer-handover.md)** — Record who can sign in, where safety copies live, and who installs updates
 - **[Upgrade Guide](/administration/upgrade)** — Keep ChurchCRM up to date
 - **[FAQs](/administration/faqs)** — Frequently asked questions
@@ -59,4 +58,3 @@ Once the application is running:
 This is only for people editing ChurchCRM itself, not for installing it at a church.
 
 - **[Docker Development Environment](../developers/docker.md)** — the containers used to work on the source code
-- **[DDEV](https://ddev.com/)** — from a clone of the repository, run `ddev start` then `ddev setup-churchcrm`. The repository `CONTRIBUTING.md` has the rest of that walkthrough.
