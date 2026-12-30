@@ -197,7 +197,7 @@ Staff sign in at `/admin/` with their login name, password and two-factor code, 
 | Button | Goes to | Shows when |
 |---|---|---|
 | **Congregation login** | The member sign-in page, `/portal/login` | Member sign-in is on |
-| **Register your family to our church** | [Self-registration](../user-guide/self-registrations.md), `/portal/register` | Self-registration is on |
+| **Register your family with our church** | [Self-registration](../user-guide/self-registrations.md), `/portal/register` | Self-registration is on |
 | **Staff login** | The staff sign-in page | Always |
 
 **Staff login** is always offered, so the chooser appears whenever there is a real choice to make. Signing out lands on the chooser too, and each sign-in form carries a **Choose a different way to sign in** link back to it while member sign-in or self-registration is on.

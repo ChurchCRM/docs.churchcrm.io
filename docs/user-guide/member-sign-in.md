@@ -11,7 +11,7 @@ You sign in to the [Member Portal](./member-portal.md) with your own email addre
 This page is written for members. If you look after ChurchCRM for your church, see [Member sign-in](../administration/member-sign-in.md) for the settings behind it.
 
 :::note Your church switches this on
-Your church decides when member sign-in starts and who may use it. Until then, opening your church's ChurchCRM address shows a **Sign in** page offering the ways in your church does have — **Register your family to our church** if new families may register, and **Staff login** — or takes you straight to the staff sign-in page when that is the only way in.
+Your church decides when member sign-in starts and who may use it. Until then, opening your church's ChurchCRM address shows a **Sign in** page offering the ways in your church does have — **Register your family with our church** if new families may register, and **Staff login** — or takes you straight to the staff sign-in page when that is the only way in.
 :::
 
 ---
@@ -47,7 +47,7 @@ Your church decides who may sign in, for example members and regular attenders b
 
 ## Stay signed in on your own device
 
-Both the code page and the link page have a box: **This is my own device. Keep me signed in.** Underneath it says *"Tick this only on your own phone or computer, never on a shared or public one."*
+Both the code page and the link page have a box: **This is my own device. Keep me signed in.** Underneath it says *"Check this only on your own phone or computer, never on a shared or public one."*
 
 - The box is never ticked for you. Tick it yourself, only on a device that is yours.
 - **Without it,** nothing is kept on the device. You are signed out when you close the browser, or after 30 minutes without using the portal (your church may choose another time).

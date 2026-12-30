@@ -42,9 +42,9 @@ The home page opens with a welcome card — your first name, your family's name,
 
 | Card | What it shows |
 |------|---------------|
-| **Church calendar** | Shown while the church shares at least one calendar with members. The next three events — each with its day, date and time and the calendar it is on — and **See the whole calendar**. With nothing coming up it says *"Nothing is on the calendar just now."* |
+| **Church Calendar** | Shown while the church shares at least one calendar with members. The next three events — each with its day, date and time and the calendar it is on — and **See the whole calendar**. With nothing coming up it says *"Nothing is on the calendar just now."* |
 | **My volunteering** | The next thing you are on for, as *date · ministry — team — position*, and how many of your assignments are still **waiting for your answer**. With nothing booked: *"Nothing on your list yet. Have a look at what needs filling."* |
-| **My Family** | Your household's name, how many people are in it, and **Update your details**. This card is shown only to a member who belongs to a family: a member with no family has no **My Family** card on the home page. (The **My Family** page itself tells a member with no family *"You are not currently associated with a family"* and *"Please contact the church office so we may correct our records."*) |
+| **My Family** | Your household's name, how many people are in it, and **Update your details**. This card is shown only to a member who belongs to a family: a member with no family has no **My Family** card on the home page. (The **My Family** page itself tells a member with no family *"You are not currently associated with a family"* and *"Contact the church office so we can correct our records."*) |
 | **Profile** | Your name, your email, mobile and home phone as the church has them, your role in the family, and **Update your details**. Your birthday is shown too when your church lets members edit it. With nothing on file it says *"No contact details on file yet."* |
 
 Right after an email sign-in on which you ticked **This is my own device**, the first page you see also asks once whether to [use a passkey on this device](./member-sign-in.md#passkeys).
@@ -57,7 +57,7 @@ Right after an email sign-in on which you ticked **This is my own device**, the 
 
 ![The Profile page](https://cdn.churchcrm.io/screenshots/en/desktop/portal-member-profile.png)
 
-- **Update your details** opens an edit form. Press **Save changes**; the page confirms with *"Your details have been saved."* Your first and last name cannot be left blank.
+- **Update your details** opens an edit form. Press **Save Changes**; the page confirms with *"Your details have been saved."* Your first and last name cannot be left blank.
 - **Choose a photo or take a selfie** on the edit form uploads a new picture straight away. A square picture of your face works best.
 - **Birthday** appears only when your church allows members to change it. Otherwise it is neither shown nor editable here — ask the church office.
 - **Email** is how you sign in, so a new address changes only after you use the link ChurchCRM sends to it; your old address gets a notice. See [Changing your email address](./member-sign-in.md#changing-your-email-address). If the field is locked, ask the church office.
@@ -80,7 +80,7 @@ An **adult** of the family — a head of household or spouse aged 18 or over (or
 
 ### Update your details
 
-An adult of the household can press **Update your details** to change the address, home phone and wedding date — *"This is where the church sends post and who it calls about your household."* Press **Save changes** to save them. Other family members see *"Only an adult of your family can change these details. Please contact the church office."*
+An adult of the household can press **Update your details** to change the address, home phone and wedding date — *"This is where the church sends mail and who it calls about your household."* Press **Save Changes** to save them. Other family members see *"Only an adult of your family can change these details. Please contact the church office."*
 
 ### Confirm your family details
 
@@ -103,18 +103,18 @@ An adult of the household can also press **Add a family member**. It opens a sho
 
 ## My Giving
 
-**My Giving** opens on the **Giving** tab for the last completed year when there are gifts in it. The year in progress is listed as, for example, **2026 (year to date)**. Pick a **Year** to see the gifts recorded for that year, newest first, with a subtotal per fund and the total. Refunds show as negative rows. An adult of the household sees the household's gifts, with who gave each one; everyone else sees only the gifts credited to them.
+**My Giving** opens on the **Giving** tab for the last completed year when that year is in the **Year** list; otherwise it opens on the year in progress. The year in progress is listed as, for example, **2026 (year to date)**. Pick a **Year** to see the gifts recorded for that year, newest first, with a subtotal per fund and the total. Refunds show as negative rows. An adult head of household, or an adult spouse whom an administrator has given **Pledge for the household**, sees the household's gifts, with who gave each one; everyone else sees only the gifts credited to them.
 
 Statements for the year sit on the same tab:
 
-- Household adults (head and spouse) get the household statement — the year-end PDF of the family's gifts for that year.
+- An adult head of household, or an adult spouse whom an administrator has given **Pledge for the household** ([Portal permissions](../administration/portal-permissions.md#give-a-permission-to-one-person)), gets the household statement — the year-end PDF of the family's gifts for that year.
 - When the **Pledges** tab is on (see below), anyone with gifts of their own in that year can also download their own statement, labelled **My gifts** or **Download statement**. Where the church's statement settings give them no statement of their own, the download is a giving summary marked *not a tax statement*.
 - Other members get a statement of the gifts entered under their own name. A year with no such gifts gives an empty statement.
 - The year in progress is a year-to-date statement. Its title says **Year-to-date giving statement as of** today's date, and it counts gifts through today. It may change before the year ends, so wait for the final statement in January before you file from it. Your own giving summary reads **Year-to-date giving summary as of** today's date.
 - Future years are not offered and cannot be downloaded.
 - A year with no gifts says **No contributions**.
 
-While **Show giving** is off there are no tabs: the page is the year picker and the household statement, and other family members are sent to the **Giving** page, which explains that statements go to the household adults: *"Contribution statements are issued to the adults of a household. Please contact the church office if you need one."*
+While **Show giving** is off there are no tabs: the page is the year picker and the household statement, and other family members are sent to the **Giving** page, which explains that statements go to the head of household: *"Contribution statements are issued to the head of household. Please contact the church office if you need one."*
 
 During **Login as Person**, **My Giving** shows gifts and statements only when your administrator account has Finance and the member's giving is turned on. Otherwise the page says *"Giving is hidden during Login as Person."*, and the household statement cannot be downloaded.
 
@@ -237,7 +237,7 @@ With nothing open the page says *"Nothing open right now"* and *"We will email y
 | Tab | What you can do |
 |-----|-----------------|
 | **Positions** | **Add position** — a job someone does on this team, such as Espresso or Song Leader — with a name, description, order, whether it is active, **Recruit Volunteers**, which advertises it on the page where members look for something to help with, and **Self-assignable**, which lets qualified volunteers sign themselves up for its open dates. Switch **Self-assignable** off for a position only you or a coordinator should assign. |
-| **Volunteers** | A grid of your team's people against its positions. Tick who can serve where; *"Ticks save as you make them."* On a team linked to a Sunday School class, a tick also makes that person a teacher of the class. |
+| **Volunteers** | A grid of your team's people against its positions. Tick who can serve where; *"Checkmarks save as you make them."* On a team linked to a Sunday School class, a tick also makes that person a teacher of the class. |
 | **Schedules** | **Add schedule** — which calendar events the team serves, at what times, and how many people each position needs. See [Add a schedule](#add-a-schedule) below. |
 | **Dates** | Every date your team serves, soonest first, with an icon for how well each is filled; point at it to read it in words, for example *"Needs 2 more"* or *"Covered · 1 more welcome"*. Filter by **Event**, **From** and **To**. Open a date to see each position's staffing in the same words (*"Needs 1 more"*, *"Full · 2 of 2"*), **Assign a volunteer** (whoever served least recently is listed first) and answer any requests to swap. **Staff an event** staffs a single upcoming calendar event; to staff a whole series, add a schedule instead. |
 
