@@ -61,7 +61,7 @@ Open **Manage Two-Factor Authentication** and choose **Disable Two-Factor Authen
 
 ## Require 2FA for staff
 
-Administrators manage the requirement under **Admin → System Users → Settings → Quick Settings**.
+Administrators manage the requirement under **Admin → Settings → Sign-in & Security**.
 
 1. Set **Number of days users have to enroll in 2FA after it is mandated**. The default is **7 days**; **0** requires enrollment immediately.
 2. Turn on **Require all users to enroll in two-factor authentication**.

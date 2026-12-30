@@ -53,7 +53,7 @@ A member who only needs to keep their own details up to date uses the [Member Po
 
 ## Sign-in limits
 
-These protect the staff sign-in at `/admin/`. The settings are on **Admin → System Users → Settings → Quick Settings**, where 0 turns the account lock or the IP limit off.
+These protect the staff sign-in at `/admin/`. The settings are on **Admin → Settings → Sign-in & Security**, where 0 turns the account lock or the IP limit off.
 
 - **An account locks** after 5 wrong passwords or two-factor codes in a row (*Maximum number of failed logins to allow before a user account is locked*). It unlocks by itself after the *Lockout period in minutes* (15), or at once with **Reset Failed Logins** on **Admin → System Users**. If email is set up, the user is emailed when it locks and when you unlock it.
 - **An IP address is refused** after 20 failed sign-ins and password reset requests within the lockout period (*Maximum number of failed logins from one IP address*). **Reset Failed Logins** doesn't lift this; it ends with the period.
@@ -88,7 +88,7 @@ Staff can add an authenticator code to their username and password. See [Two-Fac
 
 ### Requiring 2FA
 
-Administrators set the requirement and enrollment grace period under **Admin → System Users → Settings → Quick Settings**. A requirement can also be set for a single user — for example, finance or admin staff — from that person's row menu on **Admin → System Users**. See [Require 2FA for staff](./secret-keys.md#require-2fa-for-staff) for deadlines and [Help someone who lost access](./secret-keys.md#help-someone-who-lost-access) to reset one person's authenticator.
+Administrators set the requirement and enrollment grace period under **Admin → Settings → Sign-in & Security**. A requirement can also be set for a single user — for example, finance or admin staff — from that person's row menu on **Admin → System Users**. See [Require 2FA for staff](./secret-keys.md#require-2fa-for-staff) for deadlines and [Help someone who lost access](./secret-keys.md#help-someone-who-lost-access) to reset one person's authenticator.
 
 ## Content Security Policy
 

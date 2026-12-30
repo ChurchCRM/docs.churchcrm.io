@@ -197,7 +197,7 @@ If restarting does not resolve the problem:
 You leave ChurchCRM open and idle, and the next click sends you back to the login page with no error message. It usually happens after about 24 minutes.
 
 ### Why it happens
-ChurchCRM has its own idle limit, **Session timeout** (`iSessionTimeout`, default 3600 seconds, set under **Admin → System Users → Settings → Quick Settings**). PHP has a separate cleanup setting, `session.gc_maxlifetime`, which defaults to 1440 seconds (24 minutes). When PHP deletes the idle session file first, ChurchCRM sees no session and shows the login page.
+ChurchCRM has its own idle limit, **Session timeout** (`iSessionTimeout`, default 3600 seconds, set under **Admin → Settings → Sign-in & Security**). PHP has a separate cleanup setting, `session.gc_maxlifetime`, which defaults to 1440 seconds (24 minutes). When PHP deletes the idle session file first, ChurchCRM sees no session and shows the login page.
 
 ChurchCRM raises `session.gc_maxlifetime` to 7 days at runtime, which fixes this on most servers. It does not work where the server's own cleanup ignores the runtime value.
 

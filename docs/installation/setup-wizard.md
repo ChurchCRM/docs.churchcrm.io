@@ -51,7 +51,19 @@ The **Web address** row shows where people will open ChurchCRM. It is filled in 
 - **Web address** starts with `http://` or `https://` and ends with `/`.
 - **Folder** is empty when ChurchCRM is at the top of the site. If it lives in a folder, enter it like `/churchcrm`.
 
-## Step 4: Connect your database
+## Step 4: Your account
+
+Under **Your account**, enter the account you will sign in with. This account is the Owner, who can do everything in ChurchCRM. There is no default account and no default password.
+
+| Field | What to enter |
+| --- | --- |
+| **First name** | Required |
+| **Last name** | Optional |
+| **Email address** | Required. You will sign in with this email address |
+| **Password** | At least 8 characters. You will not be asked to change it at first sign-in |
+| **Password again** | The same password |
+
+## Step 5: Connect your database
 
 Under **Connect your database**, enter the details from the list above.
 
@@ -88,23 +100,23 @@ The form shows the versions ChurchCRM needs: MySQL 8.0 or MariaDB 10.6 at least,
 - **Older than the minimum.** The wizard stops before changing anything. Ask your host for a newer database, or move to a host that has one.
 - **Between the minimum and the recommended version.** The install goes ahead, and the completion screen shows **Database security risk**: that version no longer receives security fixes. Administrators see a warning until the database is upgraded. If you can choose, move now, while there is little data.
 
-## Step 5: Finish
+## Step 6: Finish
 
 When the test passes, ChurchCRM saves your settings and shows **Settings saved**. If you see **Installation Not Finished** with **Rewrite rules not saved**, ask your web host to set `RewriteBase` for your install path in each `.htaccess` file listed on the screen. Once the host has updated the rules, continue to sign in.
 
 The screen also explains what ChurchCRM shares to help the project: error reports, install and upgrade events, and a daily check-in with software versions and a random installation ID. It never sends people, giving, church contact details or your web address. You can change this later under **Admin → Telemetry**.
 
-It also shows which password to use for the `admin` account. Use `changeme` if the screen displays it. If the screen says **Use the admin password configured by your host**, use the password your host set.
+It also says **Sign in with the email address and password you entered.** If the database already had its own logins, the screen says the account you entered was not created, and you sign in with a login already stored there.
 
 Click **Finish setup**. This creates the database tables, so it may take a moment.
 
 ## Your first sign-in
 
-1. On the sign-in page, enter `admin` and the password indicated on the completion screen.
-2. If you signed in with `changeme`, ChurchCRM sends you straight to **Change Password**. Choose your own password. You cannot skip this step. If you used a password set by your host, change it if ChurchCRM prompts you.
+1. On the sign-in page, enter the email address and password you entered under **Your account**.
+2. You are not asked to change that password at first sign-in.
 3. You land on **Set Up Your Data**, where [First Run Configuration](/getting-started/first-run) continues with your church's details.
 
-Write the new password down somewhere safe before you leave the page.
+Keep that password somewhere safe.
 
 ## When your host did part of the install
 
