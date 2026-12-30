@@ -31,7 +31,7 @@ The rest of the dialog, and the **Save** button, appear only once an event or a 
 
 | Where the dates come from | Then choose | The schedule follows |
 |---|---|---|
-| **Church events of a type** | **Event type** and **Event** | Church events of that type with exactly that title, for example the *Worship Hour* events of type *Church Service*. Use it for services that are already on the church calendar. |
+| **Church events of a type** | **Event Type** and **Event** | Church events of that type with exactly that title, for example the *Worship Hour* events of type *Church Service*. Use it for services that are already on the church calendar. |
 | **A class's meetings** | **Class** | Every calendar event whose Linked Group is that Sunday School class. Offered only when the ministry provides teachers for Sunday School (see [Editing a ministry](./ministries-teams-positions.md#editing-a-ministry)). |
 | **This ministry's events** | **Event** | This ministry's own events with exactly that title, for example the *Wednesday Bible Study* events created on its Calendar tab. |
 

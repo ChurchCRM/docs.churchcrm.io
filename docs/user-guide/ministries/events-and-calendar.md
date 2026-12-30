@@ -30,9 +30,9 @@ The **Calendar** tab of the [ministry page](./ministries-teams-positions.md) lis
 | **Class** | The Sunday School class that is the event's Linked Group, if any. |
 | **Staffing** | One badge per team of this ministry that staffs the event, for example *"Faith City: Needs 2 more"* or *"Faith City: Covered · 1 more welcome"*: red while a position is short, yellow while someone has not answered, green when every position has its people and everyone has answered, grey while nothing is required and nobody has signed up. A team whose occurrence has no staffing needs reads *"Faith City: no staffing needs set"*, also grey. The tooltip gives the numbers, for example *"1 of 3–4"*. A badge opens the team's occurrence on that event; when the team staffs the event twice (a schedule and a single event), the badge adds both up and opens the first. *Not staffed* when no team staffs it. A past event also shows its headcount, for example *"Headcount: 42"* or *"No headcount recorded yet"*. |
 
-The action menu of a row offers **Staff this event** (for an upcoming, active event: the [Staff an event](#staff-an-event) dialog with the event already chosen), **Edit event**, which opens the church event editor, and **View event**.
+The action menu of a row offers **Staff this event** (for an upcoming, active event: the [Staff an event](#staff-an-event) dialog with the event already chosen), **Edit Event**, which opens the church event editor, and **View Event**.
 
-To end a series or remove events, tick them (the header box selects every row) and click **Delete events (N)**. The confirmation explains that the events leave every calendar, with their check-ins and headcounts, and that the ministry's occurrences for them keep only their dates. If another ministry has volunteers assigned to one of the events, the confirmation names that ministry, and the delete is refused unless you may manage the church calendar (the **Add Events** permission). Nothing is deleted while people are still checked in to one of the events or a kiosk is assigned to it; the message names the event. The **Delete** on the Occurrences tab, by contrast, removes only the staffing and never the event.
+To end a series or remove events, tick them (the header box selects every row) and click **Delete events (N)**. The confirmation explains that the events leave every calendar, with their check-ins and headcounts, and that the ministry's occurrences for them keep only their dates. If another ministry has volunteers assigned to one of the events, the confirmation names that ministry, and the delete is refused unless you may manage the church calendar (the **Add and edit events** permission). Nothing is deleted while people are still checked in to one of the events or a kiosk is assigned to it; the message names the event. The **Delete** on the Occurrences tab, by contrast, removes only the staffing and never the event.
 
 ## New event and New recurring event
 
@@ -42,13 +42,13 @@ To end a series or remove events, tick them (the header box selects every row) a
 | Field | Meaning |
 |---|---|
 | **Title** | The event's title. A schedule that follows *This ministry's events* matches this title exactly. |
-| **Event type** | Starts on the default event type for ministry events (see [The "Other" event type](#the-other-event-type)), and can be changed. Choose a type with attendance count categories for a class that needs a headcount. |
+| **Event Type** | Starts on the default event type for ministry events (see [The "Other" event type](#the-other-event-type)), and can be changed. Choose a type with attendance count categories for a class that needs a headcount. |
 | **Description** | Optional, for example the room. |
 | **Class** | Optional. The class becomes the event's Linked Group: its roster is who checks in, and a schedule for the class finds these events. Shown only when the ministry provides teachers for Sunday School. |
 | **Date** | One-time only. Starts on tomorrow. |
 | **Repeats** | Recurring only: **Weekly** on a **Day of the week**, **Monthly** on a **Day of the month** (if a month does not have that day, for example the 31st in April, the event falls on that month's last day), **Monthly, on a weekday** on the 1st to 5th chosen weekday of the month, for example the 2nd Tuesday (a month with no 5th such weekday gets no event; it does not fall back to the last one), or **Yearly** on a **Date each year**. |
 | **First date**, **Last date** | Recurring only. **Last date** starts one year after the first date and moves with it until you change it yourself. It is required: if you clear it, it is put back with the note *"A recurring event needs a last date, so it is back to …"*. |
-| **Start time**, **End time** | The event's times. They start at 9:00 and 10:00. |
+| **Start Time**, **End Time** | The event's times. They start at 9:00 and 10:00. |
 | **Calendars** | The calendars the events go on. The ministry's own calendar is ticked to start with. A coordinator sees only the ministry's own calendar and the church calendars an administrator has opened to the ministry (see [Calendars a ministry may use](#calendars-a-ministry-may-use)). |
 
 For a recurring event the dialog shows what it will make, for example *"Creates 53 events, every Wednesday from Oct 7 to Oct 6, 2027"*. It says so when no date matches, or when the range would make more than 366 events, which is the most one series can have. The scheduling horizon does not limit how far a series reaches.
@@ -89,7 +89,7 @@ An event type named **Other** is added when the installation has none. A ministr
 
 Every ministry is created with a calendar of its own, listed under **Ministry Calendars** in the Calendar page's calendar picker. Its coordinators may put the ministry's events on it.
 
-An administrator, or anyone with the **Add Events** permission, can also open a church calendar to ministries. On the Calendar page, open a church calendar's settings (or **New Calendar**) and choose **Ministries that may add events**. *"Their coordinators may pin their ministry's events to this calendar without Add Events permission."* For example, a shared *Bible Classes* calendar opened to the Children's and Adult Ministries holds every class meeting. A ministry's own calendar has no such field.
+An administrator, or anyone with the **Add and edit events** permission, can also open a church calendar to ministries. On the Calendar page, open a church calendar's settings (or **New Calendar**) and choose **Ministries that may add events**. *"Their coordinators may pin their ministry's events to this calendar without Add Events permission."* For example, a shared *Bible Classes* calendar opened to the Children's and Adult Ministries holds every class meeting. A ministry's own calendar has no such field.
 
 ## Events, classes and headcounts
 
@@ -107,7 +107,7 @@ An event with volunteer occurrences shows a **Volunteers** card on its detail pa
 
 ## Coordinators and events
 
-Normally only users with **Add Events** may create and edit events. A ministry coordinator (or a Manage Ministries user) without that permission may still create, edit, re-time, deactivate and delete the events **of their own ministry**: on the ministry's Calendar tab, and in the church event editor, where the **Add Church Event** entry appears for them, the Volunteer Ministry field lists only their ministries and must be set. Any other event is refused. Team leaders cannot create events unless their login has **Add Events**.
+Normally only users with **Add and edit events** may create and edit events. A ministry coordinator (or a Manage Ministries user) without that permission may still create, edit, re-time, deactivate and delete the events **of their own ministry**: on the ministry's Calendar tab, and in the church event editor, where the **Add Church Event** entry appears for them, the Volunteer Ministry field lists only their ministries and must be set. Any other event is refused. Team leaders cannot create events unless their login has **Add and edit events**.
 
 ## Deleting an event
 
