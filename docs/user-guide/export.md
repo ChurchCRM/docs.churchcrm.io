@@ -23,11 +23,11 @@ sidebar_position: 22
 
 1. Go to **Admin → Export**.
 2. Click **Open CSV Export**.
-3. Tick the fields you want under **Field Selection**. **Last Name** is always included. There is no marital-status field and no last-login field. **Email** is each person's own email; families have none, so a person without one exports an empty cell. **Second Address** is off by default; see [Second address columns](#second-address-columns).
+3. Tick the fields you want under **Field Selection**. **Last Name** is always included in **CSV Individual Records**. There is no marital-status field and no last-login field. **Email** is each person's own email; families have none, so a person without one exports an empty cell. **Second Address** is off by default; see [Second address columns](#second-address-columns).
 4. Under **Output Method**, pick a **Format**: **CSV Individual Records**, **CSV Combine Families**, or **Add Individuals to Cart**.
 5. Click **Create File**.
 
-**Add Individuals to Cart** does not download a file. It puts the matching people in the [cart](./cart.md).
+**CSV Combine Families** writes a **Name** column and a **Salutation** column instead of separate **Last Name** and first-name columns. **Add Individuals to Cart** does not download a file. It puts the matching people in the [cart](./cart.md).
 
 ### Second address columns
 
@@ -63,7 +63,7 @@ Store backup files outside your web server (e.g., a local drive, cloud storage).
 ### Steps
 
 1. Go to **Admin → Export** and click **Go to Database Backup**.
-2. Choose **Database Only** (`.sql`) or **Full Backup** (`.tar.gz`, database plus photos).
+2. Choose **Database Only** (`.sql.gz`) or **Full Backup** (`.tar.gz`, database plus photos).
 3. Click **Generate & Download Backup**.
 
 The full backup is a `.tar.gz` file, not a `.sql.gz` file.
