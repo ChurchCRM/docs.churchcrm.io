@@ -178,7 +178,7 @@ The **Student** and **Teacher** roles in Sunday School groups are protected — 
 
 Every Group has a Default Role, which is simply the "standard" Role for a Member of that Group. For a class, for instance, the Default Role might be Student, because 95% of the people in the class will be Students. There will be other Roles -- Teacher, Assistant Teacher, etc. -- but most everyone will be a Student, so that's the Default Role.
 
-Default Roles allow you to quickly add new Members to a group. If you have 200 People in your Cart, you don't have to specify Roles for every record to dump the Cart to a Group, they are simply added as the Default Role. This also allows quick sorting of the organizers of a Group. The Group View producers all Members of a Group who do not occupy the Default Role, which are usually the organizers and administrators of the Group.
+The Default Role is used when people are added to a group without a specific role. For example, open `/groups/cart/add`, leave **Select Role** set to **All Roles**, and click **Add to Group**. In the cart's **Select Group and Role** dialog, check the role selected in the dialog before you click **OK**. The Group View page shows the group's **Default Role**, and you can use the role filters above **Members** to see only the members with a particular role.
 
 ## How do I change the Default Role for a Group?
 
