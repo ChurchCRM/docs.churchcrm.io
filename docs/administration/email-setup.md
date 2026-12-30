@@ -14,7 +14,7 @@ ChurchCRM uses email for:
 - **Member sign-in** — the code and link members sign in to the Member Portal with, and the notices to the office list. **Let members sign in with their email** can't be turned on until **Enable Email** is on and the SMTP server is filled in (see [Member sign-in](/administration/member-sign-in))
 - **System notifications** — password resets, new user setup, and locked or unlocked staff accounts
 - **Parent alerts** — alerts sent by hand from the kiosk for a checked-in child
-- **Messages from the composer** — users with the **Email** role (or another role that allows sending email) send messages to a person, a family, a group, or the cart from inside ChurchCRM (see [User Guide: Email](/user-guide/email)). Without a mail server the composer falls back to copying addresses or opening the user's own mail program.
+- **Messages from the composer** — users whose role includes the **Email** area (**Office Staff**, **Pastor**, **Church Administrator**, or a custom role that includes it) send messages to a person, a family, a group, or the cart from inside ChurchCRM (see [User Guide: Email](/user-guide/email)). Without a mail server the composer falls back to copying addresses or opening the user's own mail program.
 - **Mailchimp** — bulk newsletters (configured separately in Integration settings)
 
 For outbound email (notifications, alerts, composer messages), open **Communication** → **Email** and click **Email Settings**.
