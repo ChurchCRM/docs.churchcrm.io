@@ -39,7 +39,7 @@ Three filter dropdowns appear at the top of the Events Dashboard:
 
 | Filter | Options | Default |
 |--------|---------|--------|
-| **Type** | Any event type defined in your system | All Types |
+| **Event Type** | Event types that have at least one event | All Types |
 | **Month** | All Months, January – December | All Months |
 | **Year** | Years that have events | Current year |
 
@@ -58,23 +58,19 @@ You can combine parameters to link directly to a specific month *and* year:
 /crm/event/dashboard?month=6&year=2025   ← June 2025
 ```
 
-**Clear Filter** — **Clear Filter** appears when a type or month filter is set. It goes to `/event/dashboard` and clears the type, month, and year, so the year returns to the current year. It is not shown when only the year has changed.
-
-:::note Auto-scroll behaviour
-By default the dashboard auto-scrolls to the current month's section. When a Month filter is active, auto-scroll is suppressed so the filtered view stays at the top of the page.
-:::
+**Clear Filter** — **Clear Filter** appears when an event type or month filter is set. It goes to `/event/dashboard` and clears the type, month, and year, so the year returns to the current year. It is not shown when only the year has changed.
 
 ### Past Events (collapsed sections)
 
-Past and inactive events are grouped into collapsible **month sections** below the active events list. This keeps the dashboard focused on upcoming events without losing access to history.
+The dashboard has a separate table for each month. Within each month, past and inactive events are grouped into a collapsible section below that month's active events. This keeps the dashboard focused on upcoming events without losing access to history.
 
 **What counts as a past event:**
 - The event's end date/time is earlier than now, **or**
 - The event has been manually deactivated (marked inactive)
 
 **How to use past events:**
-- Each month with past events shows a collapsed card header (e.g. *"July 2026 — 4 events"*).
-- Click the header to expand that month and see the events inside.
+- Each month with past events has a button showing how many there are (e.g. *"4 past events"*). It starts collapsed when that month also has active events.
+- Click the button to expand that month's past events.
 - Your expanded/collapsed state is remembered per browser — refreshing the page keeps the same sections open.
 - If a month contains *only* past events (no upcoming events fall in that month), its section expands automatically so the events are visible without an extra click.
 
@@ -82,7 +78,7 @@ Past and inactive events are grouped into collapsible **month sections** below t
 
 You need the Add Events permission. Without it, the checkboxes and **Delete Selected** do not appear.
 
-1. Open **Events → Events Dashboard**. Narrow the list with the **Type**, **Month** and **Year** filters if that helps.
+1. Open **Events → Events Dashboard**. Narrow the list with the **Event Type**, **Month** and **Year** filters if that helps.
 2. Tick the box beside each event you want to remove. **Select All** ticks every event on the page, including undated events and past months. The count of selected events shows next to it.
 3. Click **Delete Selected**.
 4. ChurchCRM lists the events and how many attendance records each one has. The window asks **Delete N events?** and says how many attendance records will go with them.
@@ -90,7 +86,7 @@ You need the Add Events permission. Without it, the checkboxes and **Delete Sele
 
 Up to 500 events can be deleted in one go.
 
-**When an event is refused.** ChurchCRM will not delete an event while people are still checked in to it, or while a kiosk is assigned to it. If any selected event is refused, the window reads **These events cannot be deleted**, names the reason beside each one, and deletes nothing, not even the events that were fine. Check the people out, or unassign the event from its kiosk (see [Kiosk Devices](/user-guide/kiosk-devices)). Or untick the refused events. Then click **Delete Selected** again.
+**When an event is refused.** ChurchCRM will not delete an active event while people are still checked in to it, or delete any event while a kiosk is assigned to it. If any selected event is refused, the window reads **These events cannot be deleted**, names the reason beside each one, and deletes nothing, not even the events that were fine. Check the people out, or unassign the event from its kiosk (see [Kiosk Devices](/user-guide/kiosk-devices)). Or untick the refused events. Then click **Delete Selected** again.
 
 ---
 
@@ -191,8 +187,8 @@ To add a visitor to an event:
 
 1. Go to **People** → **Add New Person**.
 2. Make your entries, ensuring you set the **Classification** field to *Guest*.
-3. Choose *Save*.
-4. Choose *Add to Cart*.
+3. Continue to the **Review** step and choose **Create Person**.
+4. On the person's page, choose **Add to Cart**.
 5. Open the cart and choose **Check In to Event**.
 6. The page title is **Add Cart to Event**. Select the event and check the person in.
 
@@ -252,7 +248,7 @@ Use the **month**, **week**, **day**, and **list** buttons to change the view, a
 
 To show or hide a calendar, click **Calendars**.
 
-- **My Calendars** are calendars your church created. If you can add events, **New Calendar** is at the bottom of that list. Name it, pick a foreground and background color, and click **Save**.
+- **Church Calendars** are calendars your church created. If you can add events, **New Calendar** is at the bottom of that list. Name it, pick a foreground and background color, and click **Save**.
 - **System Calendars** include **Birthdays**, **Anniversaries**, and **Unpinned Events**. **Fundraisers** is included when the fundraiser menu is turned on. A holiday calendar appears here only when that plugin is installed.
 
 **Birthdays** shows a birthday only while the person is active, is not deceased, and does not belong to an inactive family. An active person with no family is still included. **Anniversaries** leaves out inactive families. If you reactivate a person or a family, their birthdays and anniversaries come back.
@@ -267,21 +263,21 @@ The same form is used from the calendar, the Events Dashboard, and the event det
 
 On a calendar you can edit, open its access token. ChurchCRM can show an **HTML URL** and an **ICS URL**. Copy the URL with **Copy to clipboard**, or open it with **Open**. **New Access Token** replaces the token. **Delete** removes it.
 
-Those links do nothing for outside apps until an administrator turns on **Enable External Calendar API** under **Calendar Settings**. If tokens exist and that switch is off, the calendar page shows **External Calendar API Disabled**.
+Those links do nothing for outside apps until an administrator turns on **Public Calendar API** under **Admin → Settings → Public Calendar**. If tokens exist and that switch is off, the calendar page shows **External Calendar API Disabled**.
 
-**Calendar Embed Origins** (also under **Calendar Settings**) lists which websites may place the public calendar in a frame. The default `*` allows any site.
+**Calendar Embed Origins** (also under **Admin → Settings → Public Calendar**) lists which websites may place the public calendar in a frame. The default `*` allows any site.
 
-An administrator also chooses how much of the calendar the shared feed carries, under **Admin → Settings → Calendar**:
+An administrator also chooses how much of the calendar the shared feed carries, under **Admin → Settings → Public Calendar**:
 
-- **How far back** the feed reaches: 1 month back to start with.
-- **How far ahead** it reaches: 12 months ahead to start with.
-- **How many events** it carries at most: 1,000 to start with.
+- **Public Calendar Feed - Months Back**: 1 month back to start with.
+- **Public Calendar Feed - Months Ahead**: 12 months ahead to start with.
+- **Public Calendar Feed - Max Events**: 1,000 to start with.
 
-Setting one of them to 0 removes that bound. These settings shape the feed when a calendar app does not ask for a particular range; a request that carries its own start and end dates is answered for those dates.
+Setting one of them to **Unlimited** removes that bound. These settings shape the feed when a calendar app does not ask for a particular range; a request that carries its own start and end dates is answered for those dates.
 
 ### Printing the calendar
 
-Two settings under **Admin → Settings → Calendar** decide what a month view contains, and both start turned off:
+Two settings under **Admin → Settings → Public Calendar** decide what a month view contains, and both start turned off:
 
 - **Month View Shows Only Its Month**: the screen shows only the chosen month, with no days spilling in from the months before and after.
 - **Printed Calendar Shows Only Its Month**: the printed sheet does the same. It is separate from the screen setting, so the screen and the paper can differ.
@@ -311,7 +307,7 @@ The **event editor is consistent across all entry points** — Calendar offcanva
 
 ## Timeline Filters & Breadcrumbs
 
-Event roster pages show **member photos** on each attendee row, with improved badge contrast. **Breadcrumb navigation** (`Events → [Event Name] → Attendance`) lets you jump back up the hierarchy without the browser back button.
+The check-in page shows **member photos** on each attendee row. On the event page, the **Attendance** list shows each attendee's name as a link to their record. **Breadcrumb navigation** (`Events → [Event Name]`) lets you jump back up the hierarchy without the browser back button.
 
 ---
 
@@ -332,4 +328,4 @@ To check someone in:
 3. **Checked In By** is optional. Search for the adult, or use **Assign to me**.
 4. Click **Check In**.
 
-To check someone out, find them under **People Checked In** and choose **Check Out**. **Check Out All** checks out everyone still checked in.
+To check someone out, find them under **People Checked In**, open the dropdown menu in the **Actions** column, and choose **Check Out**. If the event's linked groups have members, the **Group Roster** card appears above **People Checked In**. Its **Check Out All** button checks out everyone still checked in.
