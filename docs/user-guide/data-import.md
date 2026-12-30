@@ -15,7 +15,7 @@ Open **Admin → Set Up Your Data → Import Data**. The page offers three kinds
 
 The **Import Batches** button at the top of the page lists every import you have run, with a **Check Import** page for each one.
 
-Only administrators can import people and group rosters. Users with Finance permission can also import finance records through Import Finance Records.
+Only administrators can import people and group rosters. To import finance records through **Import Finance Records**, you need the **Finance Manager** role or a custom role that includes **Finance: Settings**. The **Owner** and users with the **Legacy Administrator** role can also import. Plain **Finance** access, the older (V1) **Finance** permission switch, and the **Church Administrator** role do not allow importing on their own. See [Users](../administration/users.md) for permission details.
 
 ---
 
@@ -244,7 +244,7 @@ FamilyID,FirstName,LastName,Gender,BirthDate,Classification,FamilyRole,Email
 
 ## Import giving history and pledges
 
-1. Open **Admin → Set Up Your Data → Import Data → Import Finance Records**.
+1. Open **Admin → Set Up Your Data → Import Data → Import Finance Records**. If you are not an administrator, go to **Finance → Admin → Finance Settings** and choose **Import Finance Records**.
 2. Choose **Giving History**, **Pledges** or **Giving history and pledges**. **Get Your Files Ready** offers the export steps for Planning Center, Breeze, ChurchTrac and CCB, as in the people import.
 3. Upload the CSV file from your old system.
 4. Choose the **Source Date Order** (**Year, month, day (YYYY-MM-DD)**, **Month, day, year (MM/DD/YYYY)** or **Day, month, year (DD/MM/YYYY)**), then match the columns. Every import needs **Family in File** (the giver). For giving history, also match **Payment Date** and **Payment Amount**; **Payment Method**, **Check Number** and **Tax Deductible** are optional. For pledges, also match **Pledge Start** and **Pledged Amount**; **Pledge End** and **Frequency** are optional. A combined file also needs **Record type**. **Fund** and **Note** are optional: leave **Fund** unmatched to choose one fund for the whole file.
