@@ -6,9 +6,10 @@ sidebar_position: 3
 # Installing Community Plugins
 
 Community plugins extend ChurchCRM with third-party integrations. Every
-community plugin has been **reviewed by the ChurchCRM maintainers** and
-is listed in a checksum-pinned allowlist — ChurchCRM refuses to install anything
-that isn't on that list. This page walks you through the install flow
+plugin in the approved list has been **reviewed by the ChurchCRM maintainers**
+and has a pinned checksum. The standard installer refuses anything that isn't
+on that list. An admin can also install an unverified plugin with
+**Install from URL**, as described below. This page walks you through the install flow
 and explains what each safety check is doing for you.
 
 > **Before you install anything new,** read
@@ -29,7 +30,7 @@ configure plugins. The installer calls the admin-only API routes under
 
 ## Step 1 — Review the approved list
 
-From **Admin → Plugins → Browse community plugins**, or directly via
+From **Admin → Plugins**, click **Browse Approved**, or directly via
 the API:
 
 ```bash
@@ -45,9 +46,10 @@ Each entry shows:
   is allowed to do
 - **Permissions** — the capability tags the plugin declared
   (`network.outbound`, `secrets.store`, `hooks.person`, etc.)
-- **Minimum ChurchCRM version**
-- **Reviewed-at date**
 - **Homepage**, **author**, and optional notes
+
+The API response can also include the **minimum ChurchCRM version**
+(`minimumCRMVersion`) and the **reviewed-at date** (`reviewedAt`).
 
 If the risk level or risk summary make you uncomfortable, **don't
 install the plugin**. You can always file a question with the
@@ -57,7 +59,8 @@ maintainers first.
 
 ## Step 2 — Install
 
-From **Admin → Plugins**, click **Install** next to a plugin in the
+From **Admin → Plugins**, click **Browse Approved**, then click
+**Install** next to a plugin in the
 approved list, or POST to the install API directly:
 
 ```bash
@@ -70,13 +73,17 @@ curl -s -X POST \
 
 ChurchCRM runs a pipeline of safety checks. Every one must pass, in order:
 
-1. **Allowlist check.** The `downloadUrl` must match an entry in
-   `src/plugins/approved-plugins.json` exactly. Anything else is refused.
+1. **Allowlist check.** The `downloadUrl` must exactly match an entry in
+   the remote `approved-plugins.json` registry on the **`External`** branch
+   of ChurchCRM/CRM. There is no local fallback: if the registry cannot be
+   fetched and no cached copy is available, the install is refused.
 2. **Version check.** If the entry declares `minimumCRMVersion`, your
    installed ChurchCRM version has to meet it.
-3. **Duplicate check.** If `src/plugins/community/{id}/` already exists,
-   the install is refused — plugins are never overwritten. Disable and
-   remove the current copy first to upgrade.
+3. **Duplicate check.** If the plugin is already installed, a newer
+   approved version replaces the current copy when you click **Update**.
+   Installing the same or an older version is refused — uninstall the
+   current copy first to reinstall it. An unverified install never
+   overwrites an existing plugin.
 4. **HTTPS download.** ChurchCRM downloads the zip using cURL with TLS
    verification, follows at most four redirects (HTTPS only), and aborts
    if the transfer exceeds 20 MB.
@@ -96,7 +103,7 @@ ChurchCRM runs a pipeline of safety checks. Every one must pass, in order:
    the same `id`, `version`, and `type: "community"` as the registry entry.
 
 Only once all checks pass does the new directory appear under
-`src/plugins/community/{id}/`. Any failure is logged with a short,
+`plugins/community/{id}/`. Any failure is logged with a short,
 actionable error message.
 
 ---
@@ -105,10 +112,12 @@ actionable error message.
 
 The installer does **not** auto-enable the plugin — this gives you one
 more chance to inspect what was extracted before it runs on your server.
+Run these commands from the ChurchCRM installation directory (the `src/`
+directory in a source checkout):
 
 ```bash
-ls src/plugins/community/{id}
-cat src/plugins/community/{id}/plugin.json
+ls plugins/community/{id}
+cat plugins/community/{id}/plugin.json
 ```
 
 Look for:
@@ -173,23 +182,25 @@ The resulting plugin is flagged as **unverified** everywhere in the admin
 UI with a yellow banner and no risk/permissions panel. You can still enable
 it, but you accept responsibility for whatever it does.
 
-> **If you install an unverified plugin and the URL later appears in the
-> approved list** (same URL, same SHA-256), the installer silently
-> short-circuits into the verified path on the next install attempt.
+> If you use **Install from URL** with a URL that is already on the
+> approved list, the installer uses the verified path instead. If that
+> plugin is already installed as unverified, uninstall it first and then
+> install it from **Browse Approved** to get the verified copy.
 
 ---
 
 ## Deleting a community plugin
 
-Click the trash icon on any community plugin card to uninstall it. This
-is also the upgrade path — the installer refuses to overwrite an existing
-directory.
+Click the trash icon on any community plugin card to uninstall it.
+Uninstalling deletes the plugin's settings. To upgrade to a newer approved
+version while keeping its settings, click **Browse Approved**, then
+**Update** next to the plugin.
 
 The uninstall flow:
 
 1. Refuses core plugins (they can only be disabled).
 2. Calls the plugin's `deactivate()` and `uninstall()` lifecycle hooks.
-3. Deletes `src/plugins/community/{id}/` from disk.
+3. Deletes `plugins/community/{id}/` from disk.
 4. Clears every `plugin.{id}.*` row from the config table, including
    stored credentials.
 
@@ -214,7 +225,7 @@ now names a different build). If the approved list cannot be reached,
 nothing is quarantined for that reason: an outage changes nothing.
 
 Fix the underlying issue, then click the shield icon on the plugin card
-to clear the quarantine. For the two approved-list reasons, clearing the
+to clear the quarantine. Click **Enable** to start the plugin again. For the two approved-list reasons, clearing the
 quarantine is not enough on its own: while the list still withdraws the
 plugin, it is quarantined again the next time it would load. To run it
 again, install the currently approved build. When a newer version has
@@ -232,7 +243,7 @@ ChurchCRM forum and do not retry.
 
 **Install was refused because the plugin is "already installed".**
 Disable the current copy from **Admin → Plugins**, delete
-`src/plugins/community/{id}/`, and re-run the install.
+`plugins/community/{id}/`, and re-run the install.
 
 **The plugin installed but Enable fails with a dependency error.**
 Check the plugin's `dependencies` list — another plugin needs to be
