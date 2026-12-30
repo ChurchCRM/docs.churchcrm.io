@@ -48,27 +48,31 @@ Click any group to open the **Group View** page. **Edit Group** at the top of th
 1. Search for people or go to **People → Person Listing**.
 2. Add the people to the [Cart](/user-guide/cart).
 3. Under **Cart Functions** in the cart, choose **To Group**, or choose **Empty Cart to Group** from the cart's dropdown menu.
-4. The page title is **Add Cart to Group**. Choose the group under **Select Group** and, if you want, a role under **Select Role**, then click **Add to Group**.
+4. The **Select Group and Role** dialog opens. Choose the group under **Select Group**. If **Select Role** appears, check or change the role, then click **OK**.
 
 ---
 
 ## Empty Cart to Group
 
-**Empty Cart to Group** assigns everyone currently in the cart to one group. The page title is **Add Cart to Group**.
+**Empty Cart to Group** assigns everyone currently in the cart to one group. Both **Empty Cart to Group** and **To Group** open the **Select Group and Role** dialog.
 
 ### How to use Empty Cart to Group
 
 1. Add the people to the [Cart](/user-guide/cart).
 2. Under **Cart Functions** in the cart, choose **To Group**, or choose **Empty Cart to Group** from the cart's dropdown menu.
 3. Choose the group under **Select Group**.
-4. Optionally choose a role under **Select Role**. If you leave **Select Role** set to **All Roles**, people are added in the group's default role.
-5. Click **Add to Group**.
+4. If **Select Role** appears, check the selected role and change it if needed. This field appears only when the group has more than one role, and it starts with the first role in the list. If the group has only one role, that role is used.
+5. Click **OK**.
 
-All members of the cart will be added to the specified Group _if_ they do not already exist in that Group. Existing members will not be duplicated.
+All members of the cart will be added to the specified Group _if_ they do not already exist in that Group. Existing members will not be duplicated. People who were added successfully, or who were already in the group, are removed from the cart. Anyone who could not be added remains in the cart.
 
 ### Create Group + Add Cart
 
-Use the **Create Group + ADD Cart** button to create a brand-new group and assign all current cart members to it in a single step. This is useful when you want to quickly form a new group from a set of search results or report output without first creating the group manually.
+Open the separate **Add Cart to Group** page, which is available only at `/groups/cart/add` on your ChurchCRM site (for example, `https://your-church.example/groups/cart/add`). The cart buttons do not open this page.
+
+To add everyone in the cart to an existing group, choose the group under **Select Group**. Optionally choose a role under **Select Role**, then click **Add to Group**. If you leave **Select Role** set to **All Roles**, people are added in the group's default role.
+
+To create a new group, click **Create Group + ADD Cart** and create the group. Everyone in the cart is then added to the new group in its default role.
 
 ---
 
@@ -210,13 +214,13 @@ See the [Custom Fields](/user-guide/custom-fields) help topic.
 
 1. Add the desired people to your Cart.
 
-2. With people in the cart, choose **To Group** under **Cart Functions** in the cart, or choose **Empty Cart to Group** from the cart's dropdown menu. The page title is **Add Cart to Group**.
+2. With people in the cart, choose **To Group** under **Cart Functions** in the cart, or choose **Empty Cart to Group** from the cart's dropdown menu. Both options open the **Select Group and Role** dialog.
 
-3. On the resulting screen, choose the desired group under **Select Group** and, optionally, a role under **Select Role**, then click **Add to Group**.
+3. In the dialog, choose the desired group under **Select Group**. If **Select Role** appears, check or change the role, then click **OK**.
 
 All members of the cart will be added to the specified Group _if_ they do not already exist in that Group. If a Person in the cart already exists in the specified Group, that Person will not be added again.
 
-All People will be added to the Group in that group's Default Role, unless you select a specific Role.
+All new members will be added to the Group in the Role selected in the dialog. Check the selected role before you click **OK**.
 
 ### How do I change the role of a Person in a Group?
 
