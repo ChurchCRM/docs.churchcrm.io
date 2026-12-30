@@ -124,7 +124,7 @@ A family can have an optional second address with a mailing-address flag (see [F
 
 ## Date Formats
 
-The following formats are accepted for `BirthDate`. `WeddingDate` and `MembershipDate` use the same formats but need a full date with a year; a date without a year is not stored and is listed under **Values Not Imported**.
+The following formats are accepted for `BirthDate`. Always include a year for `WeddingDate` and `MembershipDate`. Numeric dates without a year, such as `5/12` or `0000-05-12`, are not stored for these fields and are listed under **Values Not Imported**. However, a natural-language date without a year, such as `May 12`, is stored with the current year and is **not** listed under **Values Not Imported**. If you imported dates without years, check those records and correct any date that was given the wrong year.
 
 | Format | Example | Notes |
 |--------|---------|-------|
