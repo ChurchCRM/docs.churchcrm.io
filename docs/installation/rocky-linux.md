@@ -13,7 +13,7 @@ Step-by-step installation of ChurchCRM on Rocky Linux (tested on Rocky Linux @@r
 ## 1. Install system packages
 
 ```sh
-sudo dnf install httpd mariadb mariadb-server unzip
+sudo dnf install httpd mariadb mariadb-server unzip wget
 sudo systemctl enable --now mariadb
 sudo systemctl enable --now httpd
 ```
@@ -115,7 +115,7 @@ For large data operations (imports, backups) the default PHP execution time may 
 max_execution_time = 300
 ```
 
-Restart Apache after changing `php.ini`: `sudo systemctl restart httpd`
+Restart PHP-FPM and Apache after changing `php.ini`: `sudo systemctl restart php-fpm httpd`
 
 ---
 
