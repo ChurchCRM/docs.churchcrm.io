@@ -39,6 +39,14 @@ Restoring member photos takes a **Full Backup** (`.tar.gz`): it is the only kind
 
 While a restore or an upgrade rebuilds the database, anyone who opens the site sees a calm **getting ready** page instead of an error. The browser carries on by itself when the rebuild finishes; there is nothing to click.
 
+## Restoring a backup from an older version {#older-backup}
+
+A backup taken on an older version of ChurchCRM is upgraded after it loads. ChurchCRM keeps your previous data, and with a **Full Backup** your previous photos, until that upgrade finishes. Then it removes them.
+
+If the upgrade fails, ChurchCRM puts your previous data and photos back and shows **Restore Undone**: the backup loaded, but upgrading it failed, and ChurchCRM works as before. Nothing you had is lost. If a Full Backup from an older version loads but its photos cannot be copied, ChurchCRM also puts your previous data back, and the Restore page says so.
+
+To find out why, open **Admin → System Logs**, or click **Report Issue** on the **Restore Undone** page to tell the ChurchCRM team. Your backup file is not changed, so you can restore it again once the problem is fixed.
+
 ## Photos after a restore or upgrade
 
 When photos move to their new names, ChurchCRM renames every photo it can match to a record, including photos whose file names end in an uppercase or mixed-case extension such as `.JPG`. A few files are left in place on purpose: photos with no matching record, and a photo whose new name is already taken by a different picture. To see what happened, open **Admin → System Logs** and search for `Photo GUID migration`: the entry gives the summary and the exact paths of the files left in place, so you can review them by hand.
