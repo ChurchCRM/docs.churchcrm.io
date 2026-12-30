@@ -13,14 +13,14 @@ A Person record represents an individual in your congregation. Person records ca
 
 ## Step-by-step: Adding a Person
 
-1. Go to **People** → **Add New Person**.
-2. Enter a **Last Name**. That is the only required field. First name can be left blank.
-3. Choose a **Family** if this person belongs to one. Family is optional. You can also create a new family from the same form.
-4. Enter **Classification** (Member, Guest, and so on) if you use classifications.
-5. For a child, choose a **Grade** if you track [school grades](/user-guide/school-grades).
-6. Add phone numbers, or leave them blank to inherit them from the family. A person in a family uses the family's address (see [A person's own address](#a-persons-own-address)). Enter the person's own **Email**: email is never inherited from the family. Use plain ASCII characters before the `@`; an accented spelling such as `josé@example.org` is refused. See [Which email addresses are accepted](../administration/member-sign-in.md#which-email-addresses-are-accepted).
-7. Enter a birth date only when you have the month and the day. A birth year by itself is rejected with **Invalid Birth Date: Missing birth month and day.** Age is calculated from a complete birth date.
-8. Click **Save**, or **Save and Add** to add another person. **Save and Add** saves this person and opens a blank form with the same **Family** already chosen, so people from one household keep that family.
+1. Go to **People** → **Add New Person**. A wizard opens.
+2. On **Person**, enter a **First Name**. Enter a **Last Name** too, or leave it blank to use the family name if you choose a family in the next step. Add the birth date, **Email**, and phone numbers if you have them. Leave the home phone blank to inherit it from the family; email is never inherited from the family. Use plain ASCII characters before the `@`; an accented spelling such as `josé@example.org` is refused. See [Which email addresses are accepted](../administration/member-sign-in.md#which-email-addresses-are-accepted). Click **Next**.
+3. On **Family**, choose an existing **Family** if this person belongs to one, and choose the **Family Role**. Family is optional. A person in a family uses the family's address (see [A person's own address](#a-persons-own-address)).
+4. On **Classification**, choose a **Classification** (Member, Guest, and so on) if you use classifications. For a child, choose a **Grade** if you track [school grades](/user-guide/school-grades).
+5. Add **Groups** and **Custom Fields** if the wizard shows those steps, then review the details on **Review**.
+6. Click **Create Person**. The new person's page opens.
+
+To create a new family for this person, or to add several people one after another, click **Use the full editor** at the top of the wizard. In the full editor, **Family** offers **Create a new family (using last name)**. Enter a birth date only when you have the month and the day; a birth year by itself is rejected with **Invalid Birth Date: Missing birth month and day.** Click **Save**, or **Save and Add** to add another person. **Save and Add** saves this person and opens a blank form with the same **Family** already chosen, so people from one household keep that family.
 
 > **Tip:** To add several people at once, use the [Family Editor](/user-guide/families). A new family starts with four member rows. **Add Another Family Member** appends another row. There is no limit of 10.
 
@@ -49,7 +49,7 @@ Anyone with **Edit Records** can open the Person Editor. The Membership Date fie
 
 Use the search field in the page header. Its placeholder is **Search people, families, groups…**. Results appear as you type. People matches look at first name, middle name, last name, email, work email, and home, cell, and work phone, and only living people are included.
 
-Clicking a person's name opens their Person View. The header shows their photo, status, key facts and contact details, with their family in a table underneath. Everything else sits in tabs: **Overview** (custom fields, properties, address and map), **Notes**, **Groups**, **Volunteer**, **Attendance**, **Giving**, **Portal sign-in** and **Timeline**.
+Clicking a person's name opens their Person View. The header shows their photo, status, key facts and contact details, with their family in a table underneath. The address and map sit above the tabs. Everything else sits in tabs: **Overview** (custom fields and properties), **Notes**, **Groups**, **Volunteer**, **Attendance**, **Giving History**, **Portal sign-in** and **Timeline**.
 
 This is a wildcard search. Searching for "ian" can return "Ian" or "Brian" when those letters appear in a name, email, or phone that is searched. See [Find people and families](/user-guide/search) for the other result types.
 
