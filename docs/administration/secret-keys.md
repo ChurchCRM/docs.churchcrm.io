@@ -61,10 +61,10 @@ Open **Manage Two-Factor Authentication** and choose **Disable Two-Factor Authen
 
 ## Require 2FA for staff
 
-Administrators manage the requirement under **Admin → System Users → Settings → Quick Settings**.
+Administrators manage the requirement under **Admin → Settings → Sign-in & Security**.
 
-1. Set **Number of days users have to enroll in 2FA after it is mandated**. The default is **7 days**; **0** requires enrollment immediately.
-2. Turn on **Require all users to enroll in two-factor authentication**.
+1. Turn on **Require Two-Factor Authentication**.
+2. Check **Grace Period (days)**. The default is **7 days**; **0** requires enrollment immediately.
 
 During the grace period, staff can continue working and see an enrollment reminder. Each person's grace period starts when they first encounter the requirement. After it expires, ChurchCRM sends them to enrollment before they can continue. Staff who already have 2FA keep their existing setup.
 
