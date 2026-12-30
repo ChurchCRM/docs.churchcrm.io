@@ -8,7 +8,7 @@ description: Search, filter, export, and manage deposit slips from the Deposits 
 
 The **Deposits** page (`/finance/deposit/search`) is the central place to search, filter, and manage all deposit slip records. It replaces the legacy `FindDepositSlip.php` page, which now redirects automatically to the new URL.
 
-> **Note:** Finance permissions are required to access this page. See [Users](../administration/users.md) for permission details.
+> **Note:** Finance permissions are required to access this page. See [Roles and permissions](../administration/roles-and-permissions.md) for permission details.
 
 ---
 

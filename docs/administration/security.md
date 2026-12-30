@@ -19,35 +19,9 @@ Members sign in to the Member Portal with their own email address and have no us
 
 With **Allow Login as Person** on (**Admin → Member Portal → Sign-in**, off at first), an administrator can open a person's Member Portal as that person from the person's **Actions** menu while member sign-in is on. It is read-only unless **Allow changes during Login as Person** is also on, it never opens a person who has a staff account, and every session is recorded. See [Login as Person](./member-sign-in.md#login-as-person).
 
-## Role-Based Access Control
+## Who can do what
 
-ChurchCRM uses roles to control access to sensitive data. The available roles are:
-
-- Add Records
-- Edit Records
-- Delete Records (people and families)
-- Manage Groups and Roles
-- Manage Donations and Finance
-- View, Add, and Edit Notes
-- Admin
-
-## Permissions Matrix
-
-| Permission | Add Records | Edit Records | Delete Records | Manage Groups | Finance | Notes | Admin |
-|------------|:-----------:|:------------:|:--------------:|:-------------:|:-------:|:-----:|:-----:|
-| View people & families | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Run reports, print letters & labels | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Add people/families | ✓ | | | | | | ✓ |
-| Edit existing records | | ✓ | | | | | ✓ |
-| Assign properties to people & families | | ✓ | | | | | ✓ |
-| Why Came, Verify People report & email | | ✓ | | | | | ✓ |
-| Delete people & families | | | ✓ | | | | ✓ |
-| Groups, roles, group types | | | | ✓ | | | ✓ |
-| Assign properties to groups | | | | ✓ | | | ✓ |
-| Donations & finance | | | | | ✓ | | ✓ |
-| Add/edit/view notes | | | | | | ✓ | ✓ |
-| Define properties, property types, classifications & custom fields | | | | | | | ✓ |
-| All admin functions | | | | | | | ✓ |
+Staff access comes from roles. See [Roles and permissions](./roles-and-permissions.md) for what each role and permission allows, and [User Management](./users.md) to give them.
 
 A member who only needs to keep their own details up to date uses the [Member Portal](../user-guide/member-portal.md) and needs no user account.
 
@@ -71,7 +45,7 @@ Member sign-in has its own limits per email address, per person and per IP addre
 There is no Permission Groups screen and no Security & Permissions menu.
 
 - **Mailto links** are the per-user **User Config** value **bEmailMailto** on **Edit User**. There is no `sMailtoDelimiter`.
-- **Manage Events** is a permission on **Edit User** when events are enabled. It is not a separate menu.
+- **Events** access comes from a role that allows **Add and edit events**. It works only while events are enabled.
 
 ## Media Privacy
 

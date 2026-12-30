@@ -32,7 +32,7 @@ The **Calendar** tab of the [ministry page](./ministries-teams-positions.md) lis
 
 The action menu of a row offers **Staff this event** (for an upcoming, active event: the [Staff an event](#staff-an-event) dialog with the event already chosen), **Edit event**, which opens the church event editor, and **View event**.
 
-To end a series or remove events, tick them (the header box selects every row) and click **Delete events (N)**. The confirmation explains that the events leave every calendar, with their check-ins and headcounts, and that the ministry's occurrences for them keep only their dates. If another ministry has volunteers assigned to one of the events, the confirmation names that ministry, and the delete is refused unless you may manage the church calendar (the **Add Events** permission). Nothing is deleted while people are still checked in to one of the events or a kiosk is assigned to it; the message names the event. The **Delete** on the Occurrences tab, by contrast, removes only the staffing and never the event.
+To end a series or remove events, tick them (the header box selects every row) and click **Delete events (N)**. The confirmation explains that the events leave every calendar, with their check-ins and headcounts, and that the ministry's occurrences for them keep only their dates. If another ministry has volunteers assigned to one of the events, the confirmation names that ministry, and the delete is refused unless you may manage the church calendar (the **Add and edit events** permission). Nothing is deleted while people are still checked in to one of the events or a kiosk is assigned to it; the message names the event. The **Delete** on the Occurrences tab, by contrast, removes only the staffing and never the event.
 
 ## New event and New recurring event
 
@@ -89,7 +89,7 @@ An event type named **Other** is added when the installation has none. A ministr
 
 Every ministry is created with a calendar of its own, listed under **Ministry Calendars** in the Calendar page's calendar picker. Its coordinators may put the ministry's events on it.
 
-An administrator, or anyone with the **Add Events** permission, can also open a church calendar to ministries. On the Calendar page, open a church calendar's settings (or **New Calendar**) and choose **Ministries that may add events**. *"Their coordinators may pin their ministry's events to this calendar without Add Events permission."* For example, a shared *Bible Classes* calendar opened to the Children's and Adult Ministries holds every class meeting. A ministry's own calendar has no such field.
+An administrator, or anyone with the **Add and edit events** permission, can also open a church calendar to ministries. On the Calendar page, open a church calendar's settings (or **New Calendar**) and choose **Ministries that may add events**. *"Their coordinators may pin their ministry's events to this calendar without Add Events permission."* For example, a shared *Bible Classes* calendar opened to the Children's and Adult Ministries holds every class meeting. A ministry's own calendar has no such field.
 
 ## Events, classes and headcounts
 
@@ -107,7 +107,7 @@ An event with volunteer occurrences shows a **Volunteers** card on its detail pa
 
 ## Coordinators and events
 
-Normally only users with **Add Events** may create and edit events. A ministry coordinator (or a Manage Ministries user) without that permission may still create, edit, re-time, deactivate and delete the events **of their own ministry**: on the ministry's Calendar tab, and in the church event editor, where the **Add Church Event** entry appears for them, the Volunteer Ministry field lists only their ministries and must be set. Any other event is refused. Team leaders cannot create events unless their login has **Add Events**.
+Normally only users with **Add and edit events** may create and edit events. A ministry coordinator (or a Manage Ministries user) without that permission may still create, edit, re-time, deactivate and delete the events **of their own ministry**: on the ministry's Calendar tab, and in the church event editor, where the **Add Church Event** entry appears for them, the Volunteer Ministry field lists only their ministries and must be set. Any other event is refused. Team leaders cannot create events unless their login has **Add and edit events**.
 
 ## Deleting an event
 

@@ -9,7 +9,7 @@ ChurchCRM includes comprehensive financial tracking for tithes, pledges, and gif
 
 See [Pairing ChurchCRM with your online giving service](./online-giving.md) to record online gifts and include them in giving statements.
 
-> **Note:** Only users with Finance permissions can access financial features. See [Users](/administration/users) for permission details.
+> **Note:** Only users with Finance permissions can access financial features. See [Roles and permissions](../administration/roles-and-permissions.md) for permission details.
 
 ![Deposit entry in ChurchCRM](https://cdn.churchcrm.io/screenshots/en/desktop/finance-deposit-entry.png)
 

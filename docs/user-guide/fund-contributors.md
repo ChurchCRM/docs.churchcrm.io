@@ -9,7 +9,7 @@ description: View per-family pledge and payment details for a specific donation 
 The **Fund Contributor Detail** page (`/finance/fund/{id}/contributors`) lists every family that pledged or made payments to a specific donation fund in a given fiscal year. It is the drill-down view from the [Pledge Dashboard](./pledge-dashboard.md).
 
 :::note
-Finance permissions are required to access this page. See [Users](../administration/users.md) for details.
+Finance permissions are required to access this page. See [Roles and permissions](../administration/roles-and-permissions.md) for details.
 :::
 
 ---

@@ -25,14 +25,14 @@ There is nothing to turn on. Volunteer Management v2 is ChurchCRM's volunteer sy
 1. **Back up the database** ([Backup and restore](../../administration/backup-restore.md)). The 7.8.0 upgrade already created the Volunteer Management tables, but start from a backup.
 2. **Install the cron line** shown in the **Background jobs and delivery** card on Ministry Settings ([Background jobs](../../administration/background-jobs.md#recommended-setup-cron)). Reminders, staffing top-ups and volunteer email are sent by the background jobs. Without cron, they run only when someone happens to load a page.
 3. **Set up email** ([Email setup](../../administration/email-setup.md)). Assignments, reminders and alerts are sent by email. Without a mail server they are recorded as skipped and never sent.
-4. **Give people their permissions** ([Who can do what](./permissions.md)): **Manage Ministries** for the staff who set up ministries, and **Manage My Ministries** plus a coordinator grant for each ministry's coordinators.
+4. **Give people their permissions** ([Who can do what](./permissions.md)): **Manage Ministries** for the staff who set up ministries, and the **Ministry Coordinator** role plus a coordinator grant for each ministry's coordinators.
 5. **If you came from Volunteer Opportunities (V1), check the conversion.** The 7.8.6 upgrade turned your opportunities into positions and your volunteers into qualifications — look over the converted ministries and positions before you start scheduling.
 
 An **Other** event type is available for ministry events that don't fit an existing type.
 
 ## Where it lives
 
-A **Ministries** heading appears in the sidebar for anyone who may manage a ministry, and for a team leader whose login has **Manage My Ministries** (see [Who can do what](./permissions.md)). It holds:
+A **Ministries** heading appears in the sidebar for anyone who may manage a ministry, and for a team leader whose login has the **Ministry Coordinator** role (see [Who can do what](./permissions.md)). It holds:
 
 - **Dashboard** — the [Ministry Dashboard](./ministry-dashboard.md), "what needs your attention this week".
 - **One entry per ministry** the viewer manages, opening the [ministry page](./ministries-teams-positions.md).

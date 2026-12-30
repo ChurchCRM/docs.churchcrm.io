@@ -15,7 +15,7 @@ Members don't need a user account. They sign in to the Member Portal with their 
 
 1. Open **Admin → System Users** and click **Add User** (`/admin/system/users/new`).
 2. A list of people who do not yet have a login appears. Select the person. You can also pre-select a person by appending `?personId=N` to the URL.
-3. Choose the person's [roles](#roles-who-can-do-what) and click **Save**. New staff accounts use roles in every church.
+3. Choose the person's [roles](./roles-and-permissions.md) and click **Save**. New staff accounts use roles in every church.
 
 The new user signs in at `/admin/`. The button in the welcome email opens the same sign-in form with their username filled in.
 
@@ -42,6 +42,8 @@ Nobody can change their own roles. Another administrator does it.
 | **Pastor** | Everything Office Staff can do, plus reading and writing notes. Private notes stay with whoever wrote them. |
 | **Finance Manager** | The treasurer or bookkeeper: deposits, pledges, finance reports, fundraisers and finance settings. Cannot see notes. |
 | **Ministry Coordinator** | The ministries they coordinate, and no others. |
+
+See [Roles and permissions](./roles-and-permissions.md) for exactly what each role allows.
 
 Disable a built-in role you don't use, or copy one to start a role of your own. Under **Custom roles**, build a role from access areas, then edit it later to change what everyone who holds it can do. A disabled role gives nothing until you enable it again.
 
@@ -135,31 +137,25 @@ Clicking a person's name on **System Users** opens their **User Details** page (
 
 Under **Roles & permissions**, each role the person holds is listed with who gave it and when, for example *Assigned by Cory Coreadmin on 12/29/2026 9:05 am*. If the role was taken away and given again, the line shows the most recent grant. A role given before ChurchCRM started recording grants shows *Assignment details unavailable*. The Owner is shown as **Owner**, and a login with no roles shows *View only*.
 
-## Which rights should each person get?
+## Which role should each person get?
 
-Give each person the least they need for their job. These are starting points; adjust them to how your church works. A person can hold more than one job, so combine rows when you need to.
+Give each person the least they need for their job. A person can hold more than one role. For what each one allows, see [Roles and permissions](./roles-and-permissions.md).
 
-| Person | Rights to grant | Why, and what to check |
-|--------|-----------------|------------------------|
-| Pastor | **Edit Records**, **Manage Groups and Roles**, **View, Add, and Edit Notes** | Notes hold pastoral care details. Check who else has the Notes right before you add it for anyone. |
-| Church secretary or office administrator | **Add Records**, **Edit Records**, **Manage Groups and Roles** | Keep **Delete Records** for one or two people. Deleting a person or family cannot be undone. |
-| Treasurer | **Manage Donations and Finances** | Giving stays apart from pastoral and membership records. |
-| Helper who enters donations | **Manage Donations and Finances** | There is no entry-only right. This grants all of finance, so give it to few people and review it each year. |
-| Ministry coordinator | **Manage My Ministries** | Covers only the ministries they coordinate. **Manage Groups and Roles** covers every group, so use it for staff, not for volunteers. |
-| Volunteer coordinator | **Manage Ministries** | Covers every ministry. |
-| Event helper | **Manage Events** | Nothing else. The switch is shown while events are enabled. |
-| Board member | No staff rights | Board membership is a group, not a permission. Grant rights for the job the person does, not for the seat. |
-| Member who updates their own details | No user account | They sign in to the [Member Portal](/administration/member-portal) with their own email once [member sign-in](./member-sign-in.md) is on. |
-| Read-only staff | No extra rights | They read people and families and run reports. They cannot change anything. |
-| Church administrator or IT volunteer | **Admin** | Only administrators define [properties](/user-guide/properties), property types and [classifications](/user-guide/classifications), and manage users and settings. Keep this to two or three trusted people, and give each their own login. |
+| Person | What to give | What to check |
+|--------|--------------|---------------|
+| Pastor | **Pastor** | It includes notes, which hold pastoral care details. |
+| Church secretary or office administrator | **Office Staff** | It cannot delete people. Give **People: Delete**, through a custom role, to one or two people only. |
+| Treasurer | **Finance Manager** | Giving stays apart from pastoral records. |
+| Helper who enters donations | A custom role with **Finance** | It covers all of finance, so give it to few people and review it each year. |
+| Ministry coordinator | **Ministry Coordinator** | Covers only the ministries they coordinate. |
+| Volunteer coordinator | A custom role with **Ministries: Manage All** | Covers every ministry. |
+| Event helper | A custom role with **Events: Add** | Nothing else. |
+| Board member | No role | Give a role for the job the person does, not for the seat. |
+| Member who updates their own details | No user account | They use the [Member Portal](/administration/member-portal) once [member sign-in](./member-sign-in.md) is on. |
+| Read-only staff | No role | They can view people and families and change nothing. |
+| Church administrator or IT volunteer | **Church Administrator** | Keep this to two or three trusted people, each with their own login. |
 
-Before you save a new user, check three things:
-
-1. Does this person need to change data, or only read it? If they only read, grant no extra rights.
-2. Would they notice if a right were missing? If not, they do not need it.
-3. Who covers this job when they step down? Remove their rights on the day they leave.
-
-See [Security](/administration/security) for what each right allows.
+Before you save a new user, check whether they need to change data or only read it, and who takes over the job when they step down.
 
 ## What is the default password assigned to new Users?
 

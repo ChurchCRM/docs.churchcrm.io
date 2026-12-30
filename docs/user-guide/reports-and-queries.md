@@ -95,7 +95,7 @@ Open **Reports → People Reports**. Every staff account can open this page. **M
 
 **Month** is a dropdown of month names, preselected to next month in the church time zone. The month reports run as soon as they open. A report that needs a Property, Volunteer Opportunity, or Events choice shows a hint until you pick one.
 
-The results header has **Add All to Cart** and **Download CSV**. **Print Labels** is there when the login has **Manage Properties and Classifications**, and it is disabled when the report has no rows. **Delete** on a result row needs **Delete Records**.
+The results header has **Add All to Cart** and **Download CSV**. **Print Labels** is there when the login has **Manage Properties and Classifications**, and it is disabled when the report has no rows. **Delete** on a result row needs **Delete people**.
 
 ### Attendance Report
 
@@ -179,11 +179,11 @@ Wedding Anniversaries and Birthdays & Anniversaries list **one anniversary row p
 
 ## Keeping people records tidy
 
-Two pages help you find records whose details disagree with each other. Find both from **People → Dashboard → People Reports → People Cleanup**, which gathers the cleanup links in one place. Which links you see follows your permissions: **Edit Records** for Status Mismatches, and the email permission for Duplicate Emails and People Without Emails.
+Two pages help you find records whose details disagree with each other. Find both from **People → Dashboard → People Reports → People Cleanup**, which gathers the cleanup links in one place. Which links you see follows your permissions: **Edit people** for Status Mismatches, and the email permission for Duplicate Emails and People Without Emails.
 
 ### Status Mismatches
 
-Open **People → Dashboard → Status Mismatches** (staff with **Edit Records**). The page counts and lists two kinds of disagreement:
+Open **People → Dashboard → Status Mismatches** (staff with **Edit people**). The page counts and lists two kinds of disagreement:
 
 - Active families whose members have all died or been deactivated.
 - Active people who belong to a deactivated family.

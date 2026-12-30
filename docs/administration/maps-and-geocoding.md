@@ -67,7 +67,7 @@ A suggestion belongs to the address it was made for. If someone edits that addre
 
 ### Review one suggestion
 
-Staff with **Edit Records** see a **Suggested address correction** banner on the family or person profile. It lists the current value and the matched value for each field that differs, and which service matched it.
+Staff with **Edit people** see a **Suggested address correction** banner on the family or person profile. It lists the current value and the matched value for each field that differs, and which service matched it.
 
 - Click **Accept** to save the matched values. The coordinates are kept, and a note is added to the record's timeline.
 - Click **Dismiss** to keep the address as it is.
