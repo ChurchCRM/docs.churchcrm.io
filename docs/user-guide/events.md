@@ -196,6 +196,8 @@ To add a visitor to an event:
 5. Open the cart and choose **Check In to Event**.
 6. The page title is **Add Cart to Event**. Select the event and check the person in.
 
+You can also check a whole list in at once from a CSV file, for example a scanner or kiosk log: see [Import attendance from a CSV file](./data-import.md#import-attendance-from-a-csv-file).
+
 ## People who did not attend
 
 Open the event. After its end time has passed, and only when the event has one or more **Linked Groups**, a **Did Not Attend** card appears under the attendance list.
