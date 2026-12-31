@@ -13,19 +13,19 @@ The **Places** entry appears in the sidebar only for people with the **Manage pl
 
 To give the permission to a staff member or volunteer:
 
-1. Open **Admin → System Users** and edit their user record.
-2. Under **Roles**, find **Manage places**.
-3. Set it to **Assigned** and choose **Save role**.
+1. Open **Admin → Users & Roles → Total Users** and edit their user record.
+2. Under **Roles**, tick **Manage places**.
+3. Click **Save**.
 
-Check the result on the person's user details page. To take the role away, set **Manage places** back to **Unassigned** in the same place. **Manage places** is its own role: it does not come with Manage Events, and Manage Events does not include it.
+Check the result on the person's user details page. To take the role away, untick **Manage places** in the same place and click **Save**. **Manage places** is its own role: it does not grant **Add and edit events**, and **Add and edit events** does not include it. The **Office Staff** and **Pastor** roles also include permission to manage places.
 
 ## The places list
 
 Choose **Places** in the sidebar. The list is ordered with the most-used places first. Each row shows:
 
-- The place's **name** and **address**.
-- **Used by** — how many records use the place.
-- **Active** or **Inactive**.
+- **Name**, **Street Address**, **City**, **Phone** and **Last used**.
+- **Uses** — how many records use the place.
+- **Status** — **Active** or **Inactive**.
 - An eye-slash marker when the street address is hidden from members.
 
 ## Add a place

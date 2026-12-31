@@ -18,14 +18,14 @@ Volunteer Management v2 ships in ChurchCRM 7.8.0. A new installation starts with
 
 There is nothing to turn on. Volunteer Management v2 is ChurchCRM's volunteer system: the **Volunteer experience** setting and the legacy Volunteer Opportunities pages were removed in ChurchCRM 7.8.6, and the 7.8.6 upgrade converted any remaining V1 opportunities and volunteer links into ministries, positions and qualifications. A person record shows a single **Volunteer** tab.
 
-**Admin → Ministry Settings** holds the **reminder lead time**, the **scheduling horizon** (how many weeks ahead schedules make their occurrences, 8 by default) and the **default event type for ministry events**. Its **Background jobs and delivery** card shows failed and queued messages, when background jobs last ran, when schedules were last topped up and what that made, and the cron line to install, with a **Run background jobs now** button. See [Volunteer email and reminders](./email-and-reminders.md) and the [Ministry Settings](../../administration/system-settings.md#ministry-settings) reference.
+**Ministries → Admin → Ministry Settings** holds the **reminder lead time**, the **scheduling horizon** (how many weeks ahead schedules make their occurrences, 8 by default) and the **default event type for ministry events**. Its **Background jobs and delivery** card shows failed and queued messages, when background jobs last ran, when schedules were last topped up and what that made, and the cron line to install, with a **Run background jobs now** button. See [Volunteer email and reminders](./email-and-reminders.md) and the [Ministry Settings](../../administration/system-settings.md#ministry-settings) reference.
 
 ### Before you start
 
 1. **Back up the database** ([Backup and restore](../../administration/backup-restore.md)). The 7.8.0 upgrade already created the Volunteer Management tables, but start from a backup.
 2. **Install the cron line** shown in the **Background jobs and delivery** card on Ministry Settings ([Background jobs](../../administration/background-jobs.md#recommended-setup-cron)). Reminders, staffing top-ups and volunteer email are sent by the background jobs. Without cron, they run only when someone happens to load a page.
 3. **Set up email** ([Email setup](../../administration/email-setup.md)). Assignments, reminders and alerts are sent by email. Without a mail server they are recorded as skipped and never sent.
-4. **Give people their permissions** ([Who can do what](./permissions.md)): **Manage Ministries** for the staff who set up ministries, and **Manage My Ministries** plus a coordinator grant for each ministry's coordinators.
+4. **Give people their permissions** ([Who can do what](./permissions.md)): the **Ministries: Manage All** role for the staff who set up ministries, and the **Ministry Coordinator** role plus a coordinator grant for each ministry's coordinators.
 5. **If you came from Volunteer Opportunities (V1), check the conversion.** The 7.8.6 upgrade turned your opportunities into positions and your volunteers into qualifications — look over the converted ministries and positions before you start scheduling.
 
 An **Other** event type is available for ministry events that don't fit an existing type.
@@ -35,7 +35,7 @@ An **Other** event type is available for ministry events that don't fit an exist
 A **Ministries** heading appears in the sidebar for anyone who may manage a ministry, and for a team leader whose login has **Manage My Ministries** (see [Who can do what](./permissions.md)). It holds:
 
 - **Dashboard** — the [Ministry Dashboard](./ministry-dashboard.md), "what needs your attention this week".
-- **One entry per ministry** the viewer manages, opening the [ministry page](./ministries-teams-positions.md).
+- **One entry per ministry** the viewer manages or has a team to lead in, opening the [ministry page](./ministries-teams-positions.md). A team leader sees only their own teams there.
 - **Deactivated Ministries**, nested under it, whenever any exist.
 
 The pages in this section, in the order a coordinator meets them:

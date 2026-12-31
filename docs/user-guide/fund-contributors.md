@@ -25,7 +25,7 @@ ChurchCRM opens the Fund Contributor Detail page for that fund, pre-filtered to 
 
 ## Fiscal Year Filter
 
-At the top of the page, a **Fiscal Year** drop-down lists every year that has pledge or payment data. Select a year to reload the page and update all stats and the contributor table.
+At the top of the page, a **Fiscal Year** drop-down starts with **All Time**, followed by every year that has pledge or payment data. Choose **All Time** to see pledges and payments across all fiscal years. Select an option to reload the page and update all stats and the contributor table.
 
 The **current fiscal year** is shown below the selector for quick reference.
 
@@ -43,8 +43,8 @@ Four summary cards appear beneath the fiscal year selector:
 | Card | Description |
 |------|-------------|
 | **Total Pledged** | Sum of all pledged amounts across all contributors for this fund and fiscal year |
-| **Total Paid** | Sum of all payments received; shown with a percentage of the total pledged (or "Payments only" when no pledge exists) |
-| **Remaining** | Total Pledged minus Total Paid |
+| **Total Paid** | Sum of all payments received; shown with a percentage of the total pledged (or "Payments only" when no pledge exists). The percentage counts only payments up to each contributor's pledge, so overpayments and payments without a pledge do not increase it when pledges exist |
+| **Remaining** | Sum of the remaining balances across contributors. An overpayment counts as zero remaining and does not reduce another contributor's balance |
 | **Contributors** | Count of families with at least one pledge or payment for this fund |
 
 ---
@@ -59,13 +59,13 @@ The **Contributors** table lists one row per family. It supports sorting, search
 | **Envelope** | Giving-envelope number (visible only when donation envelopes are enabled in system settings) |
 | **Pledged Amount** | The full commitment for this fund and fiscal year, including all recurring installments; shown as a dash (—) for payment-only rows |
 | **Payments** | Total payments received from this family for this fund and fiscal year |
-| **Remaining** | Pledged Amount minus Payments; shown as a dash (—) for payment-only rows; colour-coded by payment status (see below) |
-| **% Paid** | Payments as a percentage of the pledged amount; colour-coded by payment status |
+| **Remaining** | Pledged Amount minus Payments, or zero if the payments exceed the pledge; shown as a dash (—) for payment-only rows; colour-coded by payment status (see below) |
+| **% Paid** | Payments as a percentage of the pledged amount, up to 100 %; colour-coded by payment status |
 | **Actions** | Opens the pledge or payment detail record (see [Viewing pledge details](#viewing-pledge-or-payment-details) below) |
 
 See [Donation Envelopes](/user-guide/donation-envelopes) for configuration, assignment, and matching rules.
 
-Under a family's row, one line per member of the family shows that person's own pledged and given amounts for this fund and fiscal year. The family's totals do not change. Gifts credited to a person who has no family appear on a **No family** line instead of under a family.
+Under a family's row, a line appears for each person in the family who has a pledge or payment credited to them for this fund and fiscal year, showing that person's own pledged and given amounts. Family members with no credited pledge or payment do not get a line. The family's totals do not change. Gifts credited to a person who has no family appear on a **No family** line instead of under a family.
 
 A gift recorded with no family at all appears as one **Anonymous** line. The line links to no family, but the gift counts in the fund's totals, so this page matches the deposit totals.
 
@@ -86,11 +86,11 @@ For example, $100 monthly from January through December is a $1,200 commitment. 
 
 ### Sorting and searching
 
-Click any column header to sort the table. Use the search box (top-right of the table) to filter by family name, amounts, or any other column value.
+Click any column header to sort the table. Use the search box (top-left of the table) to filter by family name, amounts, or any other column value.
 
 ### Exporting
 
-The table toolbar includes **CSV** and **Print** buttons for offline analysis or inclusion in reports.
+The toolbar at the top right of the table has an **Export CSV** icon and a **Print** icon for offline analysis or inclusion in reports.
 
 ---
 

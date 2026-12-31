@@ -31,7 +31,7 @@ The rest of the dialog, and the **Save** button, appear only once an event or a 
 
 | Where the dates come from | Then choose | The schedule follows |
 |---|---|---|
-| **Church events of a type** | **Event type** and **Event** | Church events of that type with exactly that title, for example the *Worship Hour* events of type *Church Service*. Use it for services that are already on the church calendar. |
+| **Church events of a type** | **Event Type** and **Event** | Church events of that type with exactly that title, for example the *Worship Hour* events of type *Church Service*. Use it for services that are already on the church calendar. |
 | **A class's meetings** | **Class** | Every calendar event whose Linked Group is that Sunday School class. Offered only when the ministry provides teachers for Sunday School (see [Editing a ministry](./ministries-teams-positions.md#editing-a-ministry)). |
 | **This ministry's events** | **Event** | This ministry's own events with exactly that title, for example the *Wednesday Bible Study* events created on its Calendar tab. |
 
@@ -75,7 +75,7 @@ Editing a schedule never makes occurrences. Changing what a schedule follows (wh
 
 ### The scheduling horizon and the daily top-up
 
-Occurrences are made only up to the **scheduling horizon**: **Admin → Ministry Settings → Scheduling horizon (weeks)**, 8 weeks by default, from 1 to 52. The horizon applies to every schedule in the church, including schedules with a later last date.
+Occurrences are made only up to the **scheduling horizon**: **Ministries → Admin → Ministry Settings → Scheduling horizon (weeks)**, 8 weeks by default, from 1 to 52. The horizon applies to every schedule in the church, including schedules with a later last date.
 
 Nobody has to come back to make more. Once a day the background jobs **top up** every active schedule of every active ministry: each one gets occurrences for its events up to the horizon, and each position's default volunteers are assigned on the new ones. Ministry Settings shows when the top-up last ran and what it made, for example *"Schedules last topped up: Oct 1, 5:13 PM — 0 new occurrences"*, and **Run background jobs now** on that page runs it at once. See the [Ministry Settings](../../administration/system-settings.md#ministry-settings) reference.
 

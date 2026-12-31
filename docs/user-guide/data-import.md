@@ -7,19 +7,21 @@ sidebar_position: 21
 
 ChurchCRM imports people, families, giving history and pledges from CSV files, with a guided wizard for each kind of import. The columns can be separated by commas, semicolons or tabs: ChurchCRM works out which one your file uses from its first row, so a file Excel saved with semicolons in a language that uses a decimal comma imports as it is, with no need to save it again. If you are moving from another church system, start with [Moving to ChurchCRM](/installation/moving-to-churchcrm), which walks the whole move; this page is the reference for the import screens themselves.
 
-Open **Admin → Import Data**. The menu has three entries:
+Open **Admin → Set Up Your Data → Import Data**. The page offers three kinds of import:
 
 - **Import People** — the people and families wizard below.
+- **Import Group Rosters** — add people to groups from a CSV.
 - **Import Finance Records** — giving history and pledges.
-- **Import Batches** — every import you have run, with a **Check Import** page for each one.
 
-Only administrators can import.
+The **Import Batches** button at the top of the page lists every import you have run, with a **Check Import** page for each one.
+
+Only administrators can import people and group rosters. To import finance records through **Import Finance Records**, you need the **Finance Manager** role or a custom role that includes **Finance: Settings**. The **Owner** and users with the **Legacy Administrator** role can also import. Plain **Finance** access, the older (V1) **Finance** permission switch, and the **Church Administrator** role do not allow importing on their own. See [Users](../administration/users.md) for permission details.
 
 ---
 
 ## Import people and families
 
-1. Open **Admin → Import Data → Import People**.
+1. Open **Admin → Set Up Your Data → Import Data → Import People**.
 2. **Where Is Your Data Now?** Choose the system your file came from: Planning Center, Breeze, ChurchTrac, Church Community Builder (CCB), or a spreadsheet of your own. ChurchCRM tailors the next steps to that system, and can remember how you matched its columns (see [Remembered column matches](#remembered-column-matches)).
 3. **Get Your Files Ready** shows the export steps for the system you chose, in the order to do them. Follow them to produce your CSV file. If your file is in Excel format, save it as CSV first.
 4. Prepare the file: one row per person, with the column names in the first row. See [Required Columns](#required-columns) and the [Column Reference](#column-reference) below.
@@ -84,9 +86,9 @@ Every other column is optional and can be omitted entirely or left blank. Rows t
 | `BirthDate` | See [Date formats](#date-formats) |
 | `MembershipDate` | See [Date formats](#date-formats) |
 | `WeddingDate` | Stored on the Family record, taken from the row that creates the family (a row with no `FamilyID` creates its own one-person family); see [Date formats](#date-formats) |
-| `Classification` | Must match an existing Classification name (case-insensitive), e.g. `Member`, `Guest`, `Regular Attender`. Unrecognised values are silently ignored — see [Troubleshooting](#troubleshooting). |
+| `Classification` | Must match an existing Classification name (case-insensitive), e.g. `Member`, `Guest`, `Regular Attender`. Unrecognised values are not applied and are listed under **Values Not Imported** — see [Troubleshooting](#troubleshooting). |
 | `FamilyRole` | Must match an existing Family Role name (case-insensitive), e.g. `Head of Household`, `Spouse`, `Child`. It applies to the person's family, including the one-person family created for a row with no `FamilyID`. A value that matches no Family Role name is not applied, and is listed under **Values Not Imported** after the import. |
-| `Grade` | Must match a name in the [grade list](/user-guide/school-grades) (case-insensitive), e.g. `Kindergarten`, `3rd`. An unrecognised value leaves the grade blank. |
+| `Grade` | Must match a name in the [grade list](/user-guide/school-grades) (case-insensitive), e.g. `Kindergarten`, `3rd`. An unrecognised value is listed under **Values Not Imported**. A new person is left without a grade; an existing person keeps their saved grade. |
 | `Envelope` | Giving-envelope number (integer) |
 
 ### Contact Information
@@ -122,7 +124,7 @@ A family can have an optional second address with a mailing-address flag (see [F
 
 ## Date Formats
 
-The following formats are accepted for `BirthDate`, `WeddingDate`, and `MembershipDate`:
+The following formats are accepted for `BirthDate`. Always include a year for `WeddingDate` and `MembershipDate`. Numeric dates without a year, such as `5/12` or `0000-05-12`, are not stored for these fields and are listed under **Values Not Imported**. However, a natural-language date without a year, such as `May 12`, is stored with the current year and is **not** listed under **Values Not Imported**. If you imported dates without years, check those records and correct any date that was given the wrong year.
 
 | Format | Example | Notes |
 |--------|---------|-------|
@@ -133,6 +135,8 @@ The following formats are accepted for `BirthDate`, `WeddingDate`, and `Membersh
 | `M/D/YY` | `5/12/80` | 2-digit year: 00–69 → 2000–2069, 70–99 → 1970–1999 |
 | `M/D` | `5/12` | No year; stores month and day only |
 | Natural language | `May 12, 1980` | Anything PHP's `strtotime()` can parse |
+
+When your church's date-picker format puts the day before the month, numeric dates such as `12/5/1980` are read day first. Use `YYYY-MM-DD` to avoid any doubt.
 
 `BirthDate` stores the month and day separately from the year, so a birthday of `0000-05-12` (or `5/12`) is perfectly valid — ChurchCRM will display it as "May 12" with no year.
 
@@ -146,7 +150,9 @@ The `Gender` column accepts the following values (case-insensitive):
 |-------|-----------|
 | `male`, `m`, `man`, `boy` | Male |
 | `female`, `f`, `woman`, `girl` | Female |
-| Anything else / blank | Unknown |
+| Anything else / blank | Unknown for a new person |
+
+If you reimport an existing person with a blank or unrecognised `Gender`, the person keeps their saved gender. An unrecognised value is listed under **Values Not Imported**.
 
 ---
 
@@ -238,10 +244,10 @@ FamilyID,FirstName,LastName,Gender,BirthDate,Classification,FamilyRole,Email
 
 ## Import giving history and pledges
 
-1. Open **Admin → Import Data → Import Finance Records**.
-2. Choose **Giving History** or **Pledges**. **Get Your Files Ready** offers the export steps for Planning Center, Breeze, ChurchTrac and CCB, as in the people import.
+1. Open **Admin → Set Up Your Data → Import Data → Import Finance Records**. If you are not an administrator, go to **Finance → Admin → Finance Settings** and choose **Import Finance Records**.
+2. Choose **Giving History**, **Pledges** or **Giving history and pledges**. **Get Your Files Ready** offers the export steps for Planning Center, Breeze, ChurchTrac and CCB, as in the people import.
 3. Upload the CSV file from your old system.
-4. Tell ChurchCRM the **date order** your file uses (Month/Day/Year or Day/Month/Year), then match each column: **Date**, **Family** (the giver), **Amount**, **Fund**, **Method**, **Check Number** and **Comment**. Date and Amount are required; the rest can be left unmatched.
+4. Choose the **Source Date Order** (**Year, month, day (YYYY-MM-DD)**, **Month, day, year (MM/DD/YYYY)** or **Day, month, year (DD/MM/YYYY)**), then match the columns. Every import needs **Family in File** (the giver). For giving history, also match **Payment Date** and **Payment Amount**; **Payment Method**, **Check Number** and **Tax Deductible** are optional. For pledges, also match **Pledge Start** and **Pledged Amount**; **Pledge End** and **Frequency** are optional. A combined file also needs **Record type**. **Fund** and **Note** are optional: leave **Fund** unmatched to choose one fund for the whole file.
 5. **Match the givers.** ChurchCRM links each giver name to a family. Where the match is not certain, pick the family yourself. A giver with no confident match is listed as unmatched, with the reason, and left out of the import — the wizard never guesses. You can download the unmatched rows to fix and import separately.
 6. **Map the funds.** Match each fund name in the file to a fund in ChurchCRM, or choose **Create Fund** to add it. Every fund in the file must be mapped before the import can run.
 7. **Preview.** Check the row counts and the totals by fund against your old system's report for the same dates. Nothing is saved yet; a file whose totals look wrong can be abandoned here. Rows that repeat a gift or a family's check number are skipped unless you include them (see [Import giving and pledges](./finances.md#import-giving-and-pledges-from-a-spreadsheet)).
@@ -255,7 +261,7 @@ Groups and their memberships come in from files too, in two ways.
 
 **Groups in the people file.** In the people import, match a column to **Group** and, if your file has one, a column to **Group Role**. A cell can name more than one group, separated by semicolons. Before the import runs you choose the group type for new groups and see a preview of the groups and memberships the file will create. When a group row could match more than one person, the review shows the row number, the name as submitted, and the person or earlier row it matches; a group row that stays ambiguous is skipped, while the person still imports. A row with a unique External Person ID can be resolved against that ID: correct the file and upload it again. Rows with a blank **Group** and no ID import as ordinary people. A role your file names that the group does not have is left out, and a membership with no role uses the group's default role.
 
-**Group rosters.** Open **Admin → Import Data → Import Group Rosters** to bring in one row per membership: the person, the group, and their role. The column matches you chose are remembered for the next roster file with the same headers (see [Remembered column matches](#remembered-column-matches)). People are matched by External Person ID first, then by first and last name. A row whose person cannot be found is listed as unmatched; correct it or skip it and continue. The group type you choose applies to groups the file creates. Running the same file again skips memberships that are already there.
+**Group rosters.** Open **Admin → Set Up Your Data → Import Data → Import Group Rosters** to bring in one row per membership: the person, the group, and their role. The column matches you chose are remembered for the next roster file with the same headers (see [Remembered column matches](#remembered-column-matches)). People are matched by External Person ID first, then by first and last name. A row whose person cannot be found is listed as unmatched; correct it or skip it and continue. The group type you choose applies to groups the file creates. Running the same file again skips memberships that are already there.
 
 **Teachers of linked classes.** When a group is a class linked to a ministry team, a roster row naming someone as **Teacher** is skipped: teachers of those classes are looked after on the team, not by the roster import. The preview and the import summary list each skipped Teacher row and name the ministry and team it belongs to, so you can add those teachers there. Student memberships in the same file still import, and in the people import a skipped Teacher membership never skips the person's own record.
 
@@ -280,7 +286,7 @@ Any date and time columns in the file are ignored: the check-in time is the time
 ---
 ## Import Batches and Check Import
 
-Every import — people, finance, and group roster imports — is recorded as a batch. Open **Admin → Import Data → Import Batches** to see each batch's source, who ran it, when, and how many records came in.
+Every import — people, finance, and group roster imports — is recorded as a batch. Open **Admin → Set Up Your Data → Import Data → Import Batches** to see each batch's source, who ran it, when, and how many records came in.
 
 **Check Import** (on the batches list, and on each import's summary) compares two columns:
 
@@ -301,9 +307,9 @@ Before you confirm a removal, the batch review page warns you when the removal w
 
 A custom-field edit can also trigger this, even when the number of stored values stays the same. The review checks which person and family custom-field values exist, not only how many. For example, if a staff member fills in a field that was empty and clears another one on a different person while you have the review open, the count on your page is unchanged but the removal is still refused. When this happens:
 
-1. Choose **Check Import** again for that file under **Admin → Import Data → Import Batches**.
+1. Choose **Check Import** again for that file under **Admin → Set Up Your Data → Import Data → Import Batches**.
 2. Read the refreshed custom-field count and the rest of the warning.
-3. Choose **Remove Import Batch**, then choose **Yes** in the confirmation dialog.
+3. Choose **Remove Import Batch**, then choose **Delete** in the confirmation dialog.
 
 If someone is still editing those records, ask them to finish first, so the review you confirm is the final one.
 
@@ -319,10 +325,10 @@ A row does not import when either `FirstName` or `LastName` is blank, unless its
 
 `Classification` and `FamilyRole` values must match an existing entry in ChurchCRM's lookup lists (case-insensitive). To see the valid values:
 
-- **Classifications**: Admin → Lists → Classifications
-- **Family Roles**: Admin → Lists → Family Roles
+- **Classifications**: People → Admin → Person Classifications
+- **Family Roles**: People → Admin → Family Roles
 
-If the value in your CSV does not match any entry exactly, it is silently ignored and the field is left blank.
+If the value in your CSV matches no entry (ignoring capitalization), it is not applied and is listed under **Values Not Imported**. An existing person keeps their saved value.
 
 ### Duplicate column names
 

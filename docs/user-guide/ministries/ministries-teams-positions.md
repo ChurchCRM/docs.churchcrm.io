@@ -112,7 +112,7 @@ Authority is given to the person, not to a login, so it can be granted before th
 
 ## Deactivating, reactivating and deleting
 
-- **Deactivate** (on an active ministry) is offered to anyone who can open the page, including a coordinator on their own ministry. Nothing is removed: the ministry moves from the **Ministries** heading to the nested **Deactivated Ministries** group, its page shows an **Inactive** badge, and it contributes nothing to the [Ministry Dashboard](./ministry-dashboard.md).
+- **Deactivate** (on an active ministry) is offered to administrators, Manage Ministries users and the ministry's coordinators. A team leader who does not coordinate the ministry does not see it. Nothing is removed: the ministry moves from the **Ministries** heading to the nested **Deactivated Ministries** group, its page shows an **Inactive** badge, and it contributes nothing to the [Ministry Dashboard](./ministry-dashboard.md).
 - **Reactivate** (on a deactivated ministry) puts it back.
 - **Delete** is shown on a deactivated ministry to administrators and Manage Ministries users only. The confirmation quotes how many occurrences and assignments will go with it, past service records included. Deleting removes the ministry's teams, positions, qualifications, schedules, occurrences, assignments, its pool Group and its calendar. The ministry's events stay on the church calendar; one that was only on the ministry's own calendar is then on no calendar. To remove the events as well, delete them on the [Calendar tab](./events-and-calendar.md#the-calendar-tab) first.
 

@@ -12,9 +12,9 @@ The search field is in the page header. The placeholder is **Search people, fami
 | Category | What is searched | Notes |
 |----------|------------------|-------|
 | **People** | First name, middle name, last name, email, work email, and home, cell, and work phone | Living people only |
-| **Families** | Family name | Family custom properties are included only when **Include family custom properties in global search** is on. That switch is off by default. |
+| **Families** | Family name and family home phone | Family custom properties are included only when **Search Family Custom Properties** is on. That switch is off by default. |
 | **Groups** | Group names | Partial matches work |
-| **Addresses** | Street addresses | Family addresses |
+| **Addresses** | Street addresses (both address lines), city, state, and ZIP code | Family addresses |
 | **Calendar events** | Title, description, and event text | |
 | **Payments** | Check numbers and amount ranges | Finance permission required |
 | **Deposits** | Deposit id and comments | Finance permission required |
@@ -37,4 +37,4 @@ Administrators can customize search behavior:
 
 1. Go to **Admin → Settings → Quick Search**.
 2. For each result type you can turn that type on or off and set how many results to show.
-3. **Include family custom properties in global search** is off unless you turn it on. When it is off, family custom property values are not part of header search.
+3. **Search Family Custom Properties** is off unless you turn it on. When it is off, family custom property values are not part of header search.

@@ -272,7 +272,7 @@ script or over FTP. Nothing in ChurchCRM's release will ever overwrite it.
 
 ---
 
-## Admin → Member Portal
+## People → Admin → Member Portal
 
 The portal's administrator page is **People → Admin → Member Portal**
 (`/admin/member-portal`), for administrators only. Its tabs are **Statistics**,
@@ -332,7 +332,7 @@ portal from their staff sign-in:
 
 | Number | What it counts |
 |---|---|
-| **Active now** | People who used the portal in the last 15 minutes |
+| **Active Now** | People who used the portal in the last 15 minutes |
 | **Last 24 hours** / **Last 7 days** / **Last 30 days** | People who signed in in that time |
 | **May sign in** | Everyone the sign-in rules let in today who has an email of their own that nobody else uses |
 | **Never signed in** | Of those, everyone who has never signed in |

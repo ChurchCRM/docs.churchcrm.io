@@ -23,9 +23,13 @@ This page explains:
 
 ## The approved-plugins list
 
-ChurchCRM refuses to install community plugins that aren't listed in a
-maintained allowlist (`src/plugins/approved-plugins.json` inside the
-ChurchCRM codebase). Every entry in that list must declare:
+The standard installer refuses to install community plugins that aren't listed
+in a maintained allowlist: `approved-plugins.json` on the **`External`** branch
+of ChurchCRM/CRM. ChurchCRM fetches this list remotely; there is no local
+fallback. An admin can install an unverified plugin by explicitly using
+**Install from URL**, as described in
+[Installing Community Plugins](./installing-community-plugins.md#installing-a-plugin-not-on-the-approved-list).
+Registry entries use these fields:
 
 | Field | What it tells you |
 |-------|-------------------|
@@ -34,9 +38,9 @@ ChurchCRM codebase). Every entry in that list must declare:
 | `sha256` | The SHA-256 of the zip bytes the maintainers reviewed |
 | `risk` | `low`, `medium`, or `high` |
 | `riskSummary` | One plain-language sentence admins see before install |
-| `permissions` | Capability tags the plugin declared |
-| `minimumCRMVersion` | The minimum ChurchCRM version that can run it |
-| `reviewedAt` | The date the maintainers reviewed the zip |
+| `permissions` | Optional: capability tags the plugin declared |
+| `minimumCRMVersion` | Optional: the minimum ChurchCRM version that can run it |
+| `reviewedAt` | Optional: the date the maintainers reviewed the zip |
 
 If a plugin's behaviour changes (it starts making a new outbound call,
 it subscribes to a new hook, it ships a new binary), the maintainers
@@ -86,7 +90,9 @@ a specific capability the plugin exercises:
 | `cron` | Plugin runs on a schedule |
 | `hooks.person` | Plugin listens for person-related events |
 | `hooks.family` | Plugin listens for family-related events |
+| `hooks.event` | Plugin listens for calendar and attendance events |
 | `hooks.financial` | Plugin listens for donation/deposit events |
+| `calendar.register` | Plugin adds its own calendars |
 | `hooks.email` | Plugin listens for email events |
 | `email.send` | Plugin sends email on your behalf |
 | `sms.send` | Plugin sends SMS on your behalf |
@@ -132,7 +138,8 @@ The full checklist is in
 
 Run this on your own schedule. We recommend a monthly pass on every
 installed plugin and a quarterly deep scan of the whole
-`src/plugins/community/` tree.
+`plugins/community/` tree. Run the commands below from the ChurchCRM
+installation directory, or from the `src/` directory of a source checkout.
 
 ### Verify the orphan scan is clean
 
@@ -152,7 +159,7 @@ has been tampered with or a file has escaped a plugin directory.
 ### File permission sweep
 
 ```bash
-find src/plugins/community -type f \
+find plugins/community -type f \
   \( -perm -o+w -o -perm -g+w \) -print
 ```
 
@@ -163,7 +170,7 @@ Nothing should be world- or group-writable. Strip the bits with
 
 ```bash
 grep -rnE "curl_init|file_get_contents\(['\"]http|Guzzle|fsockopen" \
-  src/plugins/community/{plugin-id}
+  plugins/community/{plugin-id}
 ```
 
 Every hostname you find must be named in the plugin's `riskSummary`.
@@ -173,7 +180,7 @@ Anything else is worth investigating.
 
 ```bash
 grep -rnE "->save\(\)|doDelete|doUpdate|PDO|mysqli" \
-  src/plugins/community/{plugin-id}
+  plugins/community/{plugin-id}
 ```
 
 Writes outside the sandboxed `getConfigValue` / `setConfigValue`
@@ -184,7 +191,7 @@ entry. If the tag is missing, the plugin is out of compliance.
 
 ```bash
 composer global require scr34m/php-malware-scanner
-~/.composer/vendor/bin/scanner src/plugins/community/{plugin-id}
+~/.composer/vendor/bin/scanner plugins/community/{plugin-id}
 ```
 
 Investigate every finding.
@@ -221,13 +228,13 @@ never quarantines a plugin.
 
 ## Quarterly audit checklist
 
-- [ ] Every plugin under `src/plugins/community/` still appears in
+- [ ] Every plugin under `plugins/community/` still appears in
       `approved-plugins.json`.
 - [ ] Every `reviewedAt` is six months old or less.
 - [ ] The orphan scan returns zero entries under `plugins/community/`.
 - [ ] The orphan-scan exclusion is still present in
-      `src/ChurchCRM/Service/AppIntegrityService.php`.
-- [ ] No files in `src/plugins/community/` are world-writable.
+      `ChurchCRM/Service/AppIntegrityService.php` (`src/ChurchCRM/...` in a source checkout).
+- [ ] No files in `plugins/community/` are world-writable.
 - [ ] Outbound hosts match the declared risk summaries.
 - [ ] Database writes match the declared `db.write` tag.
 - [ ] You have a backup less than seven days old.

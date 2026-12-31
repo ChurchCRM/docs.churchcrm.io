@@ -53,7 +53,7 @@ When an existing installation is upgraded, it gets the grade names of the countr
 
 ## Setting a grade
 
-- **One person:** open the person, click **Edit**, choose **Grade** in the **Birth & Family** section, and click **Save**. Choose **Unassigned** to clear it.
+- **One person:** open the person, click **Edit**, choose **Grade** in the **Birth & Family** section, and click **Save**. Choose **-** to clear it.
 - **A whole family:** the [Family Editor](./families.md) has a **Grade** on every member row.
 - **An import:** the [CSV import](./data-import.md) reads a `Grade` column.
 
