@@ -261,6 +261,23 @@ Groups and their memberships come in from files too, in two ways.
 
 ---
 
+## Import attendance from a CSV file
+
+A scanner, kiosk or another system can record who arrived as a list of person IDs. ChurchCRM can check a whole file in to one event at once, instead of staff finding each person by hand.
+
+1. Open **Admin → Import Data → Import Attendance CSV**.
+2. Pick the active event the file belongs to.
+3. Upload the CSV file and read the summary.
+
+The file needs one column that names each person, with a header ChurchCRM recognises: `id`, `member_id`, `member id`, `memberid`, `person_id`, `person id`, `personid`, `per_id`, or an External Person ID heading. A file with no recognised ID column is refused, so its first row is never lost silently. There is no column-matching step.
+
+Each ID is matched to an External Person ID first, then to a person ID. An External Person ID shared by several people is reported as not found rather than guessed, and deceased people are not matched.
+
+The summary shows **Checked In**, **Already Checked In** and **Not Found**, and lists the IDs that matched nobody. Someone already checked in is left untouched, so importing the same file again adds nothing and keeps their original check-in and check-out times.
+
+Any date and time columns in the file are ignored: the check-in time is the time of the import, the same as a check-in made in ChurchCRM itself.
+
+---
 ## Import Batches and Check Import
 
 Every import — people, finance, and group roster imports — is recorded as a batch. Open **Admin → Import Data → Import Batches** to see each batch's source, who ran it, when, and how many records came in.
