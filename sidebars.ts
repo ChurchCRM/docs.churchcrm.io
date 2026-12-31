@@ -213,6 +213,7 @@ const sidebars: SidebarsConfig = {
       items: [
         'administration/volunteer-handover',
         'administration/users',
+        'administration/roles-and-permissions',
         'administration/volunteer-handover',
         'administration/security',
         'administration/secret-keys',

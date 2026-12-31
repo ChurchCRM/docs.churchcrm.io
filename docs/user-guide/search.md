@@ -16,8 +16,8 @@ The search field is in the page header. The placeholder is **Search people, fami
 | **Groups** | Group names | Partial matches work |
 | **Addresses** | Street addresses | Family addresses |
 | **Calendar events** | Title, description, and event text | |
-| **Payments** | Check numbers and amount ranges | Finance permission required |
-| **Deposits** | Deposit id and comments | Finance permission required |
+| **Payments** | Check numbers and amount ranges | **Manage deposits and payments** required |
+| **Deposits** | Deposit id and comments | **Manage deposits and payments** required |
 
 A payment result opens where the payment lives: a payment that sits on a deposit opens that deposit, and a payment with no deposit opens its **Payment Details**. Payment results appear when **Search Payments** is turned on in the Quick Search settings below.
 

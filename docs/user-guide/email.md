@@ -116,7 +116,7 @@ Without the Email permission, the list buttons (**Email All** on the People dash
 
 **Email Tools**:
 
-- **Duplicates** — personal email addresses that more than one person uses, with the people and families who share each one (`/people/email/duplicate`, for users with **Edit Records**). When two people who may sign in to the Member Portal share an address, neither can use it to sign in, so work through this list before you turn on [member sign-in](/administration/member-sign-in). **Email needs attention** on the People Dashboard can fix shared addresses within a family for you; see [People](/user-guide/persons#email-needs-attention).
+- **Duplicates** — personal email addresses that more than one person uses, with the people and families who share each one (`/people/email/duplicate`, for users with **Edit people**). When two people who may sign in to the Member Portal share an address, neither can use it to sign in, so work through this list before you turn on [member sign-in](/administration/member-sign-in). **Email needs attention** on the People Dashboard can fix shared addresses within a family for you; see [People](/user-guide/persons#email-needs-attention).
 - **People Without Emails** — people with no personal or work email (`/people/email/missing`)
 
 ### Email Settings

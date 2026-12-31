@@ -53,7 +53,7 @@ The **Who may sign in** card's footer counts the people the saved settings let i
 
 **The email rule.** The address typed must be the person's own **Email** (never the work email), be a valid address (see [Which email addresses are accepted](#which-email-addresses-are-accepted)), match after trimming spaces and ignoring upper and lower case, and be confirmed. When two people who would otherwise qualify share an address, neither can sign in with it until you give each their own; both appear under **Email needs attention**.
 
-To check one person, open **Look up anyone** on the **Members** tab: each row says whether they can sign in and, if not, why. On a family's page, staff with Edit Records see *Can sign in to the Member Portal* or *Cannot sign in* with the reason under each member, while member sign-in is on.
+To check one person, open **Look up anyone** on the **Members** tab: each row says whether they can sign in and, if not, why. On a family's page, staff with **Edit people** see *Can sign in to the Member Portal* or *Cannot sign in* with the reason under each member, while member sign-in is on.
 
 In the portal, an **adult** is a head of household or spouse aged 18 or over. Only adults see other family members' email and phone, change family details, add a family member or confirm the family. A younger member who may sign in sees their own details, the family names and photos, the calendar and their volunteering. See [Portal permissions](./portal-permissions.md).
 
@@ -83,7 +83,7 @@ Whoever controls a person's email can sign in as that person, so ChurchCRM treat
 | Who changes it | What happens |
 |---|---|
 | The member, in the portal (**Profile → Update your details**) | The new address gets a confirmation link, and the change happens when the link is used. The old address gets a notice. |
-| Staff with **Edit Records**, in the person editor or by import or API | Allowed. If the person has signed in, all their portal sessions and remembered devices end, the old address gets a notice with a confirm link, and the new address can't sign in until it is confirmed. Their passkeys stay. The person editor says so under the field before you save. |
+| Staff with **Edit people**, in the person editor or by import or API | Allowed. If the person has signed in, all their portal sessions and remembered devices end, the old address gets a notice with a confirm link, and the new address can't sign in until it is confirmed. Their passkeys stay. The person editor says so under the field before you save. |
 | Anyone, for a person with a staff account or a portal permission given by an administrator | Administrators only. For other staff the field is read-only, with a hint saying why. |
 
 **Before a person's first sign-in,** the address on record is accepted as theirs: receiving the code at that address is the proof. That covers addresses staff, an import, the API or the registration form gave them, and a family email the upgrade moved to the only living, active member of a family.
@@ -93,13 +93,13 @@ Whoever controls a person's email can sign in as that person, so ChurchCRM treat
 - the member uses the link in the notice sent to their old address;
 - the member signs in with a passkey and presses **Email me a confirmation link** on **Sign-in and devices**; or
 - someone who has checked who the person is, in person or by phone, presses **Confirm Email Address** on the person's **Portal sign-in** card, or ticks it in **Email needs attention** and presses **Confirm selected**:
-  - an address moved from the family email: staff with Edit Records, or an administrator;
-  - a replacement address after the first sign-in: an administrator only (Edit Records staff could have set it, so they can't vouch for it too);
+  - an address moved from the family email: staff with **Edit people**, or an administrator;
+  - a replacement address after the first sign-in: an administrator only (staff with **Edit people** could have set it, so they can't vouch for it too);
   - anyone with a staff account or a given portal permission: an administrator only.
 
 **Fix shared emails**, on the **Email needs attention** list, shows a preview first. When everyone sharing an address is in one family, the head of household keeps it (else the spouse, the oldest first) and the others lose it. Addresses shared across families, or with no head of household or spouse among the people sharing them, are listed under **Fix by hand**. Someone who loses an address and has signed in is signed out everywhere, and the address gets a notice.
 
-Staff with Edit Records also reach the list from **People → Dashboard**: **Email needs attention** is under **Quick Actions** once at least one classification may sign in.
+Staff with **Edit people** also reach the list from **People → Dashboard**: **Email needs attention** is under **Quick Actions** once at least one classification may sign in.
 
 ### Which email addresses are accepted
 
@@ -134,11 +134,11 @@ Every change and confirmation is in the audit, with the old and new address, who
 
 ## The person's Portal sign-in card
 
-Staff with **Edit Records** see a **Portal sign-in** card on every person's page, in the left column.
+Staff with **Edit people** see a **Portal sign-in** card on every person's page, in the left column.
 
 ![The Portal sign-in card for an administrator: may sign in, last sign-in, a remembered device and a passkey, the person's portal permissions, Give a permission, Disable sign-in and Sign out everywhere](https://cdn.churchcrm.io/screenshots/en/desktop/person-portal-sign-in-card.png)
 
-- **Staff with Edit Records** see **May sign in** or **Cannot sign in** with the reason in plain words (such as *"Their classification may not sign in"*), the last sign-in, how many remembered devices and passkeys the person has, any unconfirmed email, and **Confirm Email Address** where the rules above allow it. *"Member sign-in is off for the church."* shows while it is off.
+- **Staff with **Edit people**** see **May sign in** or **Cannot sign in** with the reason in plain words (such as *"Their classification may not sign in"*), the last sign-in, how many remembered devices and passkeys the person has, any unconfirmed email, and **Confirm Email Address** where the rules above allow it. *"Member sign-in is off for the church."* shows while it is off.
 - **Administrators** also see each device and passkey, with a button to sign out a device or remove a passkey; **View Permissions**, which lists the person's [portal permissions](./portal-permissions.md) grouped by where they come from, with **Give a permission**; and **Disable sign-in** and **Sign out everywhere**.
 
 ### Disable sign-in and Sign out everywhere

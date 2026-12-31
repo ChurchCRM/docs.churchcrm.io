@@ -7,7 +7,7 @@ sidebar_position: 16
 
 The **Pledge Dashboard** (`/finance/pledge/dashboard`) shows pledge and payment progress by fund and by family for a fiscal year.
 
-> **Note:** Finance permissions are required to access this page. See [Users](/administration/users) for details.
+> **Note:** Finance permissions are required to access this page. See [Roles and permissions](../administration/roles-and-permissions.md) for details.
 
 ---
 
