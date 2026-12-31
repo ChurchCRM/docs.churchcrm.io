@@ -97,7 +97,7 @@ Up to 500 events can be deleted in one go.
 3. **Add people to the Cart**: Search or browse people, click **Add to Cart**.
 4. **Record attendance**: open the cart and choose **Check In to Event**. The page title is **Add Cart to Event**. Select the event and confirm.
 
-Attendance is saved with the check-in. After a group-linked event ends, the event page lists who from those groups did not check in. See [People who did not attend](#people-who-did-not-attend). To look across several events, use the **Missing People** report under **Reports → People Reports**.
+If a check-in is refused — the cart is empty, the event is missing or unknown, or someone's attendance cannot be saved — the form comes back with a message saying why, and anyone who was not checked in stays in the cart. Attendance is saved with the check-in. After a group-linked event ends, the event page lists who from those groups did not check in. See [People who did not attend](#people-who-did-not-attend). To look across several events, use the **Missing People** report under **Reports → People Reports**.
 
 ---
 
