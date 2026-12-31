@@ -26,12 +26,13 @@ Report forms remember more than your last run: you can save the options you chos
 
 ## Church Directory Report
 
-**Reports → People Reports → People Directory** opens the **Directory reports** form, which builds a printable PDF directory of your families. The **People Reports** button on the People dashboard opens the **People Reports** page (see [People Reports](#people-reports) below), which lists **People Directory** among its reports. Choose which families to include (**Exclude Inactive Families**, classifications, group membership), which family roles count as head of household, spouse and child, and which details to print under **Information to Include**. Then pick the page layout, columns, paper size and font size, optionally add a title page and disclaimer, and click **Create Directory**. The choices you make are remembered on your account, so the form opens the way you left it next time. When you use a title page, your church's uploaded letterhead prints at the top of it — see [How do I set up my logo or letterhead?](/administration/faqs#how-do-i-set-up-my-logo-or-letterhead).
+**Reports → People Reports → People Directory** opens the **Directory Reports** form, which builds a printable PDF directory of your families. The **People Reports** button on the People dashboard opens the **People Reports** page (see [People Reports](#people-reports) below), which lists **People Directory** among its reports. Choose which families to include (**Exclude Inactive Families**, classifications, group membership), which family roles count as head of household, spouse and child, and which details to print under **Information to Include**. Then pick the page layout, columns, paper size and font size, optionally add a title page and disclaimer, and click **Create Directory**. The choices you make are remembered on your account, so the form opens the way you left it next time. When you use a title page, your church's uploaded letterhead prints at the top of it — see [How do I set up my logo or letterhead?](/administration/faqs#how-do-i-set-up-my-logo-or-letterhead).
 
 ### Who is included
 
 - Select at least one classification under **Select classifications to include**. The form will not run with none selected. The classifications ticked **In Directory** under **People → Admin → Person Classifications** are selected when the form opens.
 - People who signed up through the public registration form are left out until they are approved under **People → Self Registrations**.
+- Each person's [Directory Listing](/user-guide/persons#directory-listing) choice is honoured: someone left out of the directories does not print, and a detail they hid does not print, whatever is ticked under **Information to Include**. There is no override. The options page says how many people asked not to be listed. See [what the directories leave out](/user-guide/persons#what-the-directories-leave-out).
 - For a directory of only the people in the [Cart](/user-guide/cart), click **Directory** in the Cart Functions bar. That form has no classification or group filters: the Cart decides who is printed.
 
 ### Email in the directory
@@ -80,7 +81,7 @@ Mailed letters and the labels listed below go to the family's **mailing address*
 - Mailed letters print the mailing address in the address block: confirmation letters, giving statements (the letter and the remittance slip), reminder letters, zero-giver letters and fundraiser statements. Confirmation letters and giving statements sent by email use the same address. The confirmation data sheet also lists **Mailing Address** when it differs from the primary address, so families can check what is on record.
 - **People Directory**: under _Information to Include_, **Primary Address** (on by default) prints the physical address. Tick **Mailing Address if Different** (off by default) to print a family's flagged mailing address beneath it, under a "Mailing Address:" label, when it differs from the primary address. That option can only be ticked while **Primary Address** is ticked.
 
-**People Directory** and **Letters & Mailing Labels** are on **People Reports**, opened with the **People Reports** button on **People → Dashboard**. **Reports → People Reports** also links to **People Directory**. **Letters & Mailing Labels** appears there when the login has **Manage Properties and Classifications**, the same permission as the Letters and Mailing Labels page. Envelopes carry no address.
+**People Directory** and **Letters & Mailing Labels** are on **People Reports**, opened with the **People Reports** button on **People → Dashboard**. **Reports → People Reports** also links to **People Directory**. Every staff account can open **Letters & Mailing Labels** from **People Reports**. Envelopes carry no address.
 
 People Reports print the same labels without using the Cart. See [Print Labels on People Reports](#print-labels-on-people-reports).
 
@@ -90,11 +91,11 @@ People Reports print the same labels without using the Cart. See [Print Labels o
 
 Open **Reports → People Reports**. Every staff account can open this page. **Missing People** is listed only when you can open **Events**. Pick a report, set the filters, and click **Run Report**.
 
-**Classification** is on every report. It is a multi-select list read from **Admin → Classification Manager**, so custom classifications appear automatically. It also offers **Unassigned** for people with no classification. Leave it empty (placeholder **All classifications**) to include everyone.
+**Classification** is on every report. It is a multi-select list read from **People → Admin → Person Classifications**, so custom classifications appear automatically. It also offers **Unassigned** for people with no classification. Leave it empty (placeholder **All Classifications**) to include everyone.
 
-**Month** is a dropdown of month names, preselected to next month in the church time zone. The month reports run as soon as they open. A report that needs a Property, Volunteer Opportunity, or Events choice shows a hint until you pick one.
+**Month** is a dropdown of month names, preselected to next month in the church time zone. The month reports run as soon as they open. A report that needs a Property, From Grade, or Events choice shows a hint until you pick one.
 
-The results header has **Add All to Cart** and **Download CSV**. **Print Labels** is there when the login has **Manage Properties and Classifications**, and it is disabled when the report has no rows. **Delete** on a result row needs **Delete Records**.
+The results header has **Add All to Cart** and **Print Labels**. **Download CSV** is there when the login has **Export people to CSV** (some accounts with legacy permissions can also export). **Print Labels** is disabled when the report has no rows. **Delete** on a result row needs **Delete Records**.
 
 ### Attendance Report
 
@@ -165,8 +166,6 @@ Every report has the **Classification** filter. The table lists only the additio
 | **Person by Property** | People assigned the chosen property | **Property** |
 | **Birthdays** | People whose birthday falls in the month; deceased people are left out | **Month** |
 | **Membership Anniversaries** | People whose membership date falls in the month. It is not limited to Members; pick the classifications you want | **Month** |
-| **Volunteers** | Volunteers for one opportunity | **Volunteer Opportunity** |
-| **Volunteers for Two Opportunities** | People who volunteer for both chosen opportunities | **First** and **Second Volunteer Opportunity** |
 | **Recent Friends** | Friends who signed up in the last N months; deceased people are left out | **Months** (1–24) |
 | **Missing People** | People who did not attend the chosen events. For one finished event whose groups are linked, the event page has its own [Did Not Attend](./events.md#people-who-did-not-attend) list of those group members | **Events** (multi-select) |
 | **Wedding Anniversaries** | People whose family wedding date falls in the month | **Month** |
@@ -182,7 +181,7 @@ Two pages help you find records whose details disagree with each other. Find bot
 
 ### Status Mismatches
 
-Open **People → Dashboard → Status Mismatches** (staff with **Edit Records**). The page counts and lists two kinds of disagreement:
+Open **People → Dashboard → People Reports → People Cleanup → Status Mismatches** (staff with **Edit Records**). The page counts and lists two kinds of disagreement:
 
 - Active families whose members have all died or been deactivated.
 - Active people who belong to a deactivated family.

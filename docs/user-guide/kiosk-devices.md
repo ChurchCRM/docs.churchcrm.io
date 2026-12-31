@@ -38,7 +38,7 @@ Kiosk check-in is no longer limited to Sunday School classes. Any group can be u
 | **URL (device)** | `https://your-churchcrm-url/kiosk/` |
 | **URL (admin)** | **Groups → Admin → Kiosk Manager** |
 | **Registration window** | 2 minutes. The switch is **Enable new kiosk registration**. |
-| **Who can manage** | Administrators only |
+| **Who can manage** | Administrators and users with **Manage groups**. Only administrators can change **Kiosk Settings**. |
 | **Assignment** | One event per kiosk; event must have a **group** linked (any group type) |
 | **Heartbeat** | Device polls server at an optimized rate for faster reload/identify response |
 | **Supported groups** | All group types — Sunday School, small groups, youth groups, Bible studies, etc. |
@@ -48,8 +48,7 @@ Kiosk check-in is no longer limited to Sunday School classes. Any group can be u
 ## Quick start (4 steps)
 
 1. **Create an event with a group**  
-   **Events** → **Add Church Event** → set **Group** to the class/roster. Save.  
-   (Only **future** events appear for kiosk assignment.)
+   **Events** → **Add Church Event** → click **Show more options** → set **Linked Group** to the class/roster. Click **Save Changes**. (Only events with a linked group that have not ended appear for kiosk assignment.)
 
 2. **Enable registration**  
    **Groups → Admin → Kiosk Manager** → turn on **Enable new kiosk registration**. The window is 2 minutes. The heading on that row is **Register New Device**.
@@ -78,11 +77,11 @@ Kiosk check-in is no longer limited to Sunday School classes. Any group can be u
 |--------|-------------|
 | **Two-column layout** | "Waiting to Check In" (left) and "Checked In" (right); tablet-optimized. |
 | **Alphabetical order** | Both columns list members sorted by last name, then first name. |
-| **Student cards** | Photo (or gender icon), name, age, check-in button; optional birthday icon. |
+| **Student cards** | Photo (or initials), name, age, check-in button; optional birthday icon. |
 | **Birthday recognition** | Highlights today’s birthdays, upcoming (14 days), and recent (14 days). |
 | **Parent Alert** | One-tap notification to parents (email, SMS, and/or OpenLP) for pickup/alert. |
 | **Check-in By** | Optional toggle in the kiosk header; when enabled, prompts for the authorized adult on each check-in and check-out. |
-| **Checkout all students** | Floating button (tooltip **Checkout all students**) that checks out everyone still checked in. It is not a header button. |
+| **Check Out All Students** | Floating button (tooltip **Check Out All Students**) that checks out everyone still checked in. It is not a header button. |
 | **Register Walk-In Guest** | Person-plus button on the check-in screen. Staff register someone who is not on the group roster and check them in to the current event. |
 | **No login on device** | Kiosk uses a cookie; no ChurchCRM user login on the tablet. |
 | **Reload / Identify** | Admin can force reload or show an ID message on the kiosk screen. |
@@ -94,23 +93,23 @@ Kiosk check-in is no longer limited to Sunday School classes. Any group can be u
 
 Before setting up kiosks:
 
-1. **Administrator access** to ChurchCRM.
-2. **At least one future event** (start date ≥ today).
+1. **Manage groups** permission or administrator access to ChurchCRM.
+2. **At least one event that has not ended** (end date and time now or later).
 3. **A group linked to that event** — the kiosk roster is the event’s group. Without a group, the kiosk shows "No Group Members Found."
 
 ### Creating an event for kiosk check-in
 
-1. **Events** → **Add Church Event** (or **List Event Types** first if you need a type).
-2. Set **Title**, **Start/End date and time** (must be in the future for assignment).
-3. In **Group**, select the group that is the class roster (e.g. "3rd Grade Sunday School").
-4. Save.
+1. **Events** → **Add Church Event** (or **Events → Admin → Event Types** first if you need a type).
+2. Set **Title**, **Start/End date and time** (the end must not have passed for assignment).
+3. Click **Show more options** and, in **Linked Group**, select the group that is the class roster (e.g. "3rd Grade Sunday School").
+4. Click **Save Changes**.
 
 :::important Group is required
 The kiosk displays **group members** as the check-in list. If the event has no group, the kiosk cannot show anyone to check in.
 :::
 
-:::note Future events only
-Only events with a **future** start date appear in the Kiosk Manager assignment dropdown. Past events are hidden.
+:::note Events that have not ended
+The Kiosk Manager assignment dropdown shows events with a linked group that have **not ended**, including events already in progress. Ended events are hidden.
 :::
 
 ---
@@ -152,10 +151,10 @@ If the dropdown is empty, create a **future** event with a **group** and refresh
 
 ### Layout
 
-- **Header** — Event title, group name, start/end time, and counts (Here / Expected). Checkout-all is not a header button. It is the floating button whose tooltip is **Checkout all students**.
+- **Header** — Event title, group name, start/end time, and counts (Here / Expected). Checkout-all is not a header button. It is the floating button whose tooltip is **Check Out All Students**.
 - **Birthday banner** — Optional; shows students with birthdays in the next or past 14 days.
 - **Left column** — "Waiting to Check In" (yellow); members listed alphabetically by last name, then first name. Tap to check in.
-- **Right column** — "Checked In" (green); also sorted alphabetically. Tap **Parent Alert**, or use the floating button whose tooltip is **Checkout all students**.
+- **Right column** — "Checked In" (green); also sorted alphabetically. Tap **Parent Alert**, or use the floating button whose tooltip is **Check Out All Students**.
 
 The kiosk works from its assigned class roster: it can check in, check out and send alerts only for the people on that roster, plus anyone already recorded in the event's attendance. A child who is not on the roster cannot be checked in from the kiosk — add them to the group first, or use **Register Walk-In Guest** while check-in is open.
 
@@ -165,8 +164,8 @@ Each person has:
 
 - **Photo**, or initials when there is no photo.
 - **Name**; optional birthday cake icon.
-- **Age** (if birth year is set).
-- **Checked in by** — while the person is checked in and an adult was recorded, a small photo (or initials) and that adult’s name sit under the child’s name. Checking the child out removes the line, including when you use **Checkout all students**.
+- **Age** (if birth year, month and day are set).
+- **Checked in by** — while the person is checked in and an adult was recorded, a small photo (or initials) and that adult’s name sit under the child’s name. Checking the child out removes the line, including when you use **Check Out All Students**.
 - **Check-in** (green arrow) when waiting; **Parent Alert** (bell) when checked in.
 
 ### Birthday states
@@ -177,9 +176,9 @@ Each person has:
 | **Upcoming** | Green card, "Turning [age]" (next 14 days). |
 | **Recent** | Gray card (past 14 days). |
 
-### Checkout all students
+### Check Out All Students
 
-The floating button tooltip is **Checkout all students**. It is not a header button labeled Checkout All. Use it at the end of class to check out everyone who is still checked in.
+The floating button tooltip is **Check Out All Students**. It is not a header button labeled Checkout All. Use it at the end of class to check out everyone who is still checked in.
 
 ### Recording who checks a child in/out (Check-in By)
 
@@ -240,14 +239,14 @@ If both contact fields are empty, the form shows **A phone number or email addre
 
 ![A walk-in guest in the kiosk Checked In column, with an amber border and a Guest badge](https://cdn.churchcrm.io/screenshots/en/desktop/kiosk-guest-checked-in.png)
 - **People → Self Registrations** — the guest is saved as a pending self-registration and shows a **Pending review** badge until a staff member approves the record. Approving clears that badge. The guest stays checked in.
-- **Person timeline** — **Registered as a walk-in guest at the kiosk during event:** followed by the event title, then **Checked in to event:** followed by the event title.
+- **Person timeline** — the event the guest checked in to appears under its title.
 - **Event attendance** — the guest is on the event’s checked-in list even though they are not a member of the linked group.
 
 The guest is not added to the group.
 
 ### Guest Classification
 
-On **Admin → Kiosk Manager**, administrators see a **Kiosk Settings** card with **Guest Classification**. It defaults to **Guest**. Any person classification can be selected. Users who can open Kiosk Manager but are not administrators do not see this card.
+On **Groups → Admin → Kiosk Manager**, administrators see a **Kiosk Settings** card with **Guest Classification**. It defaults to **Guest**. Any person classification can be selected. Users who can open Kiosk Manager but are not administrators do not see this card.
 
 New walk-in guests receive that classification. If the selected classification is later removed, later guests are saved with no classification.
 
@@ -271,7 +270,7 @@ The **Parent Alert** button (bell) sends a message to parents that the teacher h
 
 | Method | Where | What to set |
 |--------|--------|-------------|
-| **Email** | **Communication → Email** | See [Email Setup](/administration/email-setup). |
+| **Email** | **Communication → Admin → Email Settings** | See [Email Setup](/administration/email-setup). |
 | **SMS** | **Admin → Plugins** | Turn on the Vonage plugin and enter the Vonage API key, secret, and from number. It is configured under **Admin → Plugins**, and the plugin is not named Nexmo. |
 | **OpenLP** | **Admin → Plugins** | OpenLP URL, username, and password, if you use OpenLP. |
 
@@ -349,7 +348,7 @@ chrome --kiosk https://your-churchcrm-url/kiosk/
 
 ### Kiosk won’t register
 
-- Ensure **Enable New Kiosk Registration** is **On** and you’re within the 30-second window.
+- Ensure **Enable new kiosk registration** is **On** and you're within the 2-minute window.
 - Open the kiosk URL **on the device** during that window.
 - Clear **cookies** for the site on the device and try again.
 - Confirm the device can reach `https://your-churchcrm-url`.
@@ -357,16 +356,16 @@ chrome --kiosk https://your-churchcrm-url/kiosk/
 
 ### "401 Unauthorized" on the device
 
-- Registration has expired. Turn **Enable New Kiosk Registration** **On** again and reload the kiosk page quickly.
+- Registration has expired. Turn **Enable new kiosk registration** **On** again and reload the kiosk page quickly.
 
 ### No events in the Assignment dropdown
 
-- Create an event with a **future** start date and a **group**.
+- Create an event that has **not ended** and link it to a **group**.
 - Refresh Kiosk Manager; new events should appear.
 
 ### "No Group Members Found" on the kiosk
 
-- Edit the **event** and set **Group** to the correct class/roster.
+- Edit the **event**, click **Show more options**, and set **Linked Group** to the correct class/roster.
 - Ensure the group has **members**, or use **Register Walk-In Guest** when check-in is open.
 - Reload the kiosk (Reload button in Kiosk Manager).
 
@@ -378,16 +377,16 @@ chrome --kiosk https://your-churchcrm-url/kiosk/
 
 ### Student ages not showing
 
-- Edit the **person** and set **Birth Year** (required for age). Month/day are optional.
+- Edit the **person** and set the birth year, month and day. The kiosk shows an age only when all three are recorded.
 
 ### Parent Alert button not visible
 
 - Student must be **checked in** (not just in "Waiting to Check In").
-- At least one of **Email**, **SMS**, or **OpenLP** must be configured under **Admin** → **Plugins**.
+- At least one notification method must be configured: **Email** under **Communication → Admin → Email Settings**, or **SMS** or **OpenLP** under **Admin** → **Plugins**.
 
 ### Kiosk not responding to Reload/Identify
 
-- Check **Last Heartbeat**. If it’s old or "Never", the device may be off or offline.
+- Check **Last seen** under **Kiosk Name**. If it’s old or "Never", the device may be off or offline.
 - Confirm Wi‑Fi and that the kiosk tab is open and not sleeping.
 - Manually refresh the browser on the device.
 
@@ -397,14 +396,14 @@ The picker only lists adult members of the child’s family. If it appears empty
 
 - **Birth date not set** — A family member with no birth date on record falls back to their family role. If their role is not Head or Spouse (roles are under **People → Admin → Family Roles**), they are excluded. Either add a birth date that shows they are 18 or older, or update their role to Head or Spouse.
 - **Under 18** — A family member with a birth date on record is only shown if they are 18 or older. Verify the birth year is correct on the family member’s person record.
-- **Wrong family** — Confirm the child is linked to the correct family (**People** → open the person → **Family** tab).
+- **Wrong family** — Confirm the child is linked to the correct family (**People** → open the person → the family card above the tabs).
 - **No family record** — If the child has no family in ChurchCRM, the picker has no one to show. Link the child to a family to enable the Check-in By feature.
 
 ---
 
 ## For developers
 
-Kiosk admin endpoints (listing devices, accepting, assigning, reloading) are documented in the [Private API reference](/api/private). All admin endpoints require an authenticated administrator.
+Kiosk admin endpoints (listing devices, accepting, assigning, reloading) are documented in the [Private API reference](/api/private). All device-management endpoints require an authenticated administrator or a user with **Manage groups**. Changing **Kiosk Settings** requires an administrator.
 
 ---
 

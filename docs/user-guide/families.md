@@ -19,13 +19,14 @@ Every Person should belong to a family.
 
 ## Step-by-step: Adding a Family
 
-Adding a family is a guided flow: it walks you through the household and its members in order and creates the people's records as you go, instead of a family first and its members one by one afterwards.
+Adding a family is a guided flow: it walks you through the household and its members in order and saves the whole family, including its members, at the end, instead of a family first and its members one by one afterwards.
 
 1. Go to **People** → **Add New Family**, or use the floating **Add Family** button.
-2. Enter the household: the **Family Name**, the shared **Address**, **City**, **State**, **ZIP**, **Country**, and **Home Phone**. If the family's mail goes somewhere else (a PO Box, for example), expand **Second Address (optional)** and see [Second Address and Mailing Address](#second-address-and-mailing-address). There is no family email: each person's own email goes on their person record.
+2. Enter the household: the **Family Name**, the shared **Address**, **City**, **State**, **ZIP**, **Country**, and **Home Phone**. If the family's mail goes somewhere else (a PO Box, for example), tick **Add a second address** on the **Address** step, enter the address, and tick **Send mail to this address**. See [Second Address and Mailing Address](#second-address-and-mailing-address). There is no family email: each person's own email goes on their person record.
 3. Add the members. Enter a first name for each person; enter a last name only when it differs from the family name. Set **Classification** for each person (Member, Guest, etc.), and a **Grade** for each child if you track [school grades](/user-guide/school-grades).
 4. Add anything else you already know: groups, properties and notes. You only see the ones your permissions let you change.
-5. Review the household and its members, then create the family. The new family record opens, so you can check it straight away.
+   If you have a [Money custom field](/user-guide/custom-fields-types) on families, enter the amount the way your language writes it, such as `1.234,50` or `1,234.50`. A plain amount with a dot and up to two decimal places, like `12.50`, always works. An amount that cannot be read, or is outside the allowed range, is marked on the **Details** step with a note on how to fix it, and you cannot continue to Review until you correct it.
+5. Review the household and its members, then create the family. Dates, such as a wedding date or a date custom field, show in the **Date Picker Format** your church has set and in the church language, including abbreviated or full month and weekday names (for example, `25 September 2026` in English). The family is saved with the same dates whichever format you display. Money amounts show with the currency symbol and separators set in your church's financial settings, which may look different from what you typed. What you typed is what gets saved. The new family record opens, so you can check it straight away.
 
 To change anything the flow did not ask about, open the family and use the full editor from its page. Adding a family takes the **Add Records** permission; changing an existing family takes **Edit Records**.
 
@@ -35,7 +36,7 @@ To change anything the flow did not ask about, open the family and use the full 
 
 ## How do I add a new Family?
 
-1. Go to **People** → **Add New Family**.
+1. Go to **People** → **Add New Family**, then click **Use the full editor** at the top of the wizard.
 2. Complete the form. It starts with four member rows. **Add Another Family Member** appends another row. There is no limit of 10.
 3. Complete the individual lines for each person, but only enter the last name if it differs from the last name of the Family record. All people entered in this manner will create a new Person record which will be assigned to the designated Family record.
 4. Press _Save_ when the form is complete.
@@ -117,7 +118,7 @@ While member sign-in is on, staff with **Edit Records** see a line for each memb
 
 Every family has one **primary address**: the physical location used for the map on the family page, **Get Directions**, geocoding and **Find Neighbors**. Unless you say otherwise, it is also where the family's mail goes, so nothing changes for the families that only have one address.
 
-A family can also record an optional **second address** with the same fields (Address 1, Address 2, City, State, Zip, Country) and one checkbox, **This is the mailing address**:
+A family can also record an optional **second address** with the same fields (Address 1, Address 2, City, State, Zip, Country) and one checkbox for mail: **Send mail to this address** in the wizard, or **This is the mailing address** in the full editor:
 
 | Second address | Checkbox | What it means |
 |----------------|----------|---------------|
@@ -127,9 +128,11 @@ A family can also record an optional **second address** with the same fields (Ad
 
 ### Entering a second address
 
-In the family editor, expand **Second Address (optional)** and enter the address. Select **This is the mailing address** when mail should go there, then save.
+In the Add New Family wizard, tick **Add a second address** on the **Address** step and enter the address. Tick **Send mail to this address** when mail should go there.
 
-The checkbox becomes available once **Address 1** or **City** has a value. An empty second address cannot be marked as the mailing address.
+In the full editor, expand **Second Address (optional)** and enter the address. Select **This is the mailing address** when mail should go there, then save.
+
+In the full editor, the checkbox becomes available once **Address 1** or **City** has a value. An empty second address cannot be marked as the mailing address.
 
 To remove a second address, clear its fields and save. The mailing checkbox is cleared with it.
 
@@ -195,14 +198,14 @@ Family photos are uploaded the same way as person photos: JPEG, PNG, or HEIC/HEI
 
 ## How do I change the available Family Roles?
 
-* If you have permission, you should find a link called _"Family Roles Manager"_ (under _"People"_).
-* If you want to add a new Family Role, type it into the blank field on the bottom of the page
-* If you want to change a new Family Role, type it into the field you wish to change.
+* As an administrator, go to **People → Admin → Family Roles**. The page title is **Family Roles Editor**.
+* To add a new Family Role, type its **Name** and click **Add New Family Role**.
+* To change a Family Role, edit its name in the **Existing Options** table, then click **Save Changes**.
 
-> **Note:** Field changes will be lost if you do not _"Save Changes"_ before using an up, down, delete, or _"add new"_ button!
+> **Note:** Renaming is lost if you do not click **Save Changes** before you add, move, or delete a Family Role, because each of those actions reloads the page.
 
-* If you want to re-arrange the order, click the "up" and "down" links to the left of the field you wish to re-order.
-* If you want to delete a Family Role, click on the "delete" button to the right of the field you wish to delete.
+* To re-arrange the order, open the row's **Actions** menu and choose **Move up** or **Move down**.
+* To delete a Family Role, open the row's **Actions** menu, choose **Delete**, and confirm.
 
 ## How do I delete a Family?
 

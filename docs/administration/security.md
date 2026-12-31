@@ -17,61 +17,62 @@ Any person record in ChurchCRM can be promoted to a staff user account, which si
 
 Members sign in to the Member Portal with their own email address and have no user account. Whether they may, and what they can do there, is set on [Member sign-in](./member-sign-in.md) and [Portal permissions](./portal-permissions.md). **Disable sign-in** on a person's page stops both kinds of sign-in, and so does the person being deceased or inactive.
 
-With **Allow Login as Person** on (**Admin → Member Portal → Sign-in**, off at first), an administrator can open a person's Member Portal as that person from the person's **Actions** menu while member sign-in is on. It is read-only unless **Allow changes during Login as Person** is also on, it never opens a person who has a staff account, and every session is recorded. See [Login as Person](./member-sign-in.md#login-as-person).
+With **Allow Login as Person** on (**People → Admin → Member Portal → Sign-in**, off at first), an administrator can open a person's Member Portal as that person from the person's **Actions** menu while member sign-in is on. It is read-only unless **Allow changes during Login as Person** is also on, it never opens a person who has a staff account, and every session is recorded. See [Login as Person](./member-sign-in.md#login-as-person).
 
 ## Role-Based Access Control
 
-ChurchCRM uses roles to control access to sensitive data. The available roles are:
+ChurchCRM uses roles to control access to sensitive data. An administrator gives users roles on **Admin → Users & Roles**, and the permissions of all the roles a user holds are combined.
 
-- Add Records
-- Edit Records
-- Delete Records (people and families)
-- Manage Groups and Roles
-- Manage Donations and Finance
-- View, Add, and Edit Notes
-- Admin
+- **Church Administrator** — manages users, roles, settings, people, groups, events, places, and ministries, and sends email.
+- **Office Staff** — manages people, families, groups, Sunday School, events, and places, and sends email.
+- **Pastor** — everything Office Staff can do, plus reading and writing notes.
+- **Finance Manager** — records deposits and pledges, reads finance reports, runs fundraisers, and changes finance settings.
+- **Ministry Coordinator** — manages the teams and schedules of the ministries they coordinate.
+- **Custom roles** — roles the church makes from individual access areas.
+
+The **Owner** can do everything, including finance and every note. **Church Administrator** does not include donations, finance reports, fundraisers, or notes. Give a person **Finance Manager**, **Pastor**, or a custom role in addition when they need that access.
 
 ## Permissions Matrix
 
-| Permission | Add Records | Edit Records | Delete Records | Manage Groups | Finance | Notes | Admin |
-|------------|:-----------:|:------------:|:--------------:|:-------------:|:-------:|:-----:|:-----:|
-| View people & families | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Run reports, print letters & labels | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Add people/families | ✓ | | | | | | ✓ |
-| Edit existing records | | ✓ | | | | | ✓ |
-| Assign properties to people & families | | ✓ | | | | | ✓ |
-| Why Came, Verify People report & email | | ✓ | | | | | ✓ |
-| Delete people & families | | | ✓ | | | | ✓ |
-| Groups, roles, group types | | | | ✓ | | | ✓ |
-| Assign properties to groups | | | | ✓ | | | ✓ |
-| Donations & finance | | | | | ✓ | | ✓ |
-| Add/edit/view notes | | | | | | ✓ | ✓ |
-| Define properties, property types, classifications & custom fields | | | | | | | ✓ |
-| All admin functions | | | | | | | ✓ |
+| Permission | Church Administrator | Office Staff | Pastor | Finance Manager | Ministry Coordinator |
+|------------|:--------------------:|:------------:|:------:|:---------------:|:--------------------:|
+| View people & families | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Add and edit people & families, assign properties, record Why Came, verify people | ✓ | ✓ | ✓ | | |
+| Delete people & families | ✓ | | | | |
+| Export people to CSV | ✓ | ✓ | ✓ | | |
+| Manage groups, group properties, group member roles & Sunday School | ✓ | ✓ | ✓ | | |
+| Add and edit events, manage calendars & places | ✓ | ✓ | ✓ | | |
+| Email people and groups | ✓ | ✓ | ✓ | | |
+| Read other users' email and text logs | ✓ | | | | |
+| Read and write notes | | | ✓ (not other users' private notes) | | |
+| Donations, pledges, finance reports & fundraisers | | | | ✓ | |
+| Finance settings | ✓ | | | ✓ | |
+| Manage ministries | ✓ | | | | Own ministries only |
+| Manage users, give roles & administer system settings | ✓ | | | | |
 
 A member who only needs to keep their own details up to date uses the [Member Portal](../user-guide/member-portal.md) and needs no user account.
 
 ## Sign-in limits
 
-These protect the staff sign-in at `/admin/`. The settings are on **Admin → System Users → Settings → Quick Settings**, where 0 turns the account lock or the IP limit off.
+These protect the staff sign-in at `/admin/`. The settings are on **Admin → Settings → Sign-in & Security**, where 0 turns the account lock or the IP limit off.
 
-- **An account locks** after 5 wrong passwords or two-factor codes in a row (*Maximum number of failed logins to allow before a user account is locked*). It unlocks by itself after the *Lockout period in minutes* (15), or at once with **Reset Failed Logins** on **Admin → System Users**. If email is set up, the user is emailed when it locks and when you unlock it.
-- **An IP address is refused** after 20 failed sign-ins and password reset requests within the lockout period (*Maximum number of failed logins from one IP address*). **Reset Failed Logins** doesn't lift this; it ends with the period.
+- **An account locks** after 5 wrong passwords or two-factor codes in a row (**Failed Sign-ins Before Lockout**). It unlocks by itself after the **Lockout Period (minutes)** (15), or at once with **Reset Failed Logins** on **Admin → Users & Roles**. If email is set up, the user is emailed when it locks and when you unlock it.
+- **An IP address is refused** after 20 failed sign-ins and password reset requests within the lockout period (**Failed Sign-ins per IP Address**). **Reset Failed Logins** doesn't lift this; it ends with the period.
 - **An account gets at most three password reset emails an hour.**
-- **Every refusal looks the same.** A locked, throttled or blocked account sees *Invalid login or password*, just like a wrong password, so the page never shows which usernames exist. The **Failed Logins** and **Status** columns on **System Users**, and the auth log, show what happened.
+- **Every refusal looks the same.** A locked, throttled or blocked account sees *Invalid login or password*, just like a wrong password, so the page never shows which usernames exist. The **Failed Logins** and **Status** columns on **Users & Roles**, and the auth log, show what happened.
 
 :::note Behind a proxy or a shared connection
 The IP limits count the address ChurchCRM sees for each visitor. When a connection comes through a reverse proxy that is listed in `CHURCHCRM_TRUSTED_PROXIES` and adds each visitor's own address in the `X-Forwarded-For` header, the sign-in limits (staff password sign-in, member email-code sign-in and passkeys) count each visitor's own address, so the per-IP limits work per visitor. The shared count only happens when the direct connection is not a trusted proxy, or the header is missing or malformed: then everyone behind that one address, such as a whole office on one connection, shares one count and can reach the limit together. If your setup can't pass on each visitor's own address, set the per-IP limits to 0.
 :::
 
-Member sign-in has its own limits per email address, per person and per IP address (**Sign-in emails per IP address per hour** on **Admin → Member Portal → Sign-in**). See [Member sign-in](./member-sign-in.md#how-email-sign-in-behaves).
+Member sign-in has its own limits per email address, per person and per IP address (**Sign-in emails per IP address per hour** on **People → Admin → Member Portal → Sign-in**). See [Member sign-in](./member-sign-in.md#how-email-sign-in-behaves).
 
 ## Other access switches
 
 There is no Permission Groups screen and no Security & Permissions menu.
 
-- **Mailto links** are the per-user **User Config** value **bEmailMailto** on **Edit User**. There is no `sMailtoDelimiter`.
-- **Manage Events** is a permission on **Edit User** when events are enabled. It is not a separate menu.
+- **Email** is an access area. **Office Staff**, **Pastor**, and **Church Administrator** include it; for anyone else, add it to a custom role on **Admin → Users & Roles**. There is no `sMailtoDelimiter`.
+- **Events** can be added and edited by **Church Administrator**, **Office Staff**, and **Pastor** when events are enabled, or by a custom role that includes the **Events: Add** area. Give the role on **Admin → Users & Roles**.
 
 ## Media Privacy
 
@@ -88,7 +89,7 @@ Staff can add an authenticator code to their username and password. See [Two-Fac
 
 ### Requiring 2FA
 
-Administrators set the requirement and enrollment grace period under **Admin → System Users → Settings → Quick Settings**. A requirement can also be set for a single user — for example, finance or admin staff — from that person's row menu on **Admin → System Users**. See [Require 2FA for staff](./secret-keys.md#require-2fa-for-staff) for deadlines and [Help someone who lost access](./secret-keys.md#help-someone-who-lost-access) to reset one person's authenticator.
+Administrators set the requirement and enrollment grace period under **Admin → Settings → Sign-in & Security**. A requirement can also be set for a single user — for example, finance or admin staff — from that person's row menu on **Admin → Users & Roles**. See [Require 2FA for staff](./secret-keys.md#require-2fa-for-staff) for deadlines and [Help someone who lost access](./secret-keys.md#help-someone-who-lost-access) to reset one person's authenticator.
 
 ## Content Security Policy
 

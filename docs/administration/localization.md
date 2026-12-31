@@ -35,22 +35,33 @@ Printed reports follow the church, not the person holding the mouse. PDF reports
 
 ## Date & Time Formats
 
-| Setting | Description |
-|---------|-------------|
-| Long date format | Used in reports, event details, and member records (e.g. `%B %d, %Y` → June 23, 2026) |
-| Short date format | Used in tables and compact displays (e.g. `%m/%d/%Y` → 06/23/2026) |
-| Time format | 12-hour (`%I:%M %p`) or 24-hour (`%H:%M`) |
-| Week starts on | Sunday or Monday — affects calendar display |
+The fields under **Date & Time Formats** use PHP date format codes, such as `F d, Y`, which displays June 23, 2026. Do not use codes that start with `%`. Click **What do these codes mean?** to see the available codes. Leave a field blank to use its default.
+
+| Setting | Description | Default |
+|---------|-------------|---------|
+| **Long Date Format** | Reports and member lists (e.g. `F d, Y` → June 23, 2026) | `m/d/Y` |
+| **Date Without Year** | Birthdays and anniversaries (e.g. `F j` → June 23) | `m/d` |
+| **Date & Time Format** | Dates that include a time. Use `g:i a` for a 12-hour time or `H:i` for a 24-hour time | `m/d/Y g:i a` |
+| **Filename Date Format** | Dates in exported file names | `Ymd-Gis` |
+| **Date Picker Format** | Date picker inputs | `Y-m-d` |
 
 ### Live preview
 
-As you type or select a format string, a **live preview** updates instantly showing how today's date renders with that format. Three quick-select presets are available:
+As you type or select a format, a **live preview** under that field shows how the current date and time render. Date fields have three quick-select presets:
 
 | Preset | Example |
 |--------|---------|
-| US | June 23, 2026 / 06/23/2026 |
-| EU | 23 June 2026 / 23/06/2026 |
-| ISO | 2026-06-23 |
+| **US (m/d/Y)** | 06/23/2026 |
+| **EU (d/m/Y)** | 23/06/2026 |
+| **ISO (Y-m-d)** | 2026-06-23 |
+
+**Date & Time Format** also offers **US 12h**, **EU 24h**, and **ISO 24h**.
+
+---
+
+## February 29 dates
+
+The **Dates** card sets the day a February 29 birthday or anniversary is observed in years without one: February 28, March 1, or leap years only. The recorded date never changes. See [Important Dates](/user-guide/important-dates#february-29) for what it applies to.
 
 ---
 
@@ -79,13 +90,13 @@ npm run locale:build
 3. Build translated assets:
 
 ```bash
-npm run deploy   # or npm run build
+npm run build
 ```
 
 4. Restart webserver / containers so PHP picks up installed `.mo` files.
 
 5. Verify:
-   - Use **Admin → System → Debug** and open the **Locale Support** card to confirm the OS locale is installed and translations are available.
+   - Open **Admin Dashboard → Troubleshooting → Debug → Locale** to confirm that the OS locale is installed.
    - Browse the UI to confirm translated strings render correctly.
 
 6. Commit & publish:

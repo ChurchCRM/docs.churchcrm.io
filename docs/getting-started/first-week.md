@@ -141,7 +141,7 @@ See [Email](/user-guide/email) for more options, including Mailchimp.
 ### Back Up Your Data
 
 1. Open the **Admin Dashboard**.
-2. In **System Info**, click **Backup**.
+2. Under **Database**, click **Back Up Database**.
 3. Choose **Database Only** or **Full Backup**, then click **Generate & Download Backup**. Store the file off the server. ChurchCRM deletes the archive after the download.
 
 See [Backup & Restore](/administration/backup-restore).
@@ -169,7 +169,7 @@ See [Backup & Restore](/administration/backup-restore).
 | Record attendance | Cart → Empty Cart to Event |
 | Enter donation | Family View → Add a new payment |
 | Search | Press `?` or use search box |
-| Backup | Admin Dashboard → System Info → Backup |
+| Backup | Admin Dashboard → Database → Back Up Database |
 
 ---
 

@@ -17,8 +17,8 @@ Always take a database backup before upgrading. If something goes wrong, a backu
 The upgrade changes how people sign in. Take a backup first: it is the only way back.
 
 - **Self-service logins are removed.** Every user account that had *Edit Self* on and was not an administrator is deleted, whatever other rights it had. The person records stay, and each person's timeline gets the note *Member Portal account removed by the upgrade* from *System Upgrade*. Their calendar subscriptions keep working while member sign-in is off; once it is on, only for people the sign-in rules let in.
-- **Member sign-in is off** until you turn it on at **Admin → Member Portal → Sign-in**. Members then sign in with their own email address, so ChurchCRM must be able to send email ([Email Setup](./email-setup.md)). If the upgrade removed any logins, the Admin Dashboard shows **Member sign-in is off** with how many people used to sign in, until you turn member sign-in on or click **Dismiss**.
-- **Family emails move to people.** Each family email goes to the oldest head of household who has no email of their own, or else the oldest such spouse. Nothing moves when someone already has that address as their own email. When nobody can take it, the family's timeline gets a note, and **Family emails not moved** on **Admin → Member Portal → Members** lists the family. In a family of two or more people, a moved address can't be used to sign in until staff confirm it: **Email needs attention** on the same tab lists them, with **Confirm selected**.
+- **Member sign-in is off** until you turn it on at **People → Admin → Member Portal → Sign-in**. Members then sign in with their own email address, so ChurchCRM must be able to send email ([Email Setup](./email-setup.md)). If the upgrade removed any logins, the Admin Dashboard shows **Member sign-in is off** with how many people used to sign in, until you turn member sign-in on or click **Dismiss**.
+- **Family emails move to people.** Each family email goes to the oldest head of household who has no email of their own, or else the oldest such spouse. Nothing moves when someone already has that address as their own email. When nobody can take it, the family's timeline gets a note, and **Family emails not moved** on **People → Admin → Member Portal → Members** lists the family. In a family of two or more people, a moved address can't be used to sign in until staff confirm it: **Email needs attention** on the same tab lists them, with **Confirm selected**.
 - **Staff sign in at `/admin/`.** Old `/session/begin` links and bookmarks still open the same sign-in form.
 
 See [Member sign-in → After the upgrade](./member-sign-in.md#after-the-upgrade). If you upgrade from a release without the Member Portal, also read [Member Portal → For administrators upgrading](./member-portal.md#for-administrators-upgrading).
@@ -32,7 +32,7 @@ See [Member sign-in → After the upgrade](./member-sign-in.md#after-the-upgrade
 
 1. Sign in at `/admin/` as an administrator.
 2. If a new version is available, a **download icon** appears in the top-right navbar.
-3. Click it and select **New Release**, or open the **Admin Dashboard**, then **System Info**, and click **Upgrade**. Upgrade is not in the Admin sidebar. The page title is **System Upgrade**.
+3. Click it and select **New Release**, or open the **Admin Dashboard**, then click **Upgrade** at the bottom of the **System Health** card. Upgrade is not in the Admin sidebar. The page title is **System Upgrade**.
 4. Click **Refresh** to fetch the latest release info.
 
 ### Step 2: Back up
@@ -60,6 +60,16 @@ The download icon in the top-right navbar appears for **every staff user** when 
 The notification centre carries the same news as a **System Update Available** notice. Open it to see how many releases you have missed and whether any of them include security fixes. **Read more** shows the highlights of each missed release, grouped by version, and **Learn more** takes an administrator to the upgrade page and other staff to the release notes. If ChurchCRM cannot read the hosted release summary, the notice shows the plain update message instead, and **Learn more** is on the notice itself.
 
 Every staff user can also open the **What's New** page (at `/releases`). It is read-only: it shows the version you have installed, how many releases are available since then, and the notes for each one, newest first. When there is nothing newer it says **You're up to date!** It cannot start an upgrade — it ends by asking you to ask your system administrator to upgrade.
+
+### Update reminder emails
+
+Once ChurchCRM has known about a newer release for seven days, it emails every administrator who has an email address on their account. Each newer release gets one reminder, and a still newer release starts a fresh seven days. Nobody is emailed about the version already installed.
+
+The email says which version you are running, which is current, how many releases behind you are, and how old your version is. It lists the headlines of each release in between and links to the release notes and to your own **System Upgrade** page.
+
+Reminders need working email: ChurchCRM must be able to send ([Email Setup](./email-setup.md)), and the church email address in your church information must be valid, because the reminder is sent from it. If email is not set up, no reminder is sent and nothing is reported. Demo and test installs never send one.
+
+To stop the reminders, open **System Upgrade**, clear **Email Admins About Updates** in its settings and save. It is on by default.
 
 ---
 
@@ -136,7 +146,7 @@ The in-app wizard is not available on 5.x and older, so this upgrade uses a manu
 
 ### Step 1: Back up with the in-app backup
 
-1. On your current version, open the in-app backup and download it. On the current release that is **Admin Dashboard → System Info → Backup** — there is no Backup item in the Admin sidebar.
+1. On your current version, open the in-app backup and download it. On the current release that is **Admin Dashboard → Database → Back Up Database** — there is no Backup item in the Admin sidebar.
 2. Choose **Full Backup**. If the archive times out on your host, choose **Database Only**.
 3. Click **Generate & Download Backup** and keep the file on your own computer. The archive is deleted from the server after download.
 4. Also copy `Include/Config.php` and download a copy of the site folder, or take a full cPanel backup.
@@ -162,11 +172,11 @@ Stay on your current release and ask your host about PHP 8.4, or move to a host 
 2. Upload and extract it over your existing files. Overwrite everything, then restore your `Include/Config.php`.
 3. Open ChurchCRM in your browser and keep loading pages. The database migrations run one per page load — the 2.x to 5.x migrations first, then the current ones — until the sign-in screen returns.
 4. Log in and check People, Families, Groups, and Finances. Check the version number at the bottom of any page and run the **File Integrity Check** on the upgrade page.
-5. Take another backup from the Admin Dashboard (**System Info → Backup**) and download it.
+5. Take another backup from the Admin Dashboard (**Database → Back Up Database**) and download it.
 
 ### If something goes wrong
 
-Put back the files you copied for the backup, then open **Restore Database** from the Admin Dashboard (**Advanced Operations → Restore**) and click **Restore Database**. If the site no longer opens, restore the database dump from phpMyAdmin. See [Rollback](/administration/rollback).
+Put back the files you copied for the backup, then open **Restore Database** from the Admin Dashboard (**Database → Restore Database**) and click **Restore Database**. If the site no longer opens, restore the database dump from phpMyAdmin. See [Rollback](/administration/rollback).
 
 :::tip Try it on a copy first
 Make a second database and a subfolder, restore your backup into it, and run the upgrade there before touching the live site.
@@ -265,9 +275,17 @@ A **smart version check** prevents old application code from running against a n
 
 ## After upgrading
 
-- Review **Admin → Get Started** for any new configuration options added in this version
+- Review **Admin → Set Up Your Data** for any new configuration options added in this version
 - Check the [changelog](https://github.com/ChurchCRM/CRM/releases) for feature notes
 - The docs site version of this page reflects the current release — if something looks different, check the [features overview](/getting-started/features-overview)
+
+---
+
+## Finance imports in progress
+
+An import at the final preview when you upgrade is refreshed with the current duplicate review, and its earlier **Include** choices are cleared. Review the updated **Likely Duplicates** list and totals, set your choices again, and commit the refreshed preview. See [Import giving and pledges](../user-guide/finances.md#after-an-upgrade-or-a-rollback).
+
+Before you roll back to a version older than this review, cancel any finance import that has not been committed, then restart it from the CSV files afterward.
 
 ---
 
@@ -279,10 +297,16 @@ You do not have to convert by hand before you upgrade — the upgrade does it fo
 
 ---
 
+## Directory listing choices arrive in 7.9.1
+
+After the upgrade, everyone stays listed with every detail shown until someone changes it, so no directory changes on its own. From then on staff (**Actions → Directory Listing** on the person page) and members (**Profile → Church directory** in the Member Portal) can leave the directories or hide single details, and every directory follows. See [Persons → Directory Listing](/user-guide/persons#directory-listing).
+
+---
+
 ## The family email field was removed in 7.9.0
 
 ChurchCRM 7.9.0 removes the family email field for good. A family has no email of its own: every email address belongs to a person, and members sign in with their own address. See [Email belongs to people](./member-sign-in.md#email-belongs-to-people).
 
-The upgrade runs the email move one last time. A family email recorded since the move in 7.8.3 goes to the oldest head of household who has no email of their own, or else the oldest such spouse. Nothing moves when a family member already has that address as their own email. When nobody in the family can take it, the family's timeline gets a note from **System Upgrade**, and the family appears under **Family emails not moved** on **Admin → Member Portal → Members**.
+The upgrade runs the email move one last time. A family email recorded since the move in 7.8.3 goes to the oldest head of household who has no email of their own, or else the oldest such spouse. Nothing moves when a family member already has that address as their own email. When nobody in the family can take it, the family's timeline gets a note from **System Upgrade**, and the family appears under **Family emails not moved** on **People → Admin → Member Portal → Members**.
 
 Family records in the API no longer include an `Email` field, and a Member Portal family update that still sends an `email` value has it ignored. Public registration still accepts an email address: it is saved on the person who registered.

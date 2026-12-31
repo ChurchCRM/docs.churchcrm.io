@@ -13,7 +13,7 @@ The **Pledge Dashboard** (`/finance/pledge/dashboard`) shows pledge and payment 
 
 ## Getting there
 
-Go to **Finance → Pledge Dashboard**. The same page opens from **Finance → Deposit Reports**, on the **Pledge Reports** card, via **Pledge Summary**. There is no **Finance → Pledges** menu item.
+Go to **Finance → Pledge Dashboard**. The same page opens from **Finance → Financial Reports → Pledge Reports → Pledge Summary**. There is no **Finance → Pledges** menu item.
 
 ---
 
@@ -27,13 +27,14 @@ The current fiscal year is highlighted underneath the selector for quick referen
 
 ## Overview Stat Cards
 
-Two totals sit beside one card per fund:
+Four cards summarize the selected fiscal year:
 
 | Card | Description |
 |------|-------------|
-| **Total Pledges** | Sum of pledged amounts for the selected year |
-| **Payments** | Sum of payments, labeled as a percent of pledges |
-| **One card per fund** | Amount paid, the pledged total, family count, and a progress bar |
+| **Total Pledged** | Sum of pledged amounts for the selected year |
+| **Total Paid** | Sum of payments, labeled as a percent of pledges |
+| **Still Owed** | Amount pledged but not yet paid |
+| **Overpaid** | Amount paid beyond the pledge |
 
 ---
 
@@ -74,6 +75,7 @@ The **Family Pledges** table lists every pledge for the selected fiscal year, on
 | Column | Description |
 |--------|-------------|
 | **Family Name** | Linked to the family record |
+| **Envelope** | The family's donation envelope number. Shown only when donation envelopes are turned on |
 | **Fund Name** | Donation fund associated with the pledge |
 | **Pledge Amount** | The full commitment for this family, fund and fiscal year, including all installments of a recurring pledge |
 | **Payments** | Total payments made against this pledge |
@@ -110,7 +112,7 @@ The Family Pledges table also exports **CSV** and **Print**.
 
 ## Adding a new pledge
 
-Click **New Pledge** (top-right). Check **Fiscal Year** in the editor even if a year is selected on the dashboard. Choose whether amounts represent each installment or the total commitment, and review the full commitment before saving. See [Finances](./finances.md#how-do-i-enter-a-pledge) for the steps and guidance on existing pledges.
+Click **Add New Pledge** (top-right). Check **Fiscal Year** in the editor even if a year is selected on the dashboard. Choose whether amounts represent each installment or the total commitment, and review the full commitment before saving. See [Finances](./finances.md#how-do-i-enter-a-pledge) for the steps and guidance on existing pledges.
 
 ---
 

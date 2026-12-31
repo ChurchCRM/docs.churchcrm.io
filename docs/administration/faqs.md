@@ -11,12 +11,11 @@ sidebar_position: 12
 
 ### How do I log into a fresh install?
 
-The installation and setup process creates an admin user that you can use to create other users:
+The setup wizard asks for your name, email address and a password, and creates that one account as the install's Owner, which you can use to create other users. Sign in with the email address and password you chose — there is no default account and no default password.
 
-- **Username:** `admin`
-- **Password:** `changeme`
+On a fresh install your site's address opens the staff sign-in page at `/admin/`.
 
-On a fresh install your site's address opens the staff sign-in page at `/admin/`. Change this password immediately after your first login.
+Docker installs are the exception: the image seeds an `admin` account instead of running the wizard. Its password is the one set with `CHURCHCRM_ADMIN_PASSWORD`, or `changeme` when that is not set, and ChurchCRM asks you to change it at first sign-in.
 
 ### Where do staff sign in?
 
@@ -36,7 +35,7 @@ With their own email address, once an administrator turns member sign-in on. The
 
 Go through the latest 6.x release first. The current release has no upgrade steps for a 5.x database.
 
-1. Take an in-app backup from the **Admin Dashboard** (**System Info → Backup**). Choose **Full Backup** (or **Database Only** if the full archive times out) and click **Generate & Download Backup**.
+1. Take an in-app backup from the **Admin Dashboard** (**Database → Back Up Database**). Choose **Full Backup** (or **Database Only** if the full archive times out) and click **Generate & Download Backup**.
 2. Check your database is MySQL @@mysql@@+ or MariaDB @@mariadb@@+. Set your host to PHP 8.2 or higher and upload the newest 6.x zip from the [releases page](https://github.com/ChurchCRM/CRM/releases) over your files. Keep your `Include/Config.php`.
 3. Open the site so the database migrates, check it works, and take another backup.
 4. Set PHP to 8.4 or higher and upgrade to the latest release. If your host cannot offer PHP 8.4, stay on the latest 6.x release.
@@ -67,7 +66,7 @@ See the [PHP error reporting constants](https://www.php.net/manual/en/errorfunc.
 
 Explore various methods for debugging the ChurchCRM application, including turning on error reporting and enabling app logs.
 
-Set the log level on **System Logs → Settings** (on the Admin Dashboard, **View Logs** under **Advanced Operations**). The default is INFO, but you may want to change that. The logs are created in the `/logs` dir. Please note that logs are not cleaned by the system and it is up to the admin to clean files.
+Set the log level on **System Logs → Settings** (on the Admin Dashboard, **View Logs** under **Troubleshooting**). The default is INFO, but you may want to change that. The logs are created in the `/logs` dir. Please note that logs are not cleaned by the system and it is up to the admin to clean files.
 
 ## How do I upload my church logo?
 

@@ -69,7 +69,7 @@ Softaculous can also handle upgrades:
 3. Click the **upgrade icon** (arrow) if a new version is shown
 4. Softaculous backs up your files and database, then applies the new version
 
-Alternatively, use ChurchCRM's built-in upgrade wizard. On the **Admin Dashboard**, open **System Info** and click **Upgrade** (`/admin/system/upgrade`). It works the same way regardless of how ChurchCRM was originally installed. See [Upgrade Guide](/administration/upgrade).
+Alternatively, use ChurchCRM's built-in upgrade wizard. On the **Admin Dashboard**, click **Upgrade** at the bottom of the **System Health** card (`/admin/system/upgrade`). It works the same way regardless of how ChurchCRM was originally installed. See [Upgrade Guide](/administration/upgrade).
 
 ### If Softaculous still shows an older version
 

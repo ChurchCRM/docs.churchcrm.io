@@ -117,13 +117,13 @@ services:
       - no-new-privileges:true
 
   web:
-    image: churchcrm/crm:latest-php8-apache
+    image: &churchcrm-image churchcrm/crm:latest-php8-apache
     restart: unless-stopped
     logging: *logging
     depends_on:
       db:
         condition: service_healthy
-    environment:
+    environment: &churchcrm-env
       # The entrypoint writes Include/Config.php from these on every start, so
       # a replaced or upgraded container keeps the install and the setup
       # wizard stays closed. Needs a 7.9.0 or later image; older images ignore
@@ -182,6 +182,37 @@ services:
       - no-new-privileges:true
     # Leave the root filesystem writable (no `read_only: true`): the entrypoint
     # writes Include/Config.php on every start.
+
+  # Runs the timed background jobs (reminders, queued email, scheduled tasks)
+  # hourly. Without it they only run when someone loads a page. Same image,
+  # environment and volumes as web, no published port.
+  scheduler:
+    image: *churchcrm-image
+    restart: unless-stopped
+    # Forwards the stop signal, which a shell running as PID 1 ignores.
+    init: true
+    # The image's HEALTHCHECK probes Apache, which this container does not run.
+    healthcheck:
+      disable: true
+    logging: *logging
+    depends_on:
+      web:
+        condition: service_healthy
+    environment: *churchcrm-env
+    volumes:
+      - person-photos:/var/www/html/Images/Person
+      - family-photos:/var/www/html/Images/Family
+      - churchcrm-data:/var/lib/churchcrm
+      - community-plugins:/var/www/html/plugins/community
+      - tax-signatures:/var/www/html/Images/TaxSignatures
+    command:
+      - sh
+      - -c
+      - 'while true; do php /var/www/html/cli/timerjobs.php || true; sleep 3600; done'
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
 
 volumes:
   db-data:
@@ -244,12 +275,12 @@ Start it:
 
 ```bash
 docker compose up -d
-docker compose ps        # wait until both services report healthy
+docker compose ps        # wait until db and web report healthy
 ```
 
 Then open `http://127.0.0.1:8080/`. There is no setup wizard on this stack:
 the container writes `Include/Config.php` from `.env` before it serves
-anything, the first request installs the schema (59 tables) and creates the
+anything, the first request installs the schema (87 tables) and creates the
 **Admin** account, and you land on the sign-in page.
 
 Sign in as **Admin** with the password you set as `CHURCHCRM_ADMIN_PASSWORD`
@@ -296,7 +327,7 @@ mount over it stops the container from starting.
 | `CHURCHCRM_DB_NAME` | Database name. Required when `CHURCHCRM_DB_HOST` is set. |
 | `CHURCHCRM_DB_USER` | Database user. Required when `CHURCHCRM_DB_HOST` is set. |
 | `CHURCHCRM_DB_PASSWORD` | Database password. Required when `CHURCHCRM_DB_HOST` is set. |
-| `CHURCHCRM_URL` | The address members use to reach ChurchCRM, with a trailing slash. Required when `CHURCHCRM_DB_HOST` is set. |
+| `CHURCHCRM_URL` | The address members use to reach ChurchCRM, with a trailing slash. Required when `CHURCHCRM_DB_HOST` is set. On its own, it updates the saved site address on the next start; see [the URL setting](#the-url-setting). |
 | `CHURCHCRM_ADMIN_PASSWORD` | Sets the password of the seeded **Admin** account at install. A strong value means that account is not asked to change it at first sign-in; a weak value is still set, but the account is asked to change it at first sign-in. Leave it unset to keep the `changeme` behaviour described above. |
 
 If `CHURCHCRM_DB_HOST` is set but one of the required variables is missing,
@@ -360,6 +391,42 @@ Until the church name is set, **every** admin page redirects to Admin → Church
 Information — including the backup page. Name, street, city, state, ZIP,
 country, phone and email are all required; a partial save is rejected.
 
+## Background jobs
+
+Reminders, queued email and other timed jobs run in the stack's `scheduler`
+service. It uses the same image, settings and volumes as `web`, runs the job
+runner once an hour, and publishes no port. Nothing needs to be set up on the
+host, and the jobs run whether or not anyone opens ChurchCRM.
+
+`docker compose ps` lists `scheduler` as running. It has no health status,
+because it does not serve web pages.
+
+To verify an automatic run, look for a recent `Timer jobs completed at`
+line in the scheduler logs:
+
+```bash
+docker compose logs --tail 50 scheduler
+```
+
+To run the jobs now, use
+`docker compose exec -T web php /var/www/html/cli/timerjobs.php && echo OK`.
+A failed automatic run is tried again an hour later, and the service keeps running.
+Administrators also get a dashboard warning when no run has been recorded for
+more than 26 hours; see [Background Jobs & Scheduler](../administration/background-jobs.md).
+
+**If you already have a cron job on the host** that runs `timerjobs.php` in the
+container, keep it until the scheduler logs show a successful automatic run.
+Then remove the cron job so only one runner handles scheduled work.
+
+**If your `compose.yaml` has no `scheduler` service**, keep your `.env`,
+Compose project name and existing volume names when updating from the file in
+[Install](#install). Before running `docker compose up -d`, follow the
+[receipt migration steps](#compose-files-from-before-the-backup-scripts) if
+you have receipts outside the `churchcrm-data` volume.
+
+If `scheduler` and `web` name different images, the restore below leaves
+`scheduler` stopped. Keep the two `image:` lines identical.
+
 ## Backing up
 
 Backups have to cover the database and the files ChurchCRM keeps on disk.
@@ -392,6 +459,12 @@ One backup folder holds everything a restore needs:
 - `SHA256SUMS` — a checksum for every file above, which the restore checks
   before it trusts the backup.
 
+`./backup.sh` stops `web` and `scheduler` while it copies the files, so
+nothing changes during the backup, and starts them again afterwards. Plan it
+for a quiet hour: sign-in is unavailable for that time, and a job due during it
+waits for the next hourly run. A service that was already
+stopped stays stopped. A backup and a restore never run at the same time.
+
 The backup holds every member's personal data. Keep it private, and copy it
 off this machine.
 
@@ -408,7 +481,7 @@ show what is inside a backup folder.
 ### Database
 
 The web image ships no `mariadb-dump`, so run it in the `db` container. The
-dump is consistent while the app stays live, because all 59 tables are InnoDB.
+dump is consistent while the app stays live, because all 87 tables are InnoDB.
 
 The password goes in a file the database container can read, not on the command line. The file is removed when the command finishes, including when it fails.
 
@@ -501,6 +574,18 @@ database names, and compares the backup's ChurchCRM version with the web
 image Compose will start. If any check fails, it stops and the live data
 is untouched.
 
+**A restore never drops a live receipt.** If the backup's receipt register
+lacks a serial or a cancellation the live data has, including a paper receipt
+that has no PDF, the restore refuses and changes nothing. The safety folder
+`backups/pre-restore-<time>` then holds `receipt-register-conflicts.txt`,
+listing the year, serial and live state of each entry the backup would lose.
+Pick a backup that contains those entries and run `./restore.sh` again. A
+receipt PDF in the live archive that the backup's register does not list does
+not refuse the restore; it closes receipt issuing for that year until you
+reconcile it in the receipt register. A PDF that only the backup holds is
+added without this check, so compare it with the register before you issue
+receipts for that year.
+
 **Then the live data is saved before anything is replaced.** The script
 stops the web service so nothing can change during the restore, saves the
 current data with `backup.sh` to `backups/pre-restore-<time>`, and only
@@ -511,9 +596,62 @@ or overwritten. Last, the web service starts again and must answer with
 the sign-in page; if it does not, the script stops it again. Only one
 restore runs at a time.
 
+The scheduler stops with web, so no reminder or email goes out against
+half-restored data. It starts last, after sign-in answers, and only when its
+image is the web image the restore checked. If the restore fails, or the two
+images differ, check the script's output before restarting it. If the restore
+succeeded and only the scheduler image differed, set it to the checked web
+image and run `docker compose up -d scheduler`.
+
 If a restore ever stops part-way, the data from before it is in that
 `backups/pre-restore-<time>` folder: `./restore.sh` with that folder puts
 it back.
+
+#### When the check says the backup does not load
+
+The trial load tells three causes apart. Only the last one is a problem
+with the backup. **A failed trial load never touches your live data**:
+the script has not stopped the web service or replaced anything yet.
+
+| What the script says | What happened | What to do |
+|---|---|---|
+| The database server stopped during the trial load | MariaDB was stopped or killed during the trial load, often because the host ran out of memory. The backup may be fine. | Run `docker compose logs db` and look near the end for the stop. On the host, `dmesg` (or `journalctl -k`) shows whether the system killed MariaDB for memory. Free up memory, or give the host more, then run `./restore.sh` again. |
+| The database disk ran out of space during the trial load | The trial load needs space for a second copy of the database. The backup may be fine. | Check the room, free some up, then run `./restore.sh` again. |
+| The database backup does not load | The fallback for any failure outside the two cases above. It does not show that the dump is damaged. | Keep the backup. Read the first error the script reports, if it shows one, and use it to decide what to try next. |
+
+Only for "The database backup does not load", and only when MariaDB
+reported an `ERROR` line, the script adds the first `ERROR` line from the
+database, without the failing statement. That line can still quote a value from a record, so read
+it before you share it.
+
+To check for room for a second copy, compare the size of the database
+with the free space on the filesystem that holds the database files. Run
+both commands in the database container, so the reading is right even when
+the database is stored on a different filesystem from your Docker data:
+
+```bash
+docker compose exec db du -sh /var/lib/mysql
+docker compose exec db df -h /var/lib/mysql
+```
+
+The trial load writes the restored database, including its indexes, into a
+scratch database next to the current one, so the free space should be at
+least the size of the restored database, with some to spare. The current
+database size is only a rough estimate of that, and only when the backup is
+about the same size. If the script restarted a stopped database for you,
+check that the site answers before you retry.
+
+**A destination with no database is fine.** On a new volume, or after
+someone dropped the database, there are no settings for `backup.sh` to
+read. If you use scripts from ChurchCRM 7.9.2 or earlier, replace both
+`backup.sh` and `restore.sh` with the copies from the
+[ChurchCRM 7.9.3 production Docker folder](https://github.com/ChurchCRM/CRM/tree/7.9.3/docker/production)
+before restoring. `./restore.sh` still saves whatever is there, the database
+if it exists and the stack's volumes, without reading settings, creates the
+database if it is gone, and carries on with the backup that passed the
+checks. `./backup.sh` on its own still stops when it cannot read the
+database. A `pre-restore` folder saved from an empty destination holds
+only what was there, so do not restore it onto a working site.
 
 #### Restoring photos by hand
 
@@ -558,22 +696,38 @@ release, set the web image in `compose.yaml` to that release's tag first:
 image: churchcrm/crm:<backup version>-php8-apache
 ```
 
-Then run `docker compose up -d` and `./restore.sh` again. If the versions
-still differ, the script refuses and names both versions. Upgrade after
-the restore, from a backup you have tested.
+Stop the scheduler and web services with `docker compose stop scheduler web`.
+Set the image for both services to the backup's tag. In the Compose example,
+changing the image under `web` updates both services through `*churchcrm-image`.
+Run `./restore.sh` again with the backup folder. The script starts the database
+as needed and starts the matching scheduler only after it has restored the data
+and checked sign-in. If the versions still differ, the script refuses and names
+both versions. Upgrade after the restore, from a backup you have tested.
 
 #### Compose files from before the backup scripts
 
 The restore needs the `churchcrm-data` volume (it holds the receipt
 archive, custom themes, logo and letterhead), and refuses to run without
-it. If your `compose.yaml` predates it, add the volume and its mount on
-the web service from the Compose file in [Install](#install), then run
-`docker compose up -d`.
+it. If your receipt archive is outside that volume, find its path under
+**Report Settings → Receipt archive folder**. Before you replace the web
+container, pause receipt issuance and use
+`docker compose cp web:/path/to/receipt-archive /path/to/private-backup`
+with your actual paths. Verify the copy contains your receipts. The stack's
+`backup.sh` only covers receipts already on `churchcrm-data`.
 
-If receipts were issued before that volume existed, they are not on a
-volume yet, and replacing the web container would lose them. Put them on
-the volume first: run `./backup.sh`, then `docker compose up -d` with the
-volume added, then `./restore.sh` with that backup.
+If your Compose file predates the volume, add it and its mount from
+[Install](#install). Start `web` with `docker compose up -d web` so you can
+copy the archive contents into `/var/lib/churchcrm/receipts` on the new volume.
+Make sure the web service can read and write that folder. Set **Report Settings
+→ Receipt archive folder** to `/var/lib/churchcrm/receipts`, then verify you can
+open an existing receipt before resuming issuance. Run `docker compose up -d`
+when the migration is complete.
+
+`backup.sh` needs the current `churchcrm-data` volume to capture files
+consistently, because it reads them while the web service is stopped. Any
+other file ChurchCRM wrote inside the old container, outside a volume, is
+lost when the container is replaced. Copy those files out with
+`docker cp` before you add the volume and recreate the container.
 
 ## Upgrading
 
@@ -585,11 +739,31 @@ docker compose pull && docker compose up -d
 
 Back up first. The application code comes from the image, so this is the path
 that behaves like Docker expects: the new container is the new release, and
-rolling back means restoring your backup and the previous image.
+rolling back means restoring your backup and the previous image. `web` and
+`scheduler` use the same image, so both move together; the scheduler restarts
+on the new release with the rest of the stack.
 
-An upgrade from an older image to a newer one was not run before this page was
-written. Treat the first one cautiously and take a backup you have actually
-tried restoring.
+Image upgrades are tested. The Docker release checks run
+[`tests/docker/test-upgrade.js`](https://github.com/ChurchCRM/CRM/blob/master/tests/docker/test-upgrade.js),
+which upgrades a populated stack from one release image to the next and checks
+that the database migrated and the files survived. The 7.9.3 release check
+upgraded a populated 7.9.2 stack this way and kept its data, photos, logo and
+admin password. Still take a backup you have actually tried restoring before
+you upgrade.
+
+:::warning Compose files from 7.9.0 or 7.8.8
+
+`docker compose pull` never updates `compose.yaml`. The production
+`compose.yaml` shipped with 7.9.0 and 7.8.8 does not pass
+`CHURCHCRM_DB_HOST` or `CHURCHCRM_URL` to the container, so after
+`docker compose pull && docker compose up -d` the new container opens the
+unauthenticated setup wizard instead of your site. Your data and photos are
+still there. Before you pull, replace `compose.yaml` with the
+[7.9.1 or later production file](https://github.com/ChurchCRM/CRM/blob/master/docker/production/compose.yaml)
+and set `CHURCHCRM_URL` in `.env`. If the wizard already appears, see
+[If you ever see the setup wizard again](#if-you-ever-see-the-setup-wizard-again).
+
+:::
 
 ### The in-app updater — not recommended in Docker
 
@@ -610,6 +784,10 @@ Recovery means restoring a backup.
 If you do use the in-app updater, pull `churchcrm/crm:latest-php8-apache` again
 immediately afterwards so the image matches the database.
 
+### FrankenPHP reference deployment
+
+The FrankenPHP example in the ChurchCRM repository keeps its application files in a volume, so pulling an image does not upgrade it. See [Upgrade the FrankenPHP reference deployment](/installation/frankenphp-upgrade).
+
 ## Replacing the container
 
 Replacing the container loses nothing. The database and every file ChurchCRM
@@ -622,7 +800,11 @@ stays closed.
 On this stack you should not. The wizard appears only when
 `Include/Config.php` is missing, which means an install whose configuration
 did not come from the environment: an older stack, or one started without
-`CHURCHCRM_DB_HOST`.
+`CHURCHCRM_DB_HOST`. This includes a stack installed from the 7.9.0 or 7.8.8
+production `compose.yaml`, which does not pass `CHURCHCRM_DB_HOST` or
+`CHURCHCRM_URL`: after an image upgrade it opens the wizard. Replace
+`compose.yaml` with the 7.9.1 or later file and set `CHURCHCRM_URL` in
+`.env` before you pull. See [Upgrading](#upgrading).
 
 Treat a return to the wizard as incident recovery, not a routine step. While
 the config file is missing, the wizard is unauthenticated — anyone who can
@@ -658,13 +840,33 @@ URLs. Navigating the site does not depend on it, so a wrong value is silent —
 you will not notice until someone clicks a link in an email.
 
 Behind a TLS reverse proxy, use the public `https://` address people will
-actually use, with a trailing slash. On a wizard install the address field
-pre-fills `http://` because that screen does not read `X-Forwarded-Proto`;
-correct it by hand there.
+actually use, with a trailing slash. The wizard pre-fills `https://` when the
+request arrived over HTTPS, including through a proxy listed in
+`CHURCHCRM_TRUSTED_PROXIES`. Check the address before you continue.
 
-There is no admin screen to change it later. On the Compose stack, fix
-`CHURCHCRM_URL` in `.env` and recreate the container; on a wizard install,
-edit `Include/Config.php` and restart.
+There is no admin screen to change it later. If your deployment keeps
+`Include/Config.php` in a writable, persistent directory, pass `CHURCHCRM_URL`
+to the container with the corrected address. On the next start, only the saved
+site address changes. The database variables are optional for this update.
+
+If you use the [production Compose stack](https://github.com/ChurchCRM/CRM/tree/7.9.3/docker/production),
+change `CHURCHCRM_URL` in its `.env` file and recreate the services. That stack
+passes the address and existing database settings to ChurchCRM:
+
+```bash
+docker compose up -d
+```
+
+The wizard-based Compose example on this page does not pass `CHURCHCRM_URL`
+from `.env` to the web container. If you recreate that container, keep it
+unreachable from untrusted networks until you [run the wizard again](#replacing-the-container)
+with the corrected address. With the optional read-only config mount, update
+`$URL[0]` in the host copy at `config/Config.php` and restart the web service.
+
+The address must start with `http://` or `https://` and end at the host name,
+with no path after it. If it is not valid, the container stops and the log
+says why. Before the wizard has run there is no saved address, so the value
+only pre-fills the wizard.
 
 Reverse-proxy behaviour beyond this — cookie flags, scheme handling on
 redirects — was not tested before publication. If you run behind a proxy,

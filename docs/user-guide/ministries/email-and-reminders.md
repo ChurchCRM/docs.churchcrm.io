@@ -33,14 +33,14 @@ Every volunteer email that is sent is kept, with its body, in **Email History**,
 
 ## The reminder lead time
 
-**Admin → Ministry Settings → Reminder lead time (hours)** says how many hours before an occurrence the reminder is sent. It counts back from the volunteers' start time, so a schedule whose volunteers start 45 minutes before the service sends the reminder 45 minutes earlier too. The default is **48**; set **0** to send no reminders at all. Reminders are not sent for cancelled assignments, and never twice.
+**Ministries → Admin → Ministry Settings → Reminder lead time (hours)** says how many hours before an occurrence the reminder is sent. It counts back from the volunteers' start time, so a schedule whose volunteers start 45 minutes before the service sends the reminder 45 minutes earlier too. The default is **48**; set **0** to send no reminders at all. Reminders are not sent for cancelled assignments, and never twice.
 
 ## Nothing is sent until background jobs run
 
 Clicking **Assign** does not send an email. Messages are **queued** at the moment of the action and delivered by ChurchCRM's background jobs, so a slow or unavailable mail server can never fail an assignment. That means:
 
 - **Install the cron line.** Run the scheduled-task runner every 15 minutes: `0,15,30,45 * * * * /usr/bin/php /path/to/churchcrm/cli/timerjobs.php` (the exact line is shown on Ministry Settings). Without it, jobs only run on page loads, at most every 15 minutes, and reminders can be late.
-- **Run background jobs now** on **Admin → Ministry Settings** tops up every schedule, sends what is due (up to 50 messages a run) and closes out finished occurrences immediately, without waiting for the next scheduled run.
+- **Run background jobs now** on **Ministries → Admin → Ministry Settings** tops up every schedule, sends what is due (up to 50 messages a run) and closes out finished occurrences immediately, without waiting for the next scheduled run.
 
 The same background jobs run the daily schedule top-up (see [The scheduling horizon and the daily top-up](./schedules-and-occurrences.md#the-scheduling-horizon-and-the-daily-top-up)), so a missing cron line also delays new occurrences.
 

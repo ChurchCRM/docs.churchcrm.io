@@ -11,7 +11,7 @@ ChurchCRM provides built-in tools to email individuals, families, groups, and ca
 
 To send email from ChurchCRM itself, your system administrator must configure an outgoing mail server and turn on email sending under **Communication → Admin → Email Settings**. See [Email Setup](/administration/email-setup) for the steps. Until then, the composer still helps you reach people through your own mail program (see [Fallbacks](#fallbacks-copy-addresses-and-open-in-email-client)).
 
-You also need the **Email** permission on your user account. Administrators always have it. For other users, an administrator edits the user under **Admin → System Users** and, in the **User Config** table, sets **Permission** to **True** on the `bEmailMailto` row. Ask an administrator if the paper-plane button described below does not appear for you.
+You also need a role that includes **Email** access. Administrators always have it. An administrator assigns roles under **Admin → Users & Roles**. **Office Staff**, **Pastor**, and **Church Administrator** include **Email** access; for anyone else, the administrator assigns a custom role that includes **Email**. Ask an administrator if the paper-plane button described below does not appear for you.
 
 ---
 
@@ -24,7 +24,7 @@ ChurchCRM sends email itself when email sending is enabled. You write the messag
 A paper-plane button appears next to each email address on:
 
 - the **Person View** (the person's own address, and the address of each other member in the family list),
-- the **Family View** (each head of household's and spouse's own address on the **Email** card, and each family member),
+- the **Family View** (each family member's own address in the **Contact** column, under **Key People**, **Children**, and **Other Members**),
 - the **Person Listing** (**People → Person Listing**),
 - the **Photo Directory**, where it is the envelope button on each person's card.
 
@@ -34,7 +34,7 @@ Click it to open the composer with that one recipient. The email address next to
 
 **Email \<name\> Family** on the Family View sends one message for the whole family. Families have no email address of their own, so it goes to the head of household's own email, or to the spouse's when no head of household has one. See [Families → Email](/user-guide/families#email).
 
-On the Person View, the family card (for example **Campbell Family**) also carries the button on every other family member's row, so you can email a relative without opening their record. The person's own row has none, because their address under **Contact & Personal Info** already has one.
+On the Person View, the family card (for example **Campbell Family**) also carries the button on every other family member's row, so you can email a relative without opening their record. The person's own row has none, because their personal address at the top of the Person View already has one.
 
 ![Paper-plane buttons on the family members' rows of the Person View](https://cdn.churchcrm.io/screenshots/en/desktop/email-person-view-family-send-buttons.png)
 
@@ -54,7 +54,7 @@ The composer opens with the list already loaded. The **recipient count** badge s
 
 ### Writing the message
 
-Open **Compose Message** and enter a subject and message. Automatic mail (giving statements, birthday notes, and the other messages ChurchCRM sends itself) uses a subject that does not start with the church name. The From name is already the church. The closing is filled in for you: the **Closing** from **Reports → Admin → Report Settings** ("Sincerely," unless your church changed it), followed by your name and the church name. When that Closing is blank, the pre-filled closing starts with your name. Edit or remove it as needed. **Cancel** discards the draft.
+Open **Compose Message** and enter a subject and message. Automatic mail (giving statements, birthday notes, and the other messages ChurchCRM sends itself) uses a subject that does not start with the church name. The From name is already the church. The closing is filled in for you: the **Closing** from **Admin → Settings → People Settings → Confirmation Letter** ("Sincerely," unless your church changed it), followed by your name and the church name. When that Closing is blank, the pre-filled closing starts with your name. Edit or remove it as needed. **Cancel** discards the draft.
 
 ![The composer with a subject, the message, and the pre-filled closing](https://cdn.churchcrm.io/screenshots/en/desktop/email-composer-form.png)
 
@@ -80,7 +80,7 @@ After sending, a banner in the composer confirms how many people were emailed. I
 | no head of household or spouse has an email address | A family was emailed, and no head of household or spouse in it has their own email. |
 | marked do not email | The person has the property your administrator chose as **Do Not Email Property** in the email settings. |
 | deceased | The person is marked as deceased. |
-| inactive family | The family record is deactivated. |
+| inactive family | The family record is deactivated, or the person is inactive. |
 | same address as another recipient | Two people share one address; the message went to that address once. |
 | record not found | The person or family was deleted after the list was loaded. |
 
@@ -106,28 +106,30 @@ When you email a list (cart, group, class, everyone) and an administrator has se
 
 The paper-plane buttons and the **Compose Message** button (and with it **Send Email**) appear only for users who have the **Email** permission, and only when an administrator has enabled email sending. Everyone else still sees email addresses as ordinary links that open their own mail program.
 
-Without the Email permission, the list buttons (**Email All** on the People dashboard, and **Email** on groups, classes, and the cart) and the **Communication** menu are hidden too. With the permission but without email sending, the list buttons still open the composer, offering **Copy Addresses** and **Open in Email Client** only.
+Without the Email permission, the list buttons (**Email All** on the People dashboard, and **Email** on groups, classes, and the cart) and the **Communication** menu are hidden too. The exception is a user whose role includes **Email: Log**: that user still sees **Communication → Email Log**. With the permission but without email sending, the list buttons still open the composer, offering **Copy Addresses** and **Open in Email Client** only.
 
 ---
 
 ## The Email page
 
-**Communication → Email** (`/people/email`) is for users with the **Email** permission. It holds **Email Tools** and, below them, the [email history](#email-history).
+**Communication → Email** (`/people/email`) is for users with the **Email** permission. It shows the [email history](#email-history). If email sending is disabled, the page also shows an **Email is disabled** notice above the history.
 
-**Email Tools**:
+### Email reports
 
-- **Duplicates** — personal email addresses that more than one person uses, with the people and families who share each one (`/people/email/duplicate`, for users with **Edit Records**). When two people who may sign in to the Member Portal share an address, neither can use it to sign in, so work through this list before you turn on [member sign-in](/administration/member-sign-in). **Email needs attention** on the People Dashboard can fix shared addresses within a family for you; see [People](/user-guide/persons#email-needs-attention).
+To review email addresses, open **Reports → People Reports** (`/people/reports`) and look under **People Cleanup**. Both reports are available to every user with the **Email** permission:
+
+- **Duplicate Emails** — personal email addresses that more than one person uses, with the people and families who share each one (`/people/email/duplicate`). When two people who may sign in to the Member Portal share an address, neither can use it to sign in, so work through this list before you turn on [member sign-in](/administration/member-sign-in). **Email needs attention** on the People Dashboard can fix shared addresses within a family for you; see [People](/user-guide/persons#email-needs-attention).
 - **People Without Emails** — people with no personal or work email (`/people/email/missing`)
 
 ### Email Settings
 
-Administrators set up sending under **Communication → Admin → Email Settings** (`/admin/email`): **Enable Email**, the **SMTP Server** fields (**SMTP Host**, **SMTP Timeout**, **Encryption**, **Auto TLS**) and **SMTP Authentication** (**SMTP Username**, **SMTP Password**). Until email is enabled, the page says **Email is Disabled**. The status reads **SMTP Configured** or **SMTP Not Configured**. Password resets, Member Portal sign-in emails and other system messages use the same setup. See [Email Setup](/administration/email-setup).
+Administrators set up sending under **Communication → Admin → Email Settings** (`/admin/email`): **Enable Email**, the **SMTP Server** fields (**SMTP Host**, **SMTP Timeout**, **Encryption**, **Auto TLS**) and **SMTP Authentication** (**SMTP Username**, **SMTP Password**). Until email is enabled, the page says **Email is disabled**. The status reads **SMTP Configured** or **SMTP Not Configured**. Password resets, Member Portal sign-in emails and other system messages use the same setup. See [Email Setup](/administration/email-setup).
 
 ### Automatic emails
 
 ChurchCRM also sends email on its own: account emails (new account, password reset, lock and unlock, deletion), birthday greetings, new person and family notifications, family verification links, giving statements, Member Portal sign-in emails, and volunteer emails. They come from the church's name and email address.
 
-- **Closing:** the **Closing** and **Signer** on **Reports → Admin → Report Settings** end these emails, and only the parts you fill in are printed. With both, the Closing and a comma sit above the Signer. With one, only that one is printed. With both blank, the email has no closing. Messages written in the composer don't get this closing; the composer pre-fills its own (see [Writing the message](#writing-the-message)).
+- **Closing:** the **Closing** and **Signer** on **Admin → Settings → People Settings → Confirmation Letter** end these emails, and only the parts you fill in are printed. With both, the Closing and a comma sit above the Signer. With one, only that one is printed. With both blank, the email has no closing. Messages written in the composer don't get this closing; the composer pre-fills its own (see [Writing the message](#writing-the-message)).
 - **Links:** under a button, the email repeats its link for copying and pasting into a browser. A long link wraps onto several lines, so the email still fits a phone screen.
 
 ---
@@ -140,20 +142,20 @@ ChurchCRM keeps a record of every email it sends, including messages written in 
 
 ChurchCRM shows the **Email History** table in two places:
 
-- **Email Log** (`/admin/email/log`) is for administrators. It shows everyone's recorded email and includes **Delete Queue** for unsent items.
-- **Email** (`/people/email`) is available to users with the **Email** permission. A user who is not an administrator sees only email they sent, with **Only the email you sent is shown.** The sender filter is hidden for them. After sending with the composer, **Follow it in the email history** opens this page.
+- **Email Log** (`/admin/email/log`) is for administrators and users whose role includes **Email: Log**. It shows every email ChurchCRM sent, whoever sent it. Administrators open it from **Communication → Admin → Email Log**; other users with **Email: Log** open **Communication → Email Log**. For administrators, it also includes **Delete Queue** for unsent items.
+- **Email** (`/people/email`) is available to users with the **Email** permission. Administrators and users whose role includes **Email: Log** see everyone's email here too. Other users see only email they sent, with **Only the email you sent is shown.** The sender filter is hidden for them. After sending with the composer, **Follow it in the email history** opens this page, or **Email Log** for users who can read everyone's email history.
 
 ![Email History on the Email page](https://cdn.churchcrm.io/screenshots/en/desktop/email-dashboard-recent-sends.png)
 
-Use the search box to find email by subject, recipient email address, or recipient name. You can filter the table by **status** (queued, sending, sent, failed, skipped), **type**, and (for administrators) **sender**, including automatic mail. Paging and filtering take place on the server. The search and filter settings remain in the URL, so a bookmark or refresh keeps the same view.
+Use the search box to find email by subject, recipient email address, or recipient name. You can filter the table by **status** (queued, sending, sent, failed, skipped), **type**, and (for administrators and users with **Email: Log**) **sender**, including automatic mail. Paging and filtering take place on the server. The search and filter settings remain in the URL, so a bookmark or refresh keeps the same view.
 
-The **To** column links to the recipient's Person View or Family View, with their email address below the name. **N failed** and **N queued** badges open Email History already filtered to that status. For an administrator, a failed email displays the mail server's error directly beneath the subject; a non-admin sender sees the failure status but not the server error.
+The **To** column links to the recipient's Person View or Family View, with their email address below the name. **N failed (all time)** and **N queued** badges open Email History already filtered to that status. For an administrator, a failed email displays the mail server's error directly beneath the subject; a non-admin sender sees the failure status but not the server error.
 
 ### Troubleshooting an email that was not received
 
 - **Sent** means ChurchCRM handed the message to the configured mail server, not that it was delivered. Ask the recipient to check spam.
 - **Failed** means the mail server rejected the attempt. Administrators can read the error beneath the subject and check the [email settings](/administration/email-setup).
-- **Skipped** means sending was disabled or no mail server was configured at the time. Correct the [email settings](/administration/email-setup) before sending again.
+- **Skipped** means sending was disabled or no mail server was configured at the time, or the recipient could no longer be emailed when a queued message was checked before sending (for example, the person was marked do not email or became inactive). If sending was disabled or not configured, correct the [email settings](/administration/email-setup) before sending again.
 - **Queued** or **Sending** means delivery is not yet complete. Check the Email History again after the queue has been processed.
 - If no row matches, clear the filters and search, and check the relevant person or family history. A person excluded by the composer (for example, no usable address, Do Not Email, or a duplicate address) appears in the composer's **Not sent** list and has no sent-mail history entry.
 
@@ -166,7 +168,7 @@ Select a subject to open the recorded message. Composer and volunteer emails can
 Mailchimp is a plugin, not a system-settings key. There is no **sMailChimpApiKey** field in Settings.
 
 1. Create a [Mailchimp account](https://mailchimp.com) and an [API key](https://mailchimp.com/help/about-api-keys/).
-2. In ChurchCRM, go to **Admin → Plugins** and open the **mailchimp** plugin.
+2. In ChurchCRM, go to **Admin → Plugins** and open the **MailChimp Integration** plugin.
 3. Save the API key in that plugin's settings.
 
 **Email Settings** shows **Mailchimp Connected** or **Mailchimp Not Configured**, with **Plugin Settings** when you need to finish the connection.

@@ -12,12 +12,13 @@ reacts when a person is created — without editing core code.
 There are two kinds of plugins:
 
 - **Core plugins** ship with ChurchCRM and are maintained by the
-  ChurchCRM team. They live at `src/plugins/core/` inside a ChurchCRM
-  installation and include integrations like MailChimp, Vonage,
+  ChurchCRM team. They live at `plugins/core/` inside a ChurchCRM
+  installation (`src/plugins/core/` in the source repository) and include integrations like MailChimp, Vonage,
   Google Analytics, Gravatar, OpenLP, External Backup, and Custom
   Links.
 - **Community plugins** are third-party extensions. They live at
-  `src/plugins/community/` inside a ChurchCRM installation and are
+  `plugins/community/` inside a ChurchCRM installation
+  (`src/plugins/community/` in the source repository) and are
   installed at runtime by an admin from the approved list.
 
 All plugin management happens at **Admin → Plugins**.
@@ -45,19 +46,20 @@ Plugins can:
 - Ship their own translations (see [Plugin Localization](/administration/plugins/plugin-localization)).
 - Add pages, an API and navigation entries to the Member Portal, shown only to members who hold a portal capability the plugin declares (see [Member Portal pages in a plugin](/administration/plugins/plugin-portal-pages)).
 
-Plugins **cannot** touch another plugin's settings, bypass the admin
-auth middleware, write files outside their own directory, or ship
-executable payloads like `.phar`, `.sh`, or `.exe`. ChurchCRM's
-installer rejects archives that try.
+The plugin settings API only lets a plugin read and write its own
+`plugin.{id}.*` settings, and the plugin management pages and API are
+for admins only. The installer rejects archives containing files such as
+`.phar`, `.sh`, or `.exe`. These limits do not sandbox an enabled plugin:
+its PHP code runs with the same permissions as ChurchCRM itself.
 
 ---
 
 ## How to install a community plugin
 
 See [Installing Community Plugins](/administration/plugins/installing-community-plugins).
-The short version: from **Admin → Plugins**, choose a plugin from the
-approved list, click Install, review the risk summary, then click
-Enable when you're ready.
+The short version: from **Admin → Plugins**, click **Browse Approved**,
+review the risk summary, click **Install**, then click **Enable** when
+you're ready.
 
 ---
 

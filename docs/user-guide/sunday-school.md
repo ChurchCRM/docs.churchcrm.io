@@ -9,22 +9,22 @@ Sunday School classes in ChurchCRM are managed as [Groups](/user-guide/groups) w
 
 ## Creating a Sunday School Class
 
-1. Go to **Groups** → **Dashboard**, then click **Add New Group** (top-right of the page).
-2. Enter the class name (e.g., "Children's Class - Ages 5-7")
-3. Set **Type of Group** to **Sunday School Class**
-4. Click **Save Changes**
+1. Go to **Groups** → **Dashboard** and find the **Add New Group** card.
+2. Enter the class name in **Group Name** (e.g., "Children's Class - Ages 5-7")
+3. Set **Group Type** to **Sunday School Class**
+4. Click **Add Group**. The group editor opens for the new class.
 
 ### Setting Up Roles
 
 Sunday School groups come with two **pre-created, protected roles**: **Teacher** and **Student**. These roles cannot be renamed or deleted. The Student role is the default role for new members.
 
-You can optionally add extra roles (e.g., "Assistant Teacher", "Substitute") using the **Add Role** button in the group's offcanvas editor.
+You can optionally add extra roles (e.g., "Assistant Teacher", "Substitute") by clicking **Edit Class** and using the **Add Role** button in the **Group Roles** card of the group editor.
 
 ## Adding Students and Teachers
 
-1. Open the Sunday School class.
-2. Use **Add Member** on the group page and choose the person.
-3. The new member is a **Student** unless you set another role. Use **Change Role** and **Save** to make someone a **Teacher**.
+1. Open the Sunday School class and click **Add Students** to open the group page.
+2. Use **Add Member** in the **Members** card and choose the person.
+3. In **Select Role**, choose **Student** or **Teacher**, then click **Save**. To change an existing member's role, use **Change Role** and **Save** on the group page.
 
 > **Tip:** To add several students at once, put them in the [Cart](/user-guide/cart) and choose **Empty Cart to Group**. The page title is **Add Cart to Group**. Click **Add to Group**.
 
@@ -71,9 +71,13 @@ The printed class list includes each student's [custom fields](/user-guide/custo
 
 The class list and the photo book print birthdays in your church's language: the month names are written out in that language, and the dates follow your church's birthday date patterns. In a French church, a class list shows a stored birthday as, for example, *12 mai 1980* when the year is shown, and *12 mai* when no birth year is recorded; the photo book always uses the no-year form. The all-classes photo book also opens for a family with no home phone number: the phone line is simply left off that family's page.
 
+## Class List Export and Hide Age
+
+The **Class List Export** on the Sunday School dashboard downloads a CSV of every class. A person whose record has **Hide Age** turned on shows a blank **Birth Date** cell unless you hold the **Edit Records** permission. Staff with both **Manage Groups** and **Edit Records** get the full birth date.
+
 ## Birthdays on the class page
 
-The class page has a **Birthdays** card: the twelve months with a count for each, and the names and dates for the month you pick. A cake marker sits beside each student and teacher whose birthday falls in the next 7 days, so the class can plan a card or a song. Teachers appear in a compact two-column list on the same card.
+The class page has a **Birthdays** card: the twelve months with a count for each, and the names and dates for the month you pick. A cake marker sits beside each student and teacher whose birthday falls in the next 7 days, so the class can plan a card or a song. Teachers appear in a compact two-column list on the separate **Teachers** card.
 
 ## Contacting the class
 

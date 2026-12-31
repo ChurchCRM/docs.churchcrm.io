@@ -13,10 +13,10 @@ Every database connection uses the same four values. Most connection problems ar
 
 | Setting | In the setup wizard | In `Include/Config.php` |
 | --- | --- | --- |
-| Database host | Database Host | `$sSERVERNAME` |
-| Database name | Database Name | `$sDATABASE` |
-| Database user | Database User | `$sUSER` |
-| Database password | Database Password | `$sPASSWORD` |
+| Database host | Database server address | `$sSERVERNAME` |
+| Database name | Database name | `$sDATABASE` |
+| Database user | Database user | `$sUSER` |
+| Database password | Database password | `$sPASSWORD` |
 
 What those values usually are depends on the hosting:
 
@@ -31,27 +31,25 @@ What those values usually are depends on the hosting:
 
 | What you see | Go to |
 | --- | --- |
-| "cannot reach a database" or "could not connect to MySQL" during setup | [The database host cannot be reached](#the-database-host-cannot-be-reached) |
-| "The database server rejected that username or password" | [The username or password was rejected](#the-username-or-password-was-rejected) |
+| "ChurchCRM could not find the database server" during setup | [The database host cannot be reached](#the-database-host-cannot-be-reached) |
+| "The database user name or password is wrong" | [The username or password was rejected](#the-username-or-password-was-rejected) |
 | "there is no database with that name" | [The database does not exist](#the-database-does-not-exist) |
-| "could not connect to the database with these settings" | [The generic connection failure](#the-generic-connection-failure) |
-| "The configuration file could not be saved" | [The configuration file could not be saved](#the-configuration-file-could-not-be-saved) |
+| "that user is not allowed to use this database" | [The database does not exist](#the-database-does-not-exist) |
+| "could not connect to the database. Check every field" | [The generic connection failure](#the-generic-connection-failure) |
+| "ChurchCRM could not save Include/Config.php" | [The configuration file could not be saved](#the-configuration-file-could-not-be-saved) |
 | A running site shows **Database Connection Failed** | [A running site cannot connect](#a-running-site-cannot-connect) |
 | A running site shows **Database Access Failed** | [A running site cannot use its database](#a-running-site-cannot-use-its-database) |
 | A running site shows **Configuration Error** | [Configuration Error](#configuration-error) |
 | A site shows **PHP Version Not Supported** before setup or sign-in | [The PHP version is not supported](#the-php-version-is-not-supported) |
+| An error page is in English, or in a language you did not expect | [Language of error pages](#language-of-error-pages) |
 | "Database out of support" banner after signing in | [Database out of support](#database-out-of-support) |
 | An upgrade or install step fails with a database permission error | [Permissions the database user needs](#permissions-the-database-user-needs) |
 
 ## The database host cannot be reached
 
-The setup wizard says a variation of:
+The setup wizard says:
 
-> ChurchCRM cannot reach the database server at that address and port. Check the host name and the port. On shared hosting the host is often not localhost. In Docker, the host is the database service name in your compose file — db in the official compose file.
-
-or, when the host you entered is `localhost`:
-
-> ChurchCRM cannot reach a database at localhost. Try 127.0.0.1 instead, or ask your web host for the database host name. In Docker, the host is the database service name in your compose file — db in the official compose file.
+> ChurchCRM could not find the database server. Check the database server address and port with your web host.
 
 This means the web server could not open a network connection to the database server at all. The name, user and password were never even checked. Work through the causes for your hosting:
 
@@ -73,58 +71,73 @@ This means the web server could not open a network connection to the database se
 
 ## The username or password was rejected
 
-> The database server rejected that username or password. Check for typos. On shared hosting, the user name often needs your account prefix, and the user must be assigned to the database in your hosting panel. In Docker, the user and password are the ones in your compose file.
+> The database user name or password is wrong. Check both with your web host; they are not your hosting sign-in.
 
 The database server answered, but it does not accept that user and password **for a connection from this web server**. Causes, in order:
 
 1. **A typo.** Retype the password rather than pasting it — a pasted password can pick up a leading or trailing space.
 2. **The user name needs its full prefixed form.** On cPanel-style hosting the real user name is `account_user`, not just `user`. The hosting panel's database page lists the full name.
-3. **The user is not assigned to the database.** Creating a user is not enough: in cPanel, go to **MySQL Databases → Add User To Database**, pick the user and the database, and grant **ALL PRIVILEGES**. An unassigned user is rejected even with the correct password. This is the most common cause on shared hosting.
-4. **Docker: the values in `.env` changed after the first start.** The database container creates the user from `CHURCHCRM_DB_USER` / `CHURCHCRM_DB_PASSWORD` only when its data volume is first initialized. Editing `.env` later does not change the password inside the existing database. Either set the wizard values back to what the database was initialized with, change the password inside the database (sign in as root with `MARIADB_ROOT_PASSWORD`), or remove the `db-data` volume and start over — that deletes the database.
-5. **The password was changed somewhere else.** Changing the database user's password in your hosting panel changes it for ChurchCRM too — update the wizard value, or `$sPASSWORD` in `Include/Config.php` on a running site.
+3. **The user is not assigned to the database.** Creating a user is not enough: if the user is not assigned to the database, the wizard says that the user is not allowed to use this database. See [The database does not exist](#the-database-does-not-exist) to assign the user.
+4. **Docker: the values in `.env` changed after the first start.** The database container creates the user from `CHURCHCRM_DB_USER` / `CHURCHCRM_DB_PASSWORD` only when its data volume is first initialized. Editing `.env` later does not change the password inside the existing database. Either set the values in `.env` back to what the database was initialized with and run `docker compose up -d`, change the password inside the database (sign in as root with `MARIADB_ROOT_PASSWORD`), or remove the `db-data` volume and start over — that deletes the database.
+5. **The password was changed somewhere else.** Changing the database user's password in your hosting panel changes it for ChurchCRM too — update the wizard value, or `$sPASSWORD` in `Include/Config.php` on a running site. On the official Docker Compose stack, update `CHURCHCRM_DB_PASSWORD` in `.env` and run `docker compose up -d` instead. The official Docker Compose stack rewrites `Include/Config.php` from `.env` whenever the container starts.
 
 Database users are also scoped to where they may connect from (a user is really `name`@`host`). A user created for `localhost` connections only will be rejected when the application connects from another container or server. Hosting panels handle this for you; if you created the user by hand, see [Creating the database and user](#creating-the-database-and-user).
 
 ## The database does not exist
 
-> The database server accepted the login, but there is no database with that name. ChurchCRM cannot create the database for you — create it first, and check the name. On shared hosting, the name often needs your account prefix.
+The database does not exist:
+
+> The user name and password worked, but there is no database with that name. Check the database name, or create the database first.
+
+The user is not allowed to use the database:
+
+> The user name and password worked, but that user is not allowed to use this database. Check the database name, or ask your web host to give the user access to it.
 
 - **Create the database first.** ChurchCRM creates its tables, but not the database itself. On shared hosting, create it in the panel (cPanel: **MySQL Databases → Create New Database**), then make sure the user is [assigned to it](#the-username-or-password-was-rejected).
+- **Assign the user to the database.** In cPanel, go to **MySQL Databases → Add User To Database**, pick the user and the database, and grant **ALL PRIVILEGES**.
 - **Check the prefix.** On shared hosting the real name is usually `account_databasename`. The panel lists the full name.
 - **Docker:** the database is created from `CHURCHCRM_DB_NAME` when the database container's volume is first initialized. If you changed the name in `.env` after the first start, the database inside the existing volume still has the old name — use the old name, rename the database inside the container, or start over with a fresh volume (which deletes its data).
 
 ## The generic connection failure
 
-> ChurchCRM could not connect to the database with these settings.
+> ChurchCRM could not connect to the database. Check every field with your web host, or ask for help on Discord.
 
-This is the fallback message when the failure does not match one of the specific causes above — for example the database server accepting the connection and then dropping it, or a restriction on the hosting account. Work through the settings in this order: the server address and port first, then the user name and password, then the database name, against [the table for your hosting](#the-four-settings-every-install-needs). A database the account cannot use is a different problem from a database that does not exist: the first means the user is not assigned to the database or its privileges were taken away, the second means the name is wrong or the database was never created. Then check your [ChurchCRM log](/administration/logging-and-diagnostics): the log records the server's exact error, which names the real cause. The [error code table](#test-the-connection-yourself) below translates the common server errors.
+This is the fallback message when the failure does not match one of the specific causes above — for example an error or a restriction on the hosting account that the wizard does not recognize. Work through the settings in this order: the server address and port first, then the user name and password, then the database name, against [the table for your hosting](#the-four-settings-every-install-needs). A database the account cannot use is a different problem from a database that does not exist: the first means the user is not assigned to the database or its privileges were taken away, the second means the name is wrong or the database was never created. The setup wizard does not write the server's exact error to the ChurchCRM log. [Test the connection yourself](#test-the-connection-yourself) to see that error. If a running site loses its database connection, the [ChurchCRM log](/administration/logging-and-diagnostics) records the exact error. The [error code table](#test-the-connection-yourself) below translates the common server errors.
 
 ## The configuration file could not be saved
 
-> ChurchCRM connected to the database, but the configuration file could not be saved. Check that the web server can write to the Include folder, then try again.
+> ChurchCRM could not save Include/Config.php. Ask your web host to make the Include folder writable.
 
-The connection worked — this failure is file permissions. The wizard writes `Include/Config.php`, and the web server needs write permission on the `Include` folder. On shared hosting, set the `Include` folder's permissions so the web server can write (755 on the folder is typical; your host can confirm), then click Install again. On Docker with the official setup this does not normally happen unless the container was started read-only before setup finished.
+The connection worked — this failure is file permissions. The wizard writes `Include/Config.php`, and the web server needs write permission on the `Include` folder. On shared hosting, set the `Include` folder's permissions so the web server can write (755 on the folder is typical; your host can confirm), then click **Install ChurchCRM** again. On Docker with the official setup this does not normally happen unless the container was started read-only before setup finished.
 
-If you cannot change permissions, create the file by hand: copy `src/Include/Config.php.example` (in the release zip it is `Include/Config.php.example`) to `Include/Config.php` and fill in the four database values.
+If you cannot change permissions, create the file by hand: copy `src/Include/Config.php.example` (in the release zip it is `Include/Config.php.example`) to `Include/Config.php` and replace the database and web address placeholders. Fill in the five database values (`$sSERVERNAME`, `$dbPort`, `$sUSER`, `$sPASSWORD` and `$sDATABASE`), the site's full web address in `$URL[0]`, and the installation folder in `$sRootPath` (leave it empty if ChurchCRM is at the top of the site).
 
 ## A running site cannot connect
 
-A site that was working and now shows **Database Connection Failed** — "Could not connect to MySQL on *host* on port *port* as *user*. Please check the settings in Include/Config.php." — has the same causes as [the host cannot be reached](#the-database-host-cannot-be-reached), plus the things that change under a running site:
+A site that was working and now shows **Database Connection Failed** — for example "The database server is not answering.", or one of the connection messages listed above — has the same causes as [the host cannot be reached](#the-database-host-cannot-be-reached), plus the things that change under a running site:
 
 - **The host migrated your site** to a new server, and the database host name changed. Ask the host for the new value and update `$sSERVERNAME` in `Include/Config.php`.
 - **The database server is down or being upgraded.** Check your host's status page; wait and reload.
 - **Someone edited `Include/Config.php`** and a value no longer matches. Compare it against your hosting panel's database page.
 - **Docker:** the database container is stopped or its volume was removed. `docker compose ps` and `docker compose logs db` show which.
 
-The page shows the host, port and user ChurchCRM is trying, so you can check those exact values against your panel before changing anything.
+The page does not show the host, port and user ChurchCRM is trying. The [ChurchCRM log](/administration/logging-and-diagnostics) records them with the server's error. Check those values against your panel before changing anything.
+
+On the official Docker Compose stack, change database connection settings in `.env`, then run `docker compose up -d`. Direct edits to `Include/Config.php` are overwritten when the container starts.
 
 ## A running site cannot use its database
 
-**Database Access Failed** — "Could not access (or select) the MySQL database *name*" — means ChurchCRM connected and signed in, but cannot use that database:
+**Database Access Failed** — "ChurchCRM could not read the database. Check the database name and user permissions with your web host." — means ChurchCRM connected and signed in, but cannot use that database:
 
-- The database was **deleted or renamed** in the hosting panel. Restore it or update `$sDATABASE`.
+- The database was **deleted or renamed** in the hosting panel. Restore it or update `$sDATABASE` (or `CHURCHCRM_DB_NAME` in `.env` on the official Docker Compose stack, followed by `docker compose up -d`).
 - The user's **privileges were revoked** or the user was unassigned from the database. Re-assign it with ALL PRIVILEGES (see [the rejection causes](#the-username-or-password-was-rejected)).
 - The account hit a hosting limit (some hosts suspend databases on resource or size limits) — your host can confirm.
+
+## Language of error pages
+
+Error pages that appear before you sign in, such as **Database Connection Failed**, **Database Access Failed**, **Configuration Error**, **PHP Version Not Supported** and the page-not-found page, show in the language your browser prefers. This works even when ChurchCRM cannot reach its database, because the page does not use your ChurchCRM language setting. Right-to-left languages such as Arabic read right to left.
+
+The page falls back to English when your browser's language has no translation, when the translation files are missing from an incomplete install, or when the server's PHP has no gettext support. If an error page is in English and you expected another language, check your browser's language list, then re-upload the release files. The English text is complete and safe to follow.
 
 ## Configuration Error
 
@@ -148,7 +161,7 @@ The official [Docker image](/installation/docker) already includes the right PHP
 
 ## Database out of support
 
-After signing in, administrators may see a **Database out of support** notice in the notification center, marked with a red badge: "Your database (MySQL 8.0.46) is out of support and might be unsafe."
+After signing in, administrators may see a **Database out of support** notice in the notification center, marked with a red badge: "Your database (MySQL 8.0.46) is a security risk: its vendor no longer ships security fixes for that version. ChurchCRM keeps working, but ask your host to move to MariaDB 10.11+ or MySQL 8.4+."
 
 - ChurchCRM supports **MySQL @@mysql@@ or later** and **MariaDB @@mariadb@@ or later**. It still runs on MySQL 8.0+ and MariaDB 10.6+ — below the supported versions the database vendor no longer ships security fixes, so the notice is a security warning, not a block. Nothing stops working.
 - Some shared hosts still run MySQL 8.0 on every plan, so the notice cannot be fixed from inside ChurchCRM on those hosts — it clears for everyone when the database reaches a supported version (a host upgrade, a plan change, or moving hosts).
@@ -190,7 +203,7 @@ File permissions matter at one point: during setup the web server must be able t
 
 **Docker (official compose file)**
 
-You do not create anything by hand. Put `CHURCHCRM_DB_NAME`, `CHURCHCRM_DB_USER` and `CHURCHCRM_DB_PASSWORD` in the `.env` file next to the compose file; the database container creates the database and user on its first start. In the wizard, the host is `db`. See the [Docker guide](/installation/docker).
+You do not create anything by hand. Put `CHURCHCRM_DB_NAME`, `CHURCHCRM_DB_USER` and `CHURCHCRM_DB_PASSWORD` in the `.env` file next to the compose file; the database container creates the database and user on its first start. Also set `CHURCHCRM_URL` to the site's address and `MARIADB_ROOT_PASSWORD`. The compose file sets the database host to `db` and writes `Include/Config.php` for you, so there is no setup wizard on this stack. See the [Docker guide](/installation/docker).
 
 **Docker lessons from the official compose setup**
 
@@ -203,8 +216,8 @@ You do not create anything by hand. Put `CHURCHCRM_DB_NAME`, `CHURCHCRM_DB_USER`
   sudo chown 33:33 ./config/Config.php   # Apache in the image runs as UID 33
   ```
 
-  Then enable the bind-mount line in the compose file and recreate the container. A file the web user cannot read makes every page answer HTTP 500. On the production Compose stack, do not bind-mount the file at all: a read-only mount there stops the container from starting.
-- **Do not start the web container read-only.** The container writes `Include/Config.php` on every start; with `read_only: true` a production-stack container cannot write it and stops, and on a wizard-based install the wizard fails silently — it answers as if it worked and writes nothing. Leave the root filesystem writable.
+  Then add a bind mount for that file to `/var/www/html/Include/Config.php` under the `web` service's `volumes` in your custom compose file and recreate the container. A file the web user cannot read makes every page answer HTTP 500. On the production Compose stack, do not bind-mount the file at all: a read-only mount there stops the container from starting.
+- **Do not start the web container read-only.** The container writes `Include/Config.php` on every start; with `read_only: true` a production-stack container cannot write it and stops, and on a wizard-based install the wizard shows an error saying that ChurchCRM could not save `Include/Config.php`. Leave the root filesystem writable.
 - **The database publishes no port.** In the official compose file the database is reachable only inside the compose network, so you cannot connect to it from the host machine with a desktop MySQL client. Test from inside instead: `docker compose exec db mariadb -u <user> -p <database>`.
 - **The official database is a supported version.** The compose file runs MariaDB 11.4, above the supported floor — the [out-of-support banner](#database-out-of-support) never appears on the official stack. If you see it, the compose file was changed to an older database image.
 
@@ -230,12 +243,12 @@ The server's error names the cause. The common ones, and the wizard message each
 
 | Server error | Meaning | Wizard message |
 | --- | --- | --- |
-| 1045 Access denied for user | User/password wrong, user not assigned, or the user's host scope does not cover this connection | "rejected that username or password" |
+| 1045 Access denied for user | User/password wrong, or the user's host scope does not cover this connection | "The database user name or password is wrong" |
 | 1049 Unknown database | The database does not exist (or the name's prefix is wrong) | "no database with that name" |
-| 1044 Access denied to database | The user exists but has no rights on that database | "no database with that name" family — assign the user to the database |
-| 2002 / 2003 Can't connect | Host unreachable: wrong host name, server down, or (Docker) using `localhost` instead of the service name | "cannot reach a database" |
-| 2005 Unknown MySQL server host | The host name does not resolve at all — a typo, or a private Docker service name used outside Docker | "cannot reach a database" |
-| 2006 / 2013 Server has gone away / lost connection | The server dropped the connection — server overload or restart | the generic failure |
+| 1044 Access denied to database | The user exists but has no rights on that database | "that user is not allowed to use this database" — assign the user to the database |
+| 2002 / 2003 Can't connect | Host unreachable: wrong host name, server down, or (Docker) using `localhost` instead of the service name | "ChurchCRM could not find the database server" |
+| 2005 Unknown MySQL server host | The host name does not resolve at all — a typo, or a private Docker service name used outside Docker | "ChurchCRM could not find the database server" |
+| 2006 / 2013 Server has gone away / lost connection | The server dropped the connection — server overload or restart | "ChurchCRM could not find the database server" |
 
 ## Still stuck
 
