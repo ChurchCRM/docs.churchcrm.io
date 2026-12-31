@@ -49,7 +49,7 @@ Then see **[First Run Configuration](/getting-started/first-run)** for your chur
 
 ## Upgrades
 
-However ChurchCRM was installed, it can upgrade itself: on the **Admin Dashboard**, open **System Info** and click **Upgrade**. See the [Upgrade Guide](/administration/upgrade). Take a backup first — see [Backup & Restore](/administration/backup-restore).
+However ChurchCRM was installed, it can upgrade itself: on the **Admin Dashboard**, click **Upgrade** at the bottom of the **System Health** card. See the [Upgrade Guide](/administration/upgrade). Take a backup first — see [Backup & Restore](/administration/backup-restore).
 
 ---
 

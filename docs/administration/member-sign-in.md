@@ -16,7 +16,7 @@ This page is for administrators. What members see is on [Signing in to the Membe
 
 Member sign-in is **off** on a new installation and after the upgrade that brings it. Turn it on when you are ready:
 
-1. **Make sure ChurchCRM can send email.** Members get their code by email, so the switch stays grayed out until email works, with a **Set up email** link beside it. Set up the mail server under **Communication → Admin → Email Settings** ([Email Setup](./email-setup.md)) and send yourself a test.
+1. **Make sure ChurchCRM can send email.** Members get their code by email, so the switch stays grayed out until email works, with a **Set Up Email** link beside it. Set up the mail server under **Communication → Admin → Email Settings** ([Email Setup](./email-setup.md)) and send yourself a test.
 2. **Choose who may sign in.** Open **People → Admin → Member Portal** and the **Sign-in** tab. Head of Household and Spouse are ticked under **Family Roles**, but **no classification is ticked**, so nobody may sign in until you tick at least one, for example *Member* and *Regular Attender*. Check **Minimum age** (13). See [Who may sign in](#who-may-sign-in).
 3. **Fill in the office list.** Pick the people who should hear about failed sign-in attempts. Only living people with their own email can be added.
 4. **Check the emails.** On the **Members** tab, open **Email needs attention**: people the rules let in who have no personal email, share one with someone else, or have one that isn't confirmed yet. Fix what you can now. See [The sign-in email](#the-sign-in-email).
@@ -163,6 +163,7 @@ Login as Person lets an administrator see the Member Portal exactly as a member 
 ![Login as Person: the banner with Stop above the member's portal home page](https://cdn.churchcrm.io/screenshots/en/desktop/portal-login-as-person.png)
 
 - **Read-only by default.** Any save is refused with *"Changes are turned off during Login as Person."* Switch on **Allow changes during Login as Person** to allow them; the banner then says *(changes allowed)*.
+- **Giving needs Finance.** **My Giving** shows gifts and statements only when your account has Finance and the member's giving is turned on. Otherwise it says *"Giving is hidden during Login as Person."* and the household statement cannot be downloaded.
 - **Grayed out**, with the reason on hover, while member sign-in is off and for a person who is deceased, has Disable sign-in on, or has a staff account. Login as Person never opens a staff account. It does work for someone inactive, in a deactivated family, awaiting review, outside the member rule or without a usable email, so you can see what they would see.
 - **Staff pages stay closed** until you press Stop: they send you back to the portal, and **Admin Console** and **Change Password** are hidden. Signing out ends your own staff session too, and so does the portal's idle time.
 - **A Login as Person history** card on the person's page and on your own user page lists each session and every change made or refused. A session doesn't count as the member's sign-in in the statistics or their last sign-in. Starting and stopping are in the audit.
@@ -196,7 +197,7 @@ Staff sign in at `/admin/` with their login name, password and two-factor code, 
 | Button | Goes to | Shows when |
 |---|---|---|
 | **Congregation login** | The member sign-in page, `/portal/login` | Member sign-in is on |
-| **Register your family to our church** | [Self-registration](../user-guide/self-registrations.md), `/portal/register` | Self-registration is on |
+| **Register your family with our church** | [Self-registration](../user-guide/self-registrations.md), `/portal/register` | Self-registration is on |
 | **Staff login** | The staff sign-in page | Always |
 
 **Staff login** is always offered, so the chooser appears whenever there is a real choice to make. Signing out lands on the chooser too, and each sign-in form carries a **Choose a different way to sign in** link back to it while member sign-in or self-registration is on.

@@ -7,6 +7,8 @@ description: Review a ChurchCRM docs pull request for release workflow and reade
 
 Read `.agents/DOCS_GUIDE.md` for the release gate. This skill is the review checklist.
 
+Review multiple docs pull requests in one session. Record the head SHA and assess each pull request independently against its own diff, product behavior, and release target.
+
 ## Which system is this?
 
 Do not mix them in one pull request.

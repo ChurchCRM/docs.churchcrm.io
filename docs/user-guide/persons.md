@@ -13,14 +13,14 @@ A Person record represents an individual in your congregation. Person records ca
 
 ## Step-by-step: Adding a Person
 
-1. Go to **People** → **Add New Person**.
-2. Enter a **Last Name**. That is the only required field. First name can be left blank.
-3. Choose a **Family** if this person belongs to one. Family is optional. You can also create a new family from the same form.
-4. Enter **Classification** (Member, Guest, and so on) if you use classifications.
-5. For a child, choose a **Grade** if you track [school grades](/user-guide/school-grades).
-6. Add phone numbers, or leave them blank to inherit them from the family. A person in a family uses the family's address (see [A person's own address](#a-persons-own-address)). Enter the person's own **Email**: email is never inherited from the family. Use plain ASCII characters before the `@`; an accented spelling such as `josé@example.org` is refused. See [Which email addresses are accepted](../administration/member-sign-in.md#which-email-addresses-are-accepted).
-7. Enter a birth date only when you have the month and the day. A birth year by itself is rejected with **Invalid Birth Date: Missing birth month and day.** Age is calculated from a complete birth date.
-8. Click **Save**, or **Save and Add** to add another person. **Save and Add** saves this person and opens a blank form with the same **Family** already chosen, so people from one household keep that family.
+1. Go to **People** → **Add New Person**. A wizard opens.
+2. On **Person**, enter a **First Name**. Enter a **Last Name** too, or leave it blank to use the family name if you choose a family in the next step. Add the birth date, **Email**, and phone numbers if you have them. Leave the home phone blank to inherit it from the family; email is never inherited from the family. Use plain ASCII characters before the `@`; an accented spelling such as `josé@example.org` is refused. See [Which email addresses are accepted](../administration/member-sign-in.md#which-email-addresses-are-accepted). Click **Next**.
+3. On **Family**, choose an existing **Family** if this person belongs to one, and choose the **Family Role**. Family is optional. A person in a family uses the family's address (see [A person's own address](#a-persons-own-address)).
+4. On **Classification**, choose a **Classification** (Member, Guest, and so on) if you use classifications. For a child, choose a **Grade** if you track [school grades](/user-guide/school-grades).
+5. Add **Groups** and **Custom Fields** if the wizard shows those steps, then review the details on **Review**.
+6. Click **Create Person**. The new person's page opens.
+
+To create a new family for this person, or to add several people one after another, click **Use the full editor** at the top of the wizard. In the full editor, **Family** offers **Create a new family (using last name)**. Enter a birth date only when you have the month and the day; a birth year by itself is rejected with **Invalid Birth Date: Missing birth month and day.** Click **Save**, or **Save and Add** to add another person. **Save and Add** saves this person and opens a blank form with the same **Family** already chosen, so people from one household keep that family.
 
 > **Tip:** To add several people at once, use the [Family Editor](/user-guide/families). A new family starts with four member rows. **Add Another Family Member** appends another row. There is no limit of 10.
 
@@ -49,7 +49,7 @@ Anyone with **Edit Records** can open the Person Editor. The Membership Date fie
 
 Use the search field in the page header. Its placeholder is **Search people, families, groups…**. Results appear as you type. People matches look at first name, middle name, last name, email, work email, and home, cell, and work phone, and only living people are included.
 
-Clicking a person's name opens their Person View. The header shows their photo, status, key facts and contact details, with their family in a table underneath. Everything else sits in tabs: **Overview** (custom fields, properties, address and map), **Notes**, **Groups**, **Volunteer**, **Attendance**, **Giving**, **Portal sign-in** and **Timeline**.
+Clicking a person's name opens their Person View. The header shows their photo, status, key facts and contact details, with their family in a table underneath. The address and map sit above the tabs. Everything else sits in tabs: **Overview** (custom fields and properties), **Notes**, **Groups**, **Volunteer**, **Attendance**, **Giving History**, **Portal sign-in** and **Timeline**.
 
 This is a wildcard search. Searching for "ian" can return "Ian" or "Brian" when those letters appear in a name, email, or phone that is searched. See [Find people and families](/user-guide/search) for the other result types.
 
@@ -164,6 +164,33 @@ When an administrator has turned on **Allow Login as Person** (**People → Admi
 The item is grayed out, with the reason when you point at it, while member sign-in is off and for a person who is deceased, has Disable sign-in on, or has a staff account. It still works for someone who can't sign in themselves, for example an inactive person or someone with no email, so you can see what they would see.
 
 The **Login as Person history** card at the bottom of the left column lists each session: who used it, when it started and ended, and every change made during it. The administrator's own user page lists the sessions they ran. See [Login as Person](/administration/member-sign-in#login-as-person).
+
+---
+
+## Directory Listing
+
+Every person is listed in the church directories with all their details shown until someone changes that. A person can be left out of every directory, or stay listed with single details hidden: their cell phone, work phone, email, work email, birthday, and their own home phone and address where those differ from the family's. The head of household decides whether the family's home phone and addresses show; a head of household or spouse can hide the wedding date, and either one hiding it hides it for both. Children follow their adults: when every adult of a family is left out, the children are left out too, and the family photo and anniversary drop while any living member is left out.
+
+Staff with **Edit Records** set this on the person page: **Actions → Directory Listing**.
+
+1. To leave the person out of every directory, untick **List in the church directory**.
+2. To keep them listed and hide single details, untick them under **Show in the directory**. Each detail shows the value it holds now, and a detail with no value has no checkbox; its setting is kept for when a value is added.
+3. Save. The change is noted on the person's timeline as **Directory: …**.
+
+While a person is not listed, their details are grayed out and keep their ticks. If the person left the directory themselves, the dialog warns you before you list them again; do that only if they asked. Members can make the same choice in the Member Portal (see [Member Portal → Profile](/user-guide/member-portal#profile)); their change is noted as **Directory (via the Member Portal): …**.
+
+A phone with the same digits as the family's counts as the family's, so it follows the head of household's choice rather than the person's.
+
+### What the directories leave out
+
+Every directory honours the choice, and no setting overrides it: the Member Portal directory, the printed church directory (**People → Reports → Directory**), the cart directory and the group directory.
+
+- **A person who is not listed:** their name, photo and contact details are left out. Search does not find them in the portal directory, and their photo is not served.
+- **Children of a family whose adults have all left:** left out too.
+- **The family photo and anniversary:** left out while any living family member is not listed.
+- **A hidden detail:** left out on its own. The family's home phone and addresses are left out when the head of household hides them; the wedding date is left out when a head of household or spouse hides it.
+
+These are staff tools and calendars, not directories, so they do not change: the Sunday School photo book and class list, staff calendars, birthday emails, the CSV export and the portal calendar.
 
 ---
 

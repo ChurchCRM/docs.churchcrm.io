@@ -14,7 +14,7 @@ The staffing view answers *who is needed, who is on, and what is still short* fo
 
 ## The header
 
-The schedule name, when the volunteers serve (for example *"Oct 4, 9:15 AM – 10:15 AM"*), the ministry and team, and a **Scheduled** or **Cancelled** badge. On the right, the header links to the calendar event the occurrence follows, says *"Times come from this event"*, and gives the event's location when it has one. When the schedule moves the volunteers' times away from the event's, a sentence says how, for example *"Volunteers start 15 minutes before the event starts."* Change the event's time in the calendar and the occurrence follows.
+The schedule name, when the volunteers serve (for example *"Oct 4, 9:15 AM – 10:15 AM"*), the ministry and team, and a **Scheduled** or **Canceled** badge. On the right, the header links to the calendar event the occurrence follows, says *"Times come from this event"*, and gives the event's location when it has one. When the schedule moves the volunteers' times away from the event's, a sentence says how, for example *"Volunteers start 15 minutes before the event starts."* Change the event's time in the calendar and the occurrence follows.
 
 Dates and times on this page, and everywhere in Volunteer Management, follow ChurchCRM's language setting ([Localization & Formats](../../administration/localization.md), or the user's own language), for example *"Oct 4, 9:15 AM"* in English. They are always the church's local time, and the year is shown only for a date in another year.
 
@@ -27,7 +27,7 @@ Each card says in its header how the position stands, for example **Needs 2 more
 | **Pending** | Assigned and asked to respond. Counts as filled. |
 | **Accepted** | They said yes. |
 | **Declined** | They said no; the slot is open again. |
-| **Cancelled** | The coordinator took them off. The row stays, because it has history. |
+| **Canceled** | The coordinator took them off. The row stays, because it has history. |
 | **Substituted** | Someone else took their place — see [Substitutions](./substitutions.md). |
 | **Completed** | The occurrence has passed. |
 
@@ -48,7 +48,7 @@ A whole date (every position of the occurrence together, or one team on an event
 
 ### Assign a volunteer
 
-Click **Assign** on a card. The **Assign a volunteer** dialog lists only people qualified for that position, *"Whoever served least recently is listed first."* That ordering is the rotation, with nothing to configure. People already on that position for this date are left out; someone who **Declined** or was **Cancelled** is offered again. People **In the volunteer pool** come first; anyone qualified but **Not in the pool** is listed under its own heading, with a note that assigning them adds them to this occurrence only.
+Click **Assign** on a card. The **Assign a volunteer** dialog lists only people qualified for that position, *"Whoever served least recently is listed first."* That ordering is the rotation, with nothing to configure. People already on that position for this date are left out; someone who **Declined** or was **Canceled** is offered again. People **In the volunteer pool** come first; anyone qualified but **Not in the pool** is listed under its own heading, with a note that assigning them adds them to this occurrence only.
 
 Each name says when the person last served in this ministry, in any position (*"Paul Smith — last served Sep 27"*), or *"has not served yet"*. The date is never in the future: a date someone is booked for but has not served yet is not shown, though it still counts for the order, so a person already booked a few weeks ahead moves down the list.
 
@@ -60,13 +60,13 @@ Click **Assign**. The card updates, the person is emailed (once background jobs 
 
 ### Row menu
 
-- **View person** — opens their record. Always offered.
+- **View Person** — opens their record. Always offered.
 
 The other items are offered while the person is **Pending** or **Accepted**:
 
-- **Record: they accepted** / **Record: they declined** — for a reply that came by phone or in the corridor. The confirmation says the response is saved as coming from you, and that is how it is kept in the history.
+- **Record they accepted** / **Record: they declined** — for a reply that came by phone or in the corridor. The confirmation says the response is saved as coming from you, and that is how it is kept in the history.
 - **Send the assignment message again** — re-queues the assignment email.
-- **Cancel assignment** — takes the person off and reopens the slot. The row stays visible as **Cancelled**. As the confirmation says, no email is sent; the date shows *"No longer needed"* on the volunteer's own schedule in the Member Portal.
+- **Cancel assignment** — takes the person off and reopens the slot. The row stays visible as **Canceled**. As the confirmation says, no email is sent; the date shows *"No longer needed"* on the volunteer's own schedule in the Member Portal.
 
 ## Edit staffing needs
 
@@ -90,7 +90,7 @@ The **Substitution requests** card at the bottom lists proposals from volunteers
 
 When the date itself is off, call off the event: delete it on the ministry's Calendar tab, or deactivate or delete it in the event editor (see [Deleting an event](./events-and-calendar.md#deleting-an-event)). **Delete** on the ministry's **Occurrences** tab removes only the staffing (the occurrence with its assignments, responses and queued reminders); while the event is still active, the schedule makes the occurrence again at the next **Generate** or daily top-up.
 
-An occurrence whose status is **Cancelled** keeps its history and its **Assign** buttons are disabled.
+An occurrence whose status is **Canceled** keeps its history and its **Assign** buttons are disabled.
 
 ## Related pages
 

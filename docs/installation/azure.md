@@ -113,8 +113,10 @@ sudo systemctl reload apache2
 
 ```sh
 cd /tmp
-wget https://github.com/ChurchCRM/CRM/releases/latest/download/ChurchCRM-latest.zip
-unzip ChurchCRM-latest.zip
+# Find and download the latest release
+CHURCHCRM_VERSION="$(LC_ALL=C wget --server-response --max-redirect=0 --spider https://github.com/ChurchCRM/CRM/releases/latest 2>&1 | awk '$1=="Location:" && $2 ~ /releases\/tag\// {n=split($2,a,"/"); print a[n]; exit}')"
+wget "https://github.com/ChurchCRM/CRM/releases/download/$CHURCHCRM_VERSION/ChurchCRM-$CHURCHCRM_VERSION.zip"
+unzip "ChurchCRM-$CHURCHCRM_VERSION.zip"
 sudo rsync -a churchcrm/ /var/www/html/
 sudo chown -R www-data:www-data /var/www/html
 sudo find /var/www/html -type d -exec chmod 755 {} \;
@@ -137,15 +139,13 @@ Outbound internet access is already allowed on a new Azure VM. The server needs 
 
 1. In a browser, open `http://YOUR_PUBLIC_IP`.
 2. ChurchCRM shows the setup wizard. Fix any prerequisite it marks as failed before continuing (PHP version, extensions, or a directory that is not writable).
-3. On **Connect Your Database**, use:
+3. On **Create Your Owner Account**, enter your name, email address and a password. The wizard creates that one account as the install's Owner — there is no default account and no default password.
+4. On **Connect Your Database**, use:
    - Server: `localhost`
    - Database: `churchcrm`
    - User: `churchcrm`
    - Password: the password from step 4
-4. Finish the wizard. When it says **Installation Complete**, sign in:
-   - Username: `admin`
-   - Password: `changeme`
-5. ChurchCRM sends you to **Change Password**. Enter `changeme` as the old password and choose a new one.
+5. Finish the wizard. When it says **Installation Complete**, sign in with the email address and password you chose in step 3.
 6. You are then sent to **Admin → Church Information**. Fill in the church name and the other required fields, then click **Save Church Information**.
 
 Before you import real membership, you can load the sample church from **Admin → Get Started**. See [Importing Demo Data](/administration/demo-data).

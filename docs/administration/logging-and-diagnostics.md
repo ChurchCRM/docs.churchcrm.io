@@ -41,7 +41,7 @@ Logs are your friend, and consequently, OUR friend too! We really need to see wh
 
 Thankfully, ChurchCRM has a number of logs we can use to help which are in the `logs` directory where you deployed it. For example, if you deployed ChurchCRM at `/var/www/vhosts/churchcrm` then the `logs` directory will be `/var/www/vhosts/churchcrm/logs`. In that directory, ChurchCRM will write four different logs grouped by days:
 
-1. `yyyy-mm-dd-auth.log` - authentication log: staff sign-ins at `/admin/`, failed attempts, locked accounts, and when an administrator starts and stops Login as Person. Member Portal sign-ins are not in this log; they are on **Admin → Member Portal → Audit**.
+1. `yyyy-mm-dd-auth.log` - authentication log: staff sign-ins at `/admin/`, failed attempts, locked accounts, and when an administrator starts and stops Login as Person. Member Portal sign-ins are not in this log; they are on **People → Admin → Member Portal → Audit**.
 2. `yyyy-mm-dd-app.log` - application log: with internal events and basic debugging information (this is the log we usually need to see).
 3. `yyyy-mm-dd-orm.log` - ORM logs: not usually stuff we would ask for, but if we do, we will ask for the "ORM logs".
 4. `yyyy-mm-dd-php.log` - PHP log: PHP's own errors, captured by ChurchCRM. This log records failures which happen before the application log starts — including the database connection failure behind the "Database Connection Failed" page.
@@ -70,7 +70,7 @@ You do not need ChurchCRM running to get its logs — they are plain files on th
 System administrators can view, filter, and manage logs directly from the ChurchCRM admin interface:
 
 1. Log in to ChurchCRM as an administrator
-2. Open the **Admin Dashboard**. Under **Advanced Operations**, **System Logs** has the button **View Logs**. System Logs is not in the Admin sidebar.
+2. Open the **Admin Dashboard**. Under **Troubleshooting**, **System Logs** has the button **View Logs**. System Logs is not in the Admin sidebar.
 3. On **System Logs**, click **Settings** and set **Log Level**. The only levels are **DEBUG**, **INFO**, **WARNING**, and **ERROR**.
 4. On the same page you can:
    - **View** any log file by clicking the eye icon - this opens a modal where you can filter by log level and view specific entries

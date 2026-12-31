@@ -28,19 +28,19 @@ There is no **Edit General Settings** page. The old **System Settings** page is 
 
 | Setting | Description | Required |
 |---------|-------------|----------|
-| **Church name** | Shown in headers, emails, and PDF reports | Yes |
-| **Address** | Street address for mail and the map |  |
-| **City, State, ZIP** | Church location |  |
-| **Country** | Church country |  |
-| **Phone** | Shown on contact pages |  |
-| **Email** | Church contact email. Outbound mail uses this address as the From address, with the church name |  |
+| **Church Name** | Shown in headers, emails, and PDF reports | Yes |
+| **Street Address** | Street address for mail and the map | Yes |
+| **City, State / Province, Postal Code** | Church location | Yes |
+| **Country** | Church country | Yes |
+| **Phone Number** | Shown on contact pages | Yes |
+| **Email Address** | Church contact email. Outbound mail uses this address as the From address, with the church name | Yes |
 | **Website** | Church website |  |
 | **Church Logo** | Uploaded on the **Church Logo** card. Shown in the sidebar, on the login and other sign-in pages, and in emails. See [Church Logo](/getting-started/first-run#church-logo). The `sChurchLogoURL` setting is only a fallback for emails when no logo has been uploaded. The PDF report letterhead is a separate image, see [FAQs](./faqs.md#how-do-i-set-up-my-logo-or-letterhead). |  |
 | **Social media links** | Optional https:// links to the church's X, YouTube, Facebook, and Instagram accounts, shown in the Member Portal footer. See [Social Media](../getting-started/first-run.md#social-media) |  |
 
-**Address Defaults** on the same page sets the city, state, ZIP, and country filled in for a new family. The same four defaults are also on **People → Admin → People Settings → New Members & Greeting**.
+Set the city, state, ZIP, and country filled in for a new family on **People → Admin → People Settings → New Members & Greeting → New Record Defaults**.
 
-Church name is required. First-time setup sends you here to fill it in.
+All eight identity, contact, and location fields are required: **Church Name**, **Phone Number**, **Email Address**, **Street Address**, **Country**, **City**, **State / Province**, and **Postal Code**. If any are empty, saving fails and the page names every missing field. First-time setup sends you here to fill them in.
 
 ---
 
@@ -60,8 +60,8 @@ The same save-on-change behaviour applies to the **Finance**, **Groups**, and **
 
 | Setting | Description | Default |
 |---------|-------------|---------|
-| **Person name display style** | How names are written (for example FirstName MiddleName LastName, or LastName, Title FirstName) | FirstName MiddleName LastName |
-| **Person initials style** | Avatar initials: one character from first and last name, or two from the first name | First + Last |
+| **Name Format** | How names are written (for example FirstName MiddleName LastName, or LastName, Title FirstName) | FirstName MiddleName LastName |
+| **Initials Format** | Avatar initials: one character from first and last name, or two from the first name | First + Last |
 | **Hide Address Without Family** | Hide the address field for people who are not in a family. The person editor always shows the own address of a family member who still has one; see [A person's own address](/user-guide/persons#a-persons-own-address) | On |
 | **Hide Friend Date** | Hide the Friend Date field in the Person Editor | Off |
 | **Hide Deceased from Directory** | Leave deceased members out of printed directories and CSV exports | On |
@@ -70,12 +70,12 @@ The same save-on-change behaviour applies to the **Finance**, **Groups**, and **
 
 | Setting | Description | Default |
 |---------|-------------|---------|
-| **Head of House Role** | The family role that counts as head of household | Head of Household |
+| **Head of Household Role** | The family role that counts as head of household | Head of Household |
 | **Spouse Role** | The family role that counts as spouse | Spouse |
 | **Child Role** | The family role that counts as a child | Child |
 | **Hide Wedding Date** | Hide the Wedding Date field in the Family Editor | Off |
 | **Hide Newsletter Subscriptions** | Hide newsletter subscription management in the Family Editor | Off |
-| **Uppercase Zip/Postcodes** | Save zip and postal codes in UPPERCASE | Off |
+| **Uppercase ZIP/Postal Codes** | Save zip and postal codes in UPPERCASE | Off |
 
 ### New Members & Greeting
 
@@ -99,8 +99,8 @@ Two settings are columns on the **Person Classifications** editor (People → Ad
 
 | Setting | Where | Description |
 |---------|-------|-------------|
-| **Default country, state, city, ZIP code** | People → Admin → People Settings → New Members & Greeting → New Record Defaults. Also under Address Defaults on Admin → Church Information | Pre-fill the address fields on new person and family forms |
-| **Hide latitude/longitude** | People → Admin → People Settings → Map Settings | Hide the manual geocoding fields (background geocoding still runs) |
+| **Default Country**, **Default State**, **Default City**, **Default ZIP Code** | People → Admin → People Settings → New Members & Greeting → New Record Defaults. | Pre-fill the address fields on new person and family forms |
+| **Hide Latitude/Longitude** | People → Admin → People Settings → Map Settings | Hide the manual geocoding fields (background geocoding still runs) |
 
 ---
 
@@ -115,7 +115,7 @@ ChurchCRM uses Leaflet and OpenStreetMap, with free geocoding services. No map A
 | **Default Map View** | Starting zoom, from continent down to street | City |
 | **Hide Latitude/Longitude** | Hide the latitude and longitude fields in the Family Editor. Geocoding still runs | Off |
 | **Hide Address Without Family** | Same switch as in the People section above | On |
-| **Geocoding services** | Keyless geocoders, tried in the order picked. Nominatim works worldwide; US Census covers United States addresses only | Nominatim |
+| **Geocoding service** | Keyless geocoders, tried in the order picked. Nominatim works worldwide; US Census covers United States addresses only | Nominatim |
 
 The map is centered on the latitude and longitude saved with **Church Information**.
 
@@ -184,11 +184,11 @@ The From name is the church name, and the From address is the email on Church In
 
 | Setting | Description | Default |
 |---------|-------------|---------|
-| **Fiscal year start month** | Month the financial year begins | January |
-| **Use donation envelopes** | Track gifts with numbered envelopes | Off |
-| **Scanned check images** | Attach a scan to a deposit | Off |
-| **Require a check number** (`bRequireCheckNumber`) | On a deposit payment, **Check #** is required while this is on. When it is off, a blank or `0` check number is allowed and is not checked for duplicates; a real number this family already used is still rejected, and a cash payment still cannot have a check number. Set it on this page, as **Require check number on check payments**. | On |
-| **Non-deductible payments** | Record gifts that are not tax-deductible | Off |
+| **First month of the fiscal year** | Month the financial year begins | January |
+| **Enable use of donation envelopes** | Track gifts with numbered envelopes | Off |
+| **Enable use of scanned checks** | Attach a scan to a deposit | Off |
+| **Require check number on check payments** (`bRequireCheckNumber`) | On a deposit payment, **Check #** is required while this is on. When it is off, a blank or `0` check number is allowed and is not checked for duplicates; a real number this family already used is still rejected, and a cash payment still cannot have a check number. Set it on this page, as **Require check number on check payments**. | On |
+| **Enable non-deductible payments** | Record gifts that are not tax-deductible | Off |
 
 See the [Donation Envelopes guide](/user-guide/donation-envelopes) for activation and assignment.
 
@@ -289,7 +289,7 @@ The wording those documents print lives elsewhere: giving-statement wording, the
 | Events menu, external calendar API, and embed origins | Calendar → **Calendar Settings** |
 | Log level (DEBUG, INFO, WARNING, or ERROR only) | Admin → System Logs → **Settings** |
 | Pre-release upgrades | Admin Dashboard → **Upgrade**, then System Upgrade → **Settings** (**Upgrade Settings**) |
-| Telemetry | There are two levels, **Default** and **Full**. **Admin → Telemetry** (the Debug page, `#telemetry`) has one toggle, **Share which pages are used**: off is **Default** and on is **Full**. Default sends error reports, install and upgrade events, and system information (such as the ChurchCRM and PHP versions, database type and version, locale, and a random installation id). Full also sends which pages are used. Church data — names, contact details, member and family records, and financial data — is never sent, and neither is the server's IP address: the server's location is never worked out from its address, and the church's own country setting is sent as the location instead. Every installation is classed internally as a production, demo, or test installation. Test installations send nothing, and demo installations send with that class attached, so their traffic can be told apart. That classification began with 7.8.3; anything recorded before then is unchanged and carries no class. |
+| Telemetry | There are two levels, **Default** and **Full**. **Admin → Telemetry** (the Debug page, `#telemetry`) has one toggle, **Share which pages are used**: off is **Default** and on is **Full**. Default sends error reports, install and upgrade events, and system information (such as the ChurchCRM and PHP versions, database type and version, locale, and a random installation id). At both Default and Full, the daily lifecycle report (heartbeat) also includes broad size ranges for people and families (for example `1-50` or `201-500`) when the counts are available, and a range of `0` for an empty table. If a count cannot be read, its range is left out of the report rather than sent as `0`. Neither level sends individual people or family records. Full adds page-view telemetry, which is which pages are used. In 7.9.3 the size ranges are listed under **What is sent** on **Admin → Telemetry**; the setup completion screen and this setting's description say only that people and church details are never sent, without mentioning size ranges. Church data — names, contact details, individual member and family records, and financial data — is never sent, and neither is the server's IP address: the server's location is never worked out from its address, and the church's own country setting is sent as the location instead. Every installation is classed internally as a production, demo, or test installation. Test installations send nothing, and demo installations send with that class attached, so their traffic can be told apart. That classification began with 7.8.3; anything recorded before then is unchanged and carries no class. |
 
 ---
 

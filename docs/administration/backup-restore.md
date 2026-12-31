@@ -11,7 +11,7 @@ ChurchCRM has a built-in backup and restore tool that dumps your database (and o
 
 1. Log in as an administrator.
 2. Open the **Admin Dashboard**. Backup is not in the Admin sidebar.
-3. In **System Info**, click **Backup**. The page title is **Backup Database**.
+3. Under **Database**, click **Back Up Database**. The page title is **Backup Database**.
 4. Choose a backup type:
    - **Database Only** — database structure and data, compressed as a `.sql.gz` file
    - **Full Backup** — database plus your uploaded files (`.tar.gz`)
@@ -31,11 +31,11 @@ Take a fresh backup before every upgrade. The [Upgrade Wizard](/administration/u
 
 ## Restoring a backup
 
-1. On the **Admin Dashboard**, under **Advanced Operations**, click **Restore**. The page title is **Restore Database**.
+1. On the **Admin Dashboard**, under **Database**, click **Restore Database**. The page title is **Restore Database**.
 2. Drag your backup archive onto the upload area (or click to browse). Supported files are `.sql`, `.sql.gz`, and `.tar.gz`. If the file you pick is larger than the server's upload limit, a warning appears before you restore — the upload cannot go through until that limit is raised.
-3. Click **Restore Database**. The system replaces the current database with the contents of the backup. If a `.sql.gz` backup is damaged, the restore stops before anything in your database is changed.
+3. Click **Restore Database**. The system replaces the current database with the contents of the backup. The old data is dropped only after the restored data checks out.
 
-Restoring member photos takes a **Full Backup** (`.tar.gz`): it is the only kind that holds both the database and the photo files. The restore page warns you about this before you choose a file. If you restore a database-only backup (`.sql` or `.sql.gz`) taken before ChurchCRM changed how it names photo files, the old photo files stay on the server but no longer appear on member records, because the records now point at the new names. Restore a full backup from after the change, or re-upload the photos, to bring them back.
+Restoring member photos takes a **Full Backup** (`.tar.gz`): it is the only kind that holds both the database and the photo files. The restore page warns you about this before you choose a file. A database-only backup (`.sql` or `.sql.gz`) holds no photo files, so restoring it does not replace the photo files on the server, but the cleanup that follows can delete GUID-named photos that no longer match a restored record. What happens to them, including when the backup is from before ChurchCRM changed how it names photo files, is explained in [Photos added after the backup](#photos-added-after-the-backup).
 
 While a restore or an upgrade rebuilds the database, anyone who opens the site sees a calm **getting ready** page instead of an error. The browser carries on by itself when the rebuild finishes; there is nothing to click.
 
@@ -45,7 +45,7 @@ When photos move to their new names, ChurchCRM renames every photo it can match 
 
 ### Photos added after the backup
 
-After a successful `.sql` or `.sql.gz` restore, ChurchCRM removes the person and family photo files it can no longer match to a restored record. This applies to photos whose file names are long random strings (GUIDs), such as photos uploaded after the backup was taken. Older photos named by record number still show when the restored record can find them. To see which files were removed, open **Admin → System Logs** and search for `Removed an unreferenced photo after SQL-only restore`.
+After a successful `.sql` or `.sql.gz` restore, ChurchCRM removes the person and family photo files it can no longer match to a restored record. This applies to photos whose file names are long random strings (GUIDs), such as photos uploaded after the backup was taken. ChurchCRM skips this cleanup in the person or family photo folder when it cannot read that record type's GUIDs, including when the restored backup is from before GUID photo names and has no GUID column. Older photos named by record number are not removed by this cleanup, and they still show when the restored record can find them. To see which files were removed, open **Admin → System Logs** and search for `Removed an unreferenced photo after SQL-only restore`.
 
 :::caution Keep a full backup if you want those photos
 Before you restore older SQL, make a **Full Backup** of the current site. Photos added since the older backup cannot be recovered after the restore unless you have that full backup.
@@ -54,6 +54,35 @@ Before you restore older SQL, make a **Full Backup** of the current site. Photos
 :::caution Destructive operation
 Restoring **replaces** your current data. If you have made changes since the backup was taken, those changes will be lost. Take a fresh backup of the current state first if you're not sure.
 :::
+
+## If a restore fails {#restore-fails}
+
+A restore needs room for two copies of your data. ChurchCRM renames the current tables aside, loads the backup next to them, and drops the old copy only after the restored data checks out. For the length of a restore, the database must hold the current data and the backup's data together. On shared hosting with a database quota, check the quota first. If it runs out, the restore fails and the previous data is put back.
+
+- **A cut-off backup is refused before anything changes.** A file that ends part way, or a ChurchCRM backup missing its last `-- Dump completed` line, is refused with "the backup file is incomplete. The database was not changed."
+- **A failed import puts the previous data back.** Staff can keep signing in, and the message says the previous data was put back.
+- **If the restore is interrupted** (a time limit, a server restart), the next page load puts the previous data back. Tables whose names start with `crmrb_` belong to a restore in progress or an interrupted one. Do not delete them by hand.
+- **Database privileges.** The database user needs ALTER, CREATE, DROP, INSERT and REFERENCES on the database. Without them the restore stops before changing anything and says which privileges are missing.
+
+:::caution Restoring an older backup
+After a restore, the database upgrade runs on the next page load. If that upgrade fails on the restored data, the previous data is already gone. Make a backup before you restore an older one.
+:::
+
+## Restore says the backup does not have some tables {#missing-tables}
+
+A restore needs a backup of the whole database. Before ChurchCRM drops the old copy, it checks the backup for every table this version needs. If tables are missing, the restore stops with a message that names them (after ten names it ends "… and N more"):
+
+> Restore failed: the backup does not have these tables: family_fam, pledge_plg. It looks like only part of the database was exported. Your previous data was put back, so ChurchCRM works as before. Make the backup again with every table (Admin → Backup Database, or export the whole database in phpMyAdmin), then try again.
+
+Nothing was lost, and staff can keep working. To fix it:
+
+1. Make a new backup that includes every table, as described in [Creating a backup](#creating-a-backup): on the **Admin Dashboard**, under **Database**, click **Back Up Database**. If the backup comes from phpMyAdmin or another tool, export the whole database, not selected tables.
+2. Restore the new file as described in [Restoring a backup](#restoring-a-backup).
+
+Two kinds of missing table do not stop a restore:
+
+- A backup from an older ChurchCRM version is still accepted when it lacks only tables that a later version added. The upgrade creates those.
+- A backup is also accepted when it lacks a table that the database being replaced does not have either. A database that never had a table cannot have it in its backups.
 
 ## Backup larger than the upload limit {#backup-too-large}
 

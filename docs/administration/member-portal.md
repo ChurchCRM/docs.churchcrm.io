@@ -28,7 +28,7 @@ How much the portal is being used: *"Member Portal sign-ins and activity, for me
 
 | Number | Meaning |
 |--------|---------|
-| **Active now** | People who opened a portal page in the last 15 minutes |
+| **Active Now** | People who opened a portal page in the last 15 minutes |
 | **Last 24 hours / Last 7 days / Last 30 days** | People who signed in within that period |
 | **May sign in** | Everyone on the **May sign in now** list of the Members tab |
 | **Never signed in** | People who may sign in but never have |
@@ -41,7 +41,7 @@ Member sign-in on or off, who may sign in, and how long codes, sessions and devi
 
 | Setting | What it does | Default |
 |---------|--------------|---------|
-| **Let members sign in with their email** | Members sign in at `/portal/login` with an emailed code or link. It can only be turned on while ChurchCRM can send email; until then the switch is grayed out and the tab says why, with a **Set up email** link. Turning it on or off asks first. | Off |
+| **Let members sign in with their email** | Members sign in at `/portal/login` with an emailed code or link. It can only be turned on while ChurchCRM can send email; until then the switch is grayed out and the tab says why, with a **Set Up Email** link. Turning it on or off asks first. | Off |
 | **Home page opens** | Where your plain ChurchCRM address takes a signed-out visitor: **Sign-in choices** (the chooser at `/session/`), **Congregation login** (`/portal/login`) or **Staff login**. Grayed out while member sign-in is off, and the address then shows the chooser. See [The web root](./member-sign-in.md#staff-sign-in-at-admin). | Sign-in choices |
 | **Family Roles** | Which family roles may sign in, plus **No family role**. | Head of Household, Spouse |
 | **Classifications** | Which classifications may sign in, each with its number of active people, plus **Unassigned**. *"This is where you decide about guests."* | None |
@@ -106,7 +106,7 @@ If the folder of the active theme has been removed from the server, the page ope
 
 ### Calendars
 
-Which calendars members see. Every calendar on the installation is listed with its **Kind** — *Church calendar*, *Ministry calendar* (a calendar that belongs to a volunteer ministry) or *System calendar* (Birthdays, Anniversaries, Fundraisers, Unpinned Events, and any calendar a plugin adds, such as the Holidays plugin's) — its **Colour**, and a **Show in Member Portal** switch.
+Which calendars members see. Every calendar on the installation is listed with its **Kind** — *Church Calendar*, *Ministry calendar* (a calendar that belongs to a volunteer ministry) or *System calendar* (Birthdays, Anniversaries, Fundraisers, Unpinned Events, and any calendar a plugin adds, such as the Holidays plugin's) — its **Color**, and a **Show in Member Portal** switch.
 
 The tab's own rule is the one to remember: **Members see only the calendars switched on here. Birthdays and anniversaries show first names and last initials only.** A member never sees an age or a full surname from a shared birthday or anniversary calendar, but sharing those calendars is still a decision about members' personal information, and it is yours to make.
 
@@ -121,11 +121,12 @@ The **Directory** tab switches the portal's member directory on and chooses who 
 
 - **Show the member directory**, in the **Directory section** panel, is off by default: with it off, members have no directory page at all. Turning it on is the church's decision to let members look each other up.
 - **Who is listed** and **Who can see it** are chosen by classification, both *Member* at first. Only people in a listed classification appear, and only signed-in members in a ticked **Who can see it** classification find **Directory** in the portal menu. An administrator can also [give one person](./portal-permissions.md#give-a-permission-to-one-person) **See the member directory**.
+- Each person's own listing choice applies on top of these settings: a person who left the church directories, or hid a detail, is shown that way here whatever is ticked below. Members set their own choice under **Profile → Church directory**; staff set it from the person page, **Actions → Directory Listing**. See [Persons → Directory Listing](/user-guide/persons#directory-listing).
 - **Search method.** **Browse the full directory** lists everyone, A to Z, with a search box (the default). **Search only** answers nothing until two letters of a name are typed, then shows up to 20 matches, so the full list is never shown.
 - **Information to Include** matches the printed directory's choices: **Primary Address**, **Mailing Address if Different**, **Family Home Phone**, **Personal Home Phone**, **Personal Work Phone**, **Personal Cell Phone**, **Personal Email**, **Personal Work/Other Email** and **Photos**. All are on at first except **Mailing Address if Different**. A detail switched off here is never read, so neither the page nor its API can return it.
 - **Birthday** and **Wedding Anniversary** can be **Show with year**, **Show without year** (the default) or **Do not show**. A person whose record has **Hide Age** ticked never shows a birth year.
 
-Deceased, inactive and unreviewed people, and people in deactivated families, never appear. There is no way for one person to leave themselves out: everyone in a listed classification appears.
+Deceased, inactive and unreviewed people, and people in deactivated families, never appear. A person who left the church directories under **Profile → Church directory** does not appear either. Children and other non-adult members are also left out when every adult in their family has left the directories.
 
 ---
 
@@ -151,6 +152,8 @@ What you will notice after upgrading:
 5. **Birthday editing is off** until you switch it on on the **Permissions** tab.
 6. **The portal has no on/off switch of its own.** Members reach it only while member sign-in is on; staff can always open their own. The section switches above are what you have.
 7. **A church theme must survive deployment.** Themes live under `Include/themes/` on the server, the one folder ChurchCRM never overwrites. If you deploy with a script that mirrors the release over the installation and deletes what it does not know (for example `rsync --delete`), exclude that folder, or members will see *"The Member Portal is temporarily unavailable"* until you pick a theme that still exists. See [Church themes](./member-portal-themes.md).
+
+8. **Calendar subscription addresses are no longer stored in a usable form.** The upgrade replaces each stored address with a scrambled copy, so the database holds no feed address anyone could copy and use. Subscriptions members already have keep working with no action from them. A member sees the address itself only when it is first issued, or after resetting the link — see [Subscribe in your own calendar app](../user-guide/member-portal.md#subscribe-in-your-own-calendar-app).
 
 :::warning Back up first
 The release that carries the portal also changes the database on first page load, as every upgrade does. Take a backup before upgrading — see the [Upgrade Guide](./upgrade.md).

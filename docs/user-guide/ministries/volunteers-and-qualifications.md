@@ -22,7 +22,7 @@ The Group is a real [Group](../groups.md), listed under **Groups** by the minist
 People arrive in the pool in several ways:
 
 - **Add Volunteer** on the Volunteers tab — the standard person search, then **Add**.
-- **Add from Cart** — everyone in the [Cart](../cart.md) joins in one step (*"Everyone in the cart joins this ministry's volunteers. Tick their positions afterwards."*).
+- **Add from Cart** — everyone in the [Cart](../cart.md) joins in one step (*"Everyone in the cart joins this ministry's volunteers. Check their positions afterward."*).
 - Being qualified for one of the ministry's positions: a tick in the grid also adds the person to the pool, and so does bringing in a class's teachers when a team is [linked to a Sunday School class](./ministries-teams-positions.md#linking-a-team-to-a-sunday-school-class).
 - Being made a **coordinator** of the ministry or a **leader** of one of its teams.
 - Offering to help from the Member Portal's Open Opportunities page.

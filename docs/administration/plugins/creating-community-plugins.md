@@ -252,7 +252,7 @@ Define settings that appear in the Plugin Management UI:
 
 ### Menu Items
 
-Add items to ChurchCRM's navigation:
+Add items to ChurchCRM's navigation by returning them from your plugin class's `getMenuItems()` method (see below). The `menuItems` array in `plugin.json` is metadata only; the navigation is built from `getMenuItems()`. Keep the two in sync. Both use the same format:
 
 ```json
 {
@@ -268,7 +268,7 @@ Add items to ChurchCRM's navigation:
 }
 ```
 
-**Parent Options**: `calendar`, `people`, `groups`, `sundayschool`, `email`, `events`, `deposits`, `fundraiser`, `reports`, `admin`, `custom`
+**Parent Options**: `calendar`, `people`, `groups`, `sundayschool`, `communication` (or `email`), `events`, `places`, `ministries`, `deposits`, `fundraiser`, `reports`, `admin`. Items with a parent that does not match an existing menu, including the default `custom`, are skipped. To add a top-level menu, use the `MENU_BUILDING` hook.
 
 ---
 
@@ -534,12 +534,12 @@ require SystemURLs::getDocumentRoot() . '/Include/Header.php';
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb mb-0 bg-light">
                 <li class="breadcrumb-item">
-                    <a href="<?= SystemURLs::getRootPath() ?>/v2/dashboard">
+                    <a href="<?= SystemURLs::getRootPath() ?>/people/dashboard">
                         <i class="fa-solid fa-home"></i>
                     </a>
                 </li>
                 <li class="breadcrumb-item">
-                    <a href="<?= SystemURLs::getRootPath() ?>/plugins"><?= gettext('Plugins') ?></a>
+                    <a href="<?= SystemURLs::getRootPath() ?>/plugins/management"><?= gettext('Plugins') ?></a>
                 </li>
                 <li class="breadcrumb-item active"><?= gettext('My Plugin') ?></li>
             </ol>
@@ -661,7 +661,7 @@ require SystemURLs::getDocumentRoot() . '/Include/Footer.php';
 - Use Tabler card components for consistent styling
 - Use `window.CRM.notify()` for notifications (not `alert()`)
 - Use `i18next.t()` for JavaScript translations
-- Use `gettext()` for PHP translations
+- Use `dgettext()` with your plugin id for your own PHP translations, or `gettext()` for existing core ChurchCRM strings
 - Include CSP nonce on script tags: `nonce="<?= SystemURLs::getCSPNonce() ?>"`
 
 ---
@@ -717,16 +717,13 @@ public function onPersonCreated($person): void
 
 **Menu Building Hook Dispatch** (when the navigation menu is rendered):
 ```php
-// In Menu::build()
+// In Menu::buildMenuItems()
 $menus = HookManager::applyFilters(Hooks::MENU_BUILDING, $menus);
 
 // Your plugin modifies it:
 public function onMenuBuilding(array $menus): array
 {
-    $menus[] = [
-        'label' => 'My Plugin',
-        'url' => '/plugins/my-plugin/dashboard',
-    ];
+    $menus['MyPlugin'] = new \ChurchCRM\Config\Menu\MenuItem('My Plugin', '/plugins/my-plugin/dashboard', true, 'fa-solid fa-plug');
     return $menus;
 }
 ```
@@ -810,17 +807,17 @@ public function onCronRun(): void
 }
 
 /**
- * Called when the admin menu is being built
- * This is a FILTER hook — you receive items and return modified items
+  * Called when the main menu is being built
+ * This is a FILTER hook — you receive MenuItem objects and return modified items
  */
 public function onMenuBuilding(array $menuItems): array
 {
-    $menuItems[] = [
-        'label' => gettext('My Plugin Dashboard'),
-        'url' => '/plugins/my-plugin/dashboard',
-        'icon' => 'fa-solid fa-plug',
-        'parent' => 'admin',
-    ];
+    $menuItems['MyPlugin'] = new \ChurchCRM\Config\Menu\MenuItem(
+        dgettext('my-awesome-plugin', 'My Plugin Dashboard'),
+        '/plugins/my-awesome-plugin/dashboard',
+        true,
+        'fa-solid fa-plug'
+    );
     return $menuItems;
 }
 ```
@@ -839,21 +836,19 @@ Hooks fire at specific events in ChurchCRM. Register them in your `boot()` metho
 | `FAMILY_UPDATED` | `Family $family, array $oldData` | Fires after a family is updated (excludes creation) |
 | `PERSON_DELETED` | `int $personId, array $personData` | Fires after a person record is deleted; $personData is a snapshot of the deleted row |
 | `FAMILY_DELETED` | `int $familyId, array $familyData` | Fires after a family record is deleted; $familyData is a snapshot of the deleted row |
-| `MENU_BUILDING` | `array $menuItems` (filter) | Allows plugins to register menu items dynamically |
+| `MENU_BUILDING` | `array $menuItems` (filter) | Allows plugins to add or change top-level menus, using `MenuItem` objects |
 | `SYSTEM_CALENDARS_REGISTER` | `SystemCalendar[] $calendars` (filter) | Allows plugins to contribute custom calendars |
 | `CRON_RUN` | (none) | Fires during background timer jobs |
-
-#### Defined but Not Yet Implemented
-
-These hooks are available in `Hooks.php` but do not yet fire in the codebase. You may register listeners, but they won't be triggered until they're implemented:
-
-- `EVENT_CREATED` — planned for event monitoring
-- `EVENT_CHECKIN` — planned for check-in tracking
-- `EVENT_CHECKOUT` — planned for check-out tracking
-- `DONATION_RECEIVED` — planned for donation monitoring
-- `DEPOSIT_CLOSED` — planned for deposit monitoring
-- `GROUP_MEMBER_ADDED` — planned for group membership events
-- `GROUP_MEMBER_REMOVED` — planned for group membership events
+| `EVENT_CREATED` | `Event $event` | Fires after an event is created |
+| `EVENT_UPDATED` | `Event $event, array $oldData` | Fires after an event is updated |
+| `EVENT_DELETED` | `int $eventId, array $eventData` | Fires after an event is deleted |
+| `EVENT_CHECKIN` | `EventAttend $attendance, Event $event, Person $person` | Fires after a person checks in to an event |
+| `EVENT_CHECKOUT` | `EventAttend $attendance, Event $event, Person $person` | Fires after a person checks out of an event |
+| `DONATION_RECEIVED` | `Pledge $pledge` | Fires once for each new pledge or payment row; editing an existing row does not fire it |
+| `GIFT_RECORDED` | `string $groupKey, Pledge[] $rows` | Fires once after a new payment group is recorded, with one row per fund |
+| `DEPOSIT_CLOSED` | `Deposit $deposit` | Fires after a deposit slip is closed |
+| `GROUP_MEMBER_ADDED` | `Person2group2roleP2g2r $membership, Group $group, Person $person` | Fires when a person joins a group |
+| `GROUP_MEMBER_REMOVED` | `int $personId, Group $group` | Fires when a person leaves a group |
 
 ---
 
@@ -916,7 +911,7 @@ window.CRM.notify(i18next.t('Did you know...'), { type: 'info' });
 
 - **Use namespaces**: `ChurchCRM\Plugins\YourPlugin\`
 - **Use Propel ORM** for database access
-- **Use gettext()** for all user-facing strings
+- **Use `dgettext()` with your plugin id** for your own user-facing PHP strings (see [Plugin Localization](/administration/plugins/plugin-localization))
 - **Use i18next.t()** for JavaScript strings
 - **Validate all input** before processing
 - **Handle errors gracefully** with try/catch
@@ -984,8 +979,9 @@ Check logs at: `src/logs/YYYY-MM-DD-app.log`
 
 ### Distribution
 
-Community plugins are installed only from the approved registry, and
-getting into that registry is a pull request. You do not ask users to
+Community plugins are normally installed from the approved registry, and
+getting into that registry is a pull request. An admin can also install an
+unverified plugin from a URL. You do not ask users to
 extract a zip by hand.
 
 1. Host the release zip at a permanent HTTPS address you control — a
@@ -1053,8 +1049,8 @@ my-awesome-plugin-v1.0.0.zip
 ### Installation Instructions for Users
 
 Once your plugin is in the approved registry, users install it from
-**Admin → Plugins**: they find your plugin in the approved list, click
-Install, review the risk summary, then click Enable and configure its
+**Admin → Plugins**: they click **Browse Approved**, review the risk summary,
+click **Install**, then click **Enable** and configure its
 settings as needed. There is no manual download or extraction step.
 
 ---
