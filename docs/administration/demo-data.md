@@ -54,8 +54,8 @@ When you are ready to use ChurchCRM for your church, **Start Fresh** clears the 
 - **Begin with your own records:** People, families, groups, events, and giving start fresh. Add or import your congregation only after the reset.
 
 1. Open **Notifications** in the top bar and choose **Start Fresh** under the demo notice. You can also use **Start Fresh** on the **Setup Dashboard** while the setup period is open.
-2. Click **Start Fresh** again to confirm. The **Ready for your church** message says to sign back in as the same user, with the password you were just using. Your account stays the Owner. Click **OK** to go to sign-in.
-3. Sign back in as the same user with your current password. On the **Setup Dashboard**, under **Add your church information**, click **Church Information** and save your [Church Information](../getting-started/first-run.md#church-information-page).
+2. Click **Start Fresh** again to confirm. The **Ready for your church** message shows the default administrator username and temporary password. Click **OK** to go to sign-in.
+3. Sign in with the credentials shown and choose a new password. On the **Setup Dashboard**, under **Add your church information**, click **Church Information** and save your [Church Information](../getting-started/first-run.md#church-information-page).
 4. Under **Next Steps**, follow **Add Your Data** to enter or import your church's records. See [Your First Week with ChurchCRM](../getting-started/first-week.md).
 
 ## Reset the database
@@ -64,4 +64,4 @@ If **Start Fresh** is unavailable, an administrator can use **Reset Database** o
 
 1. Open **Admin → Admin Dashboard**. Under **Database**, find **Reset Database** and click **Reset**.
 2. If you need a copy of the current data, choose **Generate & Download Backup**. Keep the backup outside the practice installation.
-3. Type `RESET`, click **Reset Database**, then click **Reset Database** again in **Final Confirmation**. The **Reset Complete** message says to sign back in as the same user, with the password you were just using. Your account stays the Owner. Sign in and set up your church as in [Start fresh](#start-fresh).
+3. Type `RESET`, click **Reset Database**, then click **Reset Database** again in **Final Confirmation**. The **Reset Complete** message shows the default administrator credentials. Use them to sign in and set up your church as in [Start fresh](#start-fresh).

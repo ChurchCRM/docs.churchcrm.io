@@ -7,15 +7,15 @@ sidebar_position: 2
 
 ![User permissions in ChurchCRM](https://cdn.churchcrm.io/screenshots/en/desktop/settings-user-permissions.png)
 
-A user is a **staff account**: someone who signs in at `/admin/` with a username and password (and a two-factor code once they enroll) to work on the office side of ChurchCRM. **Admin → Users & Roles** lists staff accounts only.
+A user is a **staff account**: someone who signs in at `/admin/` with a username and password (and a two-factor code once they enroll) to work on the office side of ChurchCRM. **Admin → System Users** lists staff accounts only.
 
 Members don't need a user account. They sign in to the Member Portal with their own email address once you turn [member sign-in](./member-sign-in.md) on. There is no self-service or *Edit Self* account.
 
 ## How do I add new Users?
 
-1. Open **Admin → Users & Roles** and click **Add User** (`/admin/system/users/new`).
+1. Open **Admin → System Users** and click **Add User** (`/admin/system/users/new`).
 2. A list of people who do not yet have a login appears. Select the person. You can also pre-select a person by appending `?personId=N` to the URL.
-3. On the **Roles** card, tick every job this person does. A role is a job, and one person can hold several: they get everything those roles allow, added together. With no role, they can still view people and families. Click **Save**.
+3. Under **Access level**, choose **Administrator**, or **Custom** and switch on the rights below. Click **Save**. A Custom account with every right off is a read-only staff account.
 
 The new user signs in at `/admin/`. The button in the welcome email opens the same sign-in form with their username filled in.
 
@@ -58,7 +58,7 @@ So if one administrator can open a page and another cannot, check which of the t
 
 ## How do I edit Users?
 
-1. Open **Admin → Users & Roles**.
+1. Open **Admin → System Users**.
 2. Open the row menu for that person. The actions are:
     - **Edit User** — `/admin/system/users/{personId}/edit`, where you change rights. Mailto links are the per-user **User Config** row **bEmailMailto**. There is no `sMailtoDelimiter`.
     - **View User** — opens the person's **User Details** page (see below): identity, sign-in status, effective permissions, **Login as Person** history, and the account actions on this list.

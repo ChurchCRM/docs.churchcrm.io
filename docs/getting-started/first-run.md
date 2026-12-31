@@ -31,15 +31,15 @@ If your host's database is older than the supported versions (MySQL 8.4 / MariaD
 
 ## First-Run Setup Flow
 
-After the setup wizard completes, sign in with the email address and password you entered in the wizard, and ChurchCRM opens the [Setup Dashboard](#the-setup-dashboard).
+After the setup wizard completes and you log in for the first time, ChurchCRM asks for a new password, then opens the [Setup Dashboard](#the-setup-dashboard).
 
-### Step 1: Sign In as the Owner
+### Step 1: Change Your Password
 
-The setup wizard has a **Your account** step. You enter your name, email address and a password of at least 8 characters, and that account becomes the Owner, who can do everything in ChurchCRM. There is no default `admin` account and no default password. When the wizard finishes, it says **Sign in with the email address and password you entered**, and you are not asked to change that password at first sign-in. On the password form, a mistyped current password counts toward the sign-in lockout, and the form tells you how many minutes to wait when too many attempts block a change for a while.
+The default admin account uses the temporary password `changeme`. On first login you are immediately redirected to the **Change Password** page. Choose a strong password — you cannot skip this step. Mistyping the current password on this required first change does not count toward the sign-in lockout, so the only account on a new install cannot lock itself out here. On the regular password form later, a mistyped current password does count toward the lockout, and the form tells you how many minutes to wait when too many attempts block a change for a while.
 
 ### Step 2: Choose How to Start
 
-After you sign in, you land on **Set Up Your Data** (the Setup Dashboard, **/admin/setup**), with the first step highlighted. Until you save your church information, an administrator stays here: any other page sends you back to **Set Up Your Data**. Church Information, Restore a Backup, and the password and two-factor pages stay open, and the sidebar stays hidden. Once the church name is saved, the whole menu opens.
+After your password is set, you land on **Set Up Your Data** (the Setup Dashboard, **/admin/setup**), with the first step highlighted. Until you save your church information, an administrator stays here: any other page sends you back to **Set Up Your Data**. Church Information, Restore a Backup, and the password and two-factor pages stay open, and the sidebar stays hidden. Once the church name is saved, the whole menu opens.
 
 Until a church name is saved, an administrator still gets the first-run language picker on this page and no remote announcements. ChurchCRM starts in your browser's language when it has a translation for it. Change it with the picker at the top; it sets the church's language and yours. Light and dark follow your device until you choose one under your account settings.
 
