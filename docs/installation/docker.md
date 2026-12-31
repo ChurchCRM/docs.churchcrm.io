@@ -669,22 +669,28 @@ tar -tzf family-photos.tar.gz > /dev/null && echo "family photos OK"
 Stop here if any line fails or an `OK` is missing. The next step deletes the
 photos you have now, so a damaged archive would leave you with none.
 
-Then replace the photos:
+Then replace the photos. Stay in the backup folder. If it is not inside your
+stack's folder, such as in its `backups` folder, add
+`--project-directory /path/to/your/stack` after both `docker compose` below.
+Paste this as one block: each step runs only if the one before it worked.
 
 ```bash
-docker compose stop web
+docker compose stop web && \
 docker run --rm -i -v churchcrm_person-photos:/d alpine \
   sh -c 'cd /d && find . -mindepth 1 ! -path ./.htaccess -delete && tar xzf - --exclude=./.htaccess' \
-  < person-photos.tar.gz
+  < person-photos.tar.gz && \
 docker run --rm -i -v churchcrm_family-photos:/d alpine \
   sh -c 'cd /d && find . -mindepth 1 ! -path ./.htaccess -delete && tar xzf - --exclude=./.htaccess' \
-  < family-photos.tar.gz
+  < family-photos.tar.gz && \
 docker compose up -d
 ```
 
-The logo, letterhead, tax signature,
-receipts, themes and community plugins are not covered here; restore them
-with `./restore.sh`.
+If a step fails, ChurchCRM stays stopped and a photo folder may be empty or
+incomplete. Your backup is unchanged. Fix the cause, such as a full disk, and
+run the whole block again before you start ChurchCRM.
+
+The logo, letterhead, tax signature, receipts, themes and community plugins
+are not covered here; restore them with `./restore.sh`.
 
 #### Restoring an older backup (rollback)
 
