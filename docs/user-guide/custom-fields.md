@@ -13,11 +13,11 @@ See [Properties vs. Custom Fields](./properties-vs-custom-fields.md) to choose h
 
 ### For people and families
 
-The person and family custom-field editors live with the people settings: open **Admin → People → Person Custom Fields** or **Admin → People → Family Custom Fields**. Choose a field type, name, display side and who can see the field. The name labels the field on the record; the side determines its column on Person View. In the family editor you can also assign a field to a group, or edit the choices in a field's dropdown list.
+The person and family custom-field editors live with the people settings: open **People → Admin → Person Custom Fields** or **People → Admin → Family Custom Fields**. Choose a **Type**, enter a **Name** and choose a **Security Option** to set who can see the field, then click **Add New Field**. The name labels the field on the record. After adding the field, you can assign a **Person from Group** field to a group, or click **Edit List Options** to edit a field's dropdown list.
 
 ### For groups
 
-Enable **Group Specific Properties** on the group, then open **Edit Group-Specific Properties Form**. Choose the field's type, name and description, then **Add New Field**. The form link is available only when group-specific properties are enabled.
+Open the group, click **Edit**, and under **Group-Specific Properties** click **Enable**, then confirm with **Enable Group-Specific Properties**. Click **Edit Form** in the same card. Choose the field's type, name and description, then click **Add**. The **Edit Form** link is available only when group-specific properties are enabled.
 
 ## What are the Types?
 
@@ -39,8 +39,7 @@ Many churches want to track nicknames, preferred names, or "goes by" names for t
    |---------|-------|
    | **Type** | Text Field (50 char) |
    | **Name** | Nickname (or "Goes By", "Preferred Name") |
-   | **Side** | Left or Right (your preference) |
-   | **Security** | bAll (or appropriate security level) |
+   | **Security Option** | All Users (or another security option) |
 3. Click **Add New Field**
 
 Now when viewing or editing any person's record:
@@ -77,9 +76,9 @@ Now when viewing or editing any person's record:
 
 ## How do I edit a Custom Field?
 
-- **For people and families**, open the editor under **Admin → People** and change the name, special option, who can see the field, and Person-View side, then save. Use the field's row menu to move it up or down, or to delete it: reordering and deleting take effect immediately. If the type needs to be changed, it can only be done by creating a new field and deleting the undesired field.
+- **For people and families**, open the editor under **People → Admin** and change the name, special option and security option, then click **Save Changes**. Use the field's row menu to move it up or down, or to delete it: reordering and deleting take effect immediately. If the type needs to be changed, it can only be done by creating a new field and deleting the undesired field.
 
-- **For groups**, you can change the name, description, and person view. Enabling the person view allows this property to be shown when viewing an individual in Person View. If the type needs to be changed, it can only be done by creating a new field and deleting the undesired field. If you wish to change the order in which the fields are displayed, use the up and down arrows to the left to move its location. To delete a field, click the _"X"_ on the left side.
+- **For groups**, you can change the name, description, special option, and **Show in Profile**, then click **Save Changes**. Ticking **Show in Profile** shows this property alongside the group on the person's profile page. If the type needs to be changed, it can only be done by creating a new field and deleting the undesired field. To change the order or delete a field, open the field's menu under **Actions** and choose **Move up**, **Move down**, or **Delete**. Reordering and deleting take effect immediately.
 
 ## What if a custom field is flagged as damaged?
 

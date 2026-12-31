@@ -5,7 +5,7 @@ sidebar_position: 7
 
 # Notifications
 
-ChurchCRM sends several types of notifications — to administrators, to members, and to parents at kiosk check-in. This page explains each notification type and how to configure it.
+ChurchCRM sends several types of notifications — to administrators, to members, and to parents of children checked in at a kiosk. This page explains each notification type and how to configure it.
 
 ---
 
@@ -30,7 +30,7 @@ ChurchCRM sends transactional email for specific events. Email delivery requires
 |---------|-----------|-------|
 | New user account created | The new user | Includes temporary password if set |
 | Password reset requested | The user | Contains a reset link |
-| Kiosk parent alert | Parent email on record | Sent when a child is checked out (if configured) |
+| Kiosk parent alert | Adults in the child's family | Sent by hand with **Parent Alert** for a checked-in child |
 | Event reminder | Event attendees | Must be triggered manually from the Events page |
 | Volunteer scheduling and reminders | Volunteers, team leaders and ministry coordinators | Sent by [Volunteer Management (v2)](/user-guide/ministries). Queued when the action happens and delivered by the background jobs — see below |
 | Deposit closed | The **Copy Church Email** address | Only when **Deposit Posted Notification** is on in [Email Settings](./email-setup.md); shows the deposit date, the payment total and a link. Nothing is sent when the copy address is blank |
@@ -47,23 +47,15 @@ Open **Communication → Email** and click **Email Settings**. **SMTP Host** is 
 
 ## Kiosk Parent Alerts
 
-When a child is **checked out** at a kiosk station, ChurchCRM can send an email or SMS to the parent or guardian on record.
+The kiosk shows a **Parent Alert** bell button for a child who is checked in and belongs to a family, when at least one notification channel is available. Click **Parent Alert** to send an alert for that child. Checking a child in or out does not send this alert.
 
-### Email alerts
+ChurchCRM sends the alert through every enabled channel at once:
 
-Email alerts are sent automatically if:
-1. The child's parent has an email address on record
-2. The kiosk is configured to send checkout notifications (in kiosk settings)
+- **Email**, to the adults in the child's family, when email is enabled
+- **SMS**, to the adults' cell phones, when the **Vonage SMS** plugin is enabled and configured
+- **Projector alert**, when the **OpenLP** plugin is enabled and configured
 
-### SMS alerts (Vonage plugin)
-
-SMS checkout alerts require the **Vonage SMS** plugin:
-
-1. Go to **Admin → Plugins** and enable the **Vonage SMS** plugin
-2. Enter your Vonage API key and API secret in the plugin settings
-3. In kiosk settings, set **Checkout notification method** to **SMS**
-
-Once configured, parents receive an SMS when their child is checked out.
+Configure email in [Email Setup](./email-setup.md). Enable and configure the Vonage SMS and OpenLP plugins under **Admin → Plugins**.
 
 ---
 

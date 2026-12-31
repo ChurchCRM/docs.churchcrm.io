@@ -21,7 +21,7 @@ There is no **Properties** menu.
 | Assign, edit the value of, or remove a property on a group | Users with **Manage Groups and Roles** |
 | Define properties and property types | Administrators only |
 
-A user who cannot assign a property does not see the **Assign** control on the **Properties** card. See [Users](/administration/users#what-are-the-different-rights-available).
+A user who cannot assign a property does not see **Add Property** on a person's or family's **Properties** card, or **Assign** on a group's **Properties** card. See [Users](/administration/users#what-are-the-different-rights-available).
 
 ## How do I know what properties have been assigned?
 
@@ -30,18 +30,27 @@ On the person, family, or group page, the card title is **Properties**. It lists
 ## How do I assign a property?
 
 1. Open the person, family, or group.
-2. On the **Properties** card, choose a property and click **Assign**.
-3. If the property has a prompt, enter the value when asked. A blank prompt means the property has no value.
+2. On a person or family, click **Add Property** on the **Properties** card. In the popup, choose a property, enter a value if the property has a prompt, and click **Assign**.
+3. On a group, choose a property on the **Properties** card and click **Assign**. If the property has a prompt, enter the value when asked.
+
+A blank prompt means the property has no value.
 
 Open a group from **Groups**, not from a **List Groups** item. That menu item is not there.
 
 ## How do I edit a property value?
 
+On a person's or family's **Properties** card, a property that has a prompt shows **Edit** (a pencil icon). Change the value in the popup and click **Save**.
+
 On the group **Properties** card, a property that has a prompt shows **Edit Value**. Change the value and save it. If **Edit Value** is not there, the property does not store a value.
 
 ## How do I remove a property?
 
-On the **Properties** card, use **Remove** on that property. A dialog on the page asks whether you are sure you want to unassign it. Choose **Yes** to remove it. **No**, **Escape**, or closing the dialog keeps the property assigned.
+On the **Properties** card, use **Remove** on that property.
+
+- On a person or family, a dialog asks whether you are sure you want to unassign it. Choose **Yes** to remove it, or **No** to keep it.
+- On a group, a dialog asks whether to remove the named property from this group. Choose **Remove** to remove it, or **Cancel** to keep it.
+
+**Escape** or closing the dialog also keeps the property assigned.
 
 ## How do I add a property I can assign to a person?
 

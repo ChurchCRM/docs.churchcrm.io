@@ -8,13 +8,13 @@ description: Record baptisms, dedications and other yearly dates on people and f
 
 Important Dates are the yearly moments your church wants to remember: a baptism, a confirmation, an ordination, a house blessing. You choose which kinds of dates to keep, record them on people and families, and see what is coming up.
 
-Staff can read dates. Recording, correcting, and removing them needs **Edit Records**. Choosing the date types needs Administrator.
+Staff can read dates. Recording, correcting, and removing them needs the **Edit people** permission. Choosing the date types needs Administrator.
 
 ---
 
 ## Choose your date types (administrators)
 
-Go to **Admin → People Settings → Important Date Types**.
+Go to **People → Admin → People Settings → Important Date Types**.
 
 - **Suggested Types.** Add Baptism, Dedication, Confirmation, First Communion, Spiritual Birthday, Ordination, or House Blessing in one click. Rename it afterwards to match your tradition.
 - **Add Your Own.** Enter a **Name**, choose whether it is recorded on **People** or **Families**, and add the type.

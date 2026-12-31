@@ -15,14 +15,14 @@ Use this page to find the menu for a setting. **Admin → Settings** is the hub:
 | Choose who is emailed about new people and families | People → Admin → People Settings → New Members & Greeting | Notification Recipients |
 | Add a greeting to the new-member email | People → Admin → People Settings → New Members & Greeting | Greeter Message 1 / 2 |
 | Hide deceased people from exports | People → Admin → People Settings → People | Hide Deceased from Directory |
-| Change how names display (format) | People → Admin → People Settings → People | Person name display style |
-| Change person avatar initials | People → Admin → People Settings → People | Person initials style |
-| Set default country, state, city, or ZIP for new records | People → Admin → People Settings → New Members & Greeting → New Record Defaults | Default Country, Default State, Default City, Default Zip. Also under Address Defaults on Admin → Church Information |
+| Change how names display (format) | People → Admin → People Settings → People | Name Format |
+| Change person avatar initials | People → Admin → People Settings → People | Initials Format |
+| Set default country, state, city, or ZIP for new records | People → Admin → People Settings → New Members & Greeting → New Record Defaults | Default Country, Default State, Default City, Default ZIP Code. |
 | Disable "Friend Date" field | People → Admin → People Settings → People | Hide Friend Date |
 | Disable "Wedding Date" field | People → Admin → People Settings → Families | Hide Wedding Date |
-| Auto-uppercase ZIP codes | People → Admin → People Settings → Families | Uppercase Zip/Postcodes |
+| Auto-uppercase ZIP codes | People → Admin → People Settings → Families | Uppercase ZIP/Postal Codes |
 | Hide a person's address when they have no family | People → Admin → People Settings → People | Hide Address Without Family |
-| Choose which family roles are head, spouse and child | People → Admin → People Settings → Families | Head of House / Spouse / Child Role |
+| Choose which family roles are head, spouse and child | People → Admin → People Settings → Families | Head of Household Role, Spouse Role, Child Role |
 | Move everyone up one school grade each year | People → Admin → People Settings → Grade Promotion | Promotion Month, Promotion Day. **Promote Now** runs it right away. See [School Grades](/user-guide/school-grades#moving-everyone-up-one-grade) |
 | Change the grade names to another country's | People → Admin → Grades | Grade Names. See [School Grades](/user-guide/school-grades#grade-names-for-your-country) |
 | Mark a classification as inactive | People → Admin → Person Classifications | Inactive column |
@@ -32,9 +32,9 @@ Use this page to find the menu for a setting. **Admin → Settings** is the hub:
 
 | I want to... | Location | Setting |
 |---|---|---|
-| Set church name | Admin → Church Information | Church name |
-| Add church address | Admin → Church Information | Address, City, State, ZIP |
-| Set church phone/email | Admin → Church Information | Phone, Email |
+| Set church name | Admin → Church Information | Church Name (required) |
+| Add church address | Admin → Church Information | Street Address, Country, City, State / Province, Postal Code (all required) |
+| Set church phone/email | Admin → Church Information | Phone Number, Email Address (both required) |
 | Add church website | Admin → Church Information | Website |
 | Upload church logo for emails | Admin → Church Information | Logo URL |
 
@@ -45,7 +45,7 @@ Use this page to find the menu for a setting. **Admin → Settings** is the hub:
 | Set initial map zoom | People → Admin → People Settings → Map Settings | Default Map View |
 | Set the map center | Admin → Church Information | Latitude and longitude |
 | Hide lat/lon fields | People → Admin → People Settings → Map Settings | Hide Latitude/Longitude |
-| Choose geocoding services (add US Census) | People → Admin → People Settings → Map Settings | Geocoding services |
+| Choose geocoding services (add US Census) | People → Admin → People Settings → Map Settings | Geocoding service |
 
 ## 💰 Finance & Donations
 
@@ -53,12 +53,12 @@ Use this page to find the menu for a setting. **Admin → Settings** is the hub:
 |---|---|---|
 | Enable or disable Finance | Admin → Feature Toggles | Enable Finance menu |
 | Enable or disable Fundraiser | Admin → Feature Toggles | Enable Fundraiser menu |
-| Set the fiscal year start month | Admin → Finance Settings → Deposits & Payments | Fiscal year start month |
+| Set the fiscal year start month | Admin → Finance Settings → Deposits & Payments | First month of the fiscal year |
 | Set the currency symbol | Admin → Localization & Formats | Currency symbol |
 | Put the symbol before or after the amount | Admin → Localization & Formats | Currency position |
-| Use numbered donation envelopes | Admin → Finance Settings → Deposits & Payments | Use donation envelopes |
-| Track scanned check images | Admin → Finance Settings → Deposits & Payments | Scanned check images |
-| Allow non-deductible donations | Admin → Finance Settings → Deposits & Payments | Non-deductible payments |
+| Use numbered donation envelopes | Admin → Finance Settings → Deposits & Payments | Enable use of donation envelopes |
+| Track scanned check images | Admin → Finance Settings → Deposits & Payments | Enable use of scanned checks |
+| Allow non-deductible donations | Admin → Finance Settings → Deposits & Payments | Enable non-deductible payments |
 
 See the [Donation Envelopes guide](/user-guide/donation-envelopes) for activation and assignment.
 
@@ -107,7 +107,7 @@ Content Security Policy (`bEnforceCSP`) is enforced by default. To switch it to 
 
 ## 🏠 Member Portal sign-in
 
-These are on **Admin → Member Portal → Sign-in**. Changes save as you make them. See [Member sign-in](./member-sign-in.md).
+These are on **People → Admin → Member Portal → Sign-in**. Changes save as you make them. See [Member sign-in](./member-sign-in.md).
 
 | I want to... | Setting | Default |
 |---|---|---|
@@ -174,10 +174,10 @@ Open the upgrade page from **Admin → Admin Dashboard → Upgrade**.
 
 | Location | Contains |
 |----------|----------|
-| **Admin → Church Information** | Church name, address, contact email, logo, and Address Defaults |
+| **Admin → Church Information** | Church name, address, contact email, and logo |
 | **Admin → Localization & Formats** | Language, time zone, dates, currency display, phone formats |
 | **Admin → Settings → Sign-in & Security** | Password rules, account lockout, the per-IP sign-in limit, session timeout, 2FA |
-| **Admin → Member Portal → Sign-in** | Member sign-in, who may sign in, code and session times, passkeys, office list, Login as Person |
+| **People → Admin → Member Portal → Sign-in** | Member sign-in, who may sign in, code and session times, passkeys, office list, Login as Person |
 | **Communication → Admin → Email Settings** | SMTP and sending |
 | **People → Admin → People Settings** | Name and initials style, hidden fields, family roles, self-registration, new-member notifications and greeter messages, new-record defaults, map zoom and geocoding |
 | **People → Admin → Person Classifications** | Classification names and order, Inactive and In Directory flags |

@@ -10,7 +10,7 @@ People give through your online giving service. You record the gifts under the r
 Use your giving service’s list of successful gifts. In ChurchCRM, a deposit slip groups payments so you can check them together. Group the gifts by payment method and give each batch a name you’ll recognize later, such as “Online card gifts, March”.
 
 1. Open **Finance → View All Deposits** and choose **New Deposit**. Enter the batch name in **Deposit Comment**. Choose **Credit Card** for card gifts or **Bank Draft** for gifts paid directly from a bank account. Enter the **Deposit Date** and choose **Add New Deposit**.
-2. On the deposit, choose **Add Payment**. Select the donor’s **Family**, enter the date the gift was made in **Date**, and check **Payment Method**. **Fiscal Year** is the church’s bookkeeping year. Check that it covers the gift date.
+2. On the deposit, choose **Add Payment**. By default, select the donor’s family or person in **Given by**. If an administrator has turned off **Show Given by in pledge and payment entry** under **Admin → Finance Settings → Deposits & Payments**, this field is labeled **Family**. Enter the date the gift was made in **Date**, and check **Payment Method**. **Fiscal Year** is the church’s bookkeeping year. Check that it covers the gift date.
 3. Under **Fund Allocation**, choose the **Fund**, such as General Fund or Missions, and enter the amount the donor gave. If a donor split one gift between funds, use **Add Fund** and enter each share.
 4. Choose **Save** for one gift or **Save and Add Another** to continue with the next gift in the batch.
 

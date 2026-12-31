@@ -113,8 +113,10 @@ sudo systemctl reload apache2
 
 ```sh
 cd /tmp
-wget https://github.com/ChurchCRM/CRM/releases/latest/download/ChurchCRM-latest.zip
-unzip ChurchCRM-latest.zip
+# Find and download the latest release
+CHURCHCRM_VERSION="$(LC_ALL=C wget --server-response --max-redirect=0 --spider https://github.com/ChurchCRM/CRM/releases/latest 2>&1 | awk '$1=="Location:" && $2 ~ /releases\/tag\// {n=split($2,a,"/"); print a[n]; exit}')"
+wget "https://github.com/ChurchCRM/CRM/releases/download/$CHURCHCRM_VERSION/ChurchCRM-$CHURCHCRM_VERSION.zip"
+unzip "ChurchCRM-$CHURCHCRM_VERSION.zip"
 sudo rsync -a churchcrm/ /var/www/html/
 sudo chown -R www-data:www-data /var/www/html
 sudo find /var/www/html -type d -exec chmod 755 {} \;

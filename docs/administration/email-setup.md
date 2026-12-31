@@ -13,14 +13,14 @@ ChurchCRM uses email for:
 
 - **Member sign-in** — the code and link members sign in to the Member Portal with, and the notices to the office list. **Let members sign in with their email** can't be turned on until **Enable Email** is on and the SMTP server is filled in (see [Member sign-in](/administration/member-sign-in))
 - **System notifications** — password resets, new user setup, and locked or unlocked staff accounts
-- **Parent alerts** — kiosk check-in notifications to parents
-- **Messages from the composer** — users with the Email permission send messages to a person, a family, a group, or the cart from inside ChurchCRM (see [User Guide: Email](/user-guide/email)). Without a mail server the composer falls back to copying addresses or opening the user's own mail program.
+- **Parent alerts** — alerts sent by hand from the kiosk for a checked-in child
+- **Messages from the composer** — users whose role includes the **Email** area (**Office Staff**, **Pastor**, **Church Administrator**, or a custom role that includes it) send messages to a person, a family, a group, or the cart from inside ChurchCRM (see [User Guide: Email](/user-guide/email)). Without a mail server the composer falls back to copying addresses or opening the user's own mail program.
 - **Mailchimp** — bulk newsletters (configured separately in Integration settings)
 
 For outbound email (notifications, alerts, composer messages), open **Communication** → **Email** and click **Email Settings**.
 
 :::warning Members sign in by email
-Turning email off, or a mail server that stops accepting messages, doesn't turn member sign-in off: members just stop getting their codes. The **Sign-in** tab on **Admin → Member Portal** shows a warning while email is off. Send a test after every change to these settings.
+Turning email off, or a mail server that stops accepting messages, doesn't turn member sign-in off: members just stop getting their codes. The **Sign-in** tab on **People → Admin → Member Portal** shows a warning while email is off. Send a test after every change to these settings.
 :::
 
 ---
@@ -39,14 +39,14 @@ Turning email off, or a mail server that stops accepting messages, doesn't turn 
    - **SMTP Password** — Your email account password
    - **Copy Church Email** — The church's own address (e.g., `office@yourchurch.org`). When a user emails a list, the composer offers it as a removable extra recipient (**Also send to church address**) for **Copy Addresses** and **Open in Email Client**. **Send Email** never includes it.
    - **Deposit Posted Notification** — Off by default. When it is on, closing an open deposit emails the **Copy Church Email** address with the deposit date, the payment total and a link to the deposit. If **Copy Church Email** is blank, nothing is sent.
-5. Click **Save Settings**.
+5. Click **Save Email Settings**.
 
 There is no separate SMTP port, sender name, or reply-to field.
 
 **Do Not Email Property** picks the person property that keeps someone off email lists; the composer skips anyone who has it. The other settings in the panel (**SMTP Timeout**, **Auto TLS**, **Default Inbox Preview Text**) can usually stay as they are. **Admin → Settings** opens the Settings hub.
 
 :::note What turns on sending from the composer
-The composer's **Compose Message** button (which leads to **Send Email**) and the paper-plane buttons next to email addresses appear only when the SMTP host is set (with a username and password if authentication is on) **and** **Enable Email** is on. Users additionally need the **Email** permission: administrators always have it; for other users, edit the user under **Admin** → **System Users** and set **Permission** to **True** on the `bEmailMailto` row of the **User Config** table. Until both are in place, the composer offers **Copy Addresses** and **Open in Email Client** only.
+The composer's **Compose Message** button (which leads to **Send Email**) and the paper-plane buttons next to email addresses appear only when the SMTP host is set (with a username and password if authentication is on) **and** **Enable Email** is on. Users additionally need permission to send email: administrators always have it; for other users, assign the **Email** role (see [Users](./users.md)). Until both are in place, the composer offers **Copy Addresses** and **Open in Email Client** only.
 :::
 
 Composer messages and ChurchCRM's notification and account emails are sent from the church email address and end with the church's contact block (name, address, phone, email, website) as shown in the **Display Preview** on **Admin** → **Church Information**. Keep that page current so recipients know who wrote to them.
@@ -87,7 +87,7 @@ Use your hosting provider's SMTP server — often the same as your incoming mail
 
 ## Testing Email
 
-1. After saving settings, click **Debug** on the **Email Dashboard** (**Communication** → **Email**). ChurchCRM sends a test message, *ChurchCRM Test Email*, to the church email address set on **Admin** → **Church Information**, and says whether the mail server accepted it.
+1. After saving settings, open **Communication** → **Admin** → **Email Debug** (also linked from **Email Settings**) and click **Send Test Email**. ChurchCRM sends a test message, *ChurchCRM Test Email*, to the church email address set on **Admin** → **Church Information**, and says whether the mail server accepted it.
 2. Check that mailbox, including its spam folder, to confirm the message arrived.
 3. Or trigger a password reset for a test user to verify delivery.
 

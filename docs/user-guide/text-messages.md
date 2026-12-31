@@ -7,7 +7,7 @@ sidebar_position: 3
 
 Use **Text** when you need phone numbers for a group or a Sunday School class. ChurchCRM does not send the message itself from that button. On a phone or tablet it opens the device's messaging app. On a computer it copies the numbers so you can paste them into your own app.
 
-The **Communication** menu (including **Text**) is shown when your user account is allowed to send email.
+**Communication → Text** is shown when your user account is allowed to send email. The **Communication** menu itself is also shown to users who can read communication logs.
 
 ## Text dashboard
 

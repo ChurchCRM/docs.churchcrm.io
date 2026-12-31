@@ -6,9 +6,9 @@ description: Give the Member Portal your church's own look with a theme folder �
 
 # Church themes for the Member Portal
 
-Out of the box the [Member Portal](../user-guide/member-portal.md) wears ChurchCRM's system theme. A **theme** is how your church makes it look like your church: your colours, your fonts, your welcome band. A theme is a folder your church uploads to the server and picks on **Admin → Member Portal**. Nothing is installed, registered or compiled.
+Out of the box the [Member Portal](../user-guide/member-portal.md) wears ChurchCRM's system theme. A **theme** is how your church makes it look like your church: your colours, your fonts, your welcome band. A theme is a folder your church uploads to the server and picks on **People → Admin → Member Portal**. Nothing is installed, registered or compiled.
 
-This page is the overview. The complete authoring reference — every design token, every template block and variable — is the [theme authoring guide](./member-portal-theme-guide.md), which **Admin → Member Portal → Themes** links to as **Read the theme authoring guide**.
+This page is the overview. The complete authoring reference — every design token, every template block and variable — is the [theme authoring guide](./member-portal-theme-guide.md), which **People → Admin → Member Portal → Themes** links to as **Read the theme authoring guide**.
 
 :::warning Themes are your church's responsibility
 Themes are provided by your church, not by ChurchCRM, and are not reviewed, signed or verified by the ChurchCRM project. A theme's files are trusted exactly as far as the administrator who uploaded them. The admin page says so too.
@@ -46,11 +46,11 @@ A theme never contains PHP. Templates can only use what the portal exposes, so a
 
 ## Editing is live
 
-Upload a changed file and reload the page. Templates recompile when their file changes, and `theme.css` and `theme.js` are fetched afresh when they change; there is no cache to clear. For heavier work, **Developer mode**, in the **Theme development** panel on **Admin → Member Portal → Themes**, turns the template cache off entirely and prints the name of the template behind each page into its HTML, so you know which file to copy.
+Upload a changed file and reload the page. Templates recompile when their file changes, and `theme.css` and `theme.js` are fetched afresh when they change; there is no cache to clear. For heavier work, **Developer mode**, in the **Theme development** panel on **People → Admin → Member Portal → Themes**, turns the template cache off entirely and prints the name of the template behind each page into its HTML, so you know which file to copy.
 
 ## Checking and activating
 
-On **Admin → Member Portal**:
+On **People → Admin → Member Portal**:
 
 1. **Check** compiles every template in the theme and lists any problem with its file, line and message, without changing anything.
 2. **Activate** does the same check first. A theme with errors is refused and the portal keeps the theme it had; warnings (an override at a path this version no longer renders, an image a template asks for that is not in the theme) are shown and allowed.
@@ -67,7 +67,7 @@ A theme fails loudly. There is no silent fall-back to the system theme, because 
 | The active theme fails while rendering a page | **The Member Portal theme could not be rendered**, with theme, file, line and message | **The Member Portal is temporarily unavailable** — *"The church office has been notified. Please try again later."* |
 | The active theme's folder is gone | The same error page, and **The active theme folder is missing** on the admin page | The same page |
 
-Every failure is also written to the application log (**Admin → System Logs**, see [Logging & Diagnostics](./logging-and-diagnostics.md)) and to the web server's error log. So after uploading a change, open a portal page yourself while signed in as an administrator: if something is wrong, you — not your members — will see exactly what.
+Every failure is also written to the application log (**Admin Dashboard → Troubleshooting → System Logs**, see [Logging & Diagnostics](./logging-and-diagnostics.md)) and to the web server's error log. So after uploading a change, open a portal page yourself while signed in as an administrator: if something is wrong, you — not your members — will see exactly what.
 
 ## Deploying and keeping a theme
 

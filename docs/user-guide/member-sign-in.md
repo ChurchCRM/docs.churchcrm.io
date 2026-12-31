@@ -11,7 +11,7 @@ You sign in to the [Member Portal](./member-portal.md) with your own email addre
 This page is written for members. If you look after ChurchCRM for your church, see [Member sign-in](../administration/member-sign-in.md) for the settings behind it.
 
 :::note Your church switches this on
-Your church decides when member sign-in starts and who may use it. Until then, opening your church's ChurchCRM address shows a **Sign in** page offering the ways in your church does have — **Register your family to our church** if new families may register, and **Staff login** — or takes you straight to the staff sign-in page when that is the only way in.
+Your church decides when member sign-in starts and who may use it. Until then, opening your church's ChurchCRM address shows a **Sign in** page offering the ways in your church does have — **Register your family with our church** if new families may register, and **Staff login** — or takes you straight to the staff sign-in page when that is the only way in.
 :::
 
 ---
@@ -47,7 +47,7 @@ Your church decides who may sign in, for example members and regular attenders b
 
 ## Stay signed in on your own device
 
-Both the code page and the link page have a box: **This is my own device. Keep me signed in.** Underneath it says *"Tick this only on your own phone or computer, never on a shared or public one."*
+Both the code page and the link page have a box: **This is my own device. Keep me signed in.** Underneath it says *"Check this only on your own phone or computer, never on a shared or public one."*
 
 - The box is never ticked for you. Tick it yourself, only on a device that is yours.
 - **Without it,** nothing is kept on the device. You are signed out when you close the browser, or after 30 minutes without using the portal (your church may choose another time).
@@ -103,7 +103,7 @@ If you don't recognise a device, sign it out, and tell the church office.
 Your email address is how you sign in, so a change takes effect only once the new address is proven to be yours.
 
 1. Open **Profile → Update your details** and type the new address under **Email**. The hint says *"A new address changes only after you use the link we send to it."*
-2. Press **Save changes**. ChurchCRM emails a link to the new address, and a notice to your old one. Until you use the link, the hint reads *"Waiting for you to confirm \<new address\>. Use the link we sent to that address."*
+2. Press **Save Changes**. ChurchCRM emails a link to the new address, and a notice to your old one. Until you use the link, the hint reads *"Waiting for you to confirm \<new address\>. Use the link we sent to that address."*
 3. Open the link and press **Confirm Email Address**. The page says *"Your email address is confirmed"*, and from then on you sign in with the new address.
 
 If the field is locked with *"To change this email, please contact the church office."*, the church has given you extra access in the portal or a staff login, and only an administrator can change your email.

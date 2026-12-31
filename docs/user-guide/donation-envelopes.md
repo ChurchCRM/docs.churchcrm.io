@@ -12,7 +12,7 @@ ChurchCRM installations.
 ## Turn on envelope numbering
 
 1. An administrator opens **Admin → Finance Settings → Deposits & Payments**.
-2. Enable **Use donation envelopes** (the `bUseDonationEnvelopes` setting).
+2. Turn on **Enable use of donation envelopes** (the `bUseDonationEnvelopes` setting).
 3. The setting saves as soon as you change it.
 
 Once enabled, the envelope manager and envelope-related finance fields appear
@@ -32,15 +32,20 @@ checked for uniqueness: two families can have the same number.
 
 Open **Finance → Admin → [Envelope Manager](./envelope-manager.md)**.
 
-1. Use **Family Select** to choose a classification or show all families.
-2. Choose whether to sort by **Last Name** or **Envelope Number**.
+1. Use **Families with at least one member in** to choose a classification, or choose **All** to show all families.
+2. Choose whether to sort by **Last Name** or **Envelope Number**, then click **Apply**.
 3. Set or edit numbers beside the families. **Assign starting at #** can fill
    a sequence; **Zero** clears the displayed families' envelope numbers.
 4. Click **Update Family Records** and confirm. Editing numbers on the screen
    alone does **not** save them.
-5. Use the print control beside **Update Family Records** for the Envelope Report.
+5. Click **Envelope Numbers** in the page header to open the envelope report for printing.
 
 Duplicate numbers are highlighted in the manager. Review these before saving.
+
+If people can have their own envelope numbers, the **People** and **Everyone**
+views save with **Update Envelopes** instead of **Update Family Records**.
+Changing a person's envelope number requires permission to **Edit people**. See
+[Envelope Manager](./envelope-manager.md#envelope-numbers-for-individual-people).
 
 ## Find the right family when entering a payment
 
