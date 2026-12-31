@@ -31,15 +31,15 @@ If your host's database is older than the supported versions (MySQL 8.4 / MariaD
 
 ## First-Run Setup Flow
 
-After the setup wizard completes and you log in for the first time, ChurchCRM asks for a new password, then opens the [Setup Dashboard](#the-setup-dashboard).
+After the setup wizard completes, sign in with the email address and password you entered in the wizard, and ChurchCRM opens the [Setup Dashboard](#the-setup-dashboard).
 
-### Step 1: Change Your Password
+### Step 1: Sign In as the Owner
 
-The default admin account uses the temporary password `changeme`. On first login you are immediately redirected to the **Change Password** page. Enter `changeme` as **Current Password**: on this screen it means the password you just used to sign in. Then choose a strong password — you cannot skip this step. The password must reach the minimum length in characters, so an accented letter counts once. Mistyping the current password on this required first change does not count toward the sign-in lockout, so the only account on a new install cannot lock itself out here. On the regular password form later, a mistyped current password does count toward the lockout, and the form tells you how many minutes to wait when too many attempts block a change for a while.
+The setup wizard has a **Your account** step. You enter your name, email address and a password of at least 8 characters, and that account becomes the Owner, who can do everything in ChurchCRM. There is no default `admin` account and no default password. When the wizard finishes, it says **Sign in with the email address and password you entered**, and you are not asked to change that password at first sign-in. The minimum length is counted in characters, so an accented letter counts once. On the password form, a mistyped current password counts toward the sign-in lockout, and the form tells you how many minutes to wait when too many attempts block a change for a while.
 
 ### Step 2: Choose How to Start
 
-After your password is set, you land on the **Setup Dashboard**. Until the church has a name, it is the only place you can go: there is no sidebar, and the top bar has a language picker, help, and Sign out. Every other page brings you back here.
+After you sign in, you land on the **Setup Dashboard**. Until the church has a name, it is the only place you can go: there is no sidebar, and the top bar has a language picker, help, and Sign out. Every other page brings you back here.
 
 ChurchCRM starts in your browser's language when it has a translation for it. Change it with the picker at the top; it sets the church's language and yours. Light and dark follow your device until you choose one under your account settings.
 
