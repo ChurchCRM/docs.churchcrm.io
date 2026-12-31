@@ -87,7 +87,7 @@ The From address is the email on **Admin → Church Information**. The From name
 
 ## 🔐 Passwords, lockout, and 2FA
 
-These are on **Admin → System Users → Settings → Quick Settings**, not a Security menu.
+These are on **Admin → Settings → Sign-in & Security**, not a Security menu.
 
 | I want to... | Setting | Default |
 |---|---|---|
@@ -176,7 +176,7 @@ Open the upgrade page from **Admin → Admin Dashboard → Upgrade**.
 |----------|----------|
 | **Admin → Church Information** | Church name, address, contact email, and logo |
 | **Admin → Localization & Formats** | Language, time zone, dates, currency display, phone formats |
-| **Admin → System Users → Settings → Quick Settings** | Password rules, account lockout, the per-IP sign-in limit, session timeout, 2FA |
+| **Admin → Settings → Sign-in & Security** | Password rules, account lockout, the per-IP sign-in limit, session timeout, 2FA |
 | **People → Admin → Member Portal → Sign-in** | Member sign-in, who may sign in, code and session times, passkeys, office list, Login as Person |
 | **Communication → Admin → Email Settings** | SMTP and sending |
 | **People → Admin → People Settings** | Name and initials style, hidden fields, family roles, self-registration, new-member notifications and greeter messages, new-record defaults, map zoom and geocoding |

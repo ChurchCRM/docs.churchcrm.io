@@ -13,7 +13,7 @@ ChurchCRM's settings are spread across several pages. This page is where to look
 - **Map Settings** — People → Admin → People Settings → Map Settings
 - **Localization & Formats** — Admin → Localization & Formats (time zone is here)
 - **Email** — Communication → Admin → Email Settings
-- **Passwords, lockout, session, and 2FA** — Admin → System Users → Settings → Quick Settings
+- **Passwords, lockout, session, and 2FA** — Admin → Settings → Sign-in & Security
 - **Member Portal sign-in** — People → Admin → Member Portal → **Sign-in**
 - **Settings hub** — Admin → Settings links to every settings page and holds the system-wide sections: Quick Search, Sign-in & Security, Text Messages, Public Calendar, Scheduled Tasks, and Reporting
 :::
@@ -216,7 +216,7 @@ Turn each kind of record on or off, and set how many results of that kind to sho
 
 ## Passwords, lockout, session, and 2FA
 
-**Location:** Admin → System Users → **Settings** → **Quick Settings**
+**Location:** Admin → **Settings** → **Sign-in & Security**
 
 This is not a Security menu.
 
