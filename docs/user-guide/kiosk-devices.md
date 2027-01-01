@@ -302,6 +302,16 @@ Administrators also see **Kiosk Settings** above the device table. **Guest Class
 | **Accept** | Allow a newly registered kiosk (only for unaccepted devices). |
 | **Delete** | Remove the kiosk. The device must be re-registered to use again. |
 
+### Clear a kiosk assignment before deleting an event
+
+ChurchCRM will not delete an event while a kiosk is assigned to it. Clear the assignment first, then delete the event.
+
+1. Go to **Groups → Admin → Kiosk Manager**. You need to be an administrator or have the **Manage groups** permission.
+2. Find a kiosk assigned to the event you want to delete.
+3. In that kiosk's **Assignment** dropdown, choose **None**.
+4. Repeat this for every kiosk assigned to the event.
+5. Go back to **Events → Events Dashboard** and click **Delete Selected** again for the event.
+
 ---
 
 ## Device setup and best practices
