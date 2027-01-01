@@ -86,7 +86,7 @@ You need the Add Events permission. Without it, the checkboxes and **Delete Sele
 
 Up to 500 events can be deleted in one go.
 
-**When an event is refused.** ChurchCRM will not delete an active event while people are still checked in to it, or delete any event while a kiosk is assigned to it. If any selected event is refused, the window reads **These events cannot be deleted**, names the reason beside each one, and deletes nothing, not even the events that were fine. Check the people out, or unassign the event from its kiosk (see [Kiosk Devices](/user-guide/kiosk-devices)). Or untick the refused events. Then click **Delete Selected** again.
+**When an event is refused.** ChurchCRM will not delete an active event while people are still checked in to it, or delete any event while a kiosk is assigned to it. The check-in refusal applies only to active events: an inactive event is not refused for that reason. The kiosk refusal is separate and applies whether or not the event is active. If any selected event is refused, the window reads **These events cannot be deleted**, names the reason beside each one, and deletes nothing, not even the events that were fine. Check the people out, or clear the event's kiosk assignment (see [Clear a kiosk assignment before deleting an event](/user-guide/kiosk-devices#clear-a-kiosk-assignment-before-deleting-an-event)). Or untick the refused events. Then click **Delete Selected** again.
 
 ---
 
