@@ -85,3 +85,17 @@ Now when viewing or editing any person's record:
 A custom field saved by an older version of ChurchCRM can sometimes be stored in a format the current version can't read. The **Person Custom Fields** and **Family Custom Fields** pages flag that field in red under its name.
 
 The person and family editors still open normally. They show a warning that a custom field could not be loaded, and they leave that field out until it is repaired. The values already saved for the field are kept, so nothing is lost.
+
+### How do I repair a damaged custom field?
+
+Repairing a damaged field moves it to a new place for its values, so the field is shown in the editors again. Only a field flagged as damaged has a **Repair** option.
+
+1. Open **People → Admin → Person Custom Fields** or **People → Admin → Family Custom Fields**.
+2. Find the field flagged in red under its name. The flag says: "This field is damaged: its stored format is not recognized, so it is not shown in the editors. Its saved values are unchanged."
+3. Open that field's row menu and select **Repair**.
+4. In the **Repair Confirmation** box, select **Repair** to confirm, or **Cancel** to leave the field as it is.
+
+What happens to the saved values depends on whether the field's old values can still be found:
+
+- **Values are carried over:** if values were stored under the field's old format, they are copied over to the new place. ChurchCRM confirms: "Field repaired. Its stored values were copied to the new column." The repaired field then shows in the editors with its saved values in place.
+- **The field starts empty:** if the field had no stored values, there is nothing to copy over. ChurchCRM confirms: "Field repaired. It had no stored values, so it starts empty." The repaired field then shows in the editors, ready for new values to be entered.
