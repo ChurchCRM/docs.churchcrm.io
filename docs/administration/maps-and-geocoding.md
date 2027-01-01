@@ -33,7 +33,7 @@ There is nothing to set up. No Google Cloud account, no API key, no billing. Map
 | **US Census (United States), Nominatim as backup** | US Census is asked first for United States addresses, then Nominatim. US Census stays off until you choose it. |
 | **Postcodes.io (United Kingdom), Nominatim as backup** | Postcodes.io is asked first for United Kingdom addresses, then Nominatim. |
 
-Every service listed is free and need no key. Nominatim needs the street spelled the way OpenStreetMap has it, and house-number coverage is thin outside well-mapped cities. US Census interpolates house numbers from TIGER street ranges, so it resolves most suburban and rural US addresses that Nominatim misses. Postcodes.io places a United Kingdom address at the center of its postcode rather than at the building.
+Every service listed is free and needs no key. Nominatim needs the street spelled the way OpenStreetMap has it, and house-number coverage is thin outside well-mapped cities. US Census interpolates house numbers from TIGER street ranges, so it resolves most suburban and rural US addresses that Nominatim misses. Postcodes.io places a United Kingdom address at the center of its postcode rather than at the building.
 
 - US Census is offered when the church's country is the United States or is blank, and Postcodes.io when it is the United Kingdom or is blank. A choice that is already saved stays in the list wherever the church is.
 - A country-specific service is skipped for an address outside its country, and Nominatim is asked instead. To decide the country, ChurchCRM uses the record's own country, then the **Default Country** in People Settings, then the church's country.

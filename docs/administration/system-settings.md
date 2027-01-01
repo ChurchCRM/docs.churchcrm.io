@@ -115,7 +115,7 @@ ChurchCRM uses Leaflet and OpenStreetMap, with free geocoding services. No map A
 | **Default Map View** | Starting zoom, from continent down to street | City |
 | **Hide Latitude/Longitude** | Hide the latitude and longitude fields in the Family Editor. Geocoding still runs | Off |
 | **Hide Address Without Family** | Same switch as in the People section above | On |
-| **Geocoding services** | Keyless geocoders, tried in the order picked. Nominatim works worldwide; US Census covers United States addresses only | Nominatim |
+| **Geocoding service** | **None** stops new lookups. **Nominatim** works worldwide. **US Census** (United States) and **Postcodes.io** (United Kingdom) each fall back to Nominatim, and are offered only for those countries. US Census stays off until you choose it | Nominatim |
 
 The map is centered on the latitude and longitude saved with **Church Information**.
 
