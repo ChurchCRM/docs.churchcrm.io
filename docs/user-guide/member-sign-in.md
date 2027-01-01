@@ -59,7 +59,7 @@ If your church has turned this off, the box is not there.
 
 ### If a device is signed out for you
 
-Each time a remembered device signs you back in, it gets a new saved sign-in and the old one stops working. If an old one is used again more than a minute later, ChurchCRM signs that device out, for whoever holds either copy. This usually means someone copied it. Rarely, the device lost its connection at the wrong moment and never received the new one.
+Each time a remembered device signs you back in, it gets a new saved sign-in, and the old one is replaced. For the first minute after the replacement, counted from when the new sign-in was issued, the old one can still sign you in, so two tabs or windows resuming at the same moment both get in. If an old one is used again more than a minute later, ChurchCRM signs that device out, for whoever holds either copy. This usually means someone copied it. Rarely, the device lost its connection at the wrong moment and never received the new one.
 
 You get an email with the subject *"\<church name\>: A device was signed out of your Member Portal"*. It says when the device was signed out, names it when it has a name, and gives the IP address the repeated sign-in came from (or says it is unknown). Its **Sign-in and devices** button opens the page below.
 
