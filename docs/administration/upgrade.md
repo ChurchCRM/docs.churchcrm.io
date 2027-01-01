@@ -65,7 +65,7 @@ Every staff user can also open the **What's New** page (at `/releases`). It is r
 
 The latest newer release ChurchCRM knows about becomes eligible for a reminder after seven days. If a still newer release appears, the seven days start over for it. ChurchCRM attempts delivery at most once per release, to each administrator whose account has a valid email address. Nobody is emailed about the version already installed.
 
-The email says which version you are running, which is current, how many releases behind you are, and how old your version is. It lists the headlines of each release in between and links to the release notes and to your own **System Upgrade** page.
+The email says which version you are running, which is current, and how many releases behind you are. It adds how old your installed version is (its release date and days ago) only when that release date is available, and lists headlines for each release in between only when release summaries are available. It always links to the release notes and to your own **System Upgrade** page.
 
 Reminders need two things: working SMTP, so ChurchCRM can send email ([Email Setup](./email-setup.md)), and a valid church email address in your church information, because the reminder is sent from it. If either is missing, no reminder is sent and nothing is reported. Demo and test installs never send one.
 
