@@ -14,6 +14,7 @@ ChurchCRM's settings are spread across several pages. This page is where to look
 - **Localization & Formats** — Admin → Localization & Formats (time zone is here)
 - **Email** — Communication → Admin → Email Settings
 - **Passwords, lockout, session, and 2FA** — Admin → System Users → Settings → Quick Settings
+- **Staff permission mode (Use only roles)** — Admin → Users & Roles
 - **Member Portal sign-in** — People → Admin → Member Portal → **Sign-in**
 - **Settings hub** — Admin → Settings links to every settings page and holds the system-wide sections: Quick Search, Sign-in & Security, Text Messages, Public Calendar, Scheduled Tasks, and Reporting
 :::
@@ -235,6 +236,23 @@ This is not a Security menu.
 See [Two-Factor Authentication](./secret-keys.md) for enrollment and recovery. Authenticator entries use the church name from **Admin → Church Information**, followed by **(ChurchCRM)**.
 
 Content Security Policy (`bEnforceCSP`) is a switch on **Admin → Feature Toggles**, under **Access Control & Security**. It is on by default: ChurchCRM enforces its Content Security Policy headers. Turn it off only when a plugin breaks under enforcement — off means violations are reported, not blocked. While enforcement is on, **Admin → Plugins** marks community plugins that have not declared themselves CSP-ready as **Not CSP-ready**.
+
+---
+
+## Staff permission mode
+
+**Location:** Admin → Users & Roles → **Use only roles**
+
+The **Permission Model** setting decides how ChurchCRM reads staff access. It is not on the **Sign-in & Security** settings page. Change it from **Users & Roles**.
+
+| Mode | Who starts here | What it means |
+|------|-----------------|---------------|
+| **Roles and Legacy Permissions** | Churches that upgraded to 7.10.0 | Roles work, and the old permission switches still work beside them. |
+| **Roles Only** | New churches | Only roles count. Old permissions are ignored. |
+
+**Use only roles** appears once nobody has old permissions left. Moving people off the old switches is covered in [Users](./users.md#churches-that-upgraded-from-permission-switches). Switching is permanent: you cannot go back to **Roles and Legacy Permissions**. ChurchCRM lists any login that would lose access, so give those people roles first.
+
+Whichever mode you use, ChurchCRM refuses a change that would leave nobody able to manage it. See [Protecting the last administrator](./users.md#protecting-the-last-administrator).
 
 ---
 
