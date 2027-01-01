@@ -173,7 +173,7 @@ Every person is listed in the church directories with all their details shown un
 
 Staff with **Edit Records** set this on the person page: **Actions → Directory Listing**.
 
-1. To leave the person out of every directory, untick **List in the church directory**.
+1. To leave the person out of every directory, untick **List in the church directory (printed and in the Member Portal)**.
 2. To keep them listed and hide single details, untick them under **Show in the directory**. Each detail shows the value it holds now, and a detail with no value has no checkbox; its setting is kept for when a value is added.
 3. Save. The change is noted on the person's timeline as **Directory: …**.
 
