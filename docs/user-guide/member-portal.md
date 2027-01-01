@@ -103,7 +103,7 @@ An adult of the household can also press **Add a family member**. It opens a sho
 
 ## My Giving
 
-**My Giving** opens on the **Giving** tab for this year. Pick a **Year** to see the gifts recorded for that year, newest first, with a subtotal per fund and the total. Refunds show as negative rows. An adult of the household sees the household's gifts, with who gave each one; everyone else sees only the gifts credited to them.
+**My Giving** opens on the **Giving** tab for this year. Pick a **Year** to see the gifts recorded for that year, newest first, with a subtotal per fund and the total. Refunds show as negative rows. A member with **Pledge for the household** sees the household's gifts, with who gave each one; everyone else sees only the gifts credited to them.
 
 Statements for the year sit on the same tab:
 
