@@ -117,6 +117,20 @@ Two accounts can both look like administrators and still be able to do different
 
 So if one administrator can open a page and another cannot, check which of the two each account holds before changing anything.
 
+## Access History
+
+**Access History** lists role changes and reads of private notes, newest first. Anyone who can manage users and roles can open it, so the Owner's reads are visible to the other administrators. It is read-only.
+
+1. Go to **Admin → Users & Roles** and click **Access History**.
+2. To narrow the list, pick an **Action** (for example **Assigned a role** or **Read a private note**) or a person under **Done by**, then click **Filter**. Choose **All actions** or **All Users** to clear a filter.
+3. Use **Previous** and **Next** at the bottom to page through the entries. Each page shows 50, and your filters stay in place as you move.
+
+Each entry shows **When**, **Done by**, **Action** and **Person affected**. A person is listed by name. If their record no longer exists, you see **User** and their number instead.
+
+### Private note reads
+
+A **Read a private note** entry shows who read a note and when. The reader is not always the Owner, so check **Done by**. The note number (for example **Note #42**) appears only if you have permission to read other people's private notes. Without it, the entry says only **Read a private note**. No one sees the note's text, its author, or whose record it is on.
+
 ## How do I edit Users?
 
 1. Open **Admin → Users & Roles**.
