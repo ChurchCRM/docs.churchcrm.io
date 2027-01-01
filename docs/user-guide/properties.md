@@ -67,6 +67,39 @@ Property types for families are **Manage Family Property Types**.
 
 Property types for groups are **Manage Group Property Types**.
 
+## How do I retire a property?
+
+Setting a property inactive stops new assignments and keeps everything already recorded. Deleting a property removes its values from every record, so use it only when you want them gone.
+
+1. As an administrator, open the person, family, or group property list.
+2. Open the row menu on the property and choose **Set Inactive**.
+
+The **Status** column shows **Active** or **Inactive**. To bring the property back, choose **Set Active** from the same menu. Every value comes back with it.
+
+:::note
+A property chosen as **Do Not Email Property** or **Do Not SMS Property** in the settings shows **In Use**. It cannot be deleted, and it cannot be set inactive while the setting points to it. Change or clear the setting first.
+:::
+
+## How do I remove the assignments that are left?
+
+1. On the property list, read the **Count** column for the property. Click the count to see the people, families, or groups that carry it.
+2. Open each record. On the **Properties** card the property shows an **Inactive** badge next to its value.
+3. Use **Remove** on the property. Inactive properties cannot be edited, only removed.
+
+When the count reaches zero, you can delete the property if you want it gone for good.
+
+## Where do inactive properties show up?
+
+| Place | What happens |
+|-------|--------------|
+| **Add Property** on a person or family, and the property picker for groups | Inactive properties are not offered. |
+| Person and family profiles | Inactive properties still show, marked **Inactive**, and can be removed. They are left off printed pages. |
+| Property filter on the people list | Inactive properties are still listed, marked **(Inactive)**, so you can find who still carries them. |
+| Reports such as **Person by Property** | Not offered, and their values are left out. |
+| Exports and import choices | Their values are left out. |
+
+Neither retiring nor restoring a property changes any record.
+
 ## What is a property type?
 
 A property type groups related properties. A property belongs to one type. For example, a type named Physical Status might hold Disabled, Home-bound, and Hospitalized.
