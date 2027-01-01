@@ -66,6 +66,19 @@ The link appears on both family pages, and the other family shows the matching r
 
 For developers: related families are managed through the API with `GET` and `POST` on `/api/family/{id}/relationships` and `DELETE` on `/api/family/{id}/relationships/{relationshipId}`.
 
+## Guardian flag for kiosk pickup
+
+The **Guardian** flag marks an adult in a family as pre-approved to pick up that family's children at Sunday School check-in and check-out. Use it for a grandparent or another trusted adult the parents have approved. The flag belongs to the person in this family only: it is not a sign-in, a family role, or a permission, and it clears automatically if the person moves to a different family.
+
+To set or clear the flag:
+
+- In the **Family Editor**, tick or clear **Guardian** on the person's member row, then save the family.
+- In the **Person Editor**, tick or clear **Pre-approved guardian (highlighted at kiosk check-out)**, then save the person.
+
+At the kiosk, a flagged adult appears at the top of the pickup picker with a **Guardian** badge and a green highlight, so a checkout worker can spot the pre-approved adults first. See [Recording who checks a child in/out](./kiosk-devices.md#recording-who-checks-a-child-inout-check-in-by).
+
+The flag does not change who can appear in the picker, and the existing kiosk checkout rules still apply. The adult still has to be eligible: an adult with a complete birth date on record appears when they are 18 or older, and an adult with no birth date on record appears only in the Head or Spouse family role. A grandparent or another adult outside those roles therefore needs a complete birth date recorded before the flag can help at the kiosk.
+
 ## How do I view a family?
 
 1. Use the header search field (**Search people, families, groups…**) and open the family from the results.
