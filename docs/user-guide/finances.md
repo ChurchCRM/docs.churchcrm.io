@@ -353,7 +353,7 @@ Whichever you choose, emailed statements, Canadian official receipts and the hou
    - **Filter by Deposit** uses one deposit. When you choose a deposit, the dates are ignored.
    - **Minimum Total Amount** leaves out families whose total for the period is below the amount. It compares each family's total, not single gifts.
 4. Choose **Remittance Slip** **Yes** to add a detachable slip addressed to the family below each letter.
-5. Select **Preview**. A window shows how many **Families** and **Payments** are included and the **Total**. If some of the statements go to inactive families, a grey **Inactive** badge under the statement count shows how many, in the preview window and on the page; check those families' addresses before mailing. If nothing matches it says **No Data Found**, so change the filters and preview again.
+5. Select **Preview**. The summary shows **Giving Statements**, **Gifts**, and **PDF / Email Total**. The recipient table lists each recipient's **Gifts**, **Allocations**, and **Total**. If some of the statements go to inactive families, a grey **Inactive** badge under the statement count shows how many, in the preview window and on the page; check those families' addresses before mailing. If nothing matches it says **No Data Found**, so change the filters and preview again.
 6. In the preview window, choose **Download PDF** (the letters open in a new tab) or **Download CSV** (one row per payment, for a spreadsheet).
 
 The PDF is named `GivingStatements-<year>.pdf`, or `GivingStatement-<year>-<family>.pdf` when the statement is for one family. The built-in letter wording prints in your church's language, not the language on your own screen. Wording your church wrote itself in Statement Settings prints exactly as written.
@@ -385,7 +385,7 @@ To run a statement for a single person, for example someone who asks for a copy 
 1. Open **Finance → Financial Reports → Giving Statements**.
 2. Set **Report Start Date** and **Report End Date** for the period you need.
 3. Under **Filter by Donor**, choose the person. The list is sorted by last name; **All donors** is the normal run.
-4. Select **Preview**. The window shows the one statement, with its **Payments** and **Total**.
+4. Select **Preview**. The summary shows **Giving Statements**, **Gifts**, and **PDF / Email Total** for the one statement, and the recipient table shows the donor's **Gifts**, **Allocations**, and **Total**.
 5. Choose **Download PDF** or **Download CSV**.
 
 A donor-only statement lists the gifts credited to that person that match your filters, including gifts credited while they belonged to an earlier household. It matches the individual statement the person sees in the [Member Portal](./member-portal.md). It is one statement for that person whatever **Statements go to** is set to.
