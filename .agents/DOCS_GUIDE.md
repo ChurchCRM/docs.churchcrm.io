@@ -16,16 +16,16 @@ The public site documents **released** ChurchCRM. A merged CRM pull request is n
 | Correction to docs for software that is already released | **Current** | none | Immediately, because the release already exists |
 | CI, dependencies, agent instructions, site infrastructure, typos that do not describe new product behavior | **none** | `ci`, `repo-maintenance`, `infrastructure`, or `dependencies` | When CI is green |
 
-Do not put infrastructure on Current. Current means "this pull request documents the latest published release." The gate lets Current merge into `main`, so unreleased behavior stays on its version milestone.
+Do not put infrastructure on Current. Current means "this pull request documents the latest published release." Only Current documents released behavior and belongs on `main`, so unreleased behavior stays on its version milestone.
 
-`release-gate.yml` is the check that blocks a merge. It fails when a pull request has no milestone and none of those labels. It also fails on any milestone except **Current**: only Current merges into `main`. The repository keeps Current plus one milestone per upcoming version, so a patch and a minor can be open together. When a release is published, the open items on its version milestone move to Current and that milestone closes.
+No CI check enforces the milestone. The Released software gate (`release-gate.yml`) was removed in f935dab, so reviewers check the milestone by hand: a pull request needs a milestone or one of those labels, and only **Current** merges into `main`. The only active CI gate is `Validate Docusaurus site` in `ci.yml`, which typechecks and builds the site. The repository keeps Current plus one milestone per upcoming version, so a patch and a minor can be open together. When a release is published, the open items on its version milestone move to Current and that milestone closes.
 
 ### Product docs before the release
 
 1. Confirm the behavior in the CRM pull request and the milestone that pull request targets.
 2. Open the docs pull request against `release-docs/<version>`, for example `release-docs/7.8.0`, not `main`. Ask a maintainer to create the branch if it does not exist. Set the **same** milestone. Do not add a maintenance label.
-3. Name the CRM docs tracking issue in the description as `Closes ChurchCRM/CRM#N`. When the pull request merges into the release branch, that issue is closed. Merge each pull request into the release branch as soon as it is approved. The site build runs on it. The release gate guards `main`, so it does not run here.
-4. When ChurchCRM publishes that version, `release-publish.yml` or `release-bookkeeping.yml` dispatches `crm-released`. The docs workflow creates the milestone, opens `release-docs/<version>` as one pull request into `main`, and merges it when the site build and the released-software gate are successful. It then opens and merges the API pin pull request. A daily run does the same if the dispatch did not arrive.
+3. Name the CRM docs tracking issue in the description as `Closes ChurchCRM/CRM#N`. When the pull request merges into the release branch, that issue is closed. Merge each pull request into the release branch as soon as it is approved. The site build runs on it. The site build is the only check.
+4. When ChurchCRM publishes that version, `release-publish.yml` or `release-bookkeeping.yml` dispatches `crm-released`. The docs workflow creates the milestone, opens `release-docs/<version>` as one pull request into `main`, and merges it when the site build is successful. It then opens and merges the API pin pull request. A daily run does the same if the dispatch did not arrive.
 5. Do not merge the release pull request by hand unless the automation reports that it could not.
 
 Two steps are manual for now. A maintainer does them when the CRM release is published:
@@ -125,7 +125,7 @@ See [`.agents/skills/brand-assets/SKILL.md`](skills/brand-assets/SKILL.md) befor
 3. Add/update `sidebars.ts` when adding pages.
 4. Open a pull request against `main`. Do not push product documentation directly to `main`.
 5. Set the milestone or maintenance label from the workflow table above.
-6. CI, including the release gate, must pass before merge.
+6. The `Validate Docusaurus site` check must pass before merge, and the milestone or label must be correct; CI does not verify it.
 
 Required front matter:
 
