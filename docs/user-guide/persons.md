@@ -13,14 +13,14 @@ A Person record represents an individual in your congregation. Person records ca
 
 ## Step-by-step: Adding a Person
 
-1. Go to **People** → **Add New Person**.
-2. Enter a **Last Name**. That is the only required field. First name can be left blank.
-3. Choose a **Family** if this person belongs to one. Family is optional. You can also create a new family from the same form.
-4. Enter **Classification** (Member, Guest, and so on) if you use classifications.
-5. For a child, choose a **Grade** if you track [school grades](/user-guide/school-grades).
-6. Add phone numbers, or leave them blank to inherit them from the family. A person in a family uses the family's address (see [A person's own address](#a-persons-own-address)). Enter the person's own **Email**: email is never inherited from the family. Use plain ASCII characters before the `@`; an accented spelling such as `josé@example.org` is refused. See [Which email addresses are accepted](../administration/member-sign-in.md#which-email-addresses-are-accepted).
-7. Enter a birth date only when you have the month and the day. A birth year by itself is rejected with **Invalid Birth Date: Missing birth month and day.** Age is calculated from a complete birth date.
-8. Click **Save**, or **Save and Add** to add another person. **Save and Add** saves this person and opens a blank form with the same **Family** already chosen, so people from one household keep that family.
+**People** → **Add New Person** opens the guided **Add Person** wizard, in steps. A family page's **Add Member** opens the same wizard, started on that family. The full person editor stays one click away from the wizard, and things like a person's own address are still done there.
+
+1. **Person.** Enter the first, middle and last name, suffix, gender, birth date and **Hide Age**, plus the person's own **Email** and their mobile and home phone numbers. Email is never inherited from the family. Use plain ASCII characters before the `@`; an accented spelling such as `josé@example.org` is refused. See [Which email addresses are accepted](../administration/member-sign-in.md#which-email-addresses-are-accepted). Enter a birth date only when you have the month and the day: a birth year by itself is rejected, and age is calculated from a complete birth date.
+2. **Family.** Search for an existing family and pick the person's role in it, or skip this step. Family is optional: every person should belong to a family, even if they are a "family of one." With a family chosen, a blank last name takes the family name.
+3. **Classification and grade.** Choose a **Classification** (Member, Guest, and so on) if you use classifications, and a **Grade** for a child if you track [school grades](/user-guide/school-grades). The grade choice is hidden when no grades exist.
+4. **Groups.** Add the person to groups, with a role in each. This step appears only if you hold **Manage Groups**, and is hidden when no group exists.
+5. **Custom fields.** Fill in the custom fields you are allowed to see. This step is hidden when there are none.
+6. **Review.** Check the details, then click **Create Person**. The new person's page opens. If something is invalid, nothing is saved and the wizard returns to the step with the problem.
 
 > **Tip:** To add several people at once, use the [Family Editor](/user-guide/families). A new family starts with four member rows. **Add Another Family Member** appends another row. There is no limit of 10.
 
@@ -260,11 +260,9 @@ Some family members still have an address of their own, typically one kept from 
 
 ## How do I add a new person?
 
-There are two ways to add a new person:
+Go to **People** → **Add New Person** and follow the guided wizard steps above, then click **Create Person** on the Review step. The new person's page opens.
 
-Go to **People** → **Add New Person**, complete the form, then click **Save** or **Save and Add**. **Save and Add** saves the record and opens a blank form for the next person, with the family you chose already selected.
-
-Adding a person takes the **Add people** permission; changing an existing person takes **Edit people**. **Save and Add** appears only when you may add records. A person's giving envelope number can be changed only by someone with the **Manage deposits and payments** permission. People manage their own details in the [Member Portal](/user-guide/member-portal), not in this editor.
+Adding a person takes the **Add people** permission; changing an existing person takes **Edit people**. A person's giving envelope number can be changed only by someone with the **Manage deposits and payments** permission. People manage their own details in the [Member Portal](/user-guide/member-portal), not in this editor.
 
 To add a new family and several people at the same time, use the Family Editor instead.
 
