@@ -175,12 +175,12 @@ A column with no suggestion can be matched by hand from the dropdown, or left un
 
 ### Remembered column matches
 
-When you run an import, ChurchCRM remembers the matches you chose, including columns you left unmapped. The next time you upload a file for the same source with the same set of column headers, those matches are filled in for you. This works the same way in the people import and the group roster import; the roster import has no source to choose, so it remembers one set of matches for rosters.
+When you run an import, ChurchCRM remembers the matches you chose, including columns you left unmapped. The people import remembers the last mapping for each combination of source and column headers, so the next time you upload a file from the same source with the same set of headers, those matches are filled in for you. The group roster import has no source to choose, so it remembers the last mapping for each set of roster headers instead.
 
 - **Column order does not matter.** An export that lists the same columns in a different order still gets your remembered matches.
-- **Any change to the headers starts fresh.** If a column is added, removed or renamed, ChurchCRM suggests matches as usual, and nothing remembered is applied.
+- **A different set of headers starts from the usual suggestions.** If a column is added, removed or renamed, no remembered mapping is applied to that file. Each layout keeps its own remembered mapping, though: when a file with a layout you have imported before comes back, its own mapping is restored.
 - **Remembered matches live in your browser.** They are kept in the browser you used, on that computer, so another browser, another computer or a private window starts from ChurchCRM's suggestions. Clearing the browser's site data forgets them. If the browser blocks storage, the import still works and simply does not remember.
-- **Your matches are saved when you run the import**, not when you upload the file.
+- **Your matches are saved after a successful import**, not when you upload the file. If an import fails, the matches from your last successful import stay in place. This applies to both the people import and the group roster import.
 
 Remembered matches are only a head start. On **Check the Column Matches**, look over each column against the sample values and change any that are wrong before you continue.
 
