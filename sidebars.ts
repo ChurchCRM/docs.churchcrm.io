@@ -64,6 +64,7 @@ const sidebars: SidebarsConfig = {
       label: '👥 People & Families',
       items: [
         'user-guide/persons',
+        'user-guide/church-register',
         'user-guide/families',
         'user-guide/self-registrations',
         'user-guide/classifications',
