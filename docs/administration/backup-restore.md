@@ -43,6 +43,8 @@ While a restore or an upgrade rebuilds the database, anyone who opens the site s
 
 A backup taken on an older version of ChurchCRM is upgraded after it loads. ChurchCRM keeps your previous data, and with a **Full Backup** your previous photos, until that upgrade finishes. Then it removes them.
 
+While the upgrade runs, your previous photos and logos wait in folders named `.crmrb_held` inside the image folders: leave them alone, because ChurchCRM needs them to put the photos back, and it deletes them when the upgrade finishes or is undone. If one is still there once the site works normally again, ChurchCRM no longer uses it and leaves it out of backups, so you can delete it after checking that it holds nothing you need.
+
 If the upgrade fails, ChurchCRM puts your previous data and photos back and shows **Restore Undone**: the backup loaded, but upgrading it failed, and ChurchCRM works as before. Nothing you had is lost. If a Full Backup from an older version loads but its photos cannot be copied, ChurchCRM also puts your previous data back, and the Restore page says so.
 
 To find out why, open **Admin → System Logs**, or click **Report Issue** on the **Restore Undone** page to tell the ChurchCRM team. Your backup file is not changed, so you can restore it again once the problem is fixed.
