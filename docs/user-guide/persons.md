@@ -45,6 +45,10 @@ Anyone with **Edit people** can open the Person Editor. The Membership Date fiel
 
 ---
 
+## Pre-approved guardian
+
+Tick **Pre-approved guardian (highlighted at kiosk check-out)** in the Person Editor to mark this adult as approved to pick up the children in their own family at kiosk check-out. The same flag can be set or cleared from the Family Editor with the **Guardian** checkbox on the person's member row. See [Guardian flag for kiosk pickup](./families.md#guardian-flag-for-kiosk-pickup) for how the flag shows at the kiosk and who is eligible to appear in the pickup picker.
+
 ## How do I find a specific person?
 
 Use the search field in the page header. Its placeholder is **Search people, families, groups…**. Results appear as you type. People matches look at first name, middle name, last name, email, work email, and home, cell, and work phone, and only living people are included.

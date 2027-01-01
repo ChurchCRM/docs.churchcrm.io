@@ -200,7 +200,7 @@ The prompt lists the **adult family members** of that child. Each button shows t
 | Family member has no birth date on record | Shown if their family role is Head or Spouse (roles are set under **People → Admin → Family Roles**) |
 | The child being checked in | Always excluded |
 
-The list is sorted alphabetically by last name, then first name.
+Adults flagged as guardians for the child's family appear first, with a **Guardian** badge and a green highlight on their button. The rest of the list is sorted alphabetically by last name, then first name. The flag marks a pre-approved pickup adult, such as a grandparent the parents have approved; it does not change who is eligible to appear in the picker, and the usual check-in and check-out rules still apply. Staff set or clear the flag in the Family Editor or the Person Editor; see [Guardian flag for kiosk pickup](./families.md#guardian-flag-for-kiosk-pickup).
 
 :::note
 If no eligible adults are found for the child’s family, the prompt closes automatically and the check-in/out proceeds without recording a responsible adult. See [**"Check-in By" picker shows no one or the wrong people**](#check-in-by-picker-shows-no-one-or-the-wrong-people) in Troubleshooting if the picker is unexpectedly empty.
