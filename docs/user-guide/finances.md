@@ -64,7 +64,7 @@ If an import was waiting at the final preview when you upgraded, and its saved d
 
 Then finish from what the preview shows: choose **Commit Import** to import the rows, or **Save Summary** if the preview offers that instead. Nothing is imported until you commit.
 
-Before you roll ChurchCRM back to a version older than this duplicate review, cancel any finance import that has not been committed. After the rollback, start again from the CSV files.
+The duplicate review that flags exact gifts and repeated check numbers first shipped in 7.9.1. Before you roll ChurchCRM back to 7.9.0 or any older version, cancel any finance import that has not been committed, then start again from the CSV files after the rollback. Rolling back to 7.9.1 or 7.9.2 does not need this, but those versions do not refresh a waiting import after an upgrade, so review its **Likely Duplicates** list yourself before you commit. The refresh arrived in 7.9.3.
 
 :::tip Just trying it out?
 The Import Data page offers sample giving history and pledges files with made-up data, so you can practise the whole import before using your real export.
