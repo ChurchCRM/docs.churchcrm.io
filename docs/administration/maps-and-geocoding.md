@@ -42,10 +42,11 @@ Every map also carries a **Report a map issue** link, for reporting a wrong or m
 |--------|--------------|
 | **None (geocoding off)** | ChurchCRM stops new lookups and sends no address to a geocoding service. Coordinates already saved are kept, and new or changed addresses get none until you choose a service. |
 | **Nominatim (worldwide)** | Nominatim looks up every address. |
+| **LocationIQ (worldwide)** | LocationIQ looks up every address. It needs your own LocationIQ API key, entered in Map Settings; without a key, LocationIQ is skipped. |
 | **US Census (United States), Nominatim as backup** | US Census is asked first for United States addresses, then Nominatim. US Census stays off until you choose it. |
 | **Postcodes.io (United Kingdom), Nominatim as backup** | Postcodes.io is asked first for United Kingdom addresses, then Nominatim. |
 
-Every service listed is free and needs no key. Nominatim needs the street spelled the way OpenStreetMap has it, and house-number coverage is thin outside well-mapped cities. US Census interpolates house numbers from TIGER street ranges, so it resolves most suburban and rural US addresses that Nominatim misses. Postcodes.io places a United Kingdom address at the center of its postcode rather than at the building.
+Every other service listed is free and needs no key. LocationIQ has a free tier at locationiq.com, and you bring your own key. Nominatim needs the street spelled the way OpenStreetMap has it, and house-number coverage is thin outside well-mapped cities. US Census interpolates house numbers from TIGER street ranges, so it resolves most suburban and rural US addresses that Nominatim misses. Postcodes.io places a United Kingdom address at the center of its postcode rather than at the building.
 
 - Map Settings offers US Census when the country is the United States or blank, and Postcodes.io when it is the United Kingdom or blank. For that country it uses the **Default Country** in People Settings; when Default Country is blank, it uses the church's country from Church Information. A choice that starts with US Census or Postcodes.io stays in the list once saved, wherever the church is.
 - A lookup for one address works differently. A country-specific service is skipped for an address outside its country, and Nominatim is asked instead. To decide that address's country, ChurchCRM uses the record's own country, then the **Default Country** in People Settings, then the church's country.
