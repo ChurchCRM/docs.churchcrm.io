@@ -249,6 +249,15 @@ Clicking a birthday, anniversary, or other item that is not an editable event sh
 
 The same form is used from the calendar, the Events Dashboard, and the event detail page. Times are the church's wall-clock time.
 
+### All-day events
+
+In the new-event form, choose **All Day** and the event shows as whole days, with no start time.
+
+- **One-day event:** click the day on the calendar, choose **All Day**, and save. The form suggests the next day as the end date; leave it.
+- **Multi-day event:** set the end date to the first day *after* the event. A camp from Friday through Sunday ends on Monday.
+
+All-day events appear without a start time in the staff calendar and the Member Portal. In a Member Portal calendar subscription they appear as whole days.
+
 ### Sharing a calendar
 
 On a calendar you can edit, open its access token. ChurchCRM can show an **HTML URL** and an **ICS URL**. Copy the URL with **Copy to clipboard**, or open it with **Open**. **New Access Token** replaces the token. **Delete** removes it.
