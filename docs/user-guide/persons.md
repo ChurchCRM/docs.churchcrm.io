@@ -375,6 +375,20 @@ Common custom fields include:
 
 See the [Custom Fields](/user-guide/custom-fields) help topic for step-by-step instructions on creating and managing custom fields, including a detailed guide for adding a Nickname field.
 
+## When a custom field change does not save
+
+The Person Editor saves the person record first and the custom field values after it. If a custom field value cannot be saved, the person record itself is still saved, and the editor shows a warning instead of reporting that nothing was saved:
+
+**The person record was saved. Your changes to these custom fields still need to be saved**, followed by the names of the custom fields that did not save.
+
+When you see this warning:
+
+1. Read the field names in the warning. Only those custom field changes are missing; the rest of the person record, including any other changes you made in the same save, is saved.
+2. Open the person in the Person Editor again and re-enter the changes for the listed fields.
+3. Save again. If the warning names the same field again, check the value you entered for that field, or ask an administrator to check the field's setup under [Custom Fields](/user-guide/custom-fields).
+
+If ChurchCRM cannot work out which fields failed, the warning reads **The person record was saved. Please review your custom field changes and try again.** Review the person's custom fields, re-enter any that are missing, and save again.
+
 ## How do I put a person in the Cart?
 
 See the [Cart](/user-guide/cart) help topic.
