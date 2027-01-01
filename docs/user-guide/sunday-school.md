@@ -73,7 +73,7 @@ The class list and the photo book print birthdays in your church's language: the
 
 ## Class List Export and Hide Age
 
-The **Class List Export** on the Sunday School dashboard downloads a CSV of every class. A person whose record has **Hide Age** turned on shows a blank **Birth Date** cell unless you hold the **Edit Records** permission. Staff with both **Manage Groups** and **Edit Records** get the full birth date.
+The **Class List Export** on the Sunday School dashboard downloads a CSV of every class. You need the **Manage Groups** permission to download it: the dashboard shows the button to everyone, but the download is refused without that permission. A person whose record has **Hide Age** turned on shows a blank **Birth Date** cell unless you hold the **Edit Records** permission. Staff with both **Manage Groups** and **Edit Records** get the full birth date.
 
 ## Birthdays on the class page
 
