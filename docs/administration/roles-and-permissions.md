@@ -37,7 +37,7 @@ Every staff login, even with no role, can view people, families and events.
 | Verify people and families | ✓ | ✓ | ✓ |  |  |
 | Delete people | ✓ |  |  |  |  |
 | Delete families | ✓ |  |  |  |  |
-| Export people to CSV | ✓ | ✓ | ✓ |  |  |
+| Export people lists | ✓ | ✓ | ✓ |  |  |
 | Record church register entries | ✓ | ✓ | ✓ |  |  |
 | Open and print the church register | ✓ | ✓ | ✓ |  |  |
 
@@ -152,6 +152,22 @@ Under **Custom roles**, build a role from these access areas.
 | **Manage places** | Create, edit and remove places. |
 
 Administrator access cannot be part of a custom role.
+
+## People lists, reports and labels
+
+**People: Export** lets a staff login export and print people lists: the **CSV** and **Print** buttons on Person Listing and Family Listing, people report CSVs, and the CSV option for mailing labels. Church Administrator, Office Staff and Pastor include it. Without it, those buttons are hidden. PDF mailing labels still work for every staff login.
+
+A login left with no role does not get it. That covers a new view-only login and a login whose last role you removed. Such a login can still view people, families and events.
+
+If your church still uses the old permission switches, one exception applies until you move to roles only. A login keeps list export if it has no role and at least one switch on. It also keeps it if a switch is the only thing giving it one of its permissions. A login with no role and no switch at all does not, even if it could export before roles existed.
+
+**To give someone list export**
+
+1. Open **Admin → Users & Roles** and edit the login.
+2. Tick a role that includes **People: Export**, or a [custom role](#custom-roles) that has it.
+3. Save.
+
+**Before you choose Use only roles**, ChurchCRM checks every login. If any would lose list export, it refuses and shows "Logins that would lose access", followed by their names. Give each of them **People: Export** or a role that includes it, then try again. **Users & Roles** also has a **Legacy permissions** filter that lists the logins still relying on switches.
 
 ## Church register
 
