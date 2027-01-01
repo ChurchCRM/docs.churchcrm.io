@@ -116,7 +116,7 @@ Statements for the year sit on the same tab:
 
 While **Show giving** is off there are no tabs: the page is the year picker and the household statement, and members who are not household adults are sent to the **Giving** page, which explains that statements go to the household adults: *"Contribution statements are issued to the adults of a household. Please contact the church office if you need one."*
 
-During **Login as Person**, **My Giving** shows gifts and statements only when your administrator account has Finance and the member's giving is turned on. Otherwise the page says *"Giving is hidden during Login as Person."*, and the household statement cannot be downloaded.
+During **Login as Person**, **My Giving** shows gifts and statements only when your administrator account has the Finance permission, the Finance module is on, **Show giving** is on, and the member has the **Record my pledges** permission ([Portal permissions](../administration/portal-permissions.md)). The **Pledges** tab needs that permission too. Otherwise the page says *"Giving is hidden during Login as Person."*, and the household statement cannot be downloaded.
 
 ### Pledges
 
