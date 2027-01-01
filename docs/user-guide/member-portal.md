@@ -122,6 +122,8 @@ During **Login as Person**, **My Giving** shows gifts and statements only when y
 
 If a payment has been flagged as a problem, it stays in your gift list, marked **Not on a giving statement**, but it is left out of the fund subtotals and the total, and off your household and own giving statements. A note under the totals asks you to contact the church office about it.
 
+A gift can instead name another statement under its date. That gift is not in the downloads on the page, and a note under the totals says so. Ask the church office for a receipt of your own giving. Do not ask for a copy of the other statement, because it lists gifts from other people.
+
 When your church has turned on **Show giving** (and uses the Finance module), **My Giving** has a second tab, **Pledges**, where you record your own pledges:
 
 1. Choose **Add a pledge**. Pick one or more funds and an **Amount per gift**, how often you give, the start date and an optional end date, then save.
