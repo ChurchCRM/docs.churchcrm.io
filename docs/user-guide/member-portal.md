@@ -103,20 +103,20 @@ An adult of the household can also press **Add a family member**. It opens a sho
 
 ## My Giving
 
-**My Giving** opens on the **Giving** tab for the last completed year when that year is in the **Year** list; otherwise it opens on the year in progress. The year in progress is listed as, for example, **2026 (year to date)**. For an ordinary member sign-in, pick a **Year** to see the gifts recorded for that year, newest first, with a subtotal per fund and the total. Refunds show as negative rows. An adult head of household, or an adult spouse whom an administrator has given **Pledge for the household**, sees the household's gifts, with who gave each one; everyone else sees only the gifts credited to them.
+**My Giving** opens on the **Giving** tab for the last completed year whenever that year is in the **Year** list, even when you or your household have no gifts in it (it then says **No contributions**). Only if the last completed year is not in the list does it open on the year in progress. The year in progress is listed as, for example, **2026 (year to date)**. For an ordinary member sign-in, pick a **Year** to see the gifts recorded for that year, newest first, with a subtotal per fund and the total. Refunds show as negative rows. An adult head of household, or an adult spouse whom an administrator has given **Pledge for the household**, sees the household's gifts, with who gave each one; everyone else sees only the gifts credited to them.
 
 Statements for the year sit on the same tab. This describes ordinary member sign-in; **Login as Person** is the exception, described at the end of this section.
 
-- An adult head of household, or an adult spouse whom an administrator has given **Pledge for the household** ([Portal permissions](../administration/portal-permissions.md#give-a-permission-to-one-person)), gets the household statement — the year-end PDF of the family's gifts for that year.
+- Household adults (an adult head of household or spouse, as under [My Family](#my-family)) get the household statement — the year-end PDF of the family's gifts for that year.
 - When the **Pledges** tab is on (see below), anyone with gifts of their own in that year can also download their own statement, labelled **My gifts** or **Download statement**. Where the church's statement settings give them no statement of their own, the download is a giving summary marked *not a tax statement*.
-- Other members get a statement of the gifts entered under their own name. A year with no such gifts gives an empty statement.
+- While **Show giving** is on, members who are not household adults get a statement of the gifts entered under their own name. A year with no such gifts gives an empty statement.
 - The year in progress is a year-to-date statement. Its title says **Year-to-date giving statement as of** today's date, and it counts gifts through today. It may change before the year ends, so wait for the final statement in January before you file from it. Your own giving summary reads **Year-to-date giving summary as of** today's date.
 - Future years are not offered and cannot be downloaded.
 - A year with no gifts says **No contributions**.
 
-While **Show giving** is off, and a member signs in as themselves, there are no tabs: the page is the year picker and the household statement, and other family members are sent to the **Giving** page, which explains that statements go to the head of household: *"Contribution statements are issued to the head of household. Please contact the church office if you need one."*
+While **Show giving** is off, and a member signs in as themselves, there are no tabs: the page is the year picker and the household statement, and members who are not household adults are sent to the **Giving** page, which explains that statements go to the household adults: *"Contribution statements are issued to the adults of a household. Please contact the church office if you need one."*
 
-During **Login as Person**, **My Giving** shows gifts and statements only when your administrator account has the Finance permission and **Show giving** is on, and then only what the member's own role allows: the household's gifts for a head of household or a spouse given **Pledge for the household**, otherwise the member's own. Otherwise the page says *"Giving is hidden during Login as Person."*, and the household statement cannot be downloaded.
+During **Login as Person**, **My Giving** shows gifts and statements only when your administrator account has the Finance permission, the Finance module is on, **Show giving** is on, and the member has the **Record my pledges** permission ([Portal permissions](../administration/portal-permissions.md)). The **Pledges** tab needs that permission too. Otherwise the page says *"Giving is hidden during Login as Person."*, and the household statement cannot be downloaded. What you see follows the member's own role: the household's gifts for a head of household or a spouse given **Pledge for the household**, otherwise the member's own.
 
 ### Pledges
 
@@ -139,6 +139,8 @@ The first time each person signs in, a short tour offers to show them the menu. 
 ## Directory
 
 **Directory** appears only when your church turns on the member directory and lets you see it. It lists the people and families the church chooses, with only the details the church chooses to share, such as address, phones, email, photo, birthday or anniversary. It also honours each person's own [directory listing choice](#profile): someone who left the directories, or hid a detail, is shown that way here and in the printed directories.
+
+Each person is listed once. Family and personal phone numbers are kept apart: the family's home phone is shown with the family, and a person's own numbers are shown with that person, never mixed together.
 
 - Type in **Find someone** to narrow the list, or pick a letter to jump to it.
 - Some churches allow search only: type at least two letters of a name and press **Search**. You see up to 20 matches, never the whole list.
