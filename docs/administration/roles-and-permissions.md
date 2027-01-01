@@ -106,7 +106,9 @@ Giving, fundraiser and event permissions work only while that feature is on unde
 |---|---|---|
 | Runs users, settings and the system | ✓ | ✓ |
 | Gives roles to other users | ✓ | ✓ |
-| Every other permission, including export, email log and private notes | Only what its other roles give | ✓ |
+| People, groups, events, ministries, people export and email log | ✓ | ✓ |
+| Giving records, fundraisers and notes | Only what its other roles give | ✓ |
+| Other users' private notes | | ✓ |
 
 Legacy Administrator is the role an upgrade gives to everyone who held the old **Admin** switch. It is a copy of what they could do before, so it is broader than Church Administrator.
 
@@ -118,7 +120,7 @@ These three are separate grants, because they show a lot of information at once.
 |---|---|---|
 | **People: Export** | CSV downloads: **Admin → Export**, the **CSV** buttons on people lists, People Report CSV and mailing label CSV | People Reports on screen stay open to every staff login. Group, class and check-in rosters follow their own page permission. |
 | **Email: Log** | **Communication → Email Log** for everyone's mail | A sender without it sees only their own mail. Mail server error text and deleting the queue stay with administrators. |
-| **Read other users' private notes** | Private notes written by someone else | The author always sees their own. The Owner sees all. |
+| **Read other users' private notes** | Private notes written by someone else | The author always sees their own. Only the Owner and Legacy Administrators hold this grant; it cannot be added to a custom role. |
 
 A login still on the old switches keeps the CSV access it had until you move it to roles.
 
