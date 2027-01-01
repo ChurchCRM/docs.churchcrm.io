@@ -59,7 +59,7 @@ The import saves a summary of what came in, what was skipped, and the totals. Ro
 
 If an import was waiting at the final preview when you upgraded, ChurchCRM refreshes that preview under the current duplicate review and clears your earlier **Include** choices. Your column and family matches stay. The page tells you the review changed. Check the **Likely Duplicates** list and the totals, tick any row you still want to include, and choose **Update Preview**. Then commit the refreshed preview. Nothing is imported until you do.
 
-Before you roll ChurchCRM back to a version older than this duplicate review, cancel any finance import that has not been committed. After the rollback, start again from the CSV files.
+The duplicate review that flags exact gifts and repeated check numbers first shipped in 7.9.1. Before you roll ChurchCRM back to 7.9.0 or any older version, cancel any finance import that has not been committed, then start again from the CSV files after the rollback. Rolling back to 7.9.1 or 7.9.2 does not need this, but those versions do not refresh a waiting import after an upgrade, so review its **Likely Duplicates** list yourself before you commit. The refresh arrived in 7.9.3.
 
 :::tip Just trying it out?
 The Import Data page offers sample giving history and pledges files with made-up data, so you can practise the whole import before using your real export.
