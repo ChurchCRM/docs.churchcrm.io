@@ -65,6 +65,25 @@ Saving a user who still has old permissions does the same, after a confirmation.
 
 When nobody has old permissions left, **Users & Roles** offers **Use only roles**. The Permission Model setting then reads **Roles Only** instead of **Roles and Legacy Permissions**. **Use only roles is permanent**: old permissions stop working for everyone and you cannot go back. ChurchCRM refuses it unless you are signed in as the Owner or with an administrator role, and it lists any login that would lose access so you can give them roles first.
 
+### Protecting the last administrator
+
+ChurchCRM will not save a change that leaves nobody who can sign in and manage ChurchCRM. This holds in both **Roles and Legacy Permissions** and **Roles Only**, and covers:
+
+- taking a role away from someone, or saving a user with different roles
+- disabling a role that your administrators depend on
+- deleting a login, disabling its sign-in, or marking the person inactive or deceased
+- **Use only roles**, which lists any login that would lose access
+
+The change is refused and a message says why, for example *Nobody would be left to manage ChurchCRM. Choose an Owner first.* Nothing is saved.
+
+If you see it:
+
+1. Open **Users & Roles** and check who can still sign in as an administrator. A login that is locked, disabled, inactive or deceased does not count.
+2. Give a trusted person a **Church Administrator** role, or choose them as the Owner. If **Church Administrator** is disabled, enable it first.
+3. Repeat the change you wanted.
+
+Before you remove an administrator or disable a role, give the next person access first.
+
 ## What are the old permission switches?
 
 These apply to a church that has not yet moved to roles only.
