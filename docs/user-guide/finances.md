@@ -388,11 +388,12 @@ To run a statement for a single person, for example someone who asks for a copy 
 4. Select **Preview**. The window shows the one statement, with its **Payments** and **Total**.
 5. Choose **Download PDF** or **Download CSV**.
 
-A donor-only statement lists every gift credited to that person in the period, including gifts credited while they belonged to an earlier household. It matches the individual statement the person sees in the [Member Portal](./member-portal.md). It is one statement for that person whatever **Statements go to** is set to.
+A donor-only statement lists the gifts credited to that person that match your filters, including gifts credited while they belonged to an earlier household. It matches the individual statement the person sees in the [Member Portal](./member-portal.md). It is one statement for that person whatever **Statements go to** is set to.
 
+- **Filter by Deposit:** choosing a deposit overrides the dates. The statement then shows only that person's gifts in that deposit, whatever the **Report Start Date** and **Report End Date** say.
 - **Family filters:** leave **Filter by Family** empty for a donor-only statement. If you also choose families, the report adds the chosen families' gifts to the donor's, and the letters follow your **Statements go to** setting instead of being one statement for the donor. To keep it to one donor, clear the family filter.
-- **Other filters:** the dates, **Filter by Fund**, **Classification** and **Minimum Total Amount** still apply. The minimum is compared with the donor's total for the period.
-- **Deceased donors:** people who have died are in the list, marked **— Deceased**, so you can still run a final year-end statement. The preview marks them **Deceased**, and the statement is addressed to the donor by name.
+- **Other filters:** the dates (unless you chose a deposit), **Filter by Fund**, **Classification** and **Minimum Total Amount** still apply. The minimum is compared with the donor's total for the period.
+- **Deceased donors:** people who have died are in the list, marked **— Deceased**, so you can still run a final year-end statement. In a donor-only result the preview marks them **Deceased** and the statement is addressed to the donor by name. Both are expected.
 
 ### What the letter says and looks like
 
@@ -436,7 +437,7 @@ On the **Giving Statements** page, **Preview Draft PDF** shows the receipts with
 
 The review works one page of families at a time, so a church with hundreds of families can issue all its receipts without changing any server settings. Choose **Review Selected Families** and the review shows the first page — 50 families unless your church changed **Families per Receipt Page** (see [Charity details for receipts](#charity-details-for-receipts)) — marked **Page 1 of N**, with **Previous** and **Next** to move between pages. Check and issue one page, and the **Issued Receipts** page then shows **Review Next Families** while pages remain; choose it and repeat until the last page, which has no next button. Answers you type on a page — the donor answers, the confirmation and the acknowledgments — belong to that page only: they are not kept if you move to another page without issuing, and they never carry over to the next page's families. A family that already has a receipt for the year shows in the review as done, with its receipt number linked to the register and no **Include** checkbox, so it cannot be issued twice; if its gifts changed since that receipt was issued, the row says so and points you to replacing the receipt from the register.
 
-Under each family in the review, the **N gifts totaling $X** line opens the gifts the receipt would cover: date, method (with the check number), fund, memo and amount. Every list starts closed; click the line to open it. Click a date to open that payment in a new tab, so the answers you already gave on the review page are kept.
+Under each family in the review, the **N gifts totaling $X** line opens the gifts the receipt would cover: date, method (with the check number), fund, memo and amount. On the first review, every list starts closed; click the line to open it. A family with no gift rows shows a plain count and total, and a family that already has a receipt shows its receipt link instead of a gift list. If ChurchCRM sends a family back for review because its gifts or mailing address changed, its list opens by itself when it has gifts. Click a date to open that payment in a new tab, so the answers you already gave on the review page are kept.
 
 The attestation reads "Every gift listed for the included families is a monetary gift with no advantage." Tick it only after checking that every listed gift is money, with nothing given back. Gifts of property cannot be marked as non-cash yet, so if one of a family's listed gifts is not money, leave that family out of the receipt run.
 
