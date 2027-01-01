@@ -97,6 +97,9 @@ Every staff login, even with no role, can view people, families and events.
 |---|:-:|:-:|:-:|:-:|:-:|
 | Administer users, settings, and the system | ✓ |  |  |  |  |
 | Give roles to other users | ✓ |  |  |  |  |
+| Back up and restore the database | ✓ |  |  |  |  |
+
+**Back up and restore the database** covers backing up, downloading a backup and restoring one. Church Administrator, Legacy Administrator and the Owner hold it. A restore replaces every login, the Owner's included, so give it only to a role you trust with that. See [Backup & Restore](./backup-restore.md).
 
 Giving, fundraiser and event permissions work only while that feature is on under **Admin → Feature Toggles**. Turning a feature off refuses it for everyone, administrators and the Owner included. With the **Events Module** off, nobody can open the calendar or add events until you turn it back on.
 

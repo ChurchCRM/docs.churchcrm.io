@@ -7,9 +7,15 @@ sidebar_position: 8
 
 ChurchCRM has a built-in backup and restore tool that dumps your database (and optionally your uploaded images) to a single archive file that you can download, store off-site, or re-import later.
 
+## Who can back up and restore
+
+Backing up, downloading a backup and restoring one need the **Back up and restore the database** permission. Church Administrator, Legacy Administrator and the Owner hold it. Without it, the backup and restore links on the admin pages are hidden, and opening the page directly shows Access Denied. See [Roles and Permissions](./roles-and-permissions.md).
+
+A restore replaces every login, the Owner's included.
+
 ## Creating a backup
 
-1. Log in as an administrator.
+1. Log in as an administrator with that permission.
 2. Open the **Admin Dashboard**. Backup is not in the Admin sidebar.
 3. In **System Info**, click **Backup**. The page title is **Backup Database**.
 4. Choose a backup type:
