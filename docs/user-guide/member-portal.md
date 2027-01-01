@@ -168,6 +168,24 @@ This helps when the church shares several calendars — for example a calendar o
 2. Press **Save**. The portal gives you one **Calendar address** covering everything you ticked.
 3. **Copy** the address and add it to your calendar app as a new calendar subscription. When your church's ChurchCRM runs over `https`, you can also press **Open in calendar app** to hand it straight to the app.
 
+#### Add your serving dates
+
+Under **Your own dates**, tick **My serving** to put the dates you volunteer for on your own calendar too. It is unticked until you tick it, and it appears only while your church has volunteering switched on in the portal. You can subscribe to **My serving** alone, without any church calendar.
+
+Each serving date shows as:
+
+- **Serving: position (team)** for a date you accepted.
+- **Asked to serve: position (team)** for a request you have not answered. It is marked tentative and links to **My schedule**, where you can reply.
+- **Cancelled: position (team)** for a date the church cancelled. It shows as free time until the date passes.
+
+When you decline a date, or someone else takes it, it disappears the next time your calendar app refreshes. A date that moves updates in place.
+
+Upcoming dates carry a reminder alarm set to the church's **Reminder lead time (hours)** on **Admin → Ministry Settings** (48 by default; no alarm when it is 0). Many calendar apps ignore alarms in subscribed calendars, and Google Calendar reportedly does, so rely on the reminder email.
+
+:::info Anyone with the address sees your serving dates
+Whoever you give your calendar address to sees your serving dates too. **Reset link** gives you a new address and stops the old one.
+:::
+
 :::info Copy the address when you see it
 The address is shown only once: right after that first **Save**, and again after **Reset link**. Copy it into your calendar app at that point. If you lose it, **Reset link** gives you a new address, and the old one stops working.
 :::
