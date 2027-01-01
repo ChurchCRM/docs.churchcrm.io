@@ -7,13 +7,13 @@ sidebar_position: 2
 
 ![User permissions in ChurchCRM](https://cdn.churchcrm.io/screenshots/en/desktop/settings-user-permissions.png)
 
-A user is a **staff account**: someone who signs in at `/admin/` with a username and password (and a two-factor code once they enroll) to work on the office side of ChurchCRM. **Admin → System Users** lists staff accounts only.
+A user is a **staff account**: someone who signs in at `/admin/` with a username and password (and a two-factor code once they enroll) to work on the office side of ChurchCRM. **Admin → Users & Roles** lists staff accounts only.
 
 Members don't need a user account. They sign in to the Member Portal with their own email address once you turn [member sign-in](./member-sign-in.md) on. There is no self-service or *Edit Self* account.
 
 ## How do I add new Users?
 
-1. Open **Admin → System Users** and click **Add User** (`/admin/system/users/new`).
+1. Open **Admin → Users & Roles** and click **Add User** (`/admin/system/users/new`).
 2. A list of people who do not yet have a login appears. Select the person. You can also pre-select a person by appending `?personId=N` to the URL.
 3. Choose the person's [roles](./roles-and-permissions.md) and click **Save**. New staff accounts use roles in every church.
 
@@ -119,7 +119,7 @@ So if one administrator can open a page and another cannot, check which of the t
 
 ## How do I edit Users?
 
-1. Open **Admin → System Users**.
+1. Open **Admin → Users & Roles**.
 2. Open the row menu for that person. The actions are:
     - **Edit User** — `/admin/system/users/{personId}/edit`, where you change rights. Mailto links are the per-user **User Config** row **bEmailMailto**. There is no `sMailtoDelimiter`.
     - **View User** — opens the person's **User Details** page (see below): identity, sign-in status, effective permissions, **Login as Person** history, and the account actions on this list.
@@ -133,7 +133,7 @@ So if one administrator can open a page and another cannot, check which of the t
 
 ## User Details
 
-Clicking a person's name on **System Users** opens their **User Details** page (`/admin/system/users/{personId}`): identity, sign-in status (last successful login, failed attempts, whether a password change is required, 2FA enrolled, and any lockout time left), effective permissions, **Login as Person** history, and the same account actions as the row menu. Opening your own entry takes you to your own **Change Settings** instead — administrators do not get a User Details page for themselves.
+Clicking a person's name on **Users & Roles** opens their **User Details** page (`/admin/system/users/{personId}`): identity, sign-in status (last successful login, failed attempts, whether a password change is required, 2FA enrolled, and any lockout time left), effective permissions, **Login as Person** history, and the same account actions as the row menu. Opening your own entry takes you to your own **Change Settings** instead — administrators do not get a User Details page for themselves.
 
 Under **Roles & permissions**, each role the person holds is listed with who gave it and when, for example *Assigned by Cory Coreadmin on 12/29/2026 9:05 am*. If the role was taken away and given again, the line shows the most recent grant. A role given before ChurchCRM started recording grants shows *Assignment details unavailable*. The Owner is shown as **Owner**, and a login with no roles shows *View only*.
 
@@ -159,7 +159,7 @@ Before you save a new user, check whether they need to change data or only read 
 
 ## What is the default password assigned to new Users?
 
-ChurchCRM creates the account with a random password and does not show that password on screen. If email is already configured, the person gets a welcome email with the username and password, and must change it at first login. If email is off, set a password yourself with **Change Password** on **System Users**.
+ChurchCRM creates the account with a random password and does not show that password on screen. If email is already configured, the person gets a welcome email with the username and password, and must change it at first login. If email is off, set a password yourself with **Change Password** on **Users & Roles**.
 
 ## Password change behavior
 
@@ -170,7 +170,7 @@ ChurchCRM creates the account with a random password and does not show that pass
 
 When a user changes their own password, the form shows a strength meter as they type and advises on weak passwords; a password that meets the minimum length is still accepted — the meter is guidance, not a second rule.
 
-Minimum password length, the failed-login lockout, and whether 2FA is required are under **System Users → Settings → Quick Settings**. A locked account shows **Locked** in the **Status** column. It unlocks by itself after the lockout period, or at once with **Reset Failed Logins**. See [Security → Sign-in limits](./security.md#sign-in-limits).
+Minimum password length, the failed-login lockout, and whether 2FA is required are under **Admin → Settings → Sign-in & Security**. A locked account shows **Locked** in the **Status** column. It unlocks by itself after the lockout period, or at once with **Reset Failed Logins**. See [Security → Sign-in limits](./security.md#sign-in-limits).
 
 ## Forgot your password?
 
@@ -186,19 +186,19 @@ If the message does not arrive:
 
 1. Check the spam or junk folder, and wait a few minutes.
 2. Try your username instead of your email. If your email is shared with another account, this is the only way.
-3. Check that the address on your account is the one you read. An administrator can see it on **System Users**.
+3. Check that the address on your account is the one you read. An administrator can see it on **Users & Roles**.
 4. Remember the limit of three reset emails an hour for one account, and that sign-in limits may refuse a request ([Security → Sign-in limits](./security.md#sign-in-limits)). Wait and try again.
 5. Ask an administrator to use **Reset Password via Email** or **Change Password** (see [How do I edit Users?](#how-do-i-edit-users)). Reset emails are sent only when email is set up; see [Email Setup](./email-setup.md).
 
 ## Blocked accounts
 
-A staff account can't sign in while its person is deceased or inactive, or has **Disable sign-in** on (on the **Portal sign-in** card of the person page). The **Status** column on **System Users** shows *Deceased — cannot sign in*, *Inactive — cannot sign in* or *Sign-in disabled*. The family's status and *awaiting review* don't block staff; they apply to member sign-in only. See [Member sign-in](./member-sign-in.md#who-may-sign-in).
+A staff account can't sign in while its person is deceased or inactive, or has **Disable sign-in** on (on the **Portal sign-in** card of the person page). The **Status** column on **Users & Roles** shows *Deceased — cannot sign in*, *Inactive — cannot sign in* or *Sign-in disabled*. The family's status and *awaiting review* don't block staff; they apply to member sign-in only. See [Member sign-in](./member-sign-in.md#who-may-sign-in).
 
 ---
 
 ## Change Settings
 
-Open the user menu (your name, top right) and click **Change Settings** (`/account`). This is always your own page — there is no ID in the address. An administrator who clicks another person's name on **System Users** gets that person's separate **User Details** page instead (see above).
+Open the user menu (your name, top right) and click **Change Settings** (`/account`). This is always your own page — there is no ID in the address. An administrator who clicks another person's name on **Users & Roles** gets that person's separate **User Details** page instead (see above).
 
 | Section | What you can do |
 |---------|-----------------|
