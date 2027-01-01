@@ -60,7 +60,6 @@ For a complete list of tested versions and configurations, see the [GitHub Actio
 - **PHP Zlib (compression)**
 - **GD library (image handling)**
 - **FileInfo extension (image file types)**
-- **cURL** — a warning only, not required (see below)
 - **gettext (translations)** — a warning only, not required (see below)
 - **PHP ZipArchive (zip files)**
 
@@ -70,7 +69,16 @@ For a complete list of tested versions and configurations, see the [GitHub Actio
 
 **gettext (translations)** is a warning only, not required: ChurchCRM still installs and runs without it — setup, the **Admin Dashboard** and the **Debug** page show a warning instead of stopping, and some text will stay in English until the gettext PHP extension is enabled.
 
-**cURL** is also a warning only: without it, ChurchCRM still runs, but cloud backups, plugin installs, Mailchimp and some upgrades will not work until your web host enables the cURL PHP extension.
+### cURL
+
+cURL is recommended, not required. ChurchCRM runs without it, and setup, the **Admin Dashboard** and the **Debug** page show a warning instead of stopping. These features need it:
+
+- WebDAV cloud backups
+- Installing plugins by URL
+- Mailchimp
+- Upgrading from inside ChurchCRM, if your host has also turned off `allow_url_fopen`
+
+To turn it on, ask your web host to enable the `curl` extension for your PHP version. In cPanel, this is usually under **Select PHP Version → Extensions**.
 
 exif, soap, sodium, and intl are not required.
 
