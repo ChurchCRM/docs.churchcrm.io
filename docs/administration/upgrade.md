@@ -283,7 +283,7 @@ A **smart version check** prevents old application code from running against a n
 
 ## Finance imports in progress
 
-An import at the final preview when you upgrade is refreshed with the current duplicate review, and its earlier **Include** choices are cleared. Review the updated **Likely Duplicates** list and totals, set your choices again, and commit the refreshed preview. See [Import giving and pledges](../user-guide/finances.md#after-an-upgrade-or-a-rollback).
+An import at the final preview whose saved draft used an older duplicate-review policy is refreshed with the current review when you upgrade, and its earlier **Include** choices are cleared. Check the refreshed totals. If the preview lists **Likely Duplicates**, set your choices again and choose **Update Preview**. Then finish with **Commit Import** or **Save Summary**, depending on what the preview shows. See [Import giving and pledges](../user-guide/finances.md#after-an-upgrade-or-a-rollback).
 
 Before you roll back to a version older than this review, cancel any finance import that has not been committed, then restart it from the CSV files afterward.
 
