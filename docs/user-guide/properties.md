@@ -77,12 +77,12 @@ Setting a property inactive stops new assignments and keeps everything already r
 The **Status** column shows **Active** or **Inactive**. To bring the property back, choose **Set Active** from the same menu. Every value comes back with it.
 
 :::note
-A property chosen as **Do Not Email Property** or **Do Not SMS Property** in the settings shows **In Use**. It cannot be deleted, and it cannot be set inactive while the setting points to it. Change or clear the setting first.
+A property chosen as **Do Not Email Property** or **Do Not SMS Property** in the settings shows **In Use** and cannot be retired or deleted. To keep honoring existing opt-outs, assign the replacement property to everyone who has the old one before switching the setting to the replacement.
 :::
 
 ## How do I remove the assignments that are left?
 
-1. On the property list, read the **Count** column for the property. Click the count to see the people, families, or groups that carry it.
+1. On **Person Properties** or **Family Properties**, click the number in the **Count** column to see the people or families with that property. On **Group Properties**, **Count** shows how many groups have the property. To find those groups, open them from **Groups** and check each **Properties** card.
 2. Open each record. On the **Properties** card the property shows an **Inactive** badge next to its value.
 3. Use **Remove** on the property. Inactive properties cannot be edited, only removed.
 
