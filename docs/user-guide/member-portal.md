@@ -105,18 +105,18 @@ An adult of the household can also press **Add a family member**. It opens a sho
 
 **My Giving** opens on the **Giving** tab for the last completed year when that year is in the **Year** list; otherwise it opens on the year in progress. The year in progress is listed as, for example, **2026 (year to date)**. Pick a **Year** to see the gifts recorded for that year, newest first, with a subtotal per fund and the total. Refunds show as negative rows. An adult head of household, or an adult spouse whom an administrator has given **Pledge for the household**, sees the household's gifts, with who gave each one; everyone else sees only the gifts credited to them.
 
-Statements for the year sit on the same tab:
+Statements for the year sit on the same tab. The two follow different rules: the household's gift list above needs **Pledge for the household** ([Portal permissions](../administration/portal-permissions.md#give-a-permission-to-one-person)), while the household statement goes to every adult of the household.
 
-- An adult head of household, or an adult spouse whom an administrator has given **Pledge for the household** ([Portal permissions](../administration/portal-permissions.md#give-a-permission-to-one-person)), gets the household statement — the year-end PDF of the family's gifts for that year.
+- An adult of the household, head or spouse, gets the household statement — the year-end PDF of the family's gifts for that year. An adult spouse who has not been given **Pledge for the household** gets it too, even though their gift list shows only their own gifts.
 - When the **Pledges** tab is on (see below), anyone with gifts of their own in that year can also download their own statement, labelled **My gifts** or **Download statement**. Where the church's statement settings give them no statement of their own, the download is a giving summary marked *not a tax statement*.
 - Other members get a statement of the gifts entered under their own name. A year with no such gifts gives an empty statement.
 - The year in progress is a year-to-date statement. Its title says **Year-to-date giving statement as of** today's date, and it counts gifts through today. It may change before the year ends, so wait for the final statement in January before you file from it. Your own giving summary reads **Year-to-date giving summary as of** today's date.
 - Future years are not offered and cannot be downloaded.
 - A year with no gifts says **No contributions**.
 
-While **Show giving** is off there are no tabs: the page is the year picker and the household statement, and other family members are sent to the **Giving** page, which explains that statements go to the head of household: *"Contribution statements are issued to the head of household. Please contact the church office if you need one."*
+While **Show giving** is off there are no tabs: the page is the year picker and the household statement, and family members who are not adults are sent to the **Giving** page, which explains that statements go to the adults of a household: *"Contribution statements are issued to the adults of a household. Please contact the church office if you need one."*
 
-During **Login as Person**, **My Giving** shows gifts and statements only when your administrator account has Finance and the member's giving is turned on. Otherwise the page says *"Giving is hidden during Login as Person."*, and the household statement cannot be downloaded.
+During **Login as Person**, **My Giving** shows gifts and statements only when your administrator account has Finance and the member's giving is turned on. Otherwise the page says *"Giving is hidden during Login as Person."*, and the household statement cannot be downloaded. When that check passes, the same two rules apply as for an ordinary sign-in.
 
 ### Pledges
 
