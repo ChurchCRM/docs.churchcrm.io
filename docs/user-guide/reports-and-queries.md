@@ -41,7 +41,7 @@ Under **Information to Include**, **Personal Email** and **Personal Work/Other E
 
 ### Classification in the directory
 
-Under **Information to Include**, tick **Classification** (off by default) to print a *Classification: ...* line for each person, naming their classification. The choice is saved with report presets, like the other directory options.
+Under **Information to Include**, tick **Classification** (off by default) to print a *Classification: ...* line for each person who has a classification, naming their classification. A person with no classification prints no line. The choice is saved with report presets, like the other directory options.
 
 ### Page Layout
 
