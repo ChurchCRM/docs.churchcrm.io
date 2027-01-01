@@ -45,7 +45,7 @@ Use this page to find the menu for a setting. **Admin → Settings** is the hub:
 | Set initial map zoom | People → Admin → People Settings → Map Settings | Default Map View |
 | Set the map center | Admin → Church Information | Latitude and longitude |
 | Hide lat/lon fields | People → Admin → People Settings → Map Settings | Hide Latitude/Longitude |
-| Choose geocoding services (add US Census) | People → Admin → People Settings → Map Settings | Geocoding services |
+| Choose a geocoding service, or turn geocoding off | People → Admin → People Settings → Map Settings | Geocoding service |
 
 ## 💰 Finance & Donations
 

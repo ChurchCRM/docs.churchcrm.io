@@ -175,6 +175,10 @@ This process requires the following steps:
 
 You should now have a restored ChurchCRM system as it was running prior to the failed upgrade.
 
+### Rolling back with geocoding off
+
+If your church chose **None** under **People → Admin → People Settings → Map Settings**, or saved a blank setting, rolling back to an older release turns lookups back on: those releases treat a blank setting as Nominatim and send addresses to it. To keep geocoding off, block your server's outbound access to `nominatim.openstreetmap.org` and `geocoding.geo.census.gov` before you roll back. See [Maps & Geocoding](./maps-and-geocoding.md#upgrade-and-rollback).
+
 ## Restoring a broken database from backup
 
 There are a number of reasons why you may want to restore the database, leaving the existing ChurchCRM application as-is. These could be situations such as, importing a CSV file with incorrect data, messing up permissions for a bunch of users and not sure how to fix it, etc.
