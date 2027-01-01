@@ -132,6 +132,12 @@ If your application files are **older** than the database schema (i.e., you acci
 
 ---
 
+## Docker
+
+If ChurchCRM runs from the Docker stack, upgrade by swapping the image, not with the wizard or the file replacement above. Take a backup first. If you issue Canadian receipts and the **Receipt archive folder** in **Report Settings** is not on the `churchcrm-data` volume, [move the receipts there](/installation/docker#compose-files-from-before-the-backup-scripts) before you upgrade, because replacing the container deletes them. Then follow [Swap the image tag](/installation/docker#swap-the-image-tag--recommended). The in-app updater is not recommended in Docker: see [The in-app updater](/installation/docker#the-in-app-updater--not-recommended-in-docker).
+
+---
+
 ## Upgrading from version 5.x (or older)
 
 The latest release upgrades a ChurchCRM 2.x, 3.x, 4.x or 5.x database **directly, in one upgrade**. There is no stop at 6.x on the way: the upgrade runs the older migrations first, then the current ones, until the database is current.
