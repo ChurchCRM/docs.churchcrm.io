@@ -251,22 +251,28 @@ If the rows are really one person, change that row's choice in the preview to **
 
 **Group rosters.** Open **Admin → Import Data → Import Group Rosters** to bring in one row per membership: the person, the group, and their role. People are matched by External Person ID first, then by first and last name. A row whose person cannot be found is listed as unmatched; correct it or skip it and continue. The group type you choose applies to groups the file creates. Running the same file again skips memberships that are already there.
 
-**Check and correct matches before you import.** The preview lists every row under **Roster Rows**, with its **CSV Row** number, **Person**, **Group**, **Role** and **Status**. The role shown is the one the person will have in the group: the role the group already has, the group's default role, or the default role a new group will get. **Status** tells you whether the row will be added, the person is **Already a member**, or the row is skipped because the teacher is managed in Ministries.
+**Check and correct matches before you import.** The preview lists the rows that have a matched person and a usable group under **Roster Rows**, with the **CSV Row** number, **Person**, **Group**, **Role** and **Status**.
 
-1. Look down the **Person** column for names that are not who you meant, especially when the file matched on a first and last name.
+1. Look down the **Person** column for names that are not who you meant, especially when the file matched on a first and last name. People the wizard could not match are handled under **People Matching**: match each one there before you import.
 2. To change a match, pick another person in that row's **Person** box (search by name). This works for an automatic match as well as for a row that was unmatched.
-3. The preview refreshes after each change, so **Group**, **Role** and **Status** always show what the import will do. Import when every row looks right.
+3. **Status** tells you what the import will do with the row: *Add*, *Already a member*, or *Skipped (teacher managed in Ministries)*.
+4. The **Role** shown is the one the membership will get: the role named in the file when the group has it, otherwise the group's default role (for a group the file creates, the default role that new group will get).
+5. The preview refreshes after each person change, so **Group**, **Role** and **Status** always show what the import will do. Import when every row looks right.
 
-A group row that cannot be resolved is listed with its row number, what is wrong and how to fix it, for example a blank group name, a name that is too long, a file that is not UTF-8, or a name that is ambiguous. Correct those cells in your CSV, save it as UTF-8 and upload the file again; the wizard reads the new file and shows a fresh preview. Your column matches are remembered, so you only review the rows.
-
-Before the import runs, the preview lists each roster row that has a matched person and a usable group under **Roster Rows**, with the **CSV Row**, the matched **Person**, the **Group**, the **Role** the membership will get, and a **Status**: *Add*, *Already a member*, or *Skipped (teacher managed in Ministries)*. The role shown is the one the membership gets: the role named in the file when the group has it, otherwise the group's default role. To change an automatic match, pick another person in that row's **Person** box. The preview refreshes with the new person, and the import uses your choice.
-
-A row whose group cannot be used is listed under **Rows with unresolved groups**, with the problem and how to fix it:
+**Correcting a file with unresolved groups.** A row whose group cannot be used is listed under **Rows with unresolved groups**, with the problem and how to fix it:
 
 - *Group name is blank. Enter a group name in the CSV and upload again.*
 - *Group name has unreadable characters. Save the CSV as UTF-8 and upload again.*
 - *Group name is longer than 50 characters. Shorten it in the CSV and upload again.*
 - *More than one existing group uses this name. Rename the duplicate group in ChurchCRM or fix the CSV and upload again.*
+
+To bring in the corrected file:
+
+1. Fix the cells named in your CSV and save the file as UTF-8.
+2. Choose **Back to Mapping**, then **Start Over** to return to the upload step. **Start Over** clears the current import and your manual person choices.
+3. Upload the corrected file, check the column mapping and the **Group Type for New Groups**, and continue through **Match People** to the fresh preview.
+
+Column mappings saved after a successful import can be reused for matching headers in a later import. A mapping you changed during the current preview can need to be set again, because **Start Over** clears the current import along with those choices.
 
 **Teachers of linked classes.** When a group is a class linked to a ministry team, a roster row naming someone as **Teacher** is skipped: teachers of those classes are looked after on the team, not by the roster import. The preview and the import summary list each skipped Teacher row and name the ministry and team it belongs to, so you can add those teachers there. Student memberships in the same file still import, and in the people import a skipped Teacher membership never skips the person's own record.
 
