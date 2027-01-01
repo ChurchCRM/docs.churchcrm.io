@@ -81,7 +81,7 @@ These apply to a church that has not yet moved to roles only.
 - **View, Add, and Edit [Notes](/user-guide/notes)** — manage notes on person and family records.
 - **Admin** — grants all of the above. Only an administrator can define [properties](/user-guide/properties), property types and [classifications](/user-guide/classifications).
 
-Every staff user, whatever their permissions, can read people and families, run reports, and print letters and mailing labels.
+Every staff user, whatever their permissions, can read people and families, and run reports. Exporting or printing people lists, report CSVs and mailing-label CSVs needs **People: Export** (or an old switch, until the church uses roles only). See [People lists, reports and labels](./roles-and-permissions.md#people-lists-reports-and-labels).
 
 ## How are a person's permissions worked out?
 
