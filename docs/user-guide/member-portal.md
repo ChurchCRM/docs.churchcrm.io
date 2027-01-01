@@ -107,7 +107,7 @@ An adult of the household can also press **Add a family member**. It opens a sho
 
 Statements for the year sit on the same tab:
 
-- Household adults (an adult head of household or spouse, as under [My Family](#my-family)) get the household statement — the year-end PDF of the family's gifts for that year.
+- Household adults (an adult head of household or spouse, as under [My Family](#my-family)) get the household statement — the year-end PDF of the family's gifts for that year. Being the head or spouse is not enough on its own: the person must also be an adult of the family, which means 18 or over (or no birth year on record) and, if they were added to the family through the portal, approved by the church office. A head of household or spouse recorded as under 18 does not get the household statement; they follow the rules below for members who are not household adults.
 - When the **Pledges** tab is on (see below), anyone with gifts of their own in that year can also download their own statement, labelled **My gifts** or **Download statement**. Where the church's statement settings give them no statement of their own, the download is a giving summary marked *not a tax statement*.
 - While **Show giving** is on, members who are not household adults get a statement of the gifts entered under their own name. A year with no such gifts gives an empty statement.
 - The year in progress is a year-to-date statement. Its title says **Year-to-date giving statement as of** today's date, and it counts gifts through today. It may change before the year ends, so wait for the final statement in January before you file from it. Your own giving summary reads **Year-to-date giving summary as of** today's date.
