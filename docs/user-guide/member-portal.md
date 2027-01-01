@@ -103,15 +103,15 @@ An adult of the household can also press **Add a family member**. It opens a sho
 
 ## My Giving
 
-**My Giving** opens on the **Giving** tab for this year. Pick a **Year** to see the gifts recorded for that year, newest first, with a subtotal per fund and the total. Refunds show as negative rows. An adult of the household sees the household's gifts, with who gave each one; everyone else sees only the gifts credited to them.
+**My Giving** opens on the **Giving** tab for this year. Pick a **Year** to see the gifts recorded for that year, newest first, with a subtotal per fund and the total. Refunds show as negative rows. A member with **Pledge for the household** sees the household's gifts, with who gave each one; everyone else sees only the gifts credited to them.
 
 Statements for the year sit on the same tab:
 
-- Adults of the household can always download the household statement — the year-end PDF of the family's gifts for that year.
+- An adult head of household can always download the household statement — the year-end PDF of the family's gifts for that year. A spouse can download it only when an administrator has given them [**Pledge for the household**](../administration/portal-permissions.md); everyone else can download only a statement of their own gifts.
 - When the **Pledges** tab is on (see below), anyone with gifts of their own in that year can also download their own statement, labelled **My gifts** or **Download statement**. Where the church's statement settings give them no statement of their own, the download is a giving summary marked *not a tax statement*.
 - A year with no gifts says **No contributions**.
 
-While **Show giving** is off there are no tabs: the page is the year picker and the household statement, and other family members see *"Contribution statements are issued to the adults of a household. Please contact the church office if you need one."*
+While **Show giving** is off there are no tabs: the page is the year picker and the household statement, and other family members see *"Contribution statements are issued to the head of household. Please contact the church office if you need one."*
 
 ### Pledges
 
