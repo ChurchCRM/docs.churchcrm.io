@@ -39,6 +39,10 @@ Report forms remember more than your last run: you can save the options you chos
 
 Under **Information to Include**, **Personal Email** and **Personal Work/Other Email** print each person's own addresses. There is no family email option: families have no email of their own, and a person without one prints none. See [Families → Email](/user-guide/families#email).
 
+### Classification in the directory
+
+Under **Information to Include**, tick **Classification** (off by default) to print a *Classification: ...* line for each person, naming their classification. The choice is saved with report presets, like the other directory options.
+
 ### Page Layout
 
 ![Directory Reports form: Page Layout, Columns per Page, Paper Size and Font Size](https://cdn.churchcrm.io/screenshots/en/desktop/directory-booklet-options.png)
