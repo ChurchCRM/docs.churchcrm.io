@@ -216,11 +216,11 @@ Use **Bank Transfer** when the donor sends the money from their own bank, as a o
 
 **Record a transfer**
 
-1. Open the deposit the transfer belongs to, or start a new payment from **Finance**, and choose **Add Payment**.
+1. Open the deposit the transfer belongs to and choose **Add Payment** (the deposit is filled in for you), or start from a family or person record with **Finance → Add Payment** and use **Deposit Slip** to choose an open deposit. If no deposit is open yet, create one first — see [Creating a Deposit Slip](#creating-a-deposit-slip).
 2. Set **Method** to **Bank Transfer**.
 3. Fill in the family, date, fund and amount.
 4. Optional: in **Transfer Reference**, type the reference shown on your bank statement for that transfer. It is not required, and **Check #** does not apply to a transfer.
-5. Save. To add the reference later, reopen the payment and edit **Transfer Reference**.
+5. Click **Save**. To add or change **Transfer Reference** later while the deposit is open, open the payment and edit **Transfer Reference**. If the deposit is already closed, open the deposit and click **Reopen Deposit** before editing **Transfer Reference**, then close the deposit again — see [Correcting a payment on a closed deposit](#correcting-a-payment-on-a-closed-deposit).
 
 A transfer is not receipted until its deposit is closed, so close the deposit once the money has reached your account.
 
