@@ -218,6 +218,7 @@ const sidebars: SidebarsConfig = {
         'administration/volunteer-handover',
         'administration/security',
         'administration/secret-keys',
+        'administration/staff-passkeys',
         'administration/email-setup',
         'administration/localization',
         'administration/reset-password',
