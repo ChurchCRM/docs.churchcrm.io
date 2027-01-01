@@ -25,19 +25,10 @@ No CI check enforces the milestone. The Released software gate (`release-gate.ym
 1. Confirm the behavior in the CRM pull request and the milestone that pull request targets.
 2. Open the docs pull request against `release-docs/<version>`, for example `release-docs/7.8.0`, not `main`. Ask a maintainer to create the branch if it does not exist. Set the **same** milestone. Do not add a maintenance label.
 3. Name the CRM docs tracking issue in the description as `Closes ChurchCRM/CRM#N`. When the pull request merges into the release branch, that issue is closed. Merge each pull request into the release branch as soon as it is approved. The site build runs on it. The site build is the only check.
-4. When ChurchCRM publishes that version, `release-publish.yml` or `release-bookkeeping.yml` dispatches `crm-released`. The docs workflow creates the milestone, opens `release-docs/<version>` as one pull request into `main`, and merges it when the site build is successful. It then opens and merges the API pin pull request. A daily run does the same if the dispatch did not arrive.
-5. Do not merge the release pull request by hand unless the automation reports that it could not.
+4. When ChurchCRM publishes that version, `release-publish.yml` or `release-bookkeeping.yml` dispatches `crm-released`; the daily run is a backup. The docs workflow rotates milestones, stages the API pin branch, and ensures the next release branch and its pin branch exist. It does not open or merge pull requests. Check the workflow notices and current branch state.
+5. A maintainer opens and reviews the release rollup from `release-docs/<version>` to `main` and the staged API pin pull request. Check that the CRM release is published, the site build passes, and the pin matches the published version before merging. Coordinate their order so the site does not describe an unreleased version or advertise the wrong version.
 
-Two steps are manual for now. A maintainer does them when the CRM release is published:
-
-1. **Pin the version on the release branch.** Before the release pull request merges, set `crm-release.json` on `release-docs/<version>` to `<version>` and push. The navbar, footer and API reference then match the pages in the same merge. The release tag must exist, because CI downloads the API specs from it. The API pin pull request that follows is then empty and can be closed.
-2. **Start the next release branch.** After the release pull request merges, create `release-docs/<next version>` from `main`:
-   ```bash
-   gh api repos/ChurchCRM/docs.churchcrm.io/git/refs \
-     -f ref=refs/heads/release-docs/<next version> \
-     -f sha=$(gh api repos/ChurchCRM/docs.churchcrm.io/git/ref/heads/main --jq .object.sha)
-   ```
-   Until it exists, docs for the next version have nowhere to go.
+The workflow creates the next release branch from `main` as it exists when the workflow runs. If it was created before the release rollup merged, update it with the merged release before staging subsequent product docs. Do not assume that an existing branch already contains the release.
 
 The site shows the release it describes in the navbar and the footer. It comes from `crm-release.json`, which the API pin pull request moves. Pages therefore do not say "since" or "new in" a version.
 
@@ -156,7 +147,7 @@ Link one like this:
 
 1. Search `manifest.json` for the screen. If a capture exists, link it. You are done.
 2. If not, the screen needs a capture in `ChurchCRM/CRM`: a spec in `playwright/workflows/` whose `captureScreen()` name becomes the file name. For a new feature, the feature PR carries it. For a feature that already shipped without one, add it to the CRM capture issue.
-3. Write the docs PR against `release-docs/<version>`, linking the name the capture will have. The CDN has it only after the release is published, so the link is not live while the PR is open. CI warns about it on a `release-docs/*` PR and fails on `main`. By the time the release PR reaches `main` it is live.
+3. Write the docs PR against `release-docs/<version>`, linking the name the capture will have. The CDN has it only after the release is published, so the link is not live while the PR is open. CI warns when a CDN capture is missing on either branch; reviewers must check that captures for a release are live before its PR reaches `main`.
 4. Do not attach a PNG "for now". If the page reads fine without the picture until the capture exists, leave the picture out.
 
 ---

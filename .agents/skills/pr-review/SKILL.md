@@ -5,7 +5,7 @@ description: Review a ChurchCRM docs pull request for release workflow and reade
 
 # Docs pull request review
 
-Read `.agents/DOCS_GUIDE.md` for the milestone convention. This skill is the review checklist.
+Read `.agents/DOCS_GUIDE.md` for the milestone convention. This skill is the review checklist. For remote PRs, check the target branch’s current guide and workflows; a local checkout or a previously loaded skill can be stale.
 
 Review multiple docs pull requests in one session. Record the head SHA and assess each pull request independently against its own diff, product behavior, and release target.
 
@@ -39,8 +39,8 @@ Say the limit when there is one. Use "you" for their church. Use "we" only for t
 
 ## Before approving
 
-- The steps match the merged code, not a proposal
+- The steps match merged CRM code. For `main`, verify that code is in the published CRM release; for a release branch, verify it targets that release
 - Links point at docs pages, not the CRM wiki, for user and admin tasks
 - No image or video file is added. A screenshot is a link to `https://cdn.churchcrm.io/screenshots/en/desktop/<name>.png`. On a `release-docs/*` PR the name may not be on the CDN yet: ask where the capture is (a CRM spec or the capture issue). `scripts/check-visuals.mjs` enforces the rest
 - A product pull request has the right milestone and no maintenance label
-- The `Validate Docusaurus site` check is green. No CI check verifies the milestone, so confirm it by hand. An admin may still merge without waiting. CodeRabbit comments are review notes. They do not block a merge.
+- The `Validate Docusaurus site` check is green. Confirm the milestone or maintenance label by hand; CI does not verify release eligibility. CDN-manifest misses are warnings, so confirm release captures are live before merging to `main`. An admin may still merge without waiting. CodeRabbit comments are review notes. They do not block a merge.

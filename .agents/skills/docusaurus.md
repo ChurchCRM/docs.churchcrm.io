@@ -42,8 +42,8 @@ Expert in Docusaurus 3.x documentation framework — the modern static site gene
 - **Front matter**: `title` and `sidebar_position` are required on every page.
 - **MDX**: `.md` extension is standard. Use `.mdx` only if you need React components inline.
 - **Versioning**: Not in use. Do not add versioned docs without explicit instruction.
-- **Search**: Not yet configured. Check DOCS_GUIDE.md for current status before adding.
-- **Audience — three tiers, three homes** (see content-architecture skill):
+- **Search**: Local search is configured in `docusaurus.config.ts` with `@easyops-cn/docusaurus-search-local`. Check the current configuration before changing it.
+- **Audience — three tiers, three homes** (see DOCS_GUIDE.md):
   - **End users** → `docs/user-guide/` and `docs/administration/` — plain language, no HTTP endpoints, no code.
   - **3rd-party app developers** (API consumers) → `docs/api/` — driven by the OpenAPI spec via `docusaurus-plugin-openapi-docs`; hand-written overview pages (`index.md`) are allowed for auth context and role tables, but individual endpoint docs must come from the spec.
   - **ChurchCRM core developers** → GitHub Wiki only — architecture, plugin internals, contributing guidelines, ADRs.
