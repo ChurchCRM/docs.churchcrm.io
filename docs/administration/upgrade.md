@@ -63,11 +63,11 @@ Every staff user can also open the **What's New** page (at `/releases`). It is r
 
 ### Update reminder emails
 
-Once ChurchCRM has known about a newer release for seven days, it emails every administrator who has an email address on their account. Each newer release gets one reminder, and a still newer release starts a fresh seven days. Nobody is emailed about the version already installed.
+The latest newer release ChurchCRM knows about becomes eligible for a reminder after seven days. If a still newer release appears, the seven days start over for it. ChurchCRM attempts delivery at most once per release, to each administrator whose account has a valid email address. Nobody is emailed about the version already installed.
 
 The email says which version you are running, which is current, how many releases behind you are, and how old your version is. It lists the headlines of each release in between and links to the release notes and to your own **System Upgrade** page.
 
-Reminders need working email: ChurchCRM must be able to send ([Email Setup](./email-setup.md)), and the church email address in your church information must be valid, because the reminder is sent from it. If email is not set up, no reminder is sent and nothing is reported. Demo and test installs never send one.
+Reminders need two things: working SMTP, so ChurchCRM can send email ([Email Setup](./email-setup.md)), and a valid church email address in your church information, because the reminder is sent from it. If either is missing, no reminder is sent and nothing is reported. Demo and test installs never send one.
 
 To stop the reminders, open **System Upgrade**, find **Upgrade Settings**, and turn off **Email Admins About Updates**. The change saves automatically; there is no Save button to press. It is on by default.
 
