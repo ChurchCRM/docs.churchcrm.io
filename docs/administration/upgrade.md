@@ -69,7 +69,7 @@ The email says which version you are running, which is current, how many release
 
 Reminders need working email: ChurchCRM must be able to send ([Email Setup](./email-setup.md)), and the church email address in your church information must be valid, because the reminder is sent from it. If email is not set up, no reminder is sent and nothing is reported. Demo and test installs never send one.
 
-To stop the reminders, open **System Upgrade**, clear **Email Admins About Updates** in its settings and save. It is on by default.
+To stop the reminders, open **System Upgrade**, find **Upgrade Settings**, and turn off **Email Admins About Updates**. The change saves automatically; there is no Save button to press. It is on by default.
 
 ---
 
