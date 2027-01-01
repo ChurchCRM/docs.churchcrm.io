@@ -183,6 +183,18 @@ When a batch of cash and check donations is received, create a deposit slip in C
 
 > **Tip:** See [Deposits](./deposit-search.md) for searching deposits and for the **CSV** and **OFX** buttons on the search page.
 
+### Payments Not on a Deposit
+
+To find every payment that is on no deposit, from any year, go to **Finance** → **Undeposited Payments**.
+
+1. Narrow the list with the **From** and **To** dates if you need to. Imported giving history is never on a deposit, so it is hidden until you turn on **Show imported history**.
+2. Each row is one payment with its full amount: date, giver (or **Anonymous**), method, fund (**2 funds** for a split payment), amount and **View**. A **Problem** badge marks a flagged payment and an **Imported** badge marks imported history.
+3. Tick the payments to put on a deposit, choose an open deposit under **Add to Deposit**, then click **Add Payments: N** and confirm.
+
+All the ticked payments go on the deposit together, or none do. Each payment's History records the move. Flagged payments can be added; imported history cannot.
+
+You can also open this page from the **Review** link on the **Deposits** page, or from the **On no deposit** list in [Payments to Confirm](#payments-to-confirm). On an open deposit, **Add Existing Payments** opens the page with that deposit already chosen, and **Record New Payment** opens the payment form.
+
 ### Correcting a payment on a closed deposit
 
 Closing a deposit locks it. A closed deposit has no **Add Payment** button, a payment cannot be taken off it or moved into it, and if you try to change one of its payments ChurchCRM refuses and tells you the deposit is closed. That lock is what makes the weekly close safe to reconcile against the bank.
@@ -255,6 +267,7 @@ Key capabilities:
 - Select multiple deposits and export: bulk CSV (single file), or per-deposit OFX/PDF
 - Delete selected deposits in bulk
 - Add a new deposit directly from the page
+- See how many payments are on no deposit, and click **Review** to open [Payments Not on a Deposit](#payments-not-on-a-deposit)
 
 See [Deposits](./deposit-search.md) for full details.
 
@@ -418,7 +431,7 @@ The **Giving Statements** page and the **Preview** window list payments to check
 
 - **Flagged as a problem** — left off every US giving statement and the CSV. The preview names each payment with its date, amount, and method, and links to it; a flagged anonymous gift is listed under **Anonymous**. Fix the flagged payment before you rely on the statement. ChurchCRM has no screen yet that shows or clears the problem flag; it can come from older tools, migrations, or direct SQL.
 - **In an open deposit** — a card or bank-draft payment in a deposit that is not closed stays on the statement, but is listed here. Close the deposit to confirm it.
-- **On no deposit** — the payment stays on the statement, but is listed here. Put it on a deposit to confirm it. Imported giving history, which is always on no deposit, is counted in one line rather than listed payment by payment.
+- **On no deposit** — the payment stays on the statement, but is listed here. Put it on a deposit to confirm it; [Payments Not on a Deposit](#payments-not-on-a-deposit) lists them all. Imported giving history, which is always on no deposit, is counted in one line rather than listed payment by payment.
 
 On **Year-End Giving**, one **Payments to Confirm** check replaces the old **Payments** check. It warns while anything is flagged or waiting, and flagged payments are left out of the Year-End Giving totals.
 
