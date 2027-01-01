@@ -29,18 +29,21 @@ Long notes show a short preview (about three lines). When a note is clipped, **R
 
 ### Visibility Rules
 
-| Type | Who Can See Full Content | Who Can Edit | Who Can Delete |
-|------|--------------------------|--------------|----------------|
-| **Public** | Users who can see notes | Creator, and an administrator | Creator or an administrator |
-| **Private** | The author, and administrators | The author, and an administrator | Creator or an administrator |
+| Type | Who can read it | Who can edit it | Who can delete it |
+|------|-----------------|-----------------|-------------------|
+| **Shared** | Anyone who can read notes | Anyone who can write notes | The author, or an administrator who can edit it |
+| **Private** | The author and the Owner | The author and the Owner | The author, or an administrator who can edit it |
+
+Only the author can switch a note between private and shared.
 
 ### Private notes
 
 Check **Private** when you save a note.
 
 - The author sees the full note and an **Edit** link.
-- An administrator sees the full private note and an **Edit** link, even when someone else wrote it.
+- The Owner sees every private note, even when someone else wrote it. An administrator does not, and neither does a Legacy Administrator.
 - Other users do not see the note at all. There is no placeholder such as "[Private Note — visible only to creator]".
+- Giving a role **Read other users' private notes** is a separate grant. Nobody holds it until you add it to a role.
 
 Use a private note for pastoral details you do not want the rest of the staff to read.
 
