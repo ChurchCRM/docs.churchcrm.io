@@ -169,7 +169,7 @@ The **Login as Person history** card at the bottom of the left column lists each
 
 ## Directory Listing
 
-Every person is listed in the church directories with all their details shown until someone changes that. A person can be left out of every directory, or stay listed with single details hidden: their cell phone, work phone, email, work email, birthday, and their own home phone and address where those differ from the family's. The head of household decides whether the family's home phone and addresses show; a head of household or spouse can hide the wedding date, and either one hiding it hides it for both. Children follow their adults: when every adult of a family is left out, the children are left out too, and the family photo and anniversary drop while any living member is left out.
+Every person is listed in the church directories with all their details shown until someone changes that. A person can be left out of every directory, or stay listed with single details hidden: their cell phone, work phone, email, work email, birthday, and their own home phone and address where those differ from the family's. The head of household decides whether the family's home phone and addresses show; an adult head of household or spouse (18 or older) can hide the wedding date, and either one hiding it hides it for both. Children follow their adults: when every adult of a family is left out, the children are left out too, and the family photo and anniversary drop while any living member is left out.
 
 Staff with **Edit Records** set this on the person page: **Actions → Directory Listing**.
 
@@ -188,7 +188,25 @@ Every directory honours the choice, and no setting overrides it: the Member Port
 - **A person who is not listed:** their name, photo and contact details are left out. Search does not find them in the portal directory, and their photo is not served.
 - **Children of a family whose adults have all left:** left out too.
 - **The family photo and anniversary:** left out while any living family member is not listed.
-- **A hidden detail:** left out on its own. The family's home phone and addresses are left out when the head of household hides them; the wedding date is left out when a head of household or spouse hides it.
+- **A hidden detail:** left out on its own. The family's home phone and addresses are left out when the head of household hides them; the wedding date is left out when an adult head of household or spouse hides it.
+
+### When the household changes
+
+Some choices belong to the household, not to one person. They follow the family as it is **now**, so a move, merge, deletion, role change or death can change what shows.
+
+| Household choice | Counted from |
+|------------------|--------------|
+| **Wedding date** hidden | Living adults: a head of household or spouse, 18 or older. Someone proposed for the family who still waits for staff approval is not counted. |
+| **Children** left out | Living adults, the same ones. Children are left out when every one of them has left the directory. A family with no adult left keeps its children listed. |
+| **Family photo and anniversary** left out | Every living member, adult or child, listed or not. Any one who has left the directory takes them off. |
+
+A choice made by an adult counts only while they are one of these. When that adult moves to another family, is merged into another record, is deleted, is no longer the head of household or spouse, or dies, their choice stops counting in the family they left. The adults still there can hide these details themselves. A family left with no living adult has nothing hiding its wedding date.
+
+The family's **home phone** and **addresses** work differently. The family keeps its own setting, so it stays when the head of household changes, and a family with two heads has one answer. When two families are merged, the family that remains keeps the more private choice of the two.
+
+A person's own copy of a hidden family address or home phone stays hidden on them after a family change. If a member moves out, the family's address changes, or families merge, any copy they hold of a value the family hid is set to hidden on that person. Staff can show it again from **Actions → Directory Listing**.
+
+A family that no longer exists shows nothing: its children, photo, anniversary and wedding date stay out of the directories.
 
 These are staff tools and calendars, not directories, so they do not change: the Sunday School photo book and class list, staff calendars, birthday emails, the CSV export and the portal calendar.
 
