@@ -35,8 +35,8 @@ There is nothing to set up. No Google Cloud account, no API key, no billing. Map
 
 Every service listed is free and need no key. Nominatim needs the street spelled the way OpenStreetMap has it, and house-number coverage is thin outside well-mapped cities. US Census interpolates house numbers from TIGER street ranges, so it resolves most suburban and rural US addresses that Nominatim misses. Postcodes.io places a United Kingdom address at the center of its postcode rather than at the building.
 
-- US Census is offered when the church's country is the United States or is blank, and Postcodes.io when it is the United Kingdom or is blank. A choice that is already saved stays in the list wherever the church is.
-- A country-specific service is skipped for an address outside its country, and Nominatim is asked instead. To decide the country, ChurchCRM uses the record's own country, then the **Default Country** in People Settings, then the church's country.
+- Map Settings offers US Census when the country is the United States or blank, and Postcodes.io when it is the United Kingdom or blank. For that country it uses the **Default Country** in People Settings; when Default Country is blank, it uses the church's country from Church Information. A choice that starts with US Census or Postcodes.io stays in the list once saved, wherever the church is.
+- A lookup for one address works differently. A country-specific service is skipped for an address outside its country, and Nominatim is asked instead. To decide that address's country, ChurchCRM uses the record's own country, then the **Default Country** in People Settings, then the church's country.
 - A church that saved its own order of services in an earlier release keeps that order, and the list shows it as saved. If a saved value names no known service, Nominatim is used.
 - Once about 18 seconds have passed on one lookup, ChurchCRM stops trying further services.
 - The choice applies everywhere ChurchCRM geocodes: family and person addresses, the church address on the Church Information page, and **Update All Coordinates** on the Family Map.
