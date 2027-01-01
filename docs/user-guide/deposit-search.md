@@ -55,6 +55,8 @@ The active filters are also reflected in the page URL, so a filtered view can be
 
 ## Results table
 
+Above the table, a line says how many payments are not on any deposit. Click **Review** to open the list under **Finance** → **Undeposited Payments**, where you can put them on an open deposit (see [Payments Not on a Deposit](./finances.md#payments-not-on-a-deposit)).
+
 Matching deposits appear in a sortable DataTable with the following columns:
 
 | Column | Description |
