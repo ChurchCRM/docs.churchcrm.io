@@ -98,7 +98,31 @@ Every staff login, even with no role, can view people, families and events.
 | Administer users, settings, and the system | ✓ |  |  |  |  |
 | Give roles to other users | ✓ |  |  |  |  |
 
-Giving, fundraiser and event permissions work only while that feature is on under **Admin → Feature Toggles**. Turning a feature off refuses it for everyone, the Owner included.
+Giving, fundraiser and event permissions work only while that feature is on under **Admin → Feature Toggles**. Turning a feature off refuses it for everyone, administrators and the Owner included. With the **Events Module** off, nobody can open the calendar or add events until you turn it back on.
+
+### Administrator and Legacy Administrator
+
+| | Church Administrator | Legacy Administrator |
+|---|---|---|
+| Runs users, settings and the system | ✓ | ✓ |
+| Gives roles to other users | ✓ | ✓ |
+| People, groups, events, ministries, people export and email log | ✓ | ✓ |
+| Giving records, fundraisers and notes | Only what its other roles give | ✓ |
+| Other users' private notes | | ✓ |
+
+Legacy Administrator is the role an upgrade gives to everyone who held the old **Admin** switch. It is a copy of what they could do before, so it is broader than Church Administrator.
+
+### Export, logs and private notes
+
+These three are separate grants, because they show a lot of information at once.
+
+| Grant | What it opens | Exceptions |
+|---|---|---|
+| **People: Export** | CSV downloads: **Admin → Export**, the **CSV** buttons on people lists, People Report CSV and mailing label CSV | People Reports on screen stay open to every staff login. Group, class and check-in rosters follow their own page permission. |
+| **Email: Log** | **Communication → Email Log** for everyone's mail | A sender without it sees only their own mail. Mail server error text and deleting the queue stay with administrators. |
+| **Read other users' private notes** | Private notes written by someone else | The author always sees their own. Only the Owner and Legacy Administrators hold this grant; it cannot be added to a custom role. |
+
+A login still on the old switches keeps the CSV access it had until you move it to roles.
 
 ## Custom roles
 
