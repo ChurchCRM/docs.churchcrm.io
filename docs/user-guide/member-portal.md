@@ -103,7 +103,7 @@ An adult of the household can also press **Add a family member**. It opens a sho
 
 ## My Giving
 
-**My Giving** opens on the **Giving** tab for the last completed year when that year is in the **Year** list; otherwise it opens on the year in progress. The year in progress is listed as, for example, **2026 (year to date)**. Pick a **Year** to see the gifts recorded for that year, newest first, with a subtotal per fund and the total. Refunds show as negative rows. An adult head of household, or an adult spouse whom an administrator has given **Pledge for the household**, sees the household's gifts, with who gave each one; everyone else sees only the gifts credited to them.
+When you sign in as yourself, **My Giving** opens on the **Giving** tab for the last completed year when that year is in the **Year** list; otherwise it opens on the year in progress. The year in progress is listed as, for example, **2026 (year to date)**. Pick a **Year** to see the gifts recorded for that year, newest first, with a subtotal per fund and the total. Refunds show as negative rows. An adult head of household, or an adult spouse whom an administrator has given **Pledge for the household**, sees the household's gifts, with who gave each one; everyone else sees only the gifts credited to them.
 
 Statements for the year sit on the same tab:
 
@@ -116,7 +116,7 @@ Statements for the year sit on the same tab:
 
 While **Show giving** is off there are no tabs: the page is the year picker and the household statement, and other family members are sent to the **Giving** page, which explains that statements go to the head of household: *"Contribution statements are issued to the head of household. Please contact the church office if you need one."*
 
-During **Login as Person**, **My Giving** shows gifts and statements only when your administrator account has Finance and the member's giving is turned on. Otherwise the page says *"Giving is hidden during Login as Person."*, and the household statement cannot be downloaded.
+During **Login as Person**, **My Giving** shows gifts and statements only when your administrator account has Finance and the member's giving is turned on. Otherwise the page says *"Giving is hidden during Login as Person."*. The **Year** picker is hidden along with the gifts and statements, so there is no default year, and the household statement cannot be downloaded.
 
 ### Pledges
 
