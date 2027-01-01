@@ -30,6 +30,12 @@ Demo mode also turns on anonymous usage statistics (PostHog) and Google Analytic
 
 The demo turns off outgoing email and enables sample Member Portal sign-ins.
 
+## Turn off the sample Member Portal sign-ins
+
+A fresh demo import creates two Member Portal sign-ins that anyone can use with a published code. [Start Fresh](#start-fresh) removes the sample data and its sign-ins.
+
+If you keep the demo data, turn these sign-ins off before you add real records. Open **Admin → Member Portal → Sign-in** and turn off **Let members sign in with their email**. This turns off member sign-in for everyone.
+
 ## Exploring the sample
 
 The sample is a working church, not a handful of test records: more than 300 families and 700 people, with their groups, events, serving teams and giving in place. Places to start:
