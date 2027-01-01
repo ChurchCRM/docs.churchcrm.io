@@ -49,6 +49,8 @@ If you see **Import failed**, leave **Force Import** alone. The first attempt ma
 
 When you are ready to use ChurchCRM for your church, **Start Fresh** clears the records and returns the settings to their defaults. The ChurchCRM installation and its connection to the database stay in place. The database is where ChurchCRM stores your records and settings.
 
+**Start Fresh** deletes every record, real and demo, plus uploaded person and family photos and your settings. Save a [backup](./backup-restore.md) first if you want to keep anything.
+
 - **Set up again:** Enter your church name, contact details, language and time zone, email settings, and staff accounts. Any custom fields you added for practice are cleared too.
 - **Begin with your own records:** People, families, groups, events, and giving start fresh. Add or import your congregation only after the reset.
 

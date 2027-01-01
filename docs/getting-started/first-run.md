@@ -41,6 +41,8 @@ The setup wizard has a **Your account** step. You enter your name, email address
 
 After you sign in, you land on the **Setup Dashboard**. Until the church has a name, it is the only place you can go: there is no sidebar, and the top bar has a language picker, help, and Sign out. Every other page brings you back here.
 
+The church name unlocks the rest of ChurchCRM because reports, emails and giving statements all carry it. Before you name the church, you can still **Load demo data** to explore, or **Restore** a backup from another ChurchCRM server. Naming the church opens the full menu.
+
 ChurchCRM starts in your browser's language when it has a translation for it. Change it with the picker at the top; it sets the church's language and yours. Light and dark follow your device until you choose one under your account settings.
 
 ---
@@ -100,6 +102,14 @@ For the first 30 days after installation, an administrator who signs in lands on
 - **Explore with Demo Data**: click **Load demo data** to see ChurchCRM working before you commit. ChurchCRM fills in sample families, people, groups, events, volunteer ministries and giving, then opens the People dashboard. See [Try ChurchCRM with Demo Data](../administration/demo-data.md).
 - **Set Up Your Church**: **Start setup** opens [Church Information](#church-information-page). When you save it the first time, you come back to the Setup Dashboard, which now lists the **Next Steps**: adding your data (import a spreadsheet, restore, or enter by hand), email, HTTPS, the admin contact, your team, plugins, and localization. Each step shows a check mark when it is done, or a **Set up** link.
 - **Restore a Backup**: moving from another ChurchCRM server? **Restore** replaces everything on this install with the backup.
+
+### If you change your mind: Start Fresh
+
+**Start Fresh** clears demo data so you can begin with your own church. It stays on the Setup Dashboard while demo data is loaded, even after the setup period ends, so open **Admin → Set Up Your Data** to find it.
+
+:::warning
+**Start Fresh** deletes all records, real and demo, along with uploaded person and family photos and your settings. Save a [backup](/administration/backup-restore) first if anything should be kept.
+:::
 
 The first time you save working email settings during the setup period, ChurchCRM turns on [member sign-in](/administration/member-sign-in), so members can sign in to the Member Portal.
 
