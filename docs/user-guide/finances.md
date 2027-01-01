@@ -32,9 +32,12 @@ The same year shows up in a few places:
 
 ## Can I record expenses or outgoing payments?
 
-ChurchCRM's finance features record money coming in — donations, pledges and deposits. There is no built-in expense register or accounts-payable feature, and no existing plugin adds expense or commitment tracking, so outgoing payments such as monthly missionary support cannot be recorded as expenses in ChurchCRM.
+Yes. **Finance → Expenses** is where Finance records a bill the church has paid, so outgoing payments such as monthly missionary support have a record of their own, separate from donations, pledges and deposits.
 
-A plugin could add expense tracking without modifying ChurchCRM itself, so it would survive ChurchCRM updates — see [Plugins](/administration/plugins) for how plugins extend ChurchCRM and how a plugin is submitted to the community registry.
+- Open **Finance → Expenses → Record Expense**, pick a category and save. A category can supply a default fund, and you can change the fund before saving. The saved expense opens with its history of who changed what.
+- Back on **Expenses**, find a record again by filtering by date, category, fund, status or text, and export the filtered rows to CSV. The list totals the paid entries.
+- To correct a record, edit the expense. To cancel one, choose **Cancel Expense** and enter a reason; the record and the reason stay in its history.
+- Under **Expense Categories**, a category that has been used can be set inactive instead of deleted; its past expenses stay visible. A fund stays available to the expenses and categories that use it.
 
 ---
 
