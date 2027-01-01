@@ -47,7 +47,7 @@ After submitting, a **Welcome to the Family!** card replaces the form, with **Re
 
 One registration can add at most **20 family members**. A larger family can register the rest in a second registration.
 
-One internet address can send at most **20 registrations in an hour**. Past that, the form answers **Too many registrations from this IP address** and saves nothing until the hour passes. Everyone on the same connection counts together, so visitors sharing the church Wi-Fi at a sign-up event share the count and can reach it between them.
+Family and individual submissions share one limit: one internet address can send at most **10 registrations in an hour**. Past that, the form answers **Too many registrations. Please try again in a few minutes.** and the submission is not saved. Everyone on the same connection counts together, so visitors sharing the church Wi-Fi at a sign-up event share the count and can reach it between them.
 
 The people chosen under **Notification Recipients** in the same **New Members & Greeting** section get an email about each new family.
 
