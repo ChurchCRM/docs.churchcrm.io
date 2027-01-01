@@ -846,33 +846,27 @@ URLs. Navigating the site does not depend on it, so a wrong value is silent —
 you will not notice until someone clicks a link in an email.
 
 Behind a TLS reverse proxy, use the public `https://` address people will
-actually use, with a trailing slash. The wizard pre-fills `https://` when the
-request arrived over HTTPS, including through a proxy listed in
-`CHURCHCRM_TRUSTED_PROXIES`. Check the address before you continue.
+actually use, with a trailing slash. On installs that use the setup wizard,
+the wizard pre-fills `https://` when the request arrived over HTTPS, including
+through a proxy listed in `CHURCHCRM_TRUSTED_PROXIES`. Check the address
+before you continue.
 
-There is no admin screen to change it later. If your deployment keeps
-`Include/Config.php` in a writable, persistent directory, pass `CHURCHCRM_URL`
-to the container with the corrected address. On the next start, only the saved
-site address changes. The database variables are optional for this update.
+There is no admin screen to change it later, and you do not edit
+`Include/Config.php` inside the container:
 
-If you use the [production Compose stack](https://github.com/ChurchCRM/CRM/tree/7.9.3/docker/production),
-change `CHURCHCRM_URL` in its `.env` file and recreate the services. That stack
-passes the address and existing database settings to ChurchCRM:
-
-```bash
-docker compose up -d
-```
-
-The wizard-based Compose example on this page does not pass `CHURCHCRM_URL`
-from `.env` to the web container. If you recreate that container, keep it
-unreachable from untrusted networks until you [run the wizard again](#replacing-the-container)
-with the corrected address. With the optional read-only config mount, update
-`$URL[0]` in the host copy at `config/Config.php` and restart the web service.
+- **With the Compose stack on this page:** change `CHURCHCRM_URL` in `.env`
+  and run `docker compose up -d`. The container rewrites `Include/Config.php`
+  with the new address on start.
+- **With a wizard-configured install** (one that keeps `Include/Config.php` in
+  a writable, persistent directory, such as with `CHURCHCRM_PERSISTENT_DATA=1`):
+  set `CHURCHCRM_URL` to the corrected address and restart the container. On
+  the next start, only the saved site address changes; the `CHURCHCRM_DB_*`
+  variables are not required. Before the wizard has run there is no saved
+  address, so `CHURCHCRM_URL` only pre-fills the wizard.
 
 The address must start with `http://` or `https://` and end at the host name,
 with no path after it. If it is not valid, the container stops and the log
-says why. Before the wizard has run there is no saved address, so the value
-only pre-fills the wizard.
+says why.
 
 Reverse-proxy behaviour beyond this — cookie flags, scheme handling on
 redirects — was not tested before publication. If you run behind a proxy,
