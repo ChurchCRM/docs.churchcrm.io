@@ -27,6 +27,7 @@ The Administration section covers everything needed to manage a ChurchCRM instal
 - [User Management](/administration/users) — Add, edit, and configure staff accounts and permissions
 - [Security](/administration/security) — HTTPS, staff and member sign-in, permissions, and sign-in limits
 - [Two-Factor Authentication](./secret-keys.md) — Set up authenticators, recover access, and require 2FA for staff
+- [Staff Passkeys](./staff-passkeys.md) — Let staff sign in with a passkey, and help someone who loses one
 
 ## Maintenance & Support
 
