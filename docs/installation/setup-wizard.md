@@ -8,7 +8,7 @@ sidebar_position: 2
 
 When ChurchCRM's files are on a server and nothing is installed yet, opening the site shows **Install ChurchCRM**. This page follows that wizard in order. It takes about two minutes once you have the database details.
 
-If you used Softaculous, PikaPods or another host that installs ChurchCRM for you, you probably never see the database part. See [When your host did part of the install](#when-your-host-did-part-of-the-install).
+If you used Softaculous, PikaPods or another host that installs ChurchCRM for you, you probably never see the database part. The documented production Docker Compose stack also skips the wizard: it reads its database settings from `.env` and opens the sign-in page directly. See [When your host did part of the install](#when-your-host-did-part-of-the-install).
 
 ## Before you start
 
@@ -17,7 +17,7 @@ Have these ready:
 - **A place to run ChurchCRM.** Shared hosting, a server you manage, or a Docker host, with ChurchCRM's files already uploaded. Pick a route on the [installation page](/installation) if you have not yet.
 - **An empty database.** Create a MySQL or MariaDB database in your hosting control panel (in cPanel, **MySQL Databases**). It must be empty. ChurchCRM supports MySQL @@mysql@@+ and MariaDB @@mariadb@@+. Step-by-step help is in [Creating the database and user](/installation/database-setup-troubleshooting#creating-the-database-and-user).
 - **A database user with its password**, assigned to that database with all privileges. This is not the login you use for your hosting account.
-- **The database server address.** Often `localhost`, but not always. Your host's database page shows it. In the official Docker Compose file it is `db`.
+- **The database server address.** Often `localhost`, but not always. Your host's database page shows it. On a fresh manual Docker install without automatic database configuration, it is the database service name, usually `db`.
 
 Open your site's address in a browser. ChurchCRM sends you to the wizard.
 
@@ -73,7 +73,7 @@ The wizard says in plain words what went wrong, and the page stays open so you c
 
 | The message says | Check |
 | --- | --- |
-| It cannot reach the database server | The server address and port. On shared hosting the address is often not `localhost`. In Docker, use the database service name |
+| It cannot reach the database server | The server address and port. On shared hosting the address is often not `localhost`. On a manual Docker install, use the database service name |
 | The server rejected the username or password | The database user and password, and that the user is assigned to the database |
 | There is no database with that name | The database name, including any account-name prefix |
 | ChurchCRM could not save `Include/Config.php` | Ask your host to make the `Include` folder writable |
@@ -112,7 +112,7 @@ Write the new password down somewhere safe before you leave the page.
 | --- | --- |
 | [Softaculous](/installation/softaculous) | Softaculous creates the database and connects it, so there is no database step. You choose the admin password on Softaculous's own screen |
 | [PikaPods](/installation/pikapods) | There is no wizard. The database is already connected and your Admin account exists. Sign in with the admin password shown in your pod's settings |
-| [Docker](/installation/docker) | The database host is `db`, and the name, user and password are the values in your `.env` file |
+| [Docker](/installation/docker) | The documented production Compose stack reads the database settings from `.env` and opens the sign-in page directly, with no wizard. Follow [the Docker sign-in instructions](/installation/docker#install). Only on a fresh manual Docker install without automatic database configuration do you enter `db` and your database credentials in the wizard |
 | [cPanel without Softaculous](/installation/cpanel-shared-hosting), [Ubuntu](/installation/ubuntu), [Rocky Linux](/installation/rocky-linux) | You create the database yourself and walk through every step above |
 
 ## If something is not working
