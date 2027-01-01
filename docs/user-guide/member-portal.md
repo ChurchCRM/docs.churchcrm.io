@@ -140,6 +140,8 @@ The first time each person signs in, a short tour offers to show them the menu. 
 
 **Directory** appears only when your church turns on the member directory and lets you see it. It lists the people and families the church chooses, with only the details the church chooses to share, such as address, phones, email, photo, birthday or anniversary. It also honours each person's own [directory listing choice](#profile): someone who left the directories, or hid a detail, is shown that way here and in the printed directories.
 
+Each person is listed once. Family and personal phone numbers are kept apart: the family's home phone is shown with the family, and a person's own numbers are shown with that person, never mixed together.
+
 - Type in **Find someone** to narrow the list, or pick a letter to jump to it.
 - Some churches allow search only: type at least two letters of a name and press **Search**. You see up to 20 matches, never the whole list.
 
