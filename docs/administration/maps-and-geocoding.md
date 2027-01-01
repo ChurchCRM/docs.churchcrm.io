@@ -14,17 +14,19 @@ ChurchCRM displays interactive maps and geocodes addresses (converting street ad
 
 ## No API key required
 
-Maps use **OpenStreetMap** tiles rendered via **Leaflet**. By default, addresses are geocoded with **Nominatim** (OpenStreetMap), a free, keyless service. Administrators can instead choose the free **US Census Bureau** geocoder for United States addresses or **Postcodes.io** for United Kingdom postcodes, with Nominatim as a backup — see [Geocoding services](#geocoding-services).
+Maps use **OpenStreetMap** tiles rendered via **Leaflet**. On a fresh install, addresses are geocoded with **Nominatim** (OpenStreetMap), a free, keyless service. Administrators can instead choose the free **US Census Bureau** geocoder for United States addresses or **Postcodes.io** for United Kingdom postcodes, with Nominatim as a backup — see [Geocoding services](#geocoding-services).
 
 :::tip Zero configuration
-There is nothing to set up. No Google Cloud account, no API key, no billing. Maps work out of the box on every new install and every upgrade.
+There is nothing to set up. No Google Cloud account, no API key, no billing. Maps work out of the box on a fresh install.
 :::
 
 ---
 
 ## Geocoding services
 
-**People → Admin → People Settings → Map Settings** (administrators only) has a **Geocoding service** field. The **Map Settings** button on the Family Map opens the same place. Choose one option. Changes save as soon as you make them. The default is **Nominatim (worldwide)**.
+**People → Admin → People Settings → Map Settings** (administrators only) has a **Geocoding service** field. The **Map Settings** button on the Family Map opens the same place. Choose one option. Changes save as soon as you make them. A fresh install starts on **Nominatim (worldwide)**.
+
+Upgrading does not change your choice. The service you saved carries forward, and ChurchCRM does not switch an upgraded site to Nominatim. If the choice was blank before the upgrade, geocoding stays off after it: new addresses are not looked up until you pick a service here.
 
 | Service | Coverage | Strengths and limits |
 |---------|----------|----------------------|
