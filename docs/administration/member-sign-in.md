@@ -153,7 +153,7 @@ Both are in the audit.
 
 ## Login as Person
 
-Login as Person lets an administrator see the Member Portal exactly as a member sees it, to help them with a problem. Only administrators can use it, and only while member sign-in is on.
+Login as Person lets an administrator see the Member Portal as a member sees it, to help them with a problem. It is read-only by default, and a few things stay limited, such as giving, which is listed below. Only administrators can use it, and only while member sign-in is on.
 
 1. On the **Sign-in** tab, in the **Login as Person** card, switch on **Allow Login as Person**. It is off by default; while it is off, the menu item doesn't appear.
 2. Open the person's page and choose **Actions → Login as** *first name*, for example **Login as Pat**, then confirm.
@@ -163,7 +163,7 @@ Login as Person lets an administrator see the Member Portal exactly as a member 
 ![Login as Person: the banner with Stop above the member's portal home page](https://cdn.churchcrm.io/screenshots/en/desktop/portal-login-as-person.png)
 
 - **Read-only by default.** Any save is refused with *"Changes are turned off during Login as Person."* Switch on **Allow changes during Login as Person** to allow them; the banner then says *(changes allowed)*.
-- **Giving needs Finance.** **My Giving** shows gifts and statements only when your account has Finance and the member's giving is turned on. Otherwise it says *"Giving is hidden during Login as Person."* and the household statement cannot be downloaded.
+- **Giving needs Finance and Show giving.** **My Giving** shows gifts and statements only when your administrator account has the Finance permission and **Show giving** is on (**Permissions** tab, on [Member Portal administration](./member-portal.md)), with the Finance module on. What you then see follows the member's own [portal permissions](./portal-permissions.md): the household's gifts only for a head of household or a spouse given **Pledge for the household**, and otherwise only the member's own. Otherwise it says *"Giving is hidden during Login as Person."* and the household statement cannot be downloaded.
 - **Grayed out**, with the reason on hover, while member sign-in is off and for a person who is deceased, has Disable sign-in on, or has a staff account. Login as Person never opens a staff account. It does work for someone inactive, in a deactivated family, awaiting review, outside the member rule or without a usable email, so you can see what they would see.
 - **Staff pages stay closed** until you press Stop: they send you back to the portal, and **Admin Console** and **Change Password** are hidden. Signing out ends your own staff session too, and so does the portal's idle time.
 - **A Login as Person history** card on the person's page and on your own user page lists each session and every change made or refused. A session doesn't count as the member's sign-in in the statistics or their last sign-in. Starting and stopping are in the audit.
