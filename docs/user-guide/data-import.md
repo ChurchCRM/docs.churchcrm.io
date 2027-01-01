@@ -240,6 +240,12 @@ Groups and their memberships come in from files too, in two ways.
 
 **Groups in the people file.** In the people import, match a column to **Group** and, if your file has one, a column to **Group Role**. A cell can name more than one group, separated by semicolons. Before the import runs you choose the group type for new groups and see a preview of the groups and memberships the file will create. When a group row could match more than one person, the review shows the row number, the name as submitted, and the person or earlier row it matches; a group row that stays ambiguous is skipped, while the person still imports. A row with a unique External Person ID can be resolved against that ID: correct the file and upload it again. Rows with a blank **Group** and no ID import as ordinary people. A role your file names that the group does not have is left out, and a membership with no role uses the group's default role.
 
+### Repeated names when a Group column is matched
+
+If the same name appears on more than one row, those rows have no **External Person ID**, and the name is not already in ChurchCRM, the group preview asks what the repeated name means. Each later row is set to **Separate people** at first, so each row creates its own person.
+
+If the rows are really one person, change that row's choice in the preview to **Same person (CSV row N)**, where N is the first row with that name. The import then creates one person, and the group memberships from both rows are added to that person.
+
 **Group rosters.** Open **Admin → Import Data → Import Group Rosters** to bring in one row per membership: the person, the group, and their role. People are matched by External Person ID first, then by first and last name. A row whose person cannot be found is listed as unmatched; correct it or skip it and continue. The group type you choose applies to groups the file creates. Running the same file again skips memberships that are already there.
 
 **Check and correct matches before you import.** The preview lists every row under **Roster Rows**, with its **CSV Row** number, **Person**, **Group**, **Role** and **Status**. The role shown is the one the person will have in the group: the role the group already has, the group's default role, or the default role a new group will get. **Status** tells you whether the row will be added, the person is **Already a member**, or the row is skipped because the teacher is managed in Ministries.
