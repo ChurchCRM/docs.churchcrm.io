@@ -7,13 +7,16 @@ sidebar_position: 21
 
 ChurchCRM imports people, families, giving history and pledges from CSV files, with a guided wizard for each kind of import. The columns can be separated by commas, semicolons or tabs: ChurchCRM works out which one your file uses from its first row, so a file Excel saved with semicolons in a language that uses a decimal comma imports as it is, with no need to save it again. If you are moving from another church system, start with [Moving to ChurchCRM](/installation/moving-to-churchcrm), which walks the whole move; this page is the reference for the import screens themselves.
 
-Open **Admin → Import Data**. The menu has three entries:
+Open **Admin → Import Data**. The menu has four entries:
 
 - **Import People** — the people and families wizard below.
+- **Import Group Rosters** — one row per group membership.
 - **Import Finance Records** — giving history and pledges.
 - **Import Batches** — every import you have run, with a **Check Import** page for each one.
 
 Only administrators can import.
+
+The Import Data hub opens with **Plan your CSV imports**: the order to run the imports in when you are moving from another system. Import people first, then group rosters, then finance records. On the hub you can also choose the system your data is coming from (Planning Center, Breeze, ChurchTrac or Church Community Builder) and read its export steps, including the steps for exporting group rosters, before you open an importer. Attendance history cannot be imported on this screen, so keep those records separately.
 
 ---
 
