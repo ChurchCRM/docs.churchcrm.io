@@ -109,7 +109,7 @@ For the first 30 days after installation, an administrator who signs in lands on
 
 The top of the page says which state this install is in:
 
-- **New install**: two choices, side by side. **Just trying it out?** loads demo data, and **Restore a Backup** brings over a backup from another ChurchCRM server. Under restore, a small link, "Coming from ChurchInfo 1.2.14 or newer?", starts a move from ChurchInfo. The numbered steps sit directly below.
+- **New install**: two choices, side by side. **Just trying it out?** has a **Load demo data** button, and **Restore a Backup** has a **Restore Database** button for a backup from another ChurchCRM server. Under **Restore Database**, the **Move from ChurchInfo** link, after the text "Coming from ChurchInfo 1.2.14 or newer?", starts a move from ChurchInfo. The numbered steps sit directly below.
 - **Demo data loaded**: the page says you are exploring demo data, that everything is sample data you can click around in freely, and that the steps below work with the demo data too. While **Start Fresh** is available, it clears the demo data so you can set up your own church from scratch.
 - **Your church data is here**: ChurchCRM already has people and families, from a restored backup or an import, and says how many of each. Demo data is not offered in this state. If you restored a backup, your settings came with it, so many steps below may already be done.
 

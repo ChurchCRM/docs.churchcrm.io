@@ -216,11 +216,11 @@ Use **Bank Transfer** when the donor sends the money from their own bank, as a o
 
 **Record a transfer**
 
-1. Open the deposit the transfer belongs to, or start a new payment from **Finance**, and choose **Add Payment**.
+1. Open the deposit the transfer belongs to and choose **Add Payment** (the deposit is filled in for you), or start from a family or person record with **Finance → Add Payment** and use **Deposit Slip** to choose an open deposit. If no deposit is open yet, create one first — see [Creating a Deposit Slip](#creating-a-deposit-slip).
 2. Set **Method** to **Bank Transfer**.
 3. Fill in the family, date, fund and amount.
 4. Optional: in **Transfer Reference**, type the reference shown on your bank statement for that transfer. It is not required, and **Check #** does not apply to a transfer.
-5. Save. To add the reference later, reopen the payment and edit **Transfer Reference**.
+5. Click **Save**. To add or change **Transfer Reference** later while the deposit is open, open the payment and edit **Transfer Reference**. If the deposit is already closed, open the deposit and click **Reopen Deposit** before editing **Transfer Reference**, then close the deposit again — see [Correcting a payment on a closed deposit](#correcting-a-payment-on-a-closed-deposit).
 
 A transfer is not receipted until its deposit is closed, so close the deposit once the money has reached your account.
 
@@ -353,7 +353,7 @@ Whichever you choose, emailed statements, Canadian official receipts and the hou
    - **Filter by Deposit** uses one deposit. When you choose a deposit, the dates are ignored.
    - **Minimum Total Amount** leaves out families whose total for the period is below the amount. It compares each family's total, not single gifts.
 4. Choose **Remittance Slip** **Yes** to add a detachable slip addressed to the family below each letter.
-5. Select **Preview**. A window shows how many **Families** and **Payments** are included and the **Total**. If some of the statements go to inactive families, a grey **Inactive** badge under the statement count shows how many, in the preview window and on the page; check those families' addresses before mailing. If nothing matches it says **No Data Found**, so change the filters and preview again.
+5. Select **Preview**. The summary shows **Giving Statements**, **Gifts**, and **PDF / Email Total**. The recipient table lists each recipient's **Gifts**, **Allocations**, and **Total**. If some of the statements go to inactive families, a grey **Inactive** badge under the statement count shows how many, in the preview window and on the page; check those families' addresses before mailing. If nothing matches it says **No Data Found**, so change the filters and preview again.
 6. In the preview window, choose **Download PDF** (the letters open in a new tab) or **Download CSV** (one row per payment, for a spreadsheet).
 
 The PDF is named `GivingStatements-<year>.pdf`, or `GivingStatement-<year>-<family>.pdf` when the statement is for one family. The built-in letter wording prints in your church's language, not the language on your own screen. Wording your church wrote itself in Statement Settings prints exactly as written.
@@ -385,7 +385,7 @@ To run a statement for a single person, for example someone who asks for a copy 
 1. Open **Finance → Financial Reports → Giving Statements**.
 2. Set **Report Start Date** and **Report End Date** for the period you need.
 3. Under **Filter by Donor**, choose the person. The list is sorted by last name; **All donors** is the normal run.
-4. Select **Preview**. The window shows the one statement, with its **Payments** and **Total**.
+4. Select **Preview**. The summary shows **Giving Statements**, **Gifts**, and **PDF / Email Total** for the one statement, and the recipient table shows the donor's **Gifts**, **Allocations**, and **Total**.
 5. Choose **Download PDF** or **Download CSV**.
 
 A donor-only statement lists the gifts credited to that person that match your filters, including gifts credited while they belonged to an earlier household. It matches the individual statement the person sees in the [Member Portal](./member-portal.md). It is one statement for that person whatever **Statements go to** is set to.
@@ -416,7 +416,15 @@ On a [family profile](./families.md), open **Finance** on the toolbar. Under **G
 
 The **Giving Statements** page and the **Preview** window list payments to check under **Payments to Confirm**, grouped by kind. Each section shows a count and a total, with a subtotal for each statement. The flagged list is open; open the other lists with **Review**.
 
-- **Flagged as a problem** — left off every US giving statement and the CSV. The preview names each payment with its date, amount, and method, and links to it; a flagged anonymous gift is listed under **Anonymous**. Fix the flagged payment before you rely on the statement. ChurchCRM has no screen yet that shows or clears the problem flag; it can come from older tools, migrations, or direct SQL.
+- **Flagged as a problem** — left off every US giving statement and the CSV. The preview names each payment with its date, amount, and method, and links to it; a flagged anonymous gift is listed under **Anonymous**. Fix the flagged payment before you rely on the statement. The payment page and the payment editor show a yellow **Flagged as a problem.** alert, and the deposit page marks the payment's row with a **Problem** badge.
+
+  To clear the flag:
+
+  1. Open the payment.
+  2. Choose **Clear problem flag**.
+  3. Under **What did you check?**, say what you checked. The note is required, up to 200 characters.
+
+  The flag comes off every fund row of the payment, even when its deposit is closed. The payment goes back on the giving statements, the CSV, and the Member Portal; an anonymous gift goes back only in the CSV. The payment's History shows **Problem flag cleared**, with who cleared it, the flagged funds, and your note. Saving the payment in the editor keeps the flag; clear it only on the payment page.
 - **In an open deposit** — a card or bank-draft payment in a deposit that is not closed stays on the statement, but is listed here. Close the deposit to confirm it.
 - **On no deposit** — the payment stays on the statement, but is listed here. Put it on a deposit to confirm it. Imported giving history, which is always on no deposit, is counted in one line rather than listed payment by payment.
 
