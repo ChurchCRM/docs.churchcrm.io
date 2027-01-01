@@ -38,9 +38,7 @@ Files should be mode `644` and folders mode `755`. Many hosts set that when you 
 
 Open the address you chose, for example `https://mywebsite.org/churchcrm`. The setup wizard asks for the full database name, the full database user, and the password from step 2. Use the names cPanel shows, including the prefix.
 
-The wizard also asks for your name, email address and a password, and creates that account as the install's Owner — there is no default account and no default password. When setup finishes, sign in with the email address and password you chose. Keep at least one person with administrator access.
-
-If setup stops, use [Logging & Diagnostics](/administration/logging-and-diagnostics) and [Troubleshooting](/administration/troubleshooting). Questions can go to [Discord](https://discord.gg/tuWyFzj3Nj).
+Use the [Setup Wizard Walkthrough](./setup-wizard.md) for help with each field and follow its [first sign-in steps](./setup-wizard.md#your-first-sign-in) when setup finishes. If the connection test fails, follow [Database Setup Troubleshooting](./database-setup-troubleshooting.md). After you sign in, continue with [First Run Configuration](../getting-started/first-run.md).
 
 ## Try it before you enter real people
 

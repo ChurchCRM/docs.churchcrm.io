@@ -14,15 +14,12 @@ Start at the [official ChurchCRM website](https://churchcrm.io/?utm_source=docs_
 
 ## I'm installing ChurchCRM
 
-For administrators setting up ChurchCRM for the first time.
-
 - [Installation Overview](/installation) — Choose your hosting method and get started
+- [One-Click Install (Softaculous)](/installation/softaculous) — Install from your hosting control panel
+- [PikaPods](/installation/pikapods) — Use managed hosting without running a server
+- [Docker](/installation/docker) — Run the production Compose stack
+- [cPanel Shared Hosting](/installation/cpanel-shared-hosting) — Install manually on cPanel
 - [System Requirements](/installation/system-requirements) — PHP, database, and server prerequisites
-- [Self-Hosted on Rocky Linux](/installation/rocky-linux) — RHEL/Rocky Linux install guide
-- [Self-Hosted on Ubuntu / Debian](/installation/ubuntu) — Ubuntu @@ubuntu@@ LTS install guide
-- [cPanel Shared Hosting](/installation/cpanel-shared-hosting) — Shared hosting setup
-- [Azure](/installation/azure) — Microsoft Azure cloud setup
-- [SSL / HTTPS](/installation/ssl-https) — Secure your installation
 - [Upgrade Guide](./administration/upgrade.md) — Update to a new version
 
 ---
