@@ -388,11 +388,12 @@ To run a statement for a single person, for example someone who asks for a copy 
 4. Select **Preview**. The window shows the one statement, with its **Payments** and **Total**.
 5. Choose **Download PDF** or **Download CSV**.
 
-A donor-only statement lists every gift credited to that person in the period, including gifts credited while they belonged to an earlier household. It matches the individual statement the person sees in the [Member Portal](./member-portal.md). It is one statement for that person whatever **Statements go to** is set to.
+A donor-only statement lists the gifts credited to that person that match your filters, including gifts credited while they belonged to an earlier household. It matches the individual statement the person sees in the [Member Portal](./member-portal.md). It is one statement for that person whatever **Statements go to** is set to.
 
+- **Filter by Deposit:** choosing a deposit overrides the dates. The statement then shows only that person's gifts in that deposit, whatever the **Report Start Date** and **Report End Date** say.
 - **Family filters:** leave **Filter by Family** empty for a donor-only statement. If you also choose families, the report adds the chosen families' gifts to the donor's, and the letters follow your **Statements go to** setting instead of being one statement for the donor. To keep it to one donor, clear the family filter.
-- **Other filters:** the dates, **Filter by Fund**, **Classification** and **Minimum Total Amount** still apply. The minimum is compared with the donor's total for the period.
-- **Deceased donors:** people who have died are in the list, marked **— Deceased**, so you can still run a final year-end statement. The preview marks them **Deceased**, and the statement is addressed to the donor by name.
+- **Other filters:** the dates (unless you chose a deposit), **Filter by Fund**, **Classification** and **Minimum Total Amount** still apply. The minimum is compared with the donor's total for the period.
+- **Deceased donors:** people who have died are in the list, marked **— Deceased**, so you can still run a final year-end statement. In a donor-only result the preview marks them **Deceased** and the statement is addressed to the donor by name. Both are expected.
 
 ### What the letter says and looks like
 
