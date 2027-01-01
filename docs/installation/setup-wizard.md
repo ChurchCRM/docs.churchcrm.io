@@ -6,9 +6,9 @@ sidebar_position: 2
 
 # Setup Wizard Walkthrough
 
-When ChurchCRM's files are on a server and nothing is installed yet, opening the site shows **Install ChurchCRM**. This page follows that wizard in order. It takes about two minutes once you have the database details.
+If you uploaded ChurchCRM yourself, open the address you chose for it. A fresh installation opens the **Install ChurchCRM** wizard.
 
-If you used Softaculous, PikaPods or another host that installs ChurchCRM for you, you probably never see the database part. The documented production Docker Compose stack also skips the wizard: it reads its database settings from `.env` and opens the sign-in page directly. See [When your host did part of the install](#when-your-host-did-part-of-the-install).
+Softaculous, PikaPods, and the production Docker Compose stack normally take you straight to sign-in. If ChurchCRM is already running and you can sign in, continue with [First Run Configuration](/getting-started/first-run). If your host only copied the files, see [When your host did part of the install](#when-your-host-did-part-of-the-install).
 
 ## Before you start
 

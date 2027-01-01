@@ -1,6 +1,6 @@
 ---
 title: Docker
-description: Run ChurchCRM from the official Docker images, and back it up.
+description: Install ChurchCRM with the official Docker Compose stack, sign in, and learn how to back up or upgrade.
 ---
 
 import crmRelease from '../../crm-release.json';
@@ -9,6 +9,9 @@ import crmRelease from '../../crm-release.json';
 
 ChurchCRM publishes official Docker images on Docker Hub as
 [`churchcrm/crm`](https://hub.docker.com/r/churchcrm/crm).
+
+- **Installing for the first time?** Check [what you need](#what-you-need), then [install with Docker Compose](#install).
+- **Already running ChurchCRM in Docker?** See [how to back it up](#backing-up) or [upgrade](#upgrading).
 
 > **Setting up a development environment instead?** This page covers running the published images in production. Contributors should see the [Docker Development Environment](../developers/docker.md).
 
@@ -46,17 +49,19 @@ steps below and import into the new stack.
 
 ## What you need
 
-Docker Engine with Compose v2, and about 1 GB of free disk for the image and
-database. Nothing else — no PHP, Composer or Node on the host.
+Install Docker with the Compose v2 plugin. Run `docker compose version` to
+check it is available. Allow disk space for the images, database, uploaded
+photos, and backups. Docker runs the application and database, so you can
+skip installing PHP, Composer, and Node on the host.
 
 The image runs as `www-data` (uid 33). It does not need `--privileged`, host
 networking, or any added capabilities.
 
 ## Install
 
-Create a directory with these two files.
+### Get the production files
 
-The Compose example below matches the <a href={`https://github.com/ChurchCRM/CRM/blob/${crmRelease.version}/docker/production/compose.yaml`}>production Compose file for ChurchCRM {crmRelease.version}</a>.
+Create a directory for the stack. Download <a href={`https://raw.githubusercontent.com/ChurchCRM/CRM/${crmRelease.version}/docker/production/compose.yaml`}>`compose.yaml`</a> and <a href={`https://raw.githubusercontent.com/ChurchCRM/CRM/${crmRelease.version}/docker/production/.env.example`}>`.env.example`</a> from the ChurchCRM {crmRelease.version} release into that directory. Rename `.env.example` to `.env`. You can also copy the examples below into `compose.yaml` and `.env`.
 
 `compose.yaml`:
 
@@ -268,20 +273,27 @@ CHURCHCRM_URL=http://127.0.0.1:8080/
 # CHURCHCRM_TRUSTED_PROXIES=
 ```
 
-Add `.env` to `.gitignore` if the directory is version-controlled. Compose
-refuses to start while either password, or `CHURCHCRM_URL`, is still empty.
+### Set passwords and the web address
 
-Start it:
+1. In `.env`, set two different passwords for `CHURCHCRM_DB_PASSWORD` and `CHURCHCRM_DB_ROOT_PASSWORD`. Run `openssl rand -hex 24` separately for each password, or generate them in your password manager.
+2. Set a strong `CHURCHCRM_ADMIN_PASSWORD` for the first sign-in.
+3. For a browser running on the Docker host, keep the default address. For a server that other people will use, set `CHURCHCRM_URL` to its public HTTPS address with a trailing slash and configure a [TLS reverse proxy and trusted proxy address](#the-url-setting). The default port binding only accepts connections on the Docker host.
+
+Keep `.env` private. Add it to `.gitignore` if the directory is version-controlled.
+
+### Start the stack and sign in
+
+Run these commands from the directory containing `compose.yaml` and `.env`.
 
 ```bash
+docker compose config --quiet
 docker compose up -d
-docker compose ps        # wait until db and web report healthy
+docker compose ps
 ```
 
-Then open `http://127.0.0.1:8080/`. There is no setup wizard on this stack:
-the container writes `Include/Config.php` from `.env` before it serves
-anything, the first request installs the schema (87 tables) and creates the
-**Admin** account, and you land on the sign-in page.
+The first command validates the Compose configuration without printing the resolved passwords. If validation fails, fix the reported setting before starting the stack. Wait for `db` and `web` to report **healthy**. If either service fails to start, run `docker compose logs --tail=50 db web` from the same directory.
+
+On the Docker host, open `http://127.0.0.1:8080/`. If you configured an HTTPS proxy, open the public address instead. The stack reads its settings from `.env` and opens the sign-in page directly. On a fresh install, ChurchCRM creates the database tables and the **Admin** account.
 
 Sign in as **Admin** with the password you set as `CHURCHCRM_ADMIN_PASSWORD`
 in `.env`. If you left it unset, the password is `changeme` and you are asked
@@ -390,6 +402,8 @@ Three settings need more than a change in `.env`:
 Until the church name is set, **every** admin page redirects to Admin → Church
 Information — including the backup page. Name, street, city, state, ZIP,
 country, phone and email are all required; a partial save is rejected.
+
+Continue with [First Run Configuration](../getting-started/first-run.md).
 
 ## Background jobs
 
