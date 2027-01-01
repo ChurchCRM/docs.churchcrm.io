@@ -98,7 +98,7 @@ An unsupported example that encodes those rules is [`docker/examples/nginx/defau
 
 **MySQL @@mysql@@+ or MariaDB @@mariadb@@+**
 
-ChurchCRM supports **MySQL @@mysql@@ or higher** and **MariaDB @@mariadb@@ or higher**: the long-term-support releases that still receive security fixes. ChurchCRM also installs and upgrades on **MySQL 8.0 or higher** and **MariaDB 10.6 or higher**. Those versions are end of life and are not supported: the setup wizard warns that the database is out of support and might be unsafe, and after install the warning appears for admins as a **Database out of support** notification. Each admin can dismiss it for their own account, and it clears for everyone once the database is upgraded. Anything older than MySQL 8.0 or MariaDB 10.6 is too old — install and upgrade stop. The supported versions give you:
+ChurchCRM supports **MySQL @@mysql@@ or higher** and **MariaDB @@mariadb@@ or higher**: the long-term-support releases that still receive security fixes. ChurchCRM also installs and upgrades on **MySQL 8.0 or higher** and **MariaDB 10.6 or higher**. Those versions are end of life and are not supported (see [Move to a Supported Database Version](/installation/supported-database-version)): the setup wizard warns that the database is out of support and might be unsafe, and after install the warning appears for admins as a **Database out of support** notification. Each admin can dismiss it for their own account, and it clears for everyone once the database is upgraded. Anything older than MySQL 8.0 or MariaDB 10.6 is too old — install and upgrade stop. The supported versions give you:
 - Modern schema features and compatibility
 - UTF-8mb4 character set support
 - Improved performance and reliability
