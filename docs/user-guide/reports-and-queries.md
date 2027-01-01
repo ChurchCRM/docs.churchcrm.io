@@ -35,6 +35,10 @@ Report forms remember more than your last run: you can save the options you chos
 - Each person's [Directory Listing](/user-guide/persons#directory-listing) choice is honoured: someone left out of the directories does not print, and a detail they hid does not print, whatever is ticked under **Information to Include**. There is no override.
 - For a directory of only the people in the [Cart](/user-guide/cart), click **Directory** in the Cart Functions bar. That form has no classification or group filters: the Cart decides who is printed.
 
+### Marking members
+
+The **Member Flag** box on the Directory reports form sets the marker printed after the name of each person whose classification is Member. It starts as ` *`, so by default an asterisk prints after each member's name. Type a different marker, such as ` (M)`, to use that instead, or clear the box to print no marker at all. Saved report presets keep the marker you set, so a preset can restore a custom marker or a blank one.
+
 ### Email in the directory
 
 Under **Information to Include**, **Personal Email** and **Personal Work/Other Email** print each person's own addresses. There is no family email option: families have no email of their own, and a person without one prints none. See [Families → Email](/user-guide/families#email).
