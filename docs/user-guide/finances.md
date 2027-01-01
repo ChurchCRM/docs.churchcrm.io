@@ -227,8 +227,9 @@ A transfer is not receipted until its deposit is closed, so close the deposit on
 **Reconcile with the bank statement**
 
 1. Open **Deposit Reports** (`/finance/reports/deposits`).
-2. Open **Advanced Settings** and set **Filter by Payment Type** to **Bank Transfer**. Choose a deposit or a date range as usual, then choose **Preview Totals**.
-3. Compare each payment's reference and amount with the statement. Download the report to get the **Transfer Reference** for every payment.
+2. Open **Advanced Settings** and set **Filter by Payment Type** to **Bank Transfer**. Choose a deposit or a date range as usual, then choose **Preview Totals**, which shows the payment count and total.
+3. Choose **PDF** or **CSV** under **Output Method**, then choose **Download Report**.
+4. Match each payment's reference and amount with the bank statement. A detailed PDF (**Report Type → All Data**) shows the reference under **Check #**, and a CSV includes it in the transfer-reference column (`plg_TransferReference`).
 
 A finance CSV import whose payment method says bank transfer is imported as a bank transfer, and the value in its check-number column is kept as the **Transfer Reference**.
 
