@@ -416,7 +416,15 @@ On a [family profile](./families.md), open **Finance** on the toolbar. Under **G
 
 The **Giving Statements** page and the **Preview** window list payments to check under **Payments to Confirm**, grouped by kind. Each section shows a count and a total, with a subtotal for each statement. The flagged list is open; open the other lists with **Review**.
 
-- **Flagged as a problem** — left off every US giving statement and the CSV. The preview names each payment with its date, amount, and method, and links to it; a flagged anonymous gift is listed under **Anonymous**. Fix the flagged payment before you rely on the statement. ChurchCRM has no screen yet that shows or clears the problem flag; it can come from older tools, migrations, or direct SQL.
+- **Flagged as a problem** — left off every US giving statement and the CSV. The preview names each payment with its date, amount, and method, and links to it; a flagged anonymous gift is listed under **Anonymous**. Fix the flagged payment before you rely on the statement. The payment page and the payment editor show a yellow **Flagged as a problem.** alert, and the deposit page marks the payment's row with a **Problem** badge.
+
+  To clear the flag:
+
+  1. Open the payment.
+  2. Choose **Clear problem flag**.
+  3. Under **What did you check?**, say what you checked. The note is required, up to 200 characters.
+
+  The flag comes off every fund row of the payment, even when its deposit is closed. The payment goes back on the giving statements, the CSV, and the Member Portal; an anonymous gift goes back only in the CSV. The payment's History shows **Problem flag cleared**, with who cleared it, the flagged funds, and your note. Saving the payment in the editor keeps the flag; clear it only on the payment page.
 - **In an open deposit** — a card or bank-draft payment in a deposit that is not closed stays on the statement, but is listed here. Close the deposit to confirm it.
 - **On no deposit** — the payment stays on the statement, but is listed here. Put it on a deposit to confirm it. Imported giving history, which is always on no deposit, is counted in one line rather than listed payment by payment.
 
