@@ -114,7 +114,7 @@ Statements for the year sit on the same tab:
 - Future years are not offered and cannot be downloaded.
 - A year with no gifts says **No contributions**.
 
-While **Show giving** is off there are no tabs: the page is the year picker and the household statement, and other family members are sent to the **Giving** page, which explains that statements go to the head of household: *"Contribution statements are issued to the head of household. Please contact the church office if you need one."*
+The **Giving** and **Pledges** tabs need both **Show giving** and the Finance module. While either is off there are no tabs: the page is the year picker and the household statement. A household adult can still open the household statement in a normal member session. A member who is not a household adult and opens a saved statement link is returned to **My Giving**, which explains that statements go to the head of household: *"Contribution statements are issued to the head of household. Please contact the church office if you need one."*
 
 During **Login as Person**, **My Giving** shows gifts and statements only when your administrator account has Finance and the member's giving is turned on. Otherwise the page says *"Giving is hidden during Login as Person."*, and the household statement cannot be downloaded.
 
