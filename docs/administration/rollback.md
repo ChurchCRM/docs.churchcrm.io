@@ -132,6 +132,15 @@ As stated above, ChurchCRM only has two components (web server files and a datab
 
 For instance, if your ChurchCRM database backup is from ChurchCRM 6.0.0, you will need the ChurchCRM release from 6.0.0 as well. Thankfully, all our [releases](https://github.com/ChurchCRM/CRM/releases) are readily available.
 
+### Rolling back with geocoding off
+
+If your church needs geocoding to stay off, block outbound access from your ChurchCRM server to every geocoding service the release you are restoring can use, including fallback services. Do this before starting the rollback. Restoring a backup can bring back an earlier provider choice, and older releases such as 7.9.3 use Nominatim when the setting is blank.
+
+- For 7.9.3, block `nominatim.openstreetmap.org` and `geocoding.geo.census.gov`.
+- For 6.0.0, block `maps.googleapis.com` and `dev.virtualearth.net`.
+
+If you are restoring a different release, check which services it uses with your server administrator before proceeding. See [Maps & Geocoding](./maps-and-geocoding.md#upgrade-and-rollback).
+
 ### Rolling Back a Failed Upgrade
 
 During the upgrade process, ChurchCRM will force you to download a copy of your database. Make sure you keep it safe until you have verified any new versions installed are working!
@@ -174,10 +183,6 @@ This process requires the following steps:
 6. Restore the ChurchCRM backup (from #1) using the "Restore Database" in the admin menu.
 
 You should now have a restored ChurchCRM system as it was running prior to the failed upgrade.
-
-### Rolling back with geocoding off
-
-If your church chose **None** under **People → Admin → People Settings → Map Settings**, or saved a blank setting, rolling back to an older release turns lookups back on: those releases treat a blank setting as Nominatim and send addresses to it. To keep geocoding off, block your server's outbound access to `nominatim.openstreetmap.org` and `geocoding.geo.census.gov` before you roll back. See [Maps & Geocoding](./maps-and-geocoding.md#upgrade-and-rollback).
 
 ## Restoring a broken database from backup
 
