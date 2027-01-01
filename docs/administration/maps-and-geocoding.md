@@ -22,6 +22,18 @@ There is nothing to set up. No Google Cloud account, no API key, no billing. Map
 
 ---
 
+## Map tile server
+
+Maps draw their tiles from OpenStreetMap by default. An administrator can point them at another tile server instead: go to **People → Admin → People Settings → Map Settings** and enter the server's address in **Map Tile Server**.
+
+- The address must be an `https` address containing the `{z}`, `{x}` and `{y}` placeholders, for example `https://tile.openstreetmap.org/{z}/{x}/{y}.png`. `{s}` subdomain placeholders are not supported.
+- Anything else is ignored and ChurchCRM silently keeps using OpenStreetMap, so check the map after saving if you enter an address by hand.
+- The map credit stays "OpenStreetMap contributors", so use an OpenStreetMap-based server. A provider that needs its own credit is not covered by this setting.
+
+Every map also carries a **Report a map issue** link, for reporting a wrong or missing detail in the map itself.
+
+---
+
 ## Geocoding services
 
 **People → Admin → People Settings → Map Settings** (administrators only) has a **Geocoding service** choice. The **Map Settings** button on the Family Map opens the same place. The choice saves as soon as you make it. The default is **Nominatim (worldwide)**.
@@ -129,7 +141,7 @@ If your installation does frequent bulk imports that save many family addresses 
 
 | Symptom | Cause | Solution |
 |---------|-------|----------|
-| Map tiles don't load | Server or client can't reach `tile.openstreetmap.org` | Check outbound HTTPS from your server and from the user's browser |
+| Map tiles don't load | Server or client can't reach the tile server (`tile.openstreetmap.org` by default, or your **Map Tile Server** address) | Check outbound HTTPS from your server and from the user's browser |
 | Address saves but no coordinates appear | Geocoding service is set to **None**, or `nominatim.openstreetmap.org` or `geocoding.geo.census.gov` is unreachable from your server | Choose a service in Map Settings, or check your server's outbound HTTPS and DNS |
 | Many US suburban or rural addresses stay unresolved | Only Nominatim is picked under Geocoding services | Pick **US Census** in People Settings → Map Settings, then run **Update All Coordinates** again |
 | Map shows but centers on the wrong place | Church location not set | Open **Admin → Church Information**, save a valid address |
