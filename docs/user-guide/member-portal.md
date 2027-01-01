@@ -109,6 +109,7 @@ Statements for the year sit on the same tab:
 
 - An adult head of household can always download the household statement — the year-end PDF of the family's gifts for that year. A spouse can download it only when an administrator has given them [**Pledge for the household**](../administration/portal-permissions.md); everyone else can download only a statement of their own gifts.
 - When the **Pledges** tab is on (see below), anyone with gifts of their own in that year can also download their own statement, labelled **My gifts** or **Download statement**. Where the church's statement settings give them no statement of their own, the download is a giving summary marked *not a tax statement*.
+- A gift of property appears in a **Gifts of property** section after the totals, with its date, what was given and who gave it. It shows no value and is not in the total.
 - A year with no gifts says **No contributions**.
 
 While **Show giving** is off there are no tabs: the page is the year picker and the household statement, and other family members see *"Contribution statements are issued to the head of household. Please contact the church office if you need one."*
