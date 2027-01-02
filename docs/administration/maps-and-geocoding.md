@@ -14,7 +14,7 @@ ChurchCRM displays interactive maps and geocodes addresses (converting street ad
 
 ## No API key required
 
-Maps use **OpenStreetMap** tiles rendered via **Leaflet**. Addresses are geocoded with **Nominatim** (OpenStreetMap), a free, keyless service. Administrators can also choose the free **US Census Bureau** geocoder (United States) or **Postcodes.io** (United Kingdom), each backed up by Nominatim, or choose **None** to turn geocoding off — see [Geocoding services](#geocoding-services).
+Maps use **OpenStreetMap** tiles rendered via **Leaflet**. Addresses are geocoded with **Nominatim** (OpenStreetMap), a free, keyless service. Administrators can also choose **LocationIQ** (worldwide, with their own LocationIQ API key), the free **US Census Bureau** geocoder (United States) or **Postcodes.io** (United Kingdom), each backed up by Nominatim, or choose **None** to turn geocoding off — see [Geocoding services](#geocoding-services).
 
 :::tip Zero configuration
 There is nothing to set up. No Google Cloud account, no API key, no billing. Maps and Nominatim geocoding work out of the box on every new install and every upgrade.
@@ -42,7 +42,7 @@ Every map also carries a **Report a map issue** link, for reporting a wrong or m
 |--------|--------------|
 | **None (geocoding off)** | ChurchCRM stops new lookups and sends no address to a geocoding service. Coordinates already saved are kept, and new or changed addresses get none until you choose a service. |
 | **Nominatim (worldwide)** | Nominatim looks up every address. |
-| **LocationIQ (worldwide)** | LocationIQ looks up every address. It needs your own LocationIQ API key, entered in Map Settings; without a key, LocationIQ is skipped. |
+| **LocationIQ (worldwide, API key), Nominatim as backup** | LocationIQ is asked first for every address. It needs your own LocationIQ API key, entered in Map Settings; without a key, LocationIQ is skipped and Nominatim is asked instead. |
 | **US Census (United States), Nominatim as backup** | US Census is asked first for United States addresses, then Nominatim. US Census stays off until you choose it. |
 | **Postcodes.io (United Kingdom), Nominatim as backup** | Postcodes.io is asked first for United Kingdom addresses, then Nominatim. |
 
