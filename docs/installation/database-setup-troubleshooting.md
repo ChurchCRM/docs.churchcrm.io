@@ -166,11 +166,12 @@ After signing in, administrators may see a **Database out of support** notice in
 - ChurchCRM supports **MySQL @@mysql@@ or later** and **MariaDB @@mariadb@@ or later**. It still runs on MySQL 8.0+ and MariaDB 10.6+ — below the supported versions the database vendor no longer ships security fixes, so the notice is a security warning, not a block. Nothing stops working.
 - Some shared hosts still run MySQL 8.0 on every plan, so the notice cannot be fixed from inside ChurchCRM on those hosts — it clears for everyone when the database reaches a supported version (a host upgrade, a plan change, or moving hosts).
 - You can dismiss the notice in the notification center. Dismissing is per administrator — it does not hide the warning from other administrators.
+- To move to a supported version, follow [Move to a Supported Database Version](/installation/supported-database-version).
 - To check your database version: the notice names it; phpMyAdmin shows it on its home page; or run `SELECT VERSION();` in any SQL tool.
 
 ## The database is too old to install
 
-The setup wizard stops when the database server is older than **MySQL 8.0** or **MariaDB 10.6**, before anything is installed. There is no way to continue on an older server: ask your web host to verify the server version and upgrade the database server, or move to a host that offers a current one.
+The setup wizard stops when the database server is older than **MySQL 8.0** or **MariaDB 10.6**, before anything is installed. There is no way to continue on an older server: ask your web host to verify the server version and upgrade the database server, or move to a host that offers a current one. See [Move to a Supported Database Version](/installation/supported-database-version).
 
 **MySQL 8.4** and **MariaDB 10.11** or later are the recommended versions. A server between the two floors (MySQL 8.0 to 8.3, MariaDB 10.6 to 10.10) can install, with a warning that the database is out of support; see [Database out of support](#database-out-of-support).
 

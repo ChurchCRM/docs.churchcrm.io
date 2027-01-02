@@ -27,6 +27,7 @@ const sidebars: SidebarsConfig = {
         'installation/cpanel-shared-hosting',
         'installation/self-hosted',
         'installation/system-requirements',
+        'installation/supported-database-version',
         'installation/setup-wizard',
         'installation/database-setup-troubleshooting',
         'installation/ubuntu',
