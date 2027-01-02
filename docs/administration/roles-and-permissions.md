@@ -58,6 +58,7 @@ Every staff login, even with no role, can view people, families and events.
 | Edit group member properties | ✓ | ✓ | ✓ |  |  |
 | Manage Sunday School | ✓ | ✓ | ✓ |  |  |
 | Edit the member roles of groups | ✓ | ✓ | ✓ |  |  |
+| Manage group types | ✓ | ✓ | ✓ |  |  |
 
 ### Giving and fundraisers
 
@@ -141,6 +142,7 @@ Under **Custom roles**, build a role from these access areas.
 | **Notes: Read and Write** | Read and write notes. Private notes stay with the person who wrote them. |
 | **Groups: Manage** | Create and manage every group, group properties and Sunday School. |
 | **Groups: Member Roles** | Edit the member roles of every group. |
+| **Groups: Settings** | Edit the group types list — the types a group can belong to. |
 | **Finance** | Record deposits and pledges, and read finance reports. |
 | **Finance: Settings** | Everything in Finance, plus finance settings, statement wording and importing finance records. |
 | **Fundraisers: Manage** | Manage fundraisers, donated items and paddle numbers. |
