@@ -7,22 +7,29 @@ sidebar_position: 2
 
 A Person record represents an individual in your congregation. Person records can be grouped into [Families](/user-guide/families), belong to [Groups](/user-guide/groups), have [Properties](/user-guide/properties) assigned, and can be made [Users](/administration/users) of the application.
 
-> **Tip:** Every person should belong to a family, even if they are a "family of one."
-
 ---
 
 ## Step-by-step: Adding a Person
 
-**People** → **Add New Person** opens the guided **Add Person** wizard, in steps. A family page's **Add Member** opens the same wizard, started on that family. The full person editor stays one click away from the wizard, and things like a person's own address are still done there.
+### Add a visitor
 
-1. **Person.** Enter the first, middle and last name, suffix, gender, birth date and **Hide Age**, plus the person's own **Email** and their mobile and home phone numbers. Email is never inherited from the family. Use plain ASCII characters before the `@`; an accented spelling such as `josé@example.org` is refused. See [Which email addresses are accepted](../administration/member-sign-in.md#which-email-addresses-are-accepted). Enter a birth date only when you have the month and the day: a birth year by itself is rejected, and age is calculated from a complete birth date.
-2. **Family.** Search for an existing family and pick the person's role in it, or skip this step. Family is optional: every person should belong to a family, even if they are a "family of one." With a family chosen, a blank last name takes the family name.
-3. **Classification and grade.** Choose a **Classification** (Member, Guest, and so on) if you use classifications, and a **Grade** for a child if you track [school grades](/user-guide/school-grades). The grade choice is hidden when no grades exist.
-4. **Groups.** Add the person to groups, with a role in each. This step appears only if you hold **Manage Groups**, and is hidden when no group exists.
-5. **Custom fields.** Fill in the custom fields you are allowed to see. This step is hidden when there are none.
-6. **Review.** Check the details, then click **Create Person**. The new person's page opens. If something is invalid, nothing is saved and the wizard returns to the step with the problem.
+1. Go to **People** → **Add New Person**. On **Person**, enter the visitor's first and last name and any contact details you have. Use their own email address and enter a birth date only if you know the full date. See [Which email addresses are accepted](../administration/member-sign-in.md#which-email-addresses-are-accepted).
+2. On **Family**, click **Next** to continue without a family. To link the visitor to an existing household, search by family name, select the **Family**, and choose a **Family Role**.
+3. On **Classification**, choose **Guest** if your church uses that classification. Choose a **Grade** for a child if your church tracks [school grades](./school-grades.md).
+4. If **Groups** appears, select a group and role and click **Add** for each group you want to assign. Click **Next** to continue with or without groups. This step appears when you can manage groups and there is at least one active group.
+5. Fill in any **Custom Fields** your church uses if the step appears. On **Review**, check the details and click **Create Person**. The person's page opens after the save.
 
-> **Tip:** To add several people at once, use the [Family Editor](/user-guide/families). A new family starts with four member rows. **Add Another Family Member** appends another row. There is no limit of 10.
+### Add someone from a family page
+
+1. Open the family and click **Add Member** beside **Family Members**.
+2. Enter the person's first name and other details. Leave **Last Name** blank to use the selected family's surname.
+3. On **Family**, confirm the preselected family and choose a **Family Role**, such as **Child**. Continue through the remaining steps and click **Create Person** on **Review**.
+
+For fields such as a personal address, choose **Use the full editor** at the top of the wizard before entering details. For a new household, see [Families](./families.md).
+
+### Check an unconfirmed save
+
+If the wizard says the server did not confirm the save, click **Open the people list** and search for the person's name. You can also get there through **People** → **Person Listing**. Clear filters that might hide the record before checking. If you find the person, open their record. Start a new entry only after you've checked that the person is missing, so you avoid creating a duplicate.
 
 ---
 
@@ -260,11 +267,9 @@ Some family members still have an address of their own, typically one kept from 
 
 ## How do I add a new person?
 
-Go to **People** → **Add New Person** and follow the guided wizard steps above, then click **Create Person** on the Review step. The new person's page opens.
+Follow the [Add Person wizard steps](#step-by-step-adding-a-person) to add a visitor or someone in an existing family.
 
 Adding a person takes the **Add people** permission; changing an existing person takes **Edit people**. A person's giving envelope number can be changed only by someone with the **Manage deposits and payments** permission. People manage their own details in the [Member Portal](/user-guide/member-portal), not in this editor.
-
-To add a new family and several people at the same time, use the Family Editor instead.
 
 ## How do I convert a person to a family?
 
