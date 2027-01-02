@@ -110,14 +110,21 @@ If you cannot change permissions, create the file by hand: copy `src/Include/Con
 
 ## A running site cannot connect
 
-A site that was working and now shows **Database Connection Failed** — "Could not connect to MySQL on *host* on port *port* as *user*. Please check the settings in Include/Config.php." — has the same causes as [the host cannot be reached](#the-database-host-cannot-be-reached), plus the things that change under a running site:
+If your site shows **Database Connection Failed**, use the message on the page to work out what to check. The [ChurchCRM log](/administration/logging-and-diagnostics) records the connection settings ChurchCRM tried and the database error.
+
+### The database server is not answering
+
+If your site was working and the page says "The database server is not answering," the database server may be down or restarting on your web host's side. The page reloads every 30 seconds and your site opens again on the next reload after the database is back.
+
+If this keeps happening, note when the outages occur and ask your web host to check the database server's error log and whether it restarted at those times.
+
+### Check the connection settings
+
+If the outage persists or the page shows a different connection message, check what changed on your site:
 
 - **The host migrated your site** to a new server, and the database host name changed. Ask the host for the new value and update `$sSERVERNAME` in `Include/Config.php`.
-- **The database server is down or being upgraded.** Check your host's status page; wait and reload.
 - **Someone edited `Include/Config.php`** and a value no longer matches. Compare it against your hosting panel's database page.
 - **Docker:** the database container is stopped or its volume was removed. `docker compose ps` and `docker compose logs db` show which.
-
-The page shows the host, port and user ChurchCRM is trying, so you can check those exact values against your panel before changing anything.
 
 ## A running site cannot use its database
 
