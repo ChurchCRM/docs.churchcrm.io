@@ -395,6 +395,24 @@ Church reports (fund giving, pledge progress, Year-End totals and the statement 
 
 On a [family profile](./families.md), open **Finance** on the toolbar. Under **Giving Statements**, choose **Print** or **Email** for a year. Years that the family has payments are listed. **Email** sends the PDF to the family's email addresses and returns you to the profile.
 
+### Payments to Confirm
+
+The **Giving Statements** page and the **Preview** window list payments to check under **Payments to Confirm**, grouped by kind. Each section shows a count and a total, with a subtotal for each statement. The flagged list is open; open the other lists with **Review**.
+
+- **Flagged as a problem** — left off every US giving statement and the CSV. The preview names each payment with its date, amount, and method, and links to it; a flagged anonymous gift is listed under **Anonymous**. Fix the flagged payment before you rely on the statement. The payment page and the payment editor show a yellow **Flagged as a problem.** alert, and the deposit page marks the payment's row with a **Problem** badge.
+
+  To clear the flag:
+
+  1. Open the payment.
+  2. Choose **Clear problem flag**.
+  3. Under **What did you check?**, say what you checked. The note is required, up to 200 characters.
+
+  The flag comes off every fund row of the payment, even when its deposit is closed. The payment goes back on the giving statements, the CSV, and the Member Portal; an anonymous gift goes back only in the CSV. The payment's History shows **Problem flag cleared**, with who cleared it, the flagged funds, and your note. Saving the payment in the editor keeps the flag; clear it only on the payment page.
+- **In an open deposit** — card and bank-draft payments in open deposits appear here. Payments credited to a donor stay on their statement. Anonymous payments appear under **Anonymous**, are included in the CSV and appear on no statement. Confirm that the payment cleared, then close the deposit.
+- **On no deposit** — payments credited to a donor stay on their statement. Put them on a deposit to confirm them. Anonymous payments appear under **Anonymous**, are included in the CSV and appear on no statement. Confirm an anonymous payment or put it on a deposit. Imported giving history, which is always on no deposit, is counted in one line rather than listed payment by payment.
+
+On **Year-End Giving**, one **Payments to Confirm** check replaces the old **Payments** check. It counts waiting anonymous payments separately under **Anonymous, in the CSV, to confirm: N**. It warns about flagged or waiting payments, even when the only payment to confirm is anonymous. Flagged payments are left out of the Year-End Giving totals.
+
 ### Official receipts for Canadian charities
 
 On the **Giving Statements** page, choose **Canadian Official Receipt** to make official donation receipts instead of the usual statement letter. The receipt prints the charity details from the **Charity on receipts** section of **Statement Settings**: the charity's legal name, its registered address, its registration number, and the place receipts are issued. If any of those are still blank, finance pages show a reminder to fill them in — finance keeps working until then.
