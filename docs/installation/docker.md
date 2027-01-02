@@ -883,9 +883,100 @@ The address must start with `http://` or `https://` and end at the host name,
 with no path after it. If it is not valid, the container stops and the log
 says why.
 
-Reverse-proxy behaviour beyond this — cookie flags, scheme handling on
-redirects — was not tested before publication. If you run behind a proxy,
-verify it in your own setup.
+For the cookie, HTTPS and sign-in settings behind a proxy, see
+[Behind a reverse proxy](#behind-a-reverse-proxy).
+
+## Behind a reverse proxy
+
+The Compose stack listens on `127.0.0.1:8080` only. To make ChurchCRM public, run
+a TLS reverse proxy such as Caddy or nginx on the same server, point it at
+`127.0.0.1:8080`, and tell ChurchCRM to trust it. Until you do, ChurchCRM treats
+every visit as plain HTTP: the sign-in cookie is sent without `Secure`, no
+`Strict-Transport-Security` header is sent, members are not offered passkeys, and
+every visitor's failed sign-ins count against one shared address. Twenty wrong
+passwords from one person (the default limit) then refuse sign-in to everyone
+until the lockout period ends.
+
+### Before the site is public
+
+You can use ChurchCRM before the proxy is ready. From your own computer, open an
+SSH tunnel to the server and browse to `http://localhost:8080`:
+
+```bash
+ssh -N -L 8080:127.0.0.1:8080 you@your-server
+```
+
+The tunnel is plain HTTP to `localhost`, so the checks below don't apply to it.
+
+### Pass the right headers
+
+The proxy has to pass on the host name people typed, the fact that the visit was
+HTTPS, and the visitor's own address. Caddy does all three by default:
+
+```text
+crm.example.org {
+	reverse_proxy 127.0.0.1:8080
+}
+```
+
+nginx needs them written out, inside your usual `server` block with its
+certificate:
+
+```nginx
+location / {
+    proxy_pass http://127.0.0.1:8080;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+}
+```
+
+Without `X-Forwarded-Proto`, ChurchCRM can't tell the visit was HTTPS. Without
+`Host`, passkeys are refused, because the site name ChurchCRM sees doesn't match
+`CHURCHCRM_URL`.
+
+### Trust the proxy
+
+A proxy on the same server reaches ChurchCRM through the Compose network, so the
+`web` container sees it as the network's gateway, not as `127.0.0.1`. Print that
+address:
+
+```bash
+docker network inspect churchcrm_default --format '{{(index .IPAM.Config 0).Gateway}}'
+```
+
+Put it in `.env`, together with the public address, then run
+`docker compose up -d`:
+
+```bash
+CHURCHCRM_URL=https://crm.example.org/
+CHURCHCRM_TRUSTED_PROXIES=172.18.0.1
+```
+
+To see the address ChurchCRM actually gets, type one wrong password on the
+public site, then run:
+
+```bash
+docker compose exec web sh -c 'grep -ho "\"remote_ip\":\"[^\"]*\"" /var/www/html/logs/*-auth.log | tail -n 1'
+```
+
+Keep `CHURCHCRM_HTTP_ADDR` at `127.0.0.1:8080`. ChurchCRM believes what the
+trusted address says about each visitor, and anything that connects to that port
+directly arrives from the same gateway address. With the port open on `0.0.0.0`,
+other machines can reach it directly too and choose the address their failed
+sign-ins are counted against.
+
+### Check it worked
+
+```bash
+curl -sI https://crm.example.org/session/begin | grep -i -E 'set-cookie|strict-transport'
+```
+
+The `set-cookie` line should include `secure`, and a `strict-transport-security`
+line should follow it. If not, the proxy isn't sending `X-Forwarded-Proto`, or
+`CHURCHCRM_TRUSTED_PROXIES` doesn't match the address from the log above. Once it
+works, failed sign-ins are counted per visitor; see
+[Security](/administration/security) for the limits.
 
 ## PHP-FPM
 
