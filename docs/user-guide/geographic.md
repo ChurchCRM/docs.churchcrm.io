@@ -11,7 +11,7 @@ ChurchCRM provides:
 - **In-browser maps** — Show locations of people and families
 - **Proximity** — Find families that live close to each other
 
-Maps and geocoding work out of the box using **OpenStreetMap** tiles and free, keyless geocoding services (**Nominatim**, with the optional **US Census Bureau** and **Postcodes.io** (United Kingdom) services, or **None** to turn geocoding off) — no API key and no billing. If you want background on how it works, how to change the service, or how to troubleshoot, see [Maps & Geocoding](/administration/maps-and-geocoding).
+Maps and geocoding work out of the box using **OpenStreetMap** tiles and geocoding services that need no API key (**Nominatim**, with the optional **US Census Bureau** and **Postcodes.io** (United Kingdom) services), plus the optional **LocationIQ** service (worldwide, with your own LocationIQ API key), or **None** to turn geocoding off. If you want background on how it works, how to change the service, or how to troubleshoot, see [Maps & Geocoding](/administration/maps-and-geocoding).
 
 ![People map in ChurchCRM](https://cdn.churchcrm.io/screenshots/en/desktop/people-map-overview.png)
 
