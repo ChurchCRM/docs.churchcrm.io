@@ -779,7 +779,7 @@ you upgrade.
 `docker compose pull && docker compose up -d` the new container opens the
 unauthenticated setup wizard instead of your site. Your data and photos are
 still there. Before you pull, replace `compose.yaml` with the
-[7.9.1 or later production file](https://github.com/ChurchCRM/CRM/blob/master/docker/production/compose.yaml)
+[7.9.1 or later production file](https://github.com/ChurchCRM/CRM/blob/7.9.3/docker/production/compose.yaml)
 and set `CHURCHCRM_URL` in `.env`. If the wizard already appears, see
 [If you ever see the setup wizard again](#if-you-ever-see-the-setup-wizard-again).
 
@@ -862,8 +862,9 @@ you will not notice until someone clicks a link in an email.
 Behind a TLS reverse proxy, use the public `https://` address people will
 actually use, with a trailing slash. On installs that use the setup wizard,
 the wizard pre-fills `https://` when the request arrived over HTTPS, including
-through a proxy listed in `CHURCHCRM_TRUSTED_PROXIES`. Check the address
-before you continue.
+through a proxy listed in `CHURCHCRM_TRUSTED_PROXIES`. If `CHURCHCRM_URL` is
+set to a valid address, the wizard pre-fills that address instead and ignores
+how the request arrived. Check the address before you continue.
 
 There is no admin screen to change it later, and you do not edit
 `Include/Config.php` inside the container:
