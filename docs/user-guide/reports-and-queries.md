@@ -35,9 +35,17 @@ Report forms remember more than your last run: you can save the options you chos
 - Each person's [Directory Listing](/user-guide/persons#directory-listing) choice is honoured: someone left out of the directories does not print, and a detail they hid does not print, whatever is ticked under **Information to Include**. There is no override.
 - For a directory of only the people in the [Cart](/user-guide/cart), click **Directory** in the Cart Functions bar. That form has no classification or group filters: the Cart decides who is printed.
 
+### Marking members
+
+The **Member Flag** box on the Directory reports form sets the marker printed after the name of each person whose classification is Member. It starts as ` *`, so by default an asterisk prints after each member's name. Type a different marker, such as ` (M)`, to use that instead, or clear the box to print no marker at all. Saved report presets keep the marker you set, so a preset can restore a custom marker or a blank one.
+
 ### Email in the directory
 
 Under **Information to Include**, **Personal Email** and **Personal Work/Other Email** print each person's own addresses. There is no family email option: families have no email of their own, and a person without one prints none. See [Families → Email](/user-guide/families#email).
+
+### Classification in the directory
+
+Under **Information to Include**, tick **Classification** (off by default) to print a *Classification: ...* line for each person who has a classification, naming their classification. A person with no classification prints no line. The choice is saved with report presets, like the other directory options.
 
 ### Page Layout
 
@@ -95,7 +103,7 @@ Open **Reports → People Reports**. Every staff account can open this page. **M
 
 **Month** is a dropdown of month names, preselected to next month in the church time zone. The month reports run as soon as they open. A report that needs a Property, Volunteer Opportunity, or Events choice shows a hint until you pick one.
 
-The results header has **Add All to Cart** and **Download CSV**. **Print Labels** is there when the login has **Manage Properties and Classifications**, and it is disabled when the report has no rows. **Delete** on a result row needs **Delete Records**.
+The results header has **Add All to Cart** and **Download CSV**. **Print Labels** is there when the login has **Manage Properties and Classifications**, and it is disabled when the report has no rows. **Delete** on a result row needs **Delete people**.
 
 ### Attendance Report
 
@@ -179,11 +187,11 @@ Wedding Anniversaries and Birthdays & Anniversaries list **one anniversary row p
 
 ## Keeping people records tidy
 
-Two pages help you find records whose details disagree with each other. Find both from **People → Dashboard → People Reports → People Cleanup**, which gathers the cleanup links in one place. Which links you see follows your permissions: **Edit Records** for Status Mismatches, and the email permission for Duplicate Emails and People Without Emails.
+Two pages help you find records whose details disagree with each other. Find both from **People → Dashboard → People Reports → People Cleanup**, which gathers the cleanup links in one place. Which links you see follows your permissions: **Edit people** for Status Mismatches, and the email permission for Duplicate Emails and People Without Emails.
 
 ### Status Mismatches
 
-Open **People → Dashboard → Status Mismatches** (staff with **Edit Records**). The page counts and lists two kinds of disagreement:
+Open **People → Dashboard → Status Mismatches** (staff with **Edit people**). The page counts and lists two kinds of disagreement:
 
 - Active families whose members have all died or been deactivated.
 - Active people who belong to a deactivated family.

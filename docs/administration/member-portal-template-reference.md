@@ -679,9 +679,10 @@ email, workEmail}`.
 
 ### My Giving
 
-`giving/index.html.twig`: `isHousehold` is `true` for an adult of the family,
-who gets the year-end statement form; anyone else gets only the line telling
-them to ask the church office. `years` is `{value, label, hasGiving}` for each
+`giving/index.html.twig`: `isHousehold` is `true` for an adult head of
+household, and for an adult spouse who holds **Pledge for the household**;
+they get the year-end statement form, and anyone else gets only the line
+telling them to ask the church office. `years` is `{value, label, hasGiving}` for each
 year from the one the family was entered in to the current one, newest first,
 and `year` is the one selected at first: last year, or the family's first year
 when it is newer. The form is a plain `GET` to

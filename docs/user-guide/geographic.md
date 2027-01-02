@@ -11,7 +11,7 @@ ChurchCRM provides:
 - **In-browser maps** — Show locations of people and families
 - **Proximity** — Find families that live close to each other
 
-Maps and geocoding work out of the box using **OpenStreetMap** tiles and free, keyless geocoding services (**Nominatim**, and optionally the **US Census Bureau** geocoder for US addresses) — no API key, no billing, and no setup required. If you want background on how it works, how to change the services used, or how to troubleshoot, see [Maps & Geocoding](/administration/maps-and-geocoding).
+Maps and geocoding work out of the box using **OpenStreetMap** tiles and geocoding services that need no API key (**Nominatim**, with the optional **US Census Bureau** and **Postcodes.io** (United Kingdom) services), plus the optional **LocationIQ** service (worldwide, with your own LocationIQ API key), or **None** to turn geocoding off. If you want background on how it works, how to change the service, or how to troubleshoot, see [Maps & Geocoding](/administration/maps-and-geocoding).
 
 ![People map in ChurchCRM](https://cdn.churchcrm.io/screenshots/en/desktop/people-map-overview.png)
 
@@ -27,7 +27,7 @@ Saving a family runs auto-geocode when the address changed and the family still 
 
 Administrators see **Update All Coordinates** on the map. That finds coordinates for families that are missing them (for example after an import). It runs to completion from one click and reports any addresses it could not place.
 
-If an administrator has turned on **Suggest address corrections from geocoding**, staff with Edit Records can also review corrected addresses after a run. See [Address corrections from geocoding](/administration/maps-and-geocoding#address-corrections-from-geocoding).
+If an administrator has turned on **Suggest address corrections from geocoding**, staff with **Edit people** can also review corrected addresses after a run. See [Address corrections from geocoding](/administration/maps-and-geocoding#address-corrections-from-geocoding).
 
 ---
 

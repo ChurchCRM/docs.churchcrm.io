@@ -27,7 +27,7 @@ Adding a family is a guided flow: it walks you through the household and its mem
 4. Add anything else you already know: groups, properties and notes. You only see the ones your permissions let you change.
 5. Review the household and its members, then create the family. The new family record opens, so you can check it straight away.
 
-To change anything the flow did not ask about, open the family and use the full editor from its page. Adding a family takes the **Add Records** permission; changing an existing family takes **Edit Records**.
+To change anything the flow did not ask about, open the family and use the full editor from its page. Adding a family takes the **Add families** permission; changing an existing family takes **Edit families**.
 
 > **Tip:** Family members share address and phone. Enter them once on the family record — individual persons inherit them unless you override on the person record. Email is each person's own and is never inherited.
 
@@ -60,11 +60,24 @@ The members, giving and envelope numbers, notes and family custom fields of the 
 
 Two family records can be linked as related families: for example, a married son's household and his parents' household. The link shows the connection between the two families without moving anyone and without merging the records.
 
-The **Related Families** card on the family page shows the families linked to this one. A user with Edit Records can click **Add Related Family**, search for the other family, and choose the type that describes it: **Parent Family**, **Child Family**, **Sibling Family**, **Extended Family**, **Previous Household**, **New Household**, or **Other**.
+The **Related Families** card on the family page shows the families linked to this one. A user with **Edit families** can click **Add Related Family**, search for the other family, and choose the type that describes it: **Parent Family**, **Child Family**, **Sibling Family**, **Extended Family**, **Previous Household**, **New Household**, or **Other**.
 
 The link appears on both family pages, and the other family shows the matching reverse type: a family linked as a Parent Family sees this one as its Child Family, and a Previous Household pairs with a New Household. Removing the link on either family's page removes it from both.
 
 For developers: related families are managed through the API with `GET` and `POST` on `/api/family/{id}/relationships` and `DELETE` on `/api/family/{id}/relationships/{relationshipId}`.
+
+## Guardian flag for kiosk pickup
+
+The **Guardian** flag marks an adult in a family as pre-approved to pick up that family's children at Sunday School check-in and check-out. Use it for a grandparent or another trusted adult the parents have approved. The flag belongs to the person in this family only: it is not a sign-in, a family role, or a permission, and it clears automatically if the person moves to a different family.
+
+To set or clear the flag:
+
+- In the **Family Editor**, tick or clear **Guardian** on the person's member row, then save the family.
+- In the **Person Editor**, tick or clear **Pre-approved guardian (highlighted at kiosk check-out)**, then save the person.
+
+At the kiosk, a flagged adult appears at the top of the pickup picker with a **Guardian** badge and a green highlight, so a checkout worker can spot the pre-approved adults first. See [Recording who checks a child in/out](./kiosk-devices.md#recording-who-checks-a-child-inout-check-in-by).
+
+The flag does not change who can appear in the picker, and the existing kiosk checkout rules still apply. The adult still has to be eligible: an adult with a complete birth date on record appears when they are 18 or older, and an adult with no birth date on record appears only in the Head or Spouse family role. A grandparent or another adult outside those roles therefore needs a complete birth date recorded before the flag can help at the kiosk.
 
 ## How do I view a family?
 
@@ -85,7 +98,7 @@ The **Filters** card has **City**, **State**, **Status** (**All**, **Active**, o
 
 ## Family verification
 
-**Verify People** (under **Quick Actions** on the People dashboard) emails a link to review the details you hold. Only living, active, approved members of active, approved families receive it; see [Verify People](./persons.md#verify-people) for who gets it. It needs the **Edit Records** permission. Printed confirmation reports are separate: they go out on paper, and the family returns them to the office.
+**Verify People** (under **Quick Actions** on the People dashboard) emails a link to review the details you hold. Only living, active, approved members of active, approved families receive it; see [Verify People](./persons.md#verify-people) for who gets it. It needs the **Verify people and families** permission. Printed confirmation reports are separate: they go out on paper, and the family returns them to the office.
 
 ### What the family sees
 
@@ -111,7 +124,7 @@ The **Email** card on the family page lists the own email of each head of househ
 
 ### Who can sign in
 
-While member sign-in is on, staff with **Edit Records** see a line for each member in the **Email** column of the family page: **Can sign in to the Member Portal**, or **Cannot sign in:** and the reason, for example *"No personal email"*. The reason links to that person's [Portal sign-in](/user-guide/persons#portal-sign-in) card.
+While member sign-in is on, staff with **Edit people** see a line for each member in the **Email** column of the family page: **Can sign in to the Member Portal**, or **Cannot sign in:** and the reason, for example *"No personal email"*. The reason links to that person's [Portal sign-in](/user-guide/persons#portal-sign-in) card.
 
 ## Second Address and Mailing Address
 
@@ -215,7 +228,7 @@ A family with donations on record can't be deleted until its donations are moved
 ## How do I deactivate or reactivate a Family?
 
 1. Open the family.
-2. Open **Actions** and choose **Set Inactive** (or **Set Active** for an inactive family). It is there for users with **Edit Records**.
+2. Open **Actions** and choose **Set Inactive** (or **Set Active** for an inactive family). It is there for users with **Edit families**.
 3. Confirm in the dialog. The dialog says what else will change, because a family's status and its people's status stay in step. Cancelling or pressing Escape changes nothing.
 
 Setting a family inactive also deactivates its active people. Setting it active again reactivates its living, deactivated people (the other people are not changed in any other way).

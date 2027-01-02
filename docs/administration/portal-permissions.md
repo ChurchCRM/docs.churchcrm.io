@@ -6,7 +6,7 @@ description: What each member can see and do in the Member Portal, where each pe
 
 # Portal permissions
 
-One set of portal permissions decides what each member sees and can do in the [Member Portal](../user-guide/member-portal.md): the core pages, volunteering, the member directory, and any pages a plugin adds. Staff permissions add nothing here: being an administrator or having Edit Records on the staff side doesn't change what you can do in your own portal.
+One set of portal permissions decides what each member sees and can do in the [Member Portal](../user-guide/member-portal.md): the core pages, volunteering, the member directory, and any pages a plugin adds. Staff permissions add nothing here: being an administrator or having **Edit people** on the staff side doesn't change what you can do in your own portal.
 
 Who may sign in at all is decided separately, by the rules on [Member sign-in](./member-sign-in.md#who-may-sign-in). This page is about what happens after that.
 
@@ -54,7 +54,7 @@ Some permissions are off for everyone while their part of the portal is:
 | **Manage a team** | a team | team leader | run a volunteer team: positions, volunteers, schedules, staffing and headcounts |
 | **Decide substitute requests** | a team | team leader | approve or decline substitute requests for a team |
 | **Record my pledges** | a family | everyone | record, change, end and delete their own pledges on the **Pledges** tab of **My Giving**, and see the gifts toward them |
-| **Pledge for the household** | a family | head of household | record a pledge for the whole household, and see the household's gifts on the **Giving** tab |
+| **Pledge for the household** | a family | head of household | record a pledge for the whole household, see the household's gifts on the **Giving** tab, and download the household statement (the grant a spouse needs for that statement) |
 
 A plugin can add its own permissions; they appear in the same list with the plugin's name beside them.
 

@@ -249,6 +249,15 @@ Clicking a birthday, anniversary, or other item that is not an editable event sh
 
 The same form is used from the calendar, the Events Dashboard, and the event detail page. Times are the church's wall-clock time.
 
+### All-day events
+
+In the new-event form, choose **All Day** and the event shows as whole days, with no start time.
+
+- **One-day event:** click the day on the calendar, choose **All Day**, and save. The form suggests the next day as the end date; leave it.
+- **Multi-day event:** set the end date to the first day *after* the event. A camp from Friday through Sunday ends on Monday.
+
+All-day events appear without a start time in the staff calendar and the Member Portal. In a Member Portal calendar subscription they appear as whole days.
+
 ### Sharing a calendar
 
 On a calendar you can edit, open its access token. ChurchCRM can show an **HTML URL** and an **ICS URL**. Copy the URL with **Copy to clipboard**, or open it with **Open**. **New Access Token** replaces the token. **Delete** removes it.
@@ -257,13 +266,45 @@ Those links do nothing for outside apps until an administrator turns on **Enable
 
 **Calendar Embed Origins** (also under **Calendar Settings**) lists which websites may place the public calendar in a frame. The default `*` allows any site.
 
-An administrator also chooses how much of the calendar the shared feed carries, under **Admin → Settings → Calendar**:
+An administrator chooses how much of the calendar the shared feed carries, under **Admin → Settings → Public Calendar**. Each setting is a list to pick from:
 
-- **How far back** the feed reaches: 1 month back to start with.
-- **How far ahead** it reaches: 12 months ahead to start with.
-- **How many events** it carries at most: 1,000 to start with.
+| Setting | Choices | Starts at | Unlimited means |
+|---|---|---|---|
+| **Public Calendar Feed - Months Back** | Unlimited, 1, 3, 6, 12, 24, 36 | 1 | No start date: the feed reaches back to the oldest event |
+| **Public Calendar Feed - Months Ahead** | Unlimited, 1, 3, 6, 12, 24, 36 | 12 | No end date: the feed reaches forward to the latest event |
+| **Public Calendar Feed - Max Events** | Unlimited, 100, 250, 500, 1000, 2500, 5000, 10000 | 1000 | No limit on how many events the feed carries |
 
-Setting one of them to 0 removes that bound. These settings shape the feed when a calendar app does not ask for a particular range; a request that carries its own start and end dates is answered for those dates.
+These settings apply to public JSON and ICS feed requests that leave out start, end, and max. A calendar app that sends its own start and end dates is answered for those dates, and one that sends max gets that many events.
+
+:::tip
+A feed with every setting at **Unlimited** can be very large on a church with years of events. Keep a limit unless an outside app needs the full history.
+:::
+
+### Calendar style and color
+
+An administrator chooses how every calendar looks under **Admin → Settings → Calendar**, with two settings:
+
+- **Calendar Style**: **Forma** (the default), **Classic**, **Breezy**, **Monarch** or **Pulse**.
+- **Color**: the accent color. The list shows only the colors that go with the chosen style.
+
+| Calendar Style | Color choices |
+|---|---|
+| Forma | Blue (default), Green, Purple, Red |
+| Breezy | Amber, Emerald, Indigo, Rose |
+| Monarch | Blue, Green, Purple, Red, Yellow |
+| Pulse | Blue, Green, Purple, Red |
+| Classic | None. Classic has one built-in look, so **Color** is turned off. |
+
+When you change the style, ChurchCRM saves the new style's first color if the one you had does not exist there. A calendar is never left with a color its style lacks. Installs that have not changed these settings keep the Forma style with blue.
+
+The choice applies to the staff calendar, the public calendar, the Member Portal calendar and the printed calendar. Event colors are not affected: each event keeps the color of its own calendar.
+
+Each staff member can pick their own look. Under **My Account → Calendar**, **Calendar Style** offers **System default** or any of the five styles. The order is:
+
+1. Your own **Calendar Style**, when you have chosen one. It applies on the staff calendar and the print sheet you open from it.
+2. Otherwise the church's **Calendar Style** from Admin Settings.
+
+The public calendar and the Member Portal calendar always use the church's setting, whatever any staff member has chosen. Your own style has no color choice: it uses the church's **Color** when that color exists in your style, and the style's first color when it does not.
 
 ### Printing the calendar
 
@@ -272,7 +313,7 @@ Two settings under **Admin → Settings → Calendar** decide what a month view 
 - **Month View Shows Only Its Month**: the screen shows only the chosen month, with no days spilling in from the months before and after.
 - **Printed Calendar Shows Only Its Month**: the printed sheet does the same. It is separate from the screen setting, so the screen and the paper can differ.
 
-For a printed copy, open **Calendar → Print**, choose the calendars and the month, look at the preview, and print. **Previous** and **Next** move between months in the print view. That staff print view is one way to print; you can also use your browser's own **Print** command on the staff, public and Member Portal month views, and the printed setting above decides what comes out. Either way, let the calendar finish loading before you print: the page says when it is ready, and the screen comes back as it was after printing.
+For a printed copy, open **Calendar → Print**, choose the calendars and the month, look at the preview, and print. **Previous** and **Next** move between months in the print view. The preview opens in **Grid**, the familiar month layout. Choose **List** for a busy month: it lists the events in date order, in black on white, which is easier to read and saves ink. **Previous** and **Next** keep the layout and the calendars you picked. The Grid and List buttons do not appear on paper. That staff print view is one way to print; you can also use your browser's own **Print** command on the staff, public and Member Portal month views, and the printed setting above decides what comes out. Either way, let the calendar finish loading before you print: the page says when it is ready, and the screen comes back as it was after printing.
 
 ## Volunteer Ministry and the Volunteers card
 

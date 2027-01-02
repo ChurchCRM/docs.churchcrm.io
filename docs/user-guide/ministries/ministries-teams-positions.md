@@ -108,7 +108,7 @@ A position nobody is qualified for cannot be staffed; the next step is the [Volu
 
 The **Ministry Coordinators** card on the Overview tab is shown to administrators and Manage Ministries users only. **Add coordinator** grants a person authority over this whole ministry — its teams, positions, schedules and every assignment in it. **Remove** takes it back.
 
-Authority is given to the person, not to a login, so it can be granted before they have one. To actually open the ministry page, the coordinator's login also needs the **Manage My Ministries** permission — see [Who can do what](./permissions.md).
+Authority is given to the person, not to a login, so it can be granted before they have one. To actually open the ministry page, the coordinator's login also needs the **Ministry Coordinator** role — see [Who can do what](./permissions.md).
 
 ## Deactivating, reactivating and deleting
 

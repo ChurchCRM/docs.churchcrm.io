@@ -7,9 +7,15 @@ sidebar_position: 8
 
 ChurchCRM has a built-in backup and restore tool that dumps your database (and optionally your uploaded images) to a single archive file that you can download, store off-site, or re-import later.
 
+## Who can back up and restore
+
+Backing up, downloading a backup and restoring one need the **Back up and restore the database** permission. Church Administrator, Legacy Administrator and the Owner hold it. Without it, the backup and restore links on the admin pages are hidden, and opening the page directly shows Access Denied. See [Roles and Permissions](./roles-and-permissions.md).
+
+A restore replaces every login, the Owner's included.
+
 ## Creating a backup
 
-1. Log in as an administrator.
+1. Log in as an administrator with that permission.
 2. Open the **Admin Dashboard**. Backup is not in the Admin sidebar.
 3. In **System Info**, click **Backup**. The page title is **Backup Database**.
 4. Choose a backup type:
@@ -38,6 +44,16 @@ Take a fresh backup before every upgrade. The [Upgrade Wizard](/administration/u
 Restoring member photos takes a **Full Backup** (`.tar.gz`): it is the only kind that holds both the database and the photo files. The restore page warns you about this before you choose a file. If you restore a database-only backup (`.sql` or `.sql.gz`) taken before ChurchCRM changed how it names photo files, the old photo files stay on the server but no longer appear on member records, because the records now point at the new names. Restore a full backup from after the change, or re-upload the photos, to bring them back.
 
 While a restore or an upgrade rebuilds the database, anyone who opens the site sees a calm **getting ready** page instead of an error. The browser carries on by itself when the rebuild finishes; there is nothing to click.
+
+## Restoring a backup from an older version {#older-backup}
+
+A backup taken on an older version of ChurchCRM is upgraded after it loads. ChurchCRM keeps your previous data, and with a **Full Backup** your previous photos, until that upgrade finishes. Then it removes them.
+
+While the upgrade runs, your previous photos and logos wait in folders named `.crmrb_held` inside the image folders: leave them alone, because ChurchCRM needs them to put the photos back, and it deletes them when the upgrade finishes or is undone. If one is still there once the site works normally again, ChurchCRM no longer uses it and leaves it out of backups, so you can delete it after checking that it holds nothing you need.
+
+If the upgrade fails, ChurchCRM puts your previous data and photos back and shows **Restore Undone**: the backup loaded, but upgrading it failed, and ChurchCRM works as before. Nothing you had is lost. If a Full Backup from an older version loads but its photos cannot be copied, ChurchCRM also puts your previous data back, and the Restore page says so.
+
+To find out why, open **Admin → System Logs**, or click **Report Issue** on the **Restore Undone** page to tell the ChurchCRM team. Your backup file is not changed, so you can restore it again once the problem is fixed.
 
 ## Photos after a restore or upgrade
 

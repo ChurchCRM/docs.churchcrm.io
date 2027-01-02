@@ -98,7 +98,7 @@ Each row shows:
 
 ## Approve one registration or several
 
-Approving requires the **Edit Records** permission. See [User permissions](/administration/users). Users without that permission can open the page and read the list, but they do not see selection checkboxes, **Approve selected**, or **Approve** on a row.
+Approving requires the **Edit people** permission. See [Roles and permissions](../administration/roles-and-permissions.md). Users without that permission can open the page and read the list, but they do not see selection checkboxes, **Approve selected**, or **Approve** on a row.
 
 **One row:** open the row **Actions** menu and choose **Approve**.
 
@@ -112,7 +112,7 @@ Approving a family also approves its members. The pending, approved, and total c
 
 While a person or family is still waiting:
 
-- The home dashboard shows **self-registrations are waiting for review** and a **Review now** button for users who have **Edit Records**. The alert is hidden when nothing is pending.
+- The home dashboard shows **self-registrations are waiting for review** and a **Review now** button for users who have **Edit people**. The alert is hidden when nothing is pending.
 - Person and family lists and views show a **Pending review** badge. A family view can link to **Review self registrations**.
 - In the Member Portal, a proposed family member shows **Waiting for review** on the family's **My Family** page.
 

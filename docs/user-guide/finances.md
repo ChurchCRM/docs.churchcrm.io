@@ -9,7 +9,7 @@ ChurchCRM includes comprehensive financial tracking for tithes, pledges, and gif
 
 See [Pairing ChurchCRM with your online giving service](./online-giving.md) to record online gifts and include them in giving statements.
 
-> **Note:** Only users with Finance permissions can access financial features. See [Users](/administration/users) for permission details.
+> **Note:** Only users with Finance permissions can access financial features. See [Roles and permissions](../administration/roles-and-permissions.md) for permission details.
 
 ![Deposit entry in ChurchCRM](https://cdn.churchcrm.io/screenshots/en/desktop/finance-deposit-entry.png)
 
@@ -32,9 +32,12 @@ The same year shows up in a few places:
 
 ## Can I record expenses or outgoing payments?
 
-ChurchCRM's finance features record money coming in — donations, pledges and deposits. There is no built-in expense register or accounts-payable feature, and no existing plugin adds expense or commitment tracking, so outgoing payments such as monthly missionary support cannot be recorded as expenses in ChurchCRM.
+Yes. **Finance → Expenses** is where Finance records a bill the church has paid, so outgoing payments such as monthly missionary support have a record of their own, separate from donations, pledges and deposits.
 
-A plugin could add expense tracking without modifying ChurchCRM itself, so it would survive ChurchCRM updates — see [Plugins](/administration/plugins) for how plugins extend ChurchCRM and how a plugin is submitted to the community registry.
+- Open **Finance → Expenses → Record Expense**, pick a category and save. A category can supply a default fund, and you can change the fund before saving. The saved expense opens with its history of who changed what.
+- Back on **Expenses**, find a record again by filtering by date, category, fund, status or text, and export the filtered rows to CSV. The list totals the paid entries.
+- To correct a record, edit the expense. To cancel one, choose **Cancel Expense** and enter a reason; the record and the reason stay in its history.
+- Under **Expense Categories**, a category that has been used can be set inactive instead of deleted; its past expenses stay visible. A fund stays available to the expenses and categories that use it.
 
 ---
 
@@ -47,7 +50,7 @@ Once your people and families are in ChurchCRM (see [Data Import](./data-import.
 3. Upload the file, choose the date order and the decimal separator your file uses, and match its columns to the ChurchCRM fields. The upload step shows the file size limit: 4 MB at most, or your server's upload limit when that is smaller. Choose **Decimal point (1,234.56)** or **Decimal comma (1.234,56)** to match how the amounts are written in your file; the choice starts at your site's own decimal separator setting. A currency symbol before or after an amount (`$`, `R$`, `€`, `£`) is ignored.
 4. Check the family matches. Each row is matched first by the family's **External Family ID** when your file's column for it is mapped to **Family match value**, then by the family's ChurchCRM envelope number, then by its exact family name. The **Matched By** column says which one matched. When more than one family could match, the row stays in review: keep the suggested family, choose another one, or skip the row. A shared External Family ID always stays in review. A match marked **Inactive** belongs to a family marked inactive; you can still choose it and bring in its past gifts. For a row that did not match, enter an existing family ID, or tick **Skip unresolved records** to leave those rows out.
 5. Match each fund in the file to a ChurchCRM fund, or choose **Create Fund** and name a new one.
-6. Check the preview totals by fund and calendar year. Rows that look like duplicates of giving already in ChurchCRM are left out; to include one anyway, select it in the **Likely Duplicates** table and choose **Update Preview**. That table also flags a check payment whose check number the family has already used — either on a payment already in ChurchCRM or on an earlier row of the same file — and shows the **Family** and the **Reason** for each flag. A flagged row you leave out is listed in the import summary's skipped records as *"Check number already used by the family"*. A blank check number, or `0`, is never flagged. Refunds, negative amounts and zero amounts are not imported either: they are listed under **Skipped Records** in the preview and in the import summary. A payment method other than cash, check, credit card or bank draft (for example Online or PayPal) is imported with no method; a row with a check number is still recorded as a check.
+6. Check the preview totals by fund and calendar year. Rows that look like duplicates of giving already in ChurchCRM are left out; to include one anyway, select it in the **Likely Duplicates** table and choose **Update Preview**. That table also flags a check payment whose check number the family has already used — either on a payment already in ChurchCRM or on an earlier row of the same file — and shows the **Family** and the **Reason** for each flag. A flagged row you leave out is listed in the import summary's skipped records as *"Check number already used by the family"*. A blank check number, or `0`, is never flagged. Refunds, negative amounts and zero amounts are not imported either: they are listed under **Skipped Records** in the preview and in the import summary. A method of "gift in kind", "in kind", "in-kind", "noncash" or "non-cash" is imported as a [gift in kind](#gift-in-kind). A payment method other than cash, check, credit card, bank draft or gift in kind (for example Online or PayPal) is imported with no method; a row with a check number is still recorded as a check.
 7. Commit the import. Imported payments arrive undeposited, ready to be added to a deposit like any other payment.
 
 The import saves a summary of what came in, what was skipped, and the totals. Reopen it any time under **Recent Import Summaries** on the Import Finance Records page.
@@ -212,6 +215,18 @@ After each save the **Family** field is focused, so a deposit can be entered fro
 
 A donor-initiated bank transfer is recorded with the payment method **Bank Transfer**. The check-number requirement does not apply to a transfer; instead the payment can carry an optional **Transfer Reference** — the alphanumeric reference that appears on the bank statement — so the gift can be matched back to the statement when reconciling. Reopen the payment to view or change the reference. Deposit reports distinguish transfers from cash, checks and bank drafts: filter a deposit report for **Bank Transfer**, or export it, and the reference comes with the payment. A finance CSV import whose method names a bank transfer is imported as a bank transfer, with its reference kept.
 
+### Gift in kind
+
+Choose the method **Gift in kind** for a gift of property, such as furniture or equipment. The form changes to fit:
+
+- **What was given** replaces the comment and is required. Describe the gift.
+- **Value (the giver's estimate)** replaces the amount. It is the giver's own figure, not an appraisal.
+- A gift in kind has one fund. It has no non-deductible amount and no check number.
+
+A gift in kind is normally left on no deposit, because there is nothing to take to the bank. You can still put it on a deposit if you want it listed there.
+
+On a deposit, gifts in kind are listed on their own card, **Gifts in kind, not in the total**. They are left out of the deposit total and fund totals, the QuickBooks deposit ticket and the OFX export.
+
 ### Check numbers
 
 On a deposit payment the field is **Check #**. It is required by default: the label has a red asterisk, and a check payment will not save until the box is filled in. Turn that off with **Require check number on check payments** in the **Financial Settings** panel on the **Finance Dashboard** (the same setting is also listed under **Admin → System Settings → Financial Settings**). When it is off, **Check #** has no asterisk and may be left blank or set to `0` — both mean "no check number", and neither is checked for duplicates, so the same blank or `0` can be saved as often as needed.
@@ -337,6 +352,16 @@ Whichever you choose, emailed statements, Canadian official receipts and the hou
 5. Select **Preview**. A window shows how many **Families** and **Payments** are included and the **Total**. If some of the statements go to inactive families, a grey **Inactive** badge under the statement count shows how many, in the preview window and on the page; check those families' addresses before mailing. If nothing matches it says **No Data Found**, so change the filters and preview again.
 6. In the preview window, choose **Download PDF** (the letters open in a new tab) or **Download CSV** (one row per payment, for a spreadsheet).
 
+### Donor and family filters together
+
+A **Scope** notice under the filters says which gifts the statements will include. It changes as you change **Filter by Donor** and **Filter by Family**:
+
+- **Filter by Donor** only: all gifts credited to the selected donor, in any family.
+- **Filter by Family** only: the matching gifts in the selected families.
+- Both: the selected donor's credited gifts, in any family, plus all matching gifts in the selected families. The notice turns yellow and ends with *(combined OR filter)*, so the result can include families you did not select.
+
+The date range, **Filter by Fund**, **Classification** and **Minimum Total Amount** still apply in every case. The same notice appears at the top of the preview window and on the preview summary, so you can check the scope before you download the PDF or CSV.
+
 The PDF is named `GivingStatements-<year>.pdf`, or `GivingStatement-<year>-<family>.pdf` when the statement is for one family. The built-in letter wording prints in your church's language, not the language on your own screen. Wording your church wrote itself in Statement Settings prints exactly as written.
 
 A giver who has died and has no family still gets a statement in the batch, addressed to them by name, so the finance office can identify it and pass it to their estate. Its mailing address is left blank.
@@ -357,6 +382,14 @@ The year-end page has the **Saved Presets** panel the other report pages have (s
 - The family's name and address print where a standard #10 window envelope shows them. Fold the letter in thirds and the address shows through the window, ready to mail.
 - Each letter is addressed to the family's [mailing address](./reports-and-queries.md#which-address-is-printed).
 - A gift entered once and split across several funds prints as a single payment row with the total amount, its fund line reading **Split across N funds**, and each fund with its amount listed beneath it. The lines under the payment are parts of that one payment, not separate gifts.
+
+### Gifts of property
+
+A US giving statement, the portal statement and the member's **My Giving** page list gifts in kind in a **Gifts of property** section after the totals. Each line shows the date, what was given and who gave it. No value is shown, because the IRS asks the donor for a description of the gift, not a value. The section is not part of the total.
+
+A family whose only gift is property still gets its statement, whatever the **Minimum Total Amount**.
+
+Church reports (fund giving, pledge progress, Year-End totals and the statement CSV) count a gift in kind at the giver's estimate and label it as such.
 
 ### One family
 

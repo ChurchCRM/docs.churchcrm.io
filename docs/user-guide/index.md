@@ -40,6 +40,7 @@ Managing your congregation's member data:
 
 * [Families](/user-guide/families) - Creating and managing family records
 * [Persons](/user-guide/persons) - Individual member profiles and information
+* [Church Register](/user-guide/church-register) - Baptisms, marriages, funerals and other milestones recorded on people
 * [Self Registrations](/user-guide/self-registrations) - Review and approve people who signed up on the public form
 * [Classifications](/user-guide/classifications) - Categorizing members (members, visitors, etc.)
 * [Notes](/user-guide/notes) - Adding notes to people and families

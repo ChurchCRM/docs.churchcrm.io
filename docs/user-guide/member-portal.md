@@ -103,15 +103,16 @@ An adult of the household can also press **Add a family member**. It opens a sho
 
 ## My Giving
 
-**My Giving** opens on the **Giving** tab for this year. Pick a **Year** to see the gifts recorded for that year, newest first, with a subtotal per fund and the total. Refunds show as negative rows. An adult of the household sees the household's gifts, with who gave each one; everyone else sees only the gifts credited to them.
+**My Giving** opens on the **Giving** tab for this year. Pick a **Year** to see the gifts recorded for that year, newest first, with a subtotal per fund and the total. Refunds show as negative rows. A member with **Pledge for the household** sees the household's gifts, with who gave each one; everyone else sees only the gifts credited to them.
 
 Statements for the year sit on the same tab:
 
-- Adults of the household can always download the household statement — the year-end PDF of the family's gifts for that year.
+- An adult head of household can always download the household statement — the year-end PDF of the family's gifts for that year. A spouse can download it only when an administrator has given them [**Pledge for the household**](../administration/portal-permissions.md); everyone else can download only a statement of their own gifts.
 - When the **Pledges** tab is on (see below), anyone with gifts of their own in that year can also download their own statement, labelled **My gifts** or **Download statement**. Where the church's statement settings give them no statement of their own, the download is a giving summary marked *not a tax statement*.
+- A gift of property appears in a **Gifts of property** section after the totals, with its date, what was given and who gave it. It shows no value and is not in the total.
 - A year with no gifts says **No contributions**.
 
-While **Show giving** is off there are no tabs: the page is the year picker and the household statement, and other family members see *"Contribution statements are issued to the adults of a household. Please contact the church office if you need one."*
+While **Show giving** is off there are no tabs: the page is the year picker and the household statement, and other family members see *"Contribution statements are issued to the head of household. Please contact the church office if you need one."*
 
 ### Pledges
 
@@ -167,6 +168,24 @@ This helps when the church shares several calendars — for example a calendar o
 1. Press **Subscribe** and tick the calendars you want.
 2. Press **Save**. The portal gives you one **Calendar address** covering everything you ticked.
 3. **Copy** the address and add it to your calendar app as a new calendar subscription. When your church's ChurchCRM runs over `https`, you can also press **Open in calendar app** to hand it straight to the app.
+
+#### Add your serving dates
+
+Under **Your own dates**, tick **My serving** to put the dates you volunteer for on your own calendar too. It is unticked until you tick it, and it appears only while your church has volunteering switched on in the portal. You can subscribe to **My serving** alone, without any church calendar.
+
+Each serving date shows as:
+
+- **Serving: position (team)** for a date you accepted.
+- **Asked to serve: position (team)** for a request you have not answered. It is marked tentative and links to **My schedule**, where you can reply.
+- **Cancelled: position (team)** for a date the church cancelled. It shows as free time until the date passes.
+
+When you decline a date, or someone else takes it, it disappears the next time your calendar app refreshes. A date that moves updates in place.
+
+Upcoming dates carry a reminder alarm set to the church's **Reminder lead time (hours)** on **Admin → Ministry Settings** (48 by default; no alarm when it is 0). Many calendar apps ignore alarms in subscribed calendars, and Google Calendar reportedly does, so rely on the reminder email.
+
+:::info Anyone with the address sees your serving dates
+Whoever you give your calendar address to sees your serving dates too. **Reset link** gives you a new address and stops the old one.
+:::
 
 :::info Copy the address when you see it
 The address is shown only once: right after that first **Save**, and again after **Reset link**. Copy it into your calendar app at that point. If you lose it, **Reset link** gives you a new address, and the old one stops working.

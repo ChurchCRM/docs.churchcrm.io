@@ -29,18 +29,21 @@ Long notes show a short preview (about three lines). When a note is clipped, **R
 
 ### Visibility Rules
 
-| Type | Who Can See Full Content | Who Can Edit | Who Can Delete |
-|------|--------------------------|--------------|----------------|
-| **Public** | Users who can see notes | Creator, and an administrator | Creator or an administrator |
-| **Private** | The author, and administrators | The author, and an administrator | Creator or an administrator |
+| Type | Who can read it | Who can edit it | Who can delete it |
+|------|-----------------|-----------------|-------------------|
+| **Shared** | Anyone who can read notes | Anyone who can read and write notes | The author, or an administrator who can edit it |
+| **Private** | The author, the Owner, and Legacy Administrators | The author, the Owner, and Legacy Administrators | The author, the Owner, and Legacy Administrators |
+
+Only the author can switch a note between private and shared.
 
 ### Private notes
 
 Check **Private** when you save a note.
 
 - The author sees the full note and an **Edit** link.
-- An administrator sees the full private note and an **Edit** link, even when someone else wrote it.
+- The Owner and any **Legacy Administrator** see every private note, even when someone else wrote it. A **Church Administrator** does not.
 - Other users do not see the note at all. There is no placeholder such as "[Private Note — visible only to creator]".
+- **Read other users' private notes** is a separate grant held only by the Owner and Legacy Administrators. It cannot be added to a custom role.
 
 Use a private note for pastoral details you do not want the rest of the staff to read.
 
@@ -66,7 +69,7 @@ Deleting a note creates a **System** timeline entry recording who deleted it and
 
 ## Editing a Note
 
-The author can edit the note. An administrator can edit it as well, including a private note written by someone else. Other users cannot.
+Anyone who can read and write notes can edit a shared note. For a private note written by someone else, only the Owner or a Legacy Administrator can edit it — a Church Administrator cannot.
 
 1. Find the note on the **Notes** tab (Person or Family record)
 2. Click **Edit** in the note's footer — the same popup editor opens with the note loaded
@@ -82,4 +85,4 @@ The author can edit the note. An administrator can edit it as well, including a 
 2. Click **Delete** in the note's footer
 3. Confirm in the dialog
 
-Only the note's author or an Admin can delete a note.
+Only the note's author, or an administrator who can edit the note, can delete it.

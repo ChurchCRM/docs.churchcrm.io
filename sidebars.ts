@@ -21,6 +21,7 @@ const sidebars: SidebarsConfig = {
       collapsed: false,
       items: [
         'installation/index',
+        'installation/setup-wizard',
         'installation/moving-to-churchcrm',
         'installation/system-requirements',
         'installation/database-setup-troubleshooting',
@@ -63,6 +64,7 @@ const sidebars: SidebarsConfig = {
       label: '👥 People & Families',
       items: [
         'user-guide/persons',
+        'user-guide/church-register',
         'user-guide/families',
         'user-guide/self-registrations',
         'user-guide/classifications',
@@ -213,9 +215,11 @@ const sidebars: SidebarsConfig = {
       items: [
         'administration/volunteer-handover',
         'administration/users',
+        'administration/roles-and-permissions',
         'administration/volunteer-handover',
         'administration/security',
         'administration/secret-keys',
+        'administration/staff-passkeys',
         'administration/email-setup',
         'administration/localization',
         'administration/reset-password',

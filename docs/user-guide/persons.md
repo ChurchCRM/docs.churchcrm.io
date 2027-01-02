@@ -13,14 +13,14 @@ A Person record represents an individual in your congregation. Person records ca
 
 ## Step-by-step: Adding a Person
 
-1. Go to **People** → **Add New Person**.
-2. Enter a **Last Name**. That is the only required field. First name can be left blank.
-3. Choose a **Family** if this person belongs to one. Family is optional. You can also create a new family from the same form.
-4. Enter **Classification** (Member, Guest, and so on) if you use classifications.
-5. For a child, choose a **Grade** if you track [school grades](/user-guide/school-grades).
-6. Add phone numbers, or leave them blank to inherit them from the family. A person in a family uses the family's address (see [A person's own address](#a-persons-own-address)). Enter the person's own **Email**: email is never inherited from the family. Use plain ASCII characters before the `@`; an accented spelling such as `josé@example.org` is refused. See [Which email addresses are accepted](../administration/member-sign-in.md#which-email-addresses-are-accepted).
-7. Enter a birth date only when you have the month and the day. A birth year by itself is rejected with **Invalid Birth Date: Missing birth month and day.** Age is calculated from a complete birth date.
-8. Click **Save**, or **Save and Add** to add another person. **Save and Add** saves this person and opens a blank form with the same **Family** already chosen, so people from one household keep that family.
+**People** → **Add New Person** opens the guided **Add Person** wizard, in steps. A family page's **Add Member** opens the same wizard, started on that family. The full person editor stays one click away from the wizard, and things like a person's own address are still done there.
+
+1. **Person.** Enter the first, middle and last name, suffix, gender, birth date and **Hide Age**, plus the person's own **Email** and their mobile and home phone numbers. Email is never inherited from the family. Use plain ASCII characters before the `@`; an accented spelling such as `josé@example.org` is refused. See [Which email addresses are accepted](../administration/member-sign-in.md#which-email-addresses-are-accepted). Enter a birth date only when you have the month and the day: a birth year by itself is rejected, and age is calculated from a complete birth date.
+2. **Family.** Search for an existing family and pick the person's role in it, or skip this step. Family is optional: every person should belong to a family, even if they are a "family of one." With a family chosen, a blank last name takes the family name.
+3. **Classification and grade.** Choose a **Classification** (Member, Guest, and so on) if you use classifications, and a **Grade** for a child if you track [school grades](/user-guide/school-grades). The grade choice is hidden when no grades exist.
+4. **Groups.** Add the person to groups, with a role in each. This step appears only if you hold **Manage Groups**, and is hidden when no group exists.
+5. **Custom fields.** Fill in the custom fields you are allowed to see. This step is hidden when there are none.
+6. **Review.** Check the details, then click **Create Person**. The new person's page opens. If something is invalid, nothing is saved and the wizard returns to the step with the problem.
 
 > **Tip:** To add several people at once, use the [Family Editor](/user-guide/families). A new family starts with four member rows. **Add Another Family Member** appends another row. There is no limit of 10.
 
@@ -40,10 +40,14 @@ To set or correct it, open a person's record, choose **Edit**, then find **Membe
 - The date **does not grant application permissions** or make someone eligible to vote. Membership of a group named *Board* or *Voting Members* also does not automatically grant voting rights or [software user access](/administration/users). The church determines membership and voting eligibility under its own bylaws. ChurchCRM does not record who is eligible to vote.
 
 :::caution Who can change the date?
-Anyone with **Edit Records** can open the Person Editor. The Membership Date field has no additional field-level permission check there. It must not be treated as protected proof of voting eligibility or as an authorization control.
+Anyone with **Edit people** can open the Person Editor. The Membership Date field has no additional field-level permission check there. It must not be treated as protected proof of voting eligibility or as an authorization control.
 :::
 
 ---
+
+## Pre-approved guardian
+
+Tick **Pre-approved guardian (highlighted at kiosk check-out)** in the Person Editor to mark this adult as approved to pick up the children in their own family at kiosk check-out. The same flag can be set or cleared from the Family Editor with the **Guardian** checkbox on the person's member row. See [Guardian flag for kiosk pickup](./families.md#guardian-flag-for-kiosk-pickup) for how the flag shows at the kiosk and who is eligible to appear in the pickup picker.
 
 ## How do I find a specific person?
 
@@ -67,7 +71,7 @@ A person's status and their family's status stay in step. If this person is thei
 
 ## Pending self-registrations
 
-A person who signed up on the public registration form, and has not been approved yet, shows a **Pending review** badge on the person list and the Person View. The same badge appears on the family. Those people are omitted from the printed directory until someone with **Edit Records** approves them on [Self Registrations](/user-guide/self-registrations).
+A person who signed up on the public registration form, and has not been approved yet, shows a **Pending review** badge on the person list and the Person View. The same badge appears on the family. Those people are omitted from the printed directory until someone with **Edit people** approves them on [Self Registrations](/user-guide/self-registrations).
 
 ## Marking a person as deceased
 
@@ -134,11 +138,11 @@ Email history is kept indefinitely; nothing is deleted automatically. Families h
 
 ## Portal sign-in
 
-Staff with **Edit Records** see a **Portal sign-in** card in the left column of the Person View. It says **May sign in** when this person can sign in to the [Member Portal](/user-guide/member-portal), or **Cannot sign in** with the reason in plain words (for example *"Their classification may not sign in"*). It also shows their **Last sign-in** and how many remembered devices and passkeys they have. While member sign-in is off, the card says so.
+Staff with **Edit people** see a **Portal sign-in** card in the left column of the Person View. It says **May sign in** when this person can sign in to the [Member Portal](/user-guide/member-portal), or **Cannot sign in** with the reason in plain words (for example *"Their classification may not sign in"*). It also shows their **Last sign-in** and how many remembered devices and passkeys they have. While member sign-in is off, the card says so.
 
 ![The Portal sign-in card on the Person View, as an administrator sees it](https://cdn.churchcrm.io/screenshots/en/desktop/person-portal-sign-in-card.png)
 
-- **Unconfirmed email** is an address that can't be used to sign in yet: one the upgrade moved from the family email of a family with several members, or a new address saved after the person had signed in. Check with the person, in person or by phone, that the address is theirs, then click **Confirm Email Address**. Staff with **Edit Records** can confirm an address moved from the family email; any other needs an administrator, and so does anyone with a staff account or a portal permission given to them. When you can't confirm it, the card says why. See [The sign-in email](/administration/member-sign-in#the-sign-in-email).
+- **Unconfirmed email** is an address that can't be used to sign in yet: one the upgrade moved from the family email of a family with several members, or a new address saved after the person had signed in. Check with the person, in person or by phone, that the address is theirs, then click **Confirm Email Address**. Staff with **Edit people** can confirm an address moved from the family email; any other needs an administrator, and so does anyone with a staff account or a portal permission given to them. When you can't confirm it, the card says why. See [The sign-in email](/administration/member-sign-in#the-sign-in-email).
 - **Administrators** also see:
   - each remembered device and passkey, with a button to sign the device out or remove the passkey;
   - **View Permissions**, the person's portal permissions grouped by where they come from (for example **Given to Everyone**), with a button to remove one that was given;
@@ -171,7 +175,7 @@ The **Login as Person history** card at the bottom of the left column lists each
 
 Every person is listed in the church directories with all their details shown until someone changes that. A person can be left out of every directory, or stay listed with single details hidden: their cell phone, work phone, email, work email, birthday, and their own home phone and address where those differ from the family's. The head of household decides whether the family's home phone and addresses show; a head of household or spouse can hide the wedding date, and either one hiding it hides it for both. Children follow their adults: when every adult of a family is left out, the children are left out too, and the family photo and anniversary drop while any living member is left out.
 
-Staff with **Edit Records** set this on the person page: **Actions → Directory Listing**. The dialog shows the current state and one checkbox for each detail that has a value, each shown with that value. Saving notes the change on the person's timeline under a **directory** note. Members can make the same choice themselves in the Member Portal (see [Member Portal → Profile](/user-guide/member-portal#profile)); if a member chose not to be listed, the staff dialog says so, and staff should list them again only if they asked.
+Staff with **Edit people** set this on the person page: **Actions → Directory Listing**. The dialog shows the current state and one checkbox for each detail that has a value, each shown with that value. Saving notes the change on the person's timeline under a **directory** note. Members can make the same choice themselves in the Member Portal (see [Member Portal → Profile](/user-guide/member-portal#profile)); if a member chose not to be listed, the staff dialog says so, and staff should list them again only if they asked.
 
 Every directory honours the choice — the Member Portal directory, the printed church directory, the cart directory and the group directory — and there is no setting that overrides it.
 
@@ -256,11 +260,9 @@ Some family members still have an address of their own, typically one kept from 
 
 ## How do I add a new person?
 
-There are two ways to add a new person:
+Go to **People** → **Add New Person** and follow the guided wizard steps above, then click **Create Person** on the Review step. The new person's page opens.
 
-Go to **People** → **Add New Person**, complete the form, then click **Save** or **Save and Add**. **Save and Add** saves the record and opens a blank form for the next person, with the family you chose already selected.
-
-Adding a person takes the **Add Records** permission; changing an existing person takes **Edit Records**. **Save and Add** appears only when you may add records. A person's giving envelope number can be changed only by someone with the **Finance** permission. People manage their own details in the [Member Portal](/user-guide/member-portal), not in this editor.
+Adding a person takes the **Add people** permission; changing an existing person takes **Edit people**. A person's giving envelope number can be changed only by someone with the **Manage deposits and payments** permission. People manage their own details in the [Member Portal](/user-guide/member-portal), not in this editor.
 
 To add a new family and several people at the same time, use the Family Editor instead.
 
@@ -291,11 +293,11 @@ You don't enter an age. ChurchCRM calculates it from the birth date. A year by i
 
 Count cards link to families, people, Sunday School (when that menu is on), and groups; further cards count self-registrations and check-ins. One **Time Range** (7 days to 6 months) drives the latest and updated people and families, the latest notes, and the birthdays and anniversaries shown (the past 7 days and the next days in the range). **People by Classification** lists each classification with its share and count. The same page also shows **Family Roles**, **Gender Demographics**, and **Age Distribution**.
 
-Buttons at the top of the page include **People Reports**, **Verify People** for users with **Edit Records**, and **Email All** for users with the **Email** permission. Once your church has chosen who may sign in to the Member Portal, users with **Edit Records** also see **Email needs attention**.
+Buttons at the top of the page include **People Reports**, **Verify People** for users with **Verify people and families**, and **Email All** for users with the **Email** permission. Once your church has chosen who may sign in to the Member Portal, users with **Edit people** also see **Email needs attention**.
 
 ### Verify People
 
-**Verify People** (users with **Edit Records**) is the printed verification report and the email that asks a family to check what the church has on file.
+**Verify People** (users with **Verify people and families**) is the printed verification report and the email that asks a family to check what the church has on file.
 
 The email's **Review Family Information** button opens the **My Family** page in the Member Portal, where they review their details, confirm that everything is correct, or update them. The button does not sign anyone in: someone who is not signed in must sign in first. There is no separate verification page and no PDF attached to the email. Only living, active, approved members of an approved, active family receive it, at their personal and work email addresses.
 
@@ -374,6 +376,20 @@ Common custom fields include:
 ## How do I use Custom Person Fields?
 
 See the [Custom Fields](/user-guide/custom-fields) help topic for step-by-step instructions on creating and managing custom fields, including a detailed guide for adding a Nickname field.
+
+## When a custom field change does not save
+
+The Person Editor saves the person record first and the custom field values after it. If a custom field value cannot be saved, the person record itself is still saved, and the editor shows a warning instead of reporting that nothing was saved:
+
+**The person record was saved. Your changes to these custom fields still need to be saved**, followed by the names of the custom fields that did not save.
+
+When you see this warning:
+
+1. Read the field names in the warning. Only those custom field changes are missing; the rest of the person record, including any other changes you made in the same save, is saved.
+2. Open the person in the Person Editor again and re-enter the changes for the listed fields.
+3. Save again. If the warning names the same field again, check the value you entered for that field, or ask an administrator to check the field's setup under [Custom Fields](/user-guide/custom-fields).
+
+If ChurchCRM cannot work out which fields failed, the warning reads **The person record was saved. Please review your custom field changes and try again.** Review the person's custom fields, re-enter any that are missing, and save again.
 
 ## How do I put a person in the Cart?
 

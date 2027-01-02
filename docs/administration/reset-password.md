@@ -5,6 +5,20 @@ sidebar_position: 6
 
 # Reset Password
 
+## Forgot your password
+
+On the sign-in page, choose **Forgot password**, enter your username or the email address on your account, and press **Send Reset Email**. The reset link goes to the email address on your account.
+
+If you share an email address with another staff member, enter your **username** instead. When two accounts use the same address, ChurchCRM sends no email, so a shared address never resets the wrong person's account. If you enter a username, it always wins.
+
+ChurchCRM shows the same message, **Check your email for a password reset link**, whether or not it found an account. That keeps anyone from using the form to learn who has one.
+
+### If the email does not arrive
+
+1. Wait a few minutes, then check your spam or junk folder.
+2. Try again with your **username** rather than your email address. A shared address, or one that no account uses, sends nothing.
+3. Ask an administrator to open **System Users** and choose **Reset Password via Email**, or to set a new password for you.
+
 ## Password strength meter
 
 When a new password is typed on a ChurchCRM page — the page the password-reset email link opens, the page you are sent to when a password change is required, and **My Account → Change Password** — a **Password strength** meter appears under the field as you type. It rates the password you are typing and measures it against the minimum password length your church has set, so a password that is too short is flagged before you save.

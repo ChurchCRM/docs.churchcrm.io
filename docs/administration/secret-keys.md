@@ -10,6 +10,8 @@ Two-factor authentication adds a code from an authenticator app to your staff us
 
 These instructions are for [staff accounts](./users.md). Members use [member sign-in](./member-sign-in.md).
 
+Staff can also sign in with a passkey. See [Staff Passkeys](./staff-passkeys.md).
+
 ## Set up your authenticator
 
 1. Sign in to ChurchCRM and open the user menu (your name, top right).

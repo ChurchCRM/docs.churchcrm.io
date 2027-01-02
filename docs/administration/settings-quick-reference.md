@@ -45,7 +45,7 @@ Use this page to find the menu for a setting. **Admin → Settings** is the hub:
 | Set initial map zoom | People → Admin → People Settings → Map Settings | Default Map View |
 | Set the map center | Admin → Church Information | Latitude and longitude |
 | Hide lat/lon fields | People → Admin → People Settings → Map Settings | Hide Latitude/Longitude |
-| Choose geocoding services (add US Census) | People → Admin → People Settings → Map Settings | Geocoding services |
+| Choose a geocoding service, or turn geocoding off | People → Admin → People Settings → Map Settings | Geocoding service |
 
 ## 💰 Finance & Donations
 
@@ -148,6 +148,7 @@ These are on **Admin → Member Portal → Sign-in**. Changes save as you make t
 | Show Events | Calendar → Calendar Settings | Enable Events Menu |
 | Let other sites read the calendar | Calendar → Calendar Settings | Enable External Calendar API |
 | Limit which sites may embed the calendar | Calendar → Calendar Settings | Calendar Embed Origins |
+| Change how the calendars look | Admin → Settings → Calendar | Calendar Style and Color. See [Calendar style and color](../user-guide/events.md#calendar-style-and-color) |
 | Hide the family newsletter field | People → Admin → People Settings → Families | Hide Newsletter Subscriptions |
 
 ## 📊 Reports

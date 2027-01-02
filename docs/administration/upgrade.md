@@ -265,6 +265,12 @@ A **smart version check** prevents old application code from running against a n
 
 ---
 
+## A blank geocoding setting now means off
+
+Older releases looked addresses up with Nominatim when the geocoding setting was blank. In this release a blank setting turns geocoding off, and saved coordinates are kept. If your church had a blank setting, choose a service under **People → Admin → People Settings → Map Settings** to start new lookups again. If you roll back, see [Rolling back with geocoding off](./rollback.md#rolling-back-with-geocoding-off).
+
+---
+
 ## Volunteer Opportunities were removed in 7.8.6
 
 Volunteer Opportunities (V1) was removed in ChurchCRM 7.8.6: its screens, its API, the two V1 People Reports and its data tables are gone. The 7.8.6 upgrade converted any opportunities that were still there to Ministries, and the people linked to them to qualifications, so no volunteer data is lost.
