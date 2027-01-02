@@ -297,9 +297,11 @@ You do not have to convert by hand before you upgrade — the upgrade does it fo
 
 ---
 
-## Directory listing choices arrive in 7.9.1
+## Directory listing choices {#directory-listing-choices-arrive-in-791}
 
-After the upgrade, everyone stays listed with every detail shown until someone changes it, so no directory changes on its own. From then on staff (**Actions → Directory Listing** on the person page) and members (**Profile → Church directory** in the Member Portal) can leave the directories or hide single details, and every directory follows. See [Persons → Directory Listing](/user-guide/persons#directory-listing).
+When you upgrade to 7.9.1, everyone stays listed with every detail shown until someone changes their listing. While your church is on 7.9.1, ask staff with **Edit Records** to open the person's page and choose **Actions → Directory Listing** to leave the person out of the directories or hide individual details.
+
+Starting in 7.9.2, members can make the same choices themselves under **Profile → Church directory** in the Member Portal. Every church directory follows these choices. See [Persons → Directory Listing](../user-guide/persons.md#directory-listing).
 
 ---
 
