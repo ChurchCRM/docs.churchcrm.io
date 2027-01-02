@@ -42,6 +42,20 @@ Every member of a family gets the same values, since the second address belongs 
 
 ---
 
+## Large exports run in the background
+
+Large exports — a directory, a class list, a label sheet, or a finance report for the whole church — are built in the background, so the page does not wait for the file.
+
+1. Use the same export button or link as before.
+2. The page answers at once and takes you to **My Exports**, which says your export is being prepared and that you can keep working.
+3. When the file is ready, a notice appears on whichever staff page you are on, with a **Download** link. If the export fails, the notice says so in plain words and offers **Try again**.
+
+**My Exports**, under your account menu, lists only your own recent exports, each with its status, download, and delete. Finished files and their rows are removed 24 hours later. An export whose worker stopped is tried once more, then shown as failed.
+
+Some downloads stay direct, with no background step: one deposit, the bank slip, one receipt, one family's confirmation letter, the sample giving statement, a member's own statement, fundraiser documents, import templates, calendar feeds, and log files. Giving statements are unchanged.
+
+---
+
 ## ChMeetings Export
 
 If you are migrating to or integrating with [ChMeetings](https://www.chmeetings.com/), ChurchCRM can export your data in the format ChMeetings expects.
