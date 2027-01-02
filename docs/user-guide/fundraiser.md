@@ -61,7 +61,7 @@ Fundraisers marked **Closed**, or whose End Date has passed, move to a collapsib
 
 From the fundraiser's menu on the list, choose **Delete**. If donated items are still attached to the fundraiser, ChurchCRM refuses and shows an error message on the dashboard saying the fundraiser cannot be deleted while donated items remain on it. Buyer numbers block deletion in the same way: while buyer numbers remain on the fundraiser, it cannot be deleted. Review those items first: remove them, or give them to another fundraiser, and remove the buyer numbers, and then delete the fundraiser.
 
-A fund that a fundraiser uses cannot be deleted from Finance either. Edit the fundraiser and change its **Linked Donation Fund** first.
+A fund that a fundraiser uses cannot be deleted from Finance either. Edit the fundraiser and change its **Linked Donation Fund (optional)** first.
 
 ---
 
@@ -80,7 +80,7 @@ Select **Fundraiser → Create New Fundraiser**. Fill in the fields and press **
 | **Type** | Auction, Silent Auction, Live Auction, Raffle, Gala, or Mixed |
 | **Status** | Planning, Active, or Closed |
 | **Goal Amount** | Fundraising target; displayed as a progress bar on the dashboard |
-| **Linked Donation Fund** | Optional. Links the fundraiser to a Finance fund for reporting. Choose **None** if the fundraiser has no fund. The view page shows this fund as **Associated Fund** |
+| **Linked Donation Fund (optional)** | Links the fundraiser to a Finance fund for reporting. Choose **None** if the fundraiser has no fund. The view page shows this fund as **Associated Fund** |
 
 ---
 
@@ -104,13 +104,13 @@ Once the fundraiser is saved, press **Add Donated Item** on the edit page or **A
 |-------|-------------|
 | **Item** | Identifier used for sorting |
 | **Sell to everyone (Multiple items)** | Enable to allow multiple copies to be sold; buyers are charged per quantity |
-| **Donor** | Optional. A [person](/user-guide/persons) in the database who belongs to a family; people without a family are not listed. Choose **Unassigned** for an anonymous donation |
+| **Donor** | Optional. A [person](/user-guide/persons) in the database who belongs to a family; people without a family are not listed. Leave it on **Unassigned** for an anonymous donation |
 | **Title** | Short description |
 | **Estimated Price** | Reference value for the item |
 | **Material Value** | Donation value excluding labor |
 | **Minimum Price** | Lowest acceptable price, for reference |
 | **Description** | Longer description for catalog and bid sheet |
-| **Buyer** | Optional. Filled in once a purchase is finalized. Choose a person who has a buyer number in this fundraiser |
+| **Buyer** | Optional. Filled in once a purchase is finalized. Choose a person who has a buyer number in this fundraiser, or leave it on **Unassigned** until the sale is final |
 | **Final Price** | Price paid; applies to all _Sell to everyone_ copies |
 
 To remove a donated item or a paddle number, use its **Delete** button. A dialog asks you to confirm. Choose **Yes** to delete; **No**, **Escape**, or closing the dialog keeps it.
@@ -138,13 +138,13 @@ These restrictions are enforced in both the UI and at the route level — access
 
 ## Why and how are buyers registered?
 
-Buyers are registered so they can purchase multiple items and pay at the end. Open the fundraiser view and click **View Buyers**, then **Add Buyer**. Buyer numbers increment automatically (or type them to match a bidding paddle). The buyer must be a person in the database who belongs to a family; people without a family are not listed. You can also reserve a buyer number without a person, and assign the person later. A person cannot be deleted while they are a donor or buyer on a fundraiser item, or hold a buyer number. Make them inactive instead. **View Buyers** is a button on that view, not a Fundraiser menu item.
+Buyers are registered so they can purchase multiple items and pay at the end. Open the fundraiser view and click **View Buyers**, then **Add Buyer**. Buyer numbers increment automatically (or type them to match a bidding paddle). The buyer must be a person in the database who belongs to a family; people without a family are not listed. You can also reserve a buyer number before a person is selected: leave **Unassigned** chosen, save, and pick the person later. A person cannot be deleted while they are a donor or buyer on a fundraiser item, or hold a buyer number. Make them inactive instead. **View Buyers** is a button on that view, not a Fundraiser menu item.
 
 ---
 
 ## How is a single purchase recorded?
 
-Open the fundraiser and click **Edit** to see the items list. Open an item, select the buyer, enter the price, and press **Save**.
+Open the fundraiser and click **Edit** to see the items list. Open an item, select the buyer (it stays **Unassigned** until you do), enter the price, and press **Save**.
 
 ---
 

@@ -67,7 +67,7 @@ The latest newer release ChurchCRM knows about becomes eligible for a reminder a
 
 The email says which version you are running, which is current, and how many releases behind you are. It adds how old your installed version is (its release date and days ago) only when that release date is available, and lists headlines for each release in between only when release summaries are available. It always links to the release notes and to your own **System Upgrade** page.
 
-Reminders need two things: working SMTP, so ChurchCRM can send email ([Email Setup](./email-setup.md)), and a valid church email address in your church information, because the reminder is sent from it. If either is missing, no reminder is sent and nothing is reported. Demo and test installs never send one.
+ChurchCRM skips the send attempt if SMTP is disabled or unconfigured, or if the church email address is missing or invalid. See [Email Setup](./email-setup.md) to configure SMTP. If the configured SMTP server fails during delivery, ChurchCRM logs the failure and does not automatically retry the reminder for that release. Demo and test installs never send reminders.
 
 To stop the reminders, open **System Upgrade**, find **Upgrade Settings**, and turn off **Email Admins About Updates**. The change saves automatically; there is no Save button to press. It is on by default.
 
@@ -297,9 +297,15 @@ You do not have to convert by hand before you upgrade — the upgrade does it fo
 
 ---
 
-## Directory listing choices arrive in 7.9.1
+## Directory listing choices {#directory-listing-choices-arrive-in-791}
 
-After the upgrade, everyone stays listed with every detail shown until someone changes it, so no directory changes on its own. From then on staff (**Actions → Directory Listing** on the person page) and members (**Profile → Church directory** in the Member Portal) can leave the directories or hide single details, and every directory follows. See [Persons → Directory Listing](/user-guide/persons#directory-listing).
+When you upgrade to 7.9.1, everyone stays listed with every detail shown until someone changes their listing. While your church is on 7.9.1, ask staff with **Edit Records** to open the person's page and choose **Actions → Directory Listing** to leave the person out of the directories or hide individual details.
+
+Starting in 7.9.2, members can make the same choices themselves under **Profile → Church directory** in the Member Portal. Every church directory follows these choices. See [Persons → Directory Listing](../user-guide/persons.md#directory-listing).
+
+:::warning Protect your directory privacy when upgrading
+Make a [database backup](./backup-restore.md) before you upgrade. Once anyone has made a directory listing choice, avoid downgrading. Older versions that don't recognize those choices can show hidden people and details again in the printed directory and the Member Portal directory.
+:::
 
 ---
 

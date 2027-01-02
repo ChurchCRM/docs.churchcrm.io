@@ -50,12 +50,45 @@ steps below and import into the new stack.
 ## What you need
 
 Install Docker with the Compose v2 plugin. Run `docker compose version` to
-check it is available. Allow disk space for the images, database, uploaded
-photos, and backups. Docker runs the application and database, so you can
-skip installing PHP, Composer, and Node on the host.
+check it is available. Allow at least 4 GB of free disk for the images,
+database, uploaded photos, and backups, and 2 GB of memory (see
+[How much disk and memory](#how-much-disk-and-memory)). Docker runs the
+application and database, so you can skip installing PHP, Composer, and Node
+on the host.
 
 The image runs as `www-data` (uid 33). It does not need `--privileged`, host
 networking, or any added capabilities.
+
+### How much disk and memory
+
+Measured on ChurchCRM 7.9.1 with the demo data loaded (897 people, 315 families,
+about 42,000 gifts):
+
+| What | Size |
+| --- | --- |
+| The ChurchCRM and MariaDB images | about 1.4 GB |
+| The database volume | about 220 MB |
+| Photos | about 25 MB |
+| Container logs (Compose keeps five 10 MB files per container) | up to 150 MB |
+| One backup from `backup.sh` | about 45 MB |
+
+Leave room for two backups: a restore saves the live data before it replaces
+it. An upgrade downloads the new image next to the old one, which takes up to
+another 1.5 GB until you remove the old one with `docker image prune` once the
+new container is running.
+
+The web and database containers use under 400 MB of memory when idle and about
+550 MB at their peak, while a backup is restored. The `scheduler` container that
+7.9.3 adds uses a few MB. Don't give the database container less
+than 512 MB: with a 448 MB limit, MariaDB was stopped during every restore we
+tried. 2 GB of memory leaves room for the operating system and Docker.
+
+To see what the stack is using:
+
+```bash
+docker stats --no-stream
+docker system df
+```
 
 ## Install
 
@@ -779,7 +812,7 @@ you upgrade.
 `docker compose pull && docker compose up -d` the new container opens the
 unauthenticated setup wizard instead of your site. Your data and photos are
 still there. Before you pull, replace `compose.yaml` with the
-[7.9.1 or later production file](https://github.com/ChurchCRM/CRM/blob/master/docker/production/compose.yaml)
+[7.9.1 or later production file](https://github.com/ChurchCRM/CRM/blob/7.9.3/docker/production/compose.yaml)
 and set `CHURCHCRM_URL` in `.env`. If the wizard already appears, see
 [If you ever see the setup wizard again](#if-you-ever-see-the-setup-wizard-again).
 
@@ -862,8 +895,9 @@ you will not notice until someone clicks a link in an email.
 Behind a TLS reverse proxy, use the public `https://` address people will
 actually use, with a trailing slash. On installs that use the setup wizard,
 the wizard pre-fills `https://` when the request arrived over HTTPS, including
-through a proxy listed in `CHURCHCRM_TRUSTED_PROXIES`. Check the address
-before you continue.
+through a proxy listed in `CHURCHCRM_TRUSTED_PROXIES`. If `CHURCHCRM_URL` is
+set to a valid address, the wizard pre-fills that address instead and ignores
+how the request arrived. Check the address before you continue.
 
 There is no admin screen to change it later, and you do not edit
 `Include/Config.php` inside the container:
@@ -882,9 +916,100 @@ The address must start with `http://` or `https://` and end at the host name,
 with no path after it. If it is not valid, the container stops and the log
 says why.
 
-Reverse-proxy behaviour beyond this — cookie flags, scheme handling on
-redirects — was not tested before publication. If you run behind a proxy,
-verify it in your own setup.
+For the cookie, HTTPS and sign-in settings behind a proxy, see
+[Behind a reverse proxy](#behind-a-reverse-proxy).
+
+## Behind a reverse proxy
+
+The Compose stack listens on `127.0.0.1:8080` only. To make ChurchCRM public, run
+a TLS reverse proxy such as Caddy or nginx on the same server, point it at
+`127.0.0.1:8080`, and tell ChurchCRM to trust it. Until you do, ChurchCRM treats
+every visit as plain HTTP: the sign-in cookie is sent without `Secure`, no
+`Strict-Transport-Security` header is sent, members are not offered passkeys, and
+every visitor's failed sign-ins count against one shared address. Twenty wrong
+passwords from one person (the default limit) then refuse sign-in to everyone
+until the lockout period ends.
+
+### Before the site is public
+
+You can use ChurchCRM before the proxy is ready. From your own computer, open an
+SSH tunnel to the server and browse to `http://localhost:8080`:
+
+```bash
+ssh -N -L 8080:127.0.0.1:8080 you@your-server
+```
+
+The tunnel is plain HTTP to `localhost`, so the checks below don't apply to it.
+
+### Pass the right headers
+
+The proxy has to pass on the host name people typed, the fact that the visit was
+HTTPS, and the visitor's own address. Caddy does all three by default:
+
+```text
+crm.example.org {
+	reverse_proxy 127.0.0.1:8080
+}
+```
+
+nginx needs them written out, inside your usual `server` block with its
+certificate:
+
+```nginx
+location / {
+    proxy_pass http://127.0.0.1:8080;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+}
+```
+
+Without `X-Forwarded-Proto`, ChurchCRM can't tell the visit was HTTPS. Without
+`Host`, passkeys are refused, because the site name ChurchCRM sees doesn't match
+`CHURCHCRM_URL`.
+
+### Trust the proxy
+
+A proxy on the same server reaches ChurchCRM through the Compose network, so the
+`web` container sees it as the network's gateway, not as `127.0.0.1`. Print that
+address:
+
+```bash
+docker network inspect churchcrm_default --format '{{(index .IPAM.Config 0).Gateway}}'
+```
+
+Put it in `.env`, together with the public address, then run
+`docker compose up -d`:
+
+```bash
+CHURCHCRM_URL=https://crm.example.org/
+CHURCHCRM_TRUSTED_PROXIES=172.18.0.1
+```
+
+To see the address ChurchCRM actually gets, type one wrong password on the
+public site, then run:
+
+```bash
+docker compose exec web sh -c 'grep -ho "\"remote_ip\":\"[^\"]*\"" /var/www/html/logs/*-auth.log | tail -n 1'
+```
+
+Keep `CHURCHCRM_HTTP_ADDR` at `127.0.0.1:8080`. ChurchCRM believes what the
+trusted address says about each visitor, and anything that connects to that port
+directly arrives from the same gateway address. With the port open on `0.0.0.0`,
+other machines can reach it directly too and choose the address their failed
+sign-ins are counted against.
+
+### Check it worked
+
+```bash
+curl -sI https://crm.example.org/session/begin | grep -i -E 'set-cookie|strict-transport'
+```
+
+The `set-cookie` line should include `secure`, and a `strict-transport-security`
+line should follow it. If not, the proxy isn't sending `X-Forwarded-Proto`, or
+`CHURCHCRM_TRUSTED_PROXIES` doesn't match the address from the log above. Once it
+works, failed sign-ins are counted per visitor; see
+[Security](/administration/security) for the limits.
 
 ## PHP-FPM
 
@@ -903,11 +1028,17 @@ network.
 
 ## Getting help
 
-Include the exact image tag in any bug report:
+Include the ChurchCRM version and the image in any bug report. Run these from
+the folder that holds `compose.yaml`:
 
 ```bash
-docker compose exec web sh -c 'cat /var/www/html/Include/Version.php 2>/dev/null' || \
-  docker inspect --format '{{.Config.Image}}' $(docker compose ps -q web)
+docker compose exec web php -r 'echo json_decode(file_get_contents("/var/www/html/composer.json"))->version, PHP_EOL;'
+docker inspect --format '{{.Config.Image}}' $(docker compose ps -aq web)
 ```
+
+The first command prints the version the container is running, such as `7.9.1`.
+The second prints the image tag, such as `churchcrm/crm:latest-php8-apache`, and
+still works when the `web` container has stopped. A signed-in administrator also
+finds the version under **Admin → System → Debug**, in **Software Version**.
 
 Logs are `docker compose logs web` and `docker compose logs db`.
