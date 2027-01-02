@@ -301,6 +301,10 @@ You do not have to convert by hand before you upgrade — the upgrade does it fo
 
 After the upgrade, everyone stays listed with every detail shown until someone changes it, so no directory changes on its own. From then on staff (**Actions → Directory Listing** on the person page) and members (**Profile → Church directory** in the Member Portal) can leave the directories or hide single details, and every directory follows. See [Persons → Directory Listing](/user-guide/persons#directory-listing).
 
+:::warning Protect your directory privacy when upgrading
+Make a [database backup](./backup-restore.md) before you upgrade. Once anyone has made a directory listing choice, avoid downgrading. Older versions that don't recognize those choices can show hidden people and details again in the printed directory and the Member Portal directory.
+:::
+
 ---
 
 ## The family email field was removed in 7.9.0
