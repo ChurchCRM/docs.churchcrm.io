@@ -445,10 +445,92 @@ backup stops and tells you, rather than reporting success without the
 receipts. The signature is covered the same way when its storage folder is
 left at the built-in one.
 
-The commands below take the same database and photo backups by hand, and
-show what is inside a backup folder.
+### Custom Member Portal themes
+
+Keep custom theme folders in `/var/lib/churchcrm/themes/` on the
+`churchcrm-data` volume. When `web` starts, it links them into
+`Include/themes/`. The backup writes the volume's themes to `themes.tar.gz`.
+
+Use letters, digits, dots, dashes and underscores in the folder name. A name may
+start with a dot. ChurchCRM uses the exact folder name to identify the theme.
+Choose a name other than `.`, `..` or `default` (the built-in theme).
+
+#### Install a theme on a fresh stack
+
+1. With the stack running, open a shell in the folder with `compose.yaml`.
+   Put your theme folder there. This example uses `church`; use your own
+   folder name in the commands.
+2. Create the themes directory on the volume and check both locations for
+   an existing folder or link with the same name. The listings include hidden
+   names.
+
+   ```bash
+   docker compose exec -T web sh -ec '
+     mkdir -p /var/lib/churchcrm/themes
+     ls -la /var/lib/churchcrm/themes /var/www/html/Include/themes
+   '
+   ```
+
+3. Once the name is free in both locations, copy the files as the web user so
+   a restore can replace them. Then restart `web`.
+
+   ```bash
+   tar -cf - ./church | docker compose exec -T web sh -ec '
+     tar -xf - -C /var/lib/churchcrm/themes
+   ' && docker compose restart web
+   ```
+
+4. Go to **People → Admin → Member Portal → Themes**. Open your theme's action
+   menu, choose **Check**, and choose **Activate** once it passes. Sign in to
+   the Member Portal at `/portal` and confirm it opens with your theme.
+
+#### Move an existing theme onto the volume
+
+If you put a theme directly in `Include/themes/`, move it before replacing
+the web container. Keep the folder name so ChurchCRM can still find your
+active theme.
+
+1. Run the directory setup and listing from the install steps above. If the
+   name is already on the volume, save copies of both folders outside the
+   container. To keep the theme from `Include/themes/` under its original
+   name, rename the volume folder to an unused name before continuing.
+2. Once the destination name is free, copy the existing theme as the web
+   user, then move the old folder out of the app so startup can link the
+   volume copy. This example moves a real folder named `church`.
+
+   ```bash
+   docker compose exec -T web sh -ec '
+     source=/var/www/html/Include/themes/church
+     destination=/var/lib/churchcrm/themes/church
+     if [ ! -d "$source" ] || [ -L "$source" ] ||
+        [ -e "$destination" ] || [ -L "$destination" ]; then
+       echo "Check that the source is a theme folder and the destination name is free." >&2
+       exit 1
+     fi
+     cp -R "$source" "$destination"
+     saved=$(mktemp -d)
+     mv "$source" "$saved/"
+     echo "Original theme saved inside web at $saved/church"
+   ' && docker compose restart web
+   ```
+
+3. Sign in to the Member Portal and confirm it still opens with the active
+   theme. If you renamed the active theme, activate it under its new name first.
+
+#### Retry a backup that stopped over a theme
+
+`./backup.sh` stops and leaves `BACKUP-INCOMPLETE` in the output folder if it
+finds a custom theme folder directly in `Include/themes/` or if the selected
+theme is missing from the data volume. Move a misplaced folder as described
+above. If the selected theme is missing, reinstall it on the volume with the
+same folder name, or activate **System default** if you no longer have the
+files. Confirm the Member Portal opens, then run `./backup.sh` again with a
+new output folder. Use the new backup once the script succeeds and the new
+folder contains `SHA256SUMS` with no `BACKUP-INCOMPLETE` marker.
 
 ### Database
+
+Use the next two sections if you need to back up the database and photos by hand.
 
 The web image ships no `mariadb-dump`, so run it in the `db` container. The
 dump is consistent while the app stays live, because all 59 tables are InnoDB.
