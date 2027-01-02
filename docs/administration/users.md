@@ -205,6 +205,10 @@ ChurchCRM creates the account with a random password and does not show that pass
 
 When a user changes their own password, the form shows a strength meter as they type and advises on weak passwords; a password that meets the minimum length is still accepted — the meter is guidance, not a second rule.
 
+On the screen that requires a password change, **Current Password** means the password the user just used to sign in — the help text under the field says so. The user enters that password first, then the new password twice.
+
+The minimum password length counts characters, not bytes: each letter counts once, including accented letters and letters from other alphabets.
+
 Minimum password length, the failed-login lockout, and whether 2FA is required are under **Admin → Settings → Sign-in & Security**. A locked account shows **Locked** in the **Status** column. It unlocks by itself after the lockout period, or at once with **Reset Failed Logins**. See [Security → Sign-in limits](./security.md#sign-in-limits).
 
 ## Forgot your password?

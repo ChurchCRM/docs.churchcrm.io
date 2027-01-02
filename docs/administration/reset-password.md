@@ -23,6 +23,12 @@ ChurchCRM shows the same message, **Check your email for a password reset link**
 
 When a new password is typed on a ChurchCRM page — the page the password-reset email link opens, the page you are sent to when a password change is required, and **My Account → Change Password** — a **Password strength** meter appears under the field as you type. It rates the password you are typing and measures it against the minimum password length your church has set, so a password that is too short is flagged before you save.
 
+The minimum length counts characters, not bytes. Each letter counts as one character, including letters with accents and letters from alphabets other than English, so a password is never judged shorter than the number of characters you typed. The rule on the page reads: "Passwords must be at least N characters long," with your church's minimum in place of N.
+
+## Resetting your own password by email
+
+On the **Reset your password** page, enter your username or email address and choose **Send Reset Email**. A reset link goes to the email address on your account. If you share that email address with someone else, enter your username instead, so the reset link goes to your account and not theirs. Open the link in the email and set your new password there; the same character-counting rule above applies to it.
+
 ## MySQL Client direct DB intervention
 
 This section uses SQL statements that need to be executed in a tool such as phpMyAdmin in the same database configured for ChurchCRM. Alternatively, if you have command line access to your database, log into the ChurchCRM database using the `mysql` command line tool, e.g.:
@@ -54,7 +60,7 @@ This reset changes only the password. The account's API key is not changed — n
 
 ### Option 2. Reset the `admin` user to the installation default
 
-This works only when that account's person id is `1`. The hash below is `changeme` followed by `1`. See [FAQs](/administration/faqs#how-do-i-log-into-a-fresh-install). Nothing else in the database changes.
+This is for installs that have the seeded `admin` account — Docker installs, and installs created before the setup wizard began creating the Owner account. It works only when that account's person id is `1`. The hash below is `changeme` followed by `1`. See [FAQs](/administration/faqs#how-do-i-log-into-a-fresh-install). Nothing else in the database changes.
 
 ```SQL
 UPDATE `user_usr` SET
