@@ -61,7 +61,8 @@ A restore needs room for two copies of your data. ChurchCRM renames the current 
 
 - **A cut-off backup is refused before anything changes.** A file that ends part way, or a ChurchCRM backup missing its last `-- Dump completed` line, is refused with "the backup file is incomplete. The database was not changed."
 - **A failed import puts the previous data back.** Staff can keep signing in, and the message says the previous data was put back.
-- **If the restore is interrupted** (a time limit, a server restart), the next page load puts the previous data back. Tables whose names start with `crmrb_` belong to a restore in progress or an interrupted one. Do not delete them by hand.
+- **If the restore is interrupted** (a time limit, a server restart), the next page load settles it. If ChurchCRM had not yet accepted the restored data, the page load puts the previous data back. If it had already accepted the restored data, the page load finishes removing the old copy, and the restored data stays. Tables whose names start with `crmrb_` belong to a restore in progress or an interrupted one. Do not delete them by hand.
+- **"The previous data could not be put back yet."** ChurchCRM keeps the previous data in the `crmrb_` tables and tries again on each page load. Reload the page. If the message returns, contact your hosting provider and leave the `crmrb_` tables alone.
 - **Database privileges.** The database user needs ALTER, CREATE, DROP, INSERT and REFERENCES on the database. Without them the restore stops before changing anything and says which privileges are missing.
 
 :::caution Restoring an older backup
