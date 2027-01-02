@@ -109,14 +109,15 @@ Two settings are columns on the **Person Classifications** editor (People → Ad
 
 **Location:** People → Admin → People Settings → **Map Settings** (administrators only)
 
-ChurchCRM uses Leaflet and OpenStreetMap, with free geocoding services. No map API key is required.
+ChurchCRM uses Leaflet and OpenStreetMap, with free geocoding services. No map API key is required for the default service; the optional LocationIQ service uses your own LocationIQ API key.
 
 | Setting | Description | Default |
 |---------|-------------|---------|
 | **Default Map View** | Starting zoom, from continent down to street | City |
 | **Hide Latitude/Longitude** | Hide the latitude and longitude fields in the Family Editor. Geocoding still runs | Off |
 | **Hide Address Without Family** | Same switch as in the People section above | On |
-| **Geocoding service** | **None** stops new lookups. **Nominatim** works worldwide. **US Census** (United States) and **Postcodes.io** (United Kingdom) each fall back to Nominatim, and are offered only for those countries. US Census stays off until you choose it | Nominatim |
+| **Geocoding service** | **None** stops new lookups. **Nominatim** works worldwide. **LocationIQ** works worldwide with your own API key, falls back to Nominatim, and is skipped when no key is entered. **US Census** (United States) and **Postcodes.io** (United Kingdom) each fall back to Nominatim, and are offered only for those countries. US Census stays off until you choose it | Nominatim |
+| **LocationIQ API Key** | Your own key for LocationIQ, from locationiq.com. LocationIQ is skipped while no key is stored | (blank) |
 
 The map is centered on the latitude and longitude saved with **Church Information**.
 
